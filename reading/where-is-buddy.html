@@ -34,6 +34,14 @@
   header.top{padding:28px 0 16px;text-align:center;}
   header.top h1{font-family:Georgia,"Noto Serif TC",serif;font-size:1.7rem;margin:0 0 6px;color:var(--accent-dark);}
   header.top p{margin:0;color:var(--muted);font-size:.95rem;}
+  .chapter-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px;}
+  .chapter-nav a,.chapter-nav span.cur{
+    display:inline-block;padding:5px 13px;border-radius:999px;font-size:.85rem;text-decoration:none;
+    border:1px solid var(--line);
+  }
+  .chapter-nav a{background:var(--surface);color:var(--accent-dark);}
+  .chapter-nav a:hover{background:#2d3642;}
+  .chapter-nav span.cur{background:var(--accent);color:#111;font-weight:700;border-color:var(--accent);}
 
   .audio-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 26px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
   .audio-card .label{font-weight:700;color:var(--accent-dark);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
@@ -42,8 +50,9 @@
   .howto{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-bottom:28px;font-size:.92rem;}
   .howto ol{margin:6px 0 0;padding-left:1.3em;}
 
+  /* 版面比例標準（2026-11-29 確認）：內文插圖 max-width:460px 置中圓角；「換你寫」題幹 1.2rem、例句與輸入框 1.05rem */
   .segment{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.25);}
-  .segment img{width:100%;display:block;filter:brightness(.92);}
+  .segment img{width:100%;max-width:460px;height:auto;margin:16px auto 4px;border-radius:12px;display:block;border:1px solid var(--line);}
   .segment .text{padding:18px 20px 16px;}
   .segment p.en{margin:0 0 10px;font-size:1.05rem;}
   .segment p.en:last-child{margin-bottom:0;}
@@ -77,10 +86,10 @@
   .quiz-score.show{display:block;}
 
   .write{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:26px 0;}
-  .write h2{margin-top:0;font-size:1.1rem;color:var(--accent-dark);}
-  .write .frame{margin:12px 0;padding:10px 12px;background:#2c333c;border-radius:8px;font-size:.95rem;}
-  .write .frame .ex{color:var(--muted);font-size:.85rem;}
-  .write textarea{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.95rem;padding:8px 10px;resize:vertical;background:#1c2128;color:var(--ink);}
+  .write h2{margin-top:0;font-size:1.25rem;color:var(--accent-dark);}
+  .write .frame{margin:14px 0;padding:14px 16px;background:#2c333c;border-radius:10px;font-size:1.2rem;line-height:1.65;}
+  .write .frame .ex{color:var(--muted);font-size:1.05rem;margin-top:4px;}
+  .write textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:1.05rem;padding:10px 12px;resize:vertical;background:#1c2128;color:var(--ink);}
 
   footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:30px;}
   footer a{color:var(--accent);}
@@ -98,6 +107,17 @@
   <header class="top">
     <h1>Where Is Buddy?</h1>
     <p>延伸閱讀（非課本原文）・Wonders U3 W4 Tornado!・黃色是課本單字</p>
+    <nav class="chapter-nav" aria-label="同系列導覽">
+      <a href="snow-diary.html">U3 冰屋日記</a>
+      <a href="power-out-diary.html">U3W3 停電夜</a>
+      <a href="typhoon-diary.html">U3W4 颱風夜</a>
+      <span class="cur">U3W4 Buddy</span>
+      <a href="chorus-diary.html">U3W5 合唱賽</a>
+      <a href="bright-night-diary.html">U4W1 亮夜空</a>
+      <a href="yehliu-diary.html">U4W2 女王頭</a>
+      <a href="lunar-new-year-diary.html">U4W3 農曆年</a>
+      <a href="crossing-guard-diary.html">U5W3 校門英雄</a>
+    </nav>
   </header>
 
   <div class="audio-card">

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>五上・四則運算英文闖關</title>
+<script>
+try { var t = localStorage.getItem('deck-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+window.MathJax = { tex: { inlineMath: [ ['\\(', '\\)'] ], displayMath: [ ['\\[', '\\]'] ] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+:root { --bg:#f5f7fb; --panel:#fff; --ink:#172033; --muted:#5b6578; --line:#dce3ee; --accent:#2563eb;
+  --ok:#059669; --okbg:#e7f6ef; --bad:#e11d48; --badbg:#fdeef2; --chip:#eef2fa; --callout:#f3f6fc; }
+html[data-theme="dark"] { --bg:#0f1524; --panel:#182035; --ink:#e7ecf5; --muted:#a3adc2; --line:#2c3652; --accent:#7aa2ff;
+  --ok:#34d399; --okbg:#123329; --bad:#fb7185; --badbg:#3a1622; --chip:#232d47; --callout:#1f2840; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; }
+.wrap { max-width:920px; margin:0 auto; padding:16px; }
+header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:flex-end; justify-content:space-between; margin:8px 0 14px; }
+h1 { margin:0; font-size:1.5rem; } .sub { color:var(--muted); font-size:.95rem; }
+.back { color:var(--accent); text-decoration:none; font-size:.95rem; }
+.bar { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-bottom:1px solid var(--line); margin-bottom:14px; }
+.chip { border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; padding:4px 12px; font:inherit; font-size:.9rem; cursor:pointer; }
+.chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.prog { margin-left:auto; font-size:.9rem; color:var(--muted); }
+.group { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 18px; }
+.gh { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; }
+.gh h2 { margin:0; font-size:1.12rem; } .meta { color:var(--muted); font-size:.85rem; }
+.q { border-top:1px dashed var(--line); margin-top:12px; padding-top:12px; }
+.q[hidden], .group[hidden] { display:none; }
+.qlabel { display:inline-block; font-weight:800; color:var(--accent); margin-right:6px; }
+.tag { font-size:.75rem; border:1px solid var(--line); border-radius:6px; padding:0 6px; color:var(--muted); }
+.stem p { margin:.35em 0; }
+.opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin:10px 0; }
+.opt { text-align:left; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); border-radius:10px; padding:8px 12px; font:inherit; cursor:pointer; }
+.opt p { margin:0; display:inline; }
+.opt:hover { border-color:var(--accent); }
+.opt.ok { background:var(--okbg); border-color:var(--ok); } .opt.bad { background:var(--badbg); border-color:var(--bad); }
+.btns { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.btn { border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:8px; padding:4px 12px; font:inherit; font-size:.9rem; cursor:pointer; }
+.btn.mark-ok { border-color:var(--ok); color:var(--ok); } .btn.mark-bad { border-color:var(--bad); color:var(--bad); }
+.fb { font-weight:700; margin:4px 0; } .fb.ok { color:var(--ok); } .fb.bad { color:var(--bad); }
+.box { border-left:4px solid var(--accent); background:var(--callout); border-radius:8px; padding:8px 14px; margin:8px 0; overflow-x:auto; }
+.box.ans { border-color:var(--ok); }
+.box h2, .box h3, .box h4 { font-size:1rem; margin:.8em 0 .3em; }
+.fig { display:block; max-width:min(100%, 460px); height:auto; margin:10px auto; border-radius:10px; background:#fff; cursor:zoom-in; transition:max-width .2s ease; }
+.fig.zoomed { max-width:100%; cursor:zoom-out; }
+.photo { display:block; max-width:min(100%, 560px); height:auto; border-radius:10px; margin:10px auto 0; background:#fff; cursor:zoom-in; transition:max-width .2s ease; }
+.photo.zoomed { max-width:100%; cursor:zoom-out; }
+.callout { border:1px solid var(--line); border-left:4px solid #d97706; border-radius:8px; padding:6px 12px; margin:8px 0; background:var(--panel); }
+.callout.tip { border-left-color:var(--ok); } .callout.warning { border-left-color:var(--bad); } .callout.note { border-left-color:var(--accent); }
+.callout .ct { font-weight:800; } .callout p { margin:.3em 0; }
+details.hint { margin:.65em 0; border:1px solid var(--line); border-radius:9px; background:var(--callout); }
+details.hint summary { cursor:pointer; padding:6px 10px; color:var(--accent); font-weight:800; }
+details.hint > :not(summary) { margin:6px 12px 10px; }
+table { border-collapse:collapse; margin:6px 0; } td, th { border:1px solid var(--line); padding:4px 8px; }
+mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+.wrong-dot { color:var(--bad); font-weight:900; }
+footer { color:var(--muted); font-size:.85rem; margin:24px 0 40px; }
+.empty { color:var(--muted); text-align:center; padding:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 回學習小站</a>
+<header>
+  <div><h1>五上・四則運算英文闖關</h1><div class="sub">自編英文變式題 12 題：運算語意、數量關係、餘數與購物情境</div></div>
+  <button class="btn" id="theme">☀ 淺色</button>
+</header>
+<div class="bar" id="bar"></div>
+<main id="list"></main>
+<footer>題目為自編變式題，數字皆經程式驗算；解析由 AI 協助撰寫。作答紀錄只存在這台裝置的瀏覽器裡。</footer>
+</div>
+<script>
+const DATA = [{"title": "第一關：Read the relationship", "no": "", "diff": "", "src": "", "note": "", "photo": null, "extra": "", "items": [{"label": "選擇1", "kind": "選擇", "stem": "<p>A craft shop packed 26 boxes of markers over two days. On Friday, it packed 4 more boxes than on Thursday. Each box held 9 markers. How many markers were packed on Friday?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p><code>4 more ... than<\/code> 是相差 4 盒。先從總盒數扣掉差額，再平分成兩份；最後乘每盒 9 支。<\/p><\/details>", "opts": {"A": "<p>99<\/p>", "B": "<p>117<\/p>", "C": "<p>135<\/p>", "D": "<p>144<\/p>"}, "key": "C", "ans": "<p>(C) 135 markers<\/p>", "sol": "<h3>解析<\/h3>\n<p>Thursday: \\((26-4)\\div2=11\\) boxes. Friday: \\(11+4=15\\) boxes. Markers: \\(15\\times9=135\\).<\/p>"}, {"label": "計算2", "kind": "計算", "stem": "<p>A home appliance bundle costs \\$2,100. A freezer costs \\$300 more than a blender. A microwave costs half as much as the blender. How much does the blender cost?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>把 microwave 看成 1 個相等單位，blender 是 2 個單位，freezer 是 2 個單位再多 \\$300。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The blender costs \\$720.<\/p>", "sol": "<h3>解析<\/h3>\n<p>扣除多出的 \\$300 後，5 個單位共 \\$1,800；1 個單位是 \\$360。Blender 是 2 個單位，為 \\$720。<\/p>"}, {"label": "計算3", "kind": "計算", "stem": "<p>A child is 9 years old. An older sibling is 15 years older. In how many years will the older sibling be twice as old as the child?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>年齡差一直是 15 歲。當年長者是兩倍年齡時，兩倍之間多出的 1 份就是 15 歲。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The older sibling will be twice as old in 6 years.<\/p>", "sol": "<h3>解析<\/h3>\n<p>At that time, the younger child will be 15 and the older sibling will be 30. \\(15-9=6\\) years.<\/p>"}, {"label": "選擇4", "kind": "選擇", "stem": "<p>Which expression matches “the quotient of 3,360 divided by 12, subtracted from the product of 18 and 25”?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p><code>quotient<\/code> 是商、<code>product<\/code> 是積。<code>A subtracted from B<\/code> 要寫成 \\(B-A\\)。<\/p><\/details>", "opts": {"A": "<p>\\(3,360\\div12-18\\times25\\)<\/p>", "B": "<p>\\(18+25-3,360\\div12\\)<\/p>", "C": "<p>\\(18\\times25-3,360\\div12\\)<\/p>", "D": "<p>\\(3,360-12\\times18\\times25\\)<\/p>"}, "key": "C", "ans": "<p>(C)<\/p>", "sol": "<h3>解析<\/h3>\n<p>“the product of 18 and 25” is \\(18\\times25\\); subtract the quotient \\(3,360\\div12\\) from it.<\/p>"}]}, {"title": "第二關：Use number structure", "no": "", "diff": "", "src": "", "note": "", "photo": null, "extra": "", "items": [{"label": "計算5", "kind": "計算", "stem": "<p>Without multiplying 49 by 35 directly, explain how to find the sum of 35 groups of 49.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>把 49 改寫成 \\(50-1\\)，先算 35 個 50，再扣掉 35 個 1。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The sum is 1,715.<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(35\\times49=35\\times(50-1)=1,750-35=1,715\\)。<\/p>"}, {"label": "計算6", "kind": "計算", "stem": "<p>The [5] key on a calculator is not working. Show two ways to find \\(1,238\\times45\\) without using the [5] key.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>把 45 拆成不含數字 5 的算式，例如 \\(46-1\\) 和 \\(44+1\\)。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>Two ways are \\(1,238\\times46-1,238\\) and \\(1,238\\times44+1,238\\). Both equal 55,710.<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(1,238\\times(46-1)=56,948-1,238=55,710\\)。另一種方法：\\(1,238\\times44+1,238=54,472+1,238=55,710\\)。<\/p>"}, {"label": "計算7", "kind": "計算", "stem": "<p>A number is greater than 30 and less than 40. When divided by 7, the remainder is 3. When divided by 4, the remainder is also 3. What is the number?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>列出 30 到 40 之間除以 7 餘 3 的數，再檢查哪個除以 4 也餘 3。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The number is 31.<\/p>", "sol": "<h3>解析<\/h3>\n<p>31 is between 30 and 40. \\(31\\div7=4\\) R3 and \\(31\\div4=7\\) R3.<\/p>"}, {"label": "計算8", "kind": "計算", "stem": "<p>A stationery store bought 46 red pen sets, 34 blue pen sets, and 20 green pen sets. Each small set contained 8 pens. After giving away 144 pens, the store repacked the rest into boxes of 16 pens. Each new box was sold for \\$8. The store paid \\$2 for each small set. How much profit did the store make?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>依序算小包總數、原有筆數、送出後剩餘數、新盒數。利潤 = 售出收入 − 進貨成本。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The store made a profit of \\$128.<\/p>", "sol": "<h3>解析<\/h3>\n<p>Small sets: \\(46+34+20=100\\). Pens: \\(100\\times8=800\\). Remaining: \\(800-144=656\\). New boxes: \\(656\\div16=41\\). Revenue: \\(41\\times\\\\)8=\\$328\\(. Cost: \\)100\\times\\$2=\\$200\\(. Profit: \\)328-\\$200=\\$128$.<\/p>"}, {"label": "計算9", "kind": "計算", "stem": "<p>A delivery service needs one badge for each of 518 visitors. Badges are sold in boxes of 12. What is the least number of boxes needed?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>算 \\(518\\div12\\)。如果有餘數，確認是否仍需要多買一整盒才能讓每位訪客都有 badge。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The least number of boxes needed is 44.<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(518\\div12=43\\) R2. Forty-three boxes provide 516 badges, so one more box is needed.<\/p>"}]}, {"title": "第三關：Check the calculation", "no": "", "diff": "", "src": "", "note": "", "photo": null, "extra": "", "items": [{"label": "計算10", "kind": "計算", "stem": "<p>A learner wrote this calculation for \\(527\\times14\\):<\/p>\n<pre>527 × 4 = 20,208\n527 × 10 = 5,270\nTotal = 25,478<\/pre>\n\n<p>Is the total correct? Identify the error and find the correct product.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>先檢查 \\(527\\times4\\)。直式乘法必須依位值進位，不能把各位數乘積直接串接。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>No. The correct product is 7,378.<\/p>", "sol": "<h3>解析<\/h3>\n<p>The first partial product is incorrect: \\(527\\times4=2,108\\), not 20,208. Then \\(527\\times10=5,270\\), so \\(2,108+5,270=7,378\\).<\/p>"}, {"label": "選擇11", "kind": "選擇", "stem": "<p>Store A sells 4 jars of the same food for \\$52. Store B sells 6 jars for \\$66. Which store has the lower cost per jar, and how much would 12 jars cost there?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>先求每瓶單價，再乘以 12。不要只比較包裝總價。<\/p><\/details>", "opts": {"A": "<p>Store A; \\$156<\/p>", "B": "<p>Store A; \\$132<\/p>", "C": "<p>Store B; \\$132<\/p>", "D": "<p>Store B; \\$156<\/p>"}, "key": "C", "ans": "<p>(C)<\/p>", "sol": "<h3>解析<\/h3>\n<p>Store A: \\(52\\div4=\\\\)13\\( per jar. Store B: \\)66\\div6=\\$11\\( per jar. Twelve jars at Store B cost \\)12\\times11=\\$132$.<\/p>"}, {"label": "計算12", "kind": "計算", "stem": "<p>A community center orders 626 T-shirts. Each shirt costs \\$14. A learner writes \\(626\\times14=8,764\\). Is the total cost correct? Explain briefly.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>用分配律拆成 \\(626\\times10\\) 和 \\(626\\times4\\)，再相加驗算。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>Yes. The total cost is \\$8,764.<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(626\\times14=626\\times10+626\\times4=6,260+2,504=8,764\\)。<\/p>"}]}];
+const KEY = 'mq-g5-en-math-01';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const typeset = (node) => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([node]).catch(() => {}); };
+
+const themeBtn = $('#theme');
+const paintTheme = () => { themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ 淺色' : '🌙 深色'; };
+themeBtn.onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('deck-theme', r.dataset.theme); } catch (e) {} paintTheme(); };
+paintTheme();
+
+let filter = '全部';
+const kinds = ['全部', ...new Set(DATA.flatMap(g => g.items.map(q => q.kind)))];
+const bar = $('#bar');
+[...kinds, '只看錯題'].forEach(k => {
+  const b = el('button', 'chip' + (k === filter ? ' on' : ''), k);
+  b.onclick = () => { filter = k; bar.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); applyFilter(); };
+  bar.appendChild(b);
+});
+const reset = el('button', 'chip', '清除紀錄');
+reset.onclick = () => { if (confirm('清除這一頁的作答紀錄？')) { st = {}; save(); location.reload(); } };
+bar.appendChild(reset);
+const prog = el('span', 'prog'); bar.appendChild(prog);
+
+function updateProg() {
+  const all = DATA.flatMap((g, gi) => g.items.map((q, qi) => gi + '-' + qi));
+  const done = all.filter(id => st[id]).length, bad = all.filter(id => st[id] === 'bad').length;
+  prog.innerHTML = `已作答 ${done} / ${all.length}　<span class="wrong-dot">錯 ${bad}</span>`;
+}
+
+function applyFilter() {
+  let shown = 0;
+  document.querySelectorAll('.group').forEach(g => {
+    let any = false;
+    g.querySelectorAll('.q').forEach(q => {
+      const ok = filter === '全部' || (filter === '只看錯題' ? st[q.dataset.id] === 'bad' : q.dataset.kind === filter);
+      q.hidden = !ok; any = any || ok;
+    });
+    g.hidden = !any; if (any) shown++;
+  });
+  $('#empty') && $('#empty').remove();
+  if (!shown) $('#list').appendChild(el('div', 'empty', filter === '只看錯題' ? '目前沒有錯題 🎉' : '沒有符合的題目'));
+  const e = $('.empty'); if (e) e.id = 'empty';
+}
+
+function reveal(qd, which) {
+  const box = qd.querySelector('.box.' + which);
+  if (box) { box.hidden = !box.hidden; if (!box.dataset.ts) { box.dataset.ts = 1; typeset(box); } }
+}
+
+function mark(qd, id, v) {
+  st[id] = v; save(); updateProg();
+  qd.querySelectorAll('.mark-ok,.mark-bad').forEach(b => b.style.fontWeight = '400');
+  const b = qd.querySelector(v === 'ok' ? '.mark-ok' : '.mark-bad'); if (b) b.style.fontWeight = '900';
+}
+
+const list = $('#list');
+DATA.forEach((g, gi) => {
+  const gd = el('section', 'group');
+  const head = el('div', 'gh');
+  head.appendChild(el('h2', '', g.title));
+  head.appendChild(el('span', 'meta', [g.no, g.diff, g.src].filter(Boolean).join('　')));
+  gd.appendChild(head);
+  if (g.photo) {
+    const b = el('button', 'btn', '📷 補充圖'); const img = el('img', 'photo'); img.hidden = true;
+    b.onclick = () => { if (!img.src) img.src = g.photo; img.hidden = !img.hidden; };
+    const row = el('div', 'btns'); row.appendChild(b); gd.appendChild(row); gd.appendChild(img);
+  }
+  g.items.forEach((q, qi) => {
+    const id = gi + '-' + qi;
+    const qd = el('div', 'q'); qd.dataset.id = id; qd.dataset.kind = q.kind;
+    qd.appendChild(el('div', '', `<span class="qlabel">${q.label}</span><span class="tag">${q.kind}</span>`));
+    qd.appendChild(el('div', 'stem', q.stem));
+    const fb = el('div', 'fb');
+    if (q.key) {
+      const opts = el('div', 'opts');
+      Object.entries(q.opts).forEach(([k, v]) => {
+        const o = el('button', 'opt', `<b>(${k})</b> ${v}`);
+        o.onclick = () => {
+          if (k === q.key) {
+            o.classList.add('ok'); fb.className = 'fb ok'; fb.textContent = '答對了！';
+            if (!st[id]) mark(qd, id, 'ok');
+            const a = qd.querySelector('.box.ans'); if (a.hidden) reveal(qd, 'ans');
+          } else {
+            o.classList.add('bad'); fb.className = 'fb bad'; fb.textContent = '再想想，或按「看解析」。';
+            mark(qd, id, 'bad');
+          }
+        };
+        opts.appendChild(o);
+      });
+      qd.appendChild(opts);
+    }
+    qd.appendChild(fb);
+    const btns = el('div', 'btns');
+    const bs = el('button', 'btn', '💡 看解析'); bs.onclick = () => reveal(qd, 'sol'); btns.appendChild(bs);
+    const ba = el('button', 'btn', '✅ 看答案'); ba.onclick = () => reveal(qd, 'ans'); btns.appendChild(ba);
+    if (!q.key) {
+      const ok = el('button', 'btn mark-ok', '○ 我答對了'); ok.onclick = () => mark(qd, id, 'ok');
+      const bad = el('button', 'btn mark-bad', '✗ 我答錯了'); bad.onclick = () => mark(qd, id, 'bad');
+      btns.appendChild(ok); btns.appendChild(bad);
+    }
+    qd.appendChild(btns);
+    const sol = el('div', 'box sol', q.sol || '（這題沒有另外的解析）'); sol.hidden = true; qd.appendChild(sol);
+    const ans = el('div', 'box ans', q.ans); ans.hidden = true; qd.appendChild(ans);
+    if (st[id]) mark(qd, id, st[id]);
+    gd.appendChild(qd);
+  });
+  if (g.extra) {
+    const b = el('button', 'btn', '📌 本組重點'); const box = el('div', 'box extra', g.extra); box.hidden = true;
+    b.onclick = () => { box.hidden = !box.hidden; if (!box.dataset.ts) { box.dataset.ts = 1; typeset(box); } };
+    const row = el('div', 'btns'); row.appendChild(b); gd.appendChild(row); gd.appendChild(box);
+  }
+  list.appendChild(gd);
+});
+updateProg(); applyFilter();
+list.addEventListener('click', e => {
+  if (e.target.matches('img.fig, img.photo')) e.target.classList.toggle('zoomed');
+});
+document.querySelectorAll('.stem,.opts').forEach(n => n.dataset.ts = 1);
+window.addEventListener('load', () => typeset(list));
+</script>
+</body>
+</html>

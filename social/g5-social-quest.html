@@ -330,7 +330,66 @@ function go(n){
 }
 document.addEventListener("click",function(e){
   var g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); window.scrollTo({top:0,behavior:"smooth"}) }
+  var z=e.target.closest("img[data-zoom]");
+  if(z){
+    var scale=0; // 0 = fit 視窗全圖；>0 = 以視窗寬度為基準之百分比（例 135 = 135vw）
+    var lb=el('<div class="lightbox">'+
+      '<div class="lb-bar">'+
+        '<span class="lb-cap">'+z.alt+'</span>'+
+        '<button type="button" data-lb="out">－ 縮小</button>'+
+        '<button type="button" data-lb="in">＋ 放大</button>'+
+        '<button type="button" data-lb="wide">滿寬細看</button>'+
+        '<button type="button" data-lb="fit">還原全圖</button>'+
+        '<button type="button" data-lb="close">✕ 關閉</button>'+
+      '</div>'+
+      '<div class="lb-stage fit"><img src="'+z.src+'" alt="'+z.alt+'" draggable="false"></div>'+
+    '</div>');
+    var st=lb.querySelector(".lb-stage"), im=st.querySelector("img");
+    var drag=false, moved=false, sx=0, sy=0, sl=0, st0=0;
+    function applyScale(next){
+      if(next<=0){ scale=0; st.classList.add("fit"); im.style.width=""; st.scrollLeft=0; st.scrollTop=0; return; }
+      var rx=st.scrollWidth>st.clientWidth ? (st.scrollLeft+st.clientWidth/2)/st.scrollWidth : 0.5;
+      var ry=st.scrollHeight>st.clientHeight ? (st.scrollTop+st.clientHeight/2)/st.scrollHeight : 0.5;
+      scale=Math.max(85, Math.min(260, next));
+      st.classList.remove("fit");
+      im.style.width=scale+"vw";
+      requestAnimationFrame(function(){
+        st.scrollLeft=Math.max(0, st.scrollWidth*rx - st.clientWidth/2);
+        st.scrollTop=Math.max(0, st.scrollHeight*ry - st.clientHeight/2);
+      });
+    }
+    lb.querySelector('[data-lb="in"]').onclick=function(){ applyScale(scale?scale+25:130) };
+    lb.querySelector('[data-lb="out"]').onclick=function(){ applyScale(scale>105?scale-25:0) };
+    lb.querySelector('[data-lb="wide"]').onclick=function(){ applyScale(150) };
+    lb.querySelector('[data-lb="fit"]').onclick=function(){ applyScale(0) };
+    lb.querySelector('[data-lb="close"]').onclick=function(){ lb.remove() };
+    st.addEventListener("mousedown",function(ev){
+      if(ev.button!==0 || scale<=0) return;
+      drag=true; moved=false; sx=ev.clientX; sy=ev.clientY; sl=st.scrollLeft; st0=st.scrollTop;
+      st.classList.add("dragging"); ev.preventDefault();
+    });
+    window.addEventListener("mousemove",function(ev){
+      if(!drag) return;
+      var dx=ev.clientX-sx, dy=ev.clientY-sy;
+      if(Math.abs(dx)>4 || Math.abs(dy)>4) moved=true;
+      st.scrollLeft=sl-dx; st.scrollTop=st0-dy;
+    });
+    window.addEventListener("mouseup",function(){
+      if(!drag) return;
+      drag=false; st.classList.remove("dragging");
+    });
+    im.onclick=function(ev){ ev.stopPropagation(); if(moved){ moved=false; return; } if(scale<=0) applyScale(150); };
+    st.onclick=function(ev){ if(ev.target===st && !moved) lb.remove(); moved=false; };
+    st.addEventListener("wheel",function(ev){
+      if(ev.ctrlKey || scale>0 || ev.deltaY<0){
+        ev.preventDefault();
+        applyScale((scale||95)+(ev.deltaY<0?20:-20));
+      }
+    },{passive:false});
+    document.body.appendChild(lb);
+  }
 });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ var lb=document.querySelector(".lightbox"); if(lb) lb.remove() } });
 $("themeBtn").onclick=function(){
   var r=document.documentElement, dark=r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   r.dataset.theme = dark ? "light" : "dark"; prog.theme=r.dataset.theme; save();

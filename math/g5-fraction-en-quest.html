@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>五上・Fractions in English</title>
+<script>
+try { var t = localStorage.getItem('deck-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+window.MathJax = { tex: { inlineMath: [ ['\\(', '\\)'] ], displayMath: [ ['\\[', '\\]'] ] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+:root { --bg:#f5f7fb; --panel:#fff; --ink:#172033; --muted:#5b6578; --line:#dce3ee; --accent:#2563eb;
+  --ok:#059669; --okbg:#e7f6ef; --bad:#e11d48; --badbg:#fdeef2; --chip:#eef2fa; --callout:#f3f6fc; }
+html[data-theme="dark"] { --bg:#0f1524; --panel:#182035; --ink:#e7ecf5; --muted:#a3adc2; --line:#2c3652; --accent:#7aa2ff;
+  --ok:#34d399; --okbg:#123329; --bad:#fb7185; --badbg:#3a1622; --chip:#232d47; --callout:#1f2840; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; }
+.wrap { max-width:920px; margin:0 auto; padding:16px; }
+header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:flex-end; justify-content:space-between; margin:8px 0 14px; }
+h1 { margin:0; font-size:1.5rem; } .sub { color:var(--muted); font-size:.95rem; }
+.back { color:var(--accent); text-decoration:none; font-size:.95rem; }
+.bar { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-bottom:1px solid var(--line); margin-bottom:14px; }
+.chip { border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; padding:4px 12px; font:inherit; font-size:.9rem; cursor:pointer; }
+.chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.prog { margin-left:auto; font-size:.9rem; color:var(--muted); }
+.group { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 18px; }
+.gh { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; }
+.gh h2 { margin:0; font-size:1.12rem; } .meta { color:var(--muted); font-size:.85rem; }
+.q { border-top:1px dashed var(--line); margin-top:12px; padding-top:12px; }
+.q[hidden], .group[hidden] { display:none; }
+.qlabel { display:inline-block; font-weight:800; color:var(--accent); margin-right:6px; }
+.tag { font-size:.75rem; border:1px solid var(--line); border-radius:6px; padding:0 6px; color:var(--muted); }
+.stem p { margin:.35em 0; }
+.opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin:10px 0; }
+.opt { text-align:left; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); border-radius:10px; padding:8px 12px; font:inherit; cursor:pointer; }
+.opt p { margin:0; display:inline; }
+.opt:hover { border-color:var(--accent); }
+.opt.ok { background:var(--okbg); border-color:var(--ok); } .opt.bad { background:var(--badbg); border-color:var(--bad); }
+.btns { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.btn { border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:8px; padding:4px 12px; font:inherit; font-size:.9rem; cursor:pointer; }
+.btn.mark-ok { border-color:var(--ok); color:var(--ok); } .btn.mark-bad { border-color:var(--bad); color:var(--bad); }
+.fb { font-weight:700; margin:4px 0; } .fb.ok { color:var(--ok); } .fb.bad { color:var(--bad); }
+.box { border-left:4px solid var(--accent); background:var(--callout); border-radius:8px; padding:8px 14px; margin:8px 0; overflow-x:auto; }
+.box.ans { border-color:var(--ok); }
+.box h2, .box h3, .box h4 { font-size:1rem; margin:.8em 0 .3em; }
+.fig { display:block; max-width:min(100%, 460px); height:auto; margin:10px auto; border-radius:10px; background:#fff; cursor:zoom-in; transition:max-width .2s ease; }
+.fig.zoomed { max-width:100%; cursor:zoom-out; }
+.photo { display:block; max-width:min(100%, 560px); height:auto; border-radius:10px; margin:10px auto 0; background:#fff; cursor:zoom-in; transition:max-width .2s ease; }
+.photo.zoomed { max-width:100%; cursor:zoom-out; }
+.callout { border:1px solid var(--line); border-left:4px solid #d97706; border-radius:8px; padding:6px 12px; margin:8px 0; background:var(--panel); }
+.callout.tip { border-left-color:var(--ok); } .callout.warning { border-left-color:var(--bad); } .callout.note { border-left-color:var(--accent); }
+.callout .ct { font-weight:800; } .callout p { margin:.3em 0; }
+details.hint { margin:.65em 0; border:1px solid var(--line); border-radius:9px; background:var(--callout); }
+details.hint summary { cursor:pointer; padding:6px 10px; color:var(--accent); font-weight:800; }
+details.hint > :not(summary) { margin:6px 12px 10px; }
+table { border-collapse:collapse; margin:6px 0; } td, th { border:1px solid var(--line); padding:4px 8px; }
+mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:100%; }
+.wrong-dot { color:var(--bad); font-weight:900; }
+footer { color:var(--muted); font-size:.85rem; margin:24px 0 40px; }
+.empty { color:var(--muted); text-align:center; padding:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 回學習小站</a>
+<header>
+  <div><h1>五上・Fractions in English</h1><div class="sub">自編英文變式題 16 題：分數運算、文字題與理由說明</div></div>
+  <button class="btn" id="theme">☀ 淺色</button>
+</header>
+<div class="bar" id="bar"></div>
+<main id="list"></main>
+<footer>題目為自編變式題，數字皆經程式驗算；解析由 AI 協助撰寫。作答紀錄只存在這台裝置的瀏覽器裡。</footer>
+</div>
+<script>
+const DATA = [{"title": "Round 1: Fractions as division", "no": "", "diff": "", "src": "", "note": "", "photo": null, "extra": "", "items": [{"label": "選擇1", "kind": "選擇", "stem": "<p>Share 5 granola bars equally among 8 children. What fraction of one granola bar does each child receive?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p><code>share A equally among B<\/code> 對應 \\(A\\div B\\)；分子是總數，分母是分給的人數。<\/p><\/details>\n\n<p><svg width=\"420\" height=\"195\" viewBox=\"0 0 420 195\" role=\"img\" aria-label=\"Five bars, each divided into eight equal parts\" style=\"max-width:100%;height:auto;display:block;margin:10px auto\"><rect x=\"10\" y=\"10\" width=\"400\" height=\"24\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><rect x=\"10\" y=\"42\" width=\"400\" height=\"24\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><rect x=\"10\" y=\"74\" width=\"400\" height=\"24\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><rect x=\"10\" y=\"106\" width=\"400\" height=\"24\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><rect x=\"10\" y=\"138\" width=\"400\" height=\"24\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><path d=\"M60 10v24 M110 10v24 M160 10v24 M210 10v24 M260 10v24 M310 10v24 M360 10v24 M60 42v24 M110 42v24 M160 42v24 M210 42v24 M260 42v24 M310 42v24 M360 42v24 M60 74v24 M110 74v24 M160 74v24 M210 74v24 M260 74v24 M310 74v24 M360 74v24 M60 106v24 M110 106v24 M160 106v24 M210 106v24 M260 106v24 M310 106v24 M360 106v24 M60 138v24 M110 138v24 M160 138v24 M210 138v24 M260 138v24 M310 138v24 M360 138v24\" stroke=\"#64748b\" stroke-width=\"1\"/><text x=\"210\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">5 bars, each divided into 8 equal parts<\/text><\/svg><\/p>", "opts": {"A": "<p>\\(\\frac{8}{5}\\)<\/p>", "B": "<p>\\(\\frac{5}{8}\\)<\/p>", "C": "<p>\\(\\frac{5}{13}\\)<\/p>", "D": "<p>\\(\\frac{3}{8}\\)<\/p>"}, "key": "B", "ans": "<p>(B) \\(\\frac{5}{8}\\)<\/p>", "sol": "<h3>解析<\/h3>\n<p>Each child receives \\(5\\div8=\\frac{5}{8}\\) of a bar.<\/p>"}, {"label": "計算2", "kind": "計算", "stem": "<p>Rewrite each expression as requested.<\/p>\n<p><strong>a<\/strong> Rewrite \\(7\\div12\\) as a fraction.<br />\n<strong>b<\/strong> Rewrite \\(\\frac{9}{14}\\) as a division expression.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>除法改分數時，被除數是分子、除數是分母；分數改除法時，分子 ÷ 分母。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>a. \\(\\frac{7}{12}\\)<br><br />\nb. \\(9\\div14\\)<\/p>", "sol": "<h3>解析<\/h3>\n<p>The numerator and denominator keep the same order as the dividend and divisor.<\/p>"}]}, {"title": "Round 2: Subtract and estimate", "no": "", "diff": "", "src": "", "note": "", "photo": null, "extra": "", "items": [{"label": "計算3", "kind": "計算", "stem": "<p>Find the difference: \\(\\frac{7}{8}-\\frac{1}{3}\\).<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>分母不同，先找共同分母 24，再相減分子。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>\\(\\frac{13}{24}\\)<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(\\frac{7}{8}-\\frac{1}{3}=\\frac{21}{24}-\\frac{8}{24}=\\frac{13}{24}\\)。<\/p>"}, {"label": "計算4", "kind": "計算", "stem": "<p>Estimate the difference between \\(\\frac{9}{10}\\) and \\(\\frac{3}{8}\\) using the benchmarks 0, \\(\\frac{1}{2}\\), and 1.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>\\(\\frac{9}{10}\\) 接近 1；\\(\\frac{3}{8}\\) 接近 \\(\\frac{1}{2}\\)。估算時用兩個基準數相減。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The difference is about \\(\\frac{1}{2}\\).<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(\\frac{9}{10}\\) is about 1 and \\(\\frac{3}{8}\\) is about \\(\\frac{1}{2}\\). The estimated difference is \\(1-\\frac{1}{2}=\\frac{1}{2}\\)。<\/p>"}, {"label": "計算5", "kind": "計算", "stem": "<p>A student says the difference between \\(\\frac{11}{12}\\) and \\(\\frac{5}{8}\\) is less than \\(\\frac{1}{2}\\). Use benchmarks to decide whether the student is correct.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>確認第一個分數小於 1，第二個分數大於 \\(\\frac{1}{2}\\)。再比較它們的差與 \\(1-\\frac{1}{2}\\)。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>Yes. The difference is less than \\(\\frac{1}{2}\\).<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(\\frac{11}{12}&lt;1\\) and \\(\\frac{5}{8}&gt;\\frac{1}{2}\\). Therefore, \\(\\frac{11}{12}-\\frac{5}{8}&lt;1-\\frac{1}{2}=\\frac{1}{2}\\). The exact difference is \\(\\frac{22}{24}-\\frac{15}{24}=\\frac{7}{24}\\).<\/p>"}, {"label": "計算6", "kind": "計算", "stem": "<p>Subtract: \\(6\\frac{7}{10}-3\\frac{1}{5}\\).<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>先把 \\(\\frac{1}{5}\\) 改寫成十分之幾，再分別計算整數部分和分數部分。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>\\(3\\frac{1}{2}\\)<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(6\\frac{7}{10}-3\\frac{1}{5}=6\\frac{7}{10}-3\\frac{2}{10}=3\\frac{5}{10}=3\\frac{1}{2}\\)。<\/p>"}]}, {"title": "Round 3: Read the story carefully", "no": "", "diff": "", "src": "", "note": "", "photo": null, "extra": "", "items": [{"label": "計算7", "kind": "計算", "stem": "<p>A baker used \\(1\\frac{2}{5}\\) kilograms of flour. This was \\(\\frac{3}{4}\\) kilogram less than the flour used by another baker. How much flour did the other baker use?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p><code>less than<\/code> 表示已知量比較少；題目要求較多的量，所以把差加回去。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The other baker used \\(2\\frac{3}{20}\\) kilograms of flour.<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(1\\frac{2}{5}+\\frac{3}{4}=1\\frac{8}{20}+\\frac{15}{20}=2\\frac{3}{20}\\) kg。<\/p>"}, {"label": "計算8", "kind": "計算", "stem": "<p>A runner expected to finish a route in \\(\\frac{7}{8}\\) hour. The runner finished in \\(\\frac{5}{6}\\) hour. How much faster was the actual time?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>「快了多少」是預期時間減去實際時間；兩個分數先通分。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The runner finished \\(\\frac{1}{24}\\) hour faster.<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(\\frac{7}{8}-\\frac{5}{6}=\\frac{21}{24}-\\frac{20}{24}=\\frac{1}{24}\\) hour。<\/p>"}, {"label": "計算9", "kind": "計算", "stem": "<p>A bakery made 3 pies. It sold \\(\\frac{5}{8}\\) of a pie in the morning and \\(\\frac{1}{4}\\) of a pie in the afternoon.<\/p>\n<p><strong>a<\/strong> How much pie was sold altogether?<br />\n<strong>b<\/strong> How much pie was left?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p><code>altogether<\/code> 是合計；求剩下多少時，從原有 3 個派扣掉已售出的總量。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>a. \\(\\frac{7}{8}\\) of a pie was sold.<br><br />\nb. \\(2\\frac{1}{8}\\) pies were left.<\/p>", "sol": "<h3>解析<\/h3>\n<p>a. \\(\\frac{5}{8}+\\frac{1}{4}=\\frac{7}{8}\\) pie。<br><br />\nb. \\(3-\\frac{7}{8}=2\\frac{1}{8}\\) pies。<\/p>"}, {"label": "計算10", "kind": "計算", "stem": "<p>A bottle contains \\(\\frac{5}{6}\\) liter of water. A bucket contains \\(\\frac{1}{4}\\) liter more than the bottle. What is the total amount of water in both containers?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>先求水桶水量，再加上瓶子水量。這是兩步驟題，先找中間量。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The total amount of water is \\(1\\frac{11}{12}\\) liters.<\/p>", "sol": "<h3>解析<\/h3>\n<p>Bucket: \\(\\frac{5}{6}+\\frac{1}{4}=\\frac{10}{12}+\\frac{3}{12}=\\frac{13}{12}\\) L. Total: \\(\\frac{10}{12}+\\frac{13}{12}=\\frac{23}{12}=1\\frac{11}{12}\\) L.<\/p>"}, {"label": "計算11", "kind": "計算", "stem": "<p>The total mass of a box and a parcel is \\(\\frac{7}{8}\\) kilogram. The parcel has a mass of \\(\\frac{1}{3}\\) kilogram. How much lighter is the parcel than the box?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>第一步先由總重減去包裹重，求箱子重量；第二步再用箱重減包裹重。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>The parcel is \\(\\frac{5}{24}\\) kilogram lighter than the box.<\/p>", "sol": "<h3>解析<\/h3>\n<p>Box: \\(\\frac{7}{8}-\\frac{1}{3}=\\frac{21}{24}-\\frac{8}{24}=\\frac{13}{24}\\) kg. Difference: \\(\\frac{13}{24}-\\frac{8}{24}=\\frac{5}{24}\\) kg.<\/p>"}]}, {"title": "Round 4: Model, compare, and explain", "no": "", "diff": "", "src": "", "note": "", "photo": null, "extra": "", "items": [{"label": "計算12", "kind": "計算", "stem": "<p>A pole is cut into three pieces. The first piece is \\(1\\frac{2}{3}\\) meters long. The second piece is \\(1\\frac{1}{6}\\) meters long. The third piece is as long as the first and second pieces put together.<\/p>\n<p><strong>a<\/strong> How long is the third piece?<br />\n<strong>b<\/strong> How long was the pole before it was cut?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p><code>put together<\/code> 表示相加。a 求第三段；b 再把三段長度加起來。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>a. The third piece is \\(2\\frac{5}{6}\\) meters long.<br><br />\nb. The original pole was \\(5\\frac{2}{3}\\) meters long.<\/p>", "sol": "<h3>解析<\/h3>\n<p>a. \\(1\\frac{2}{3}+1\\frac{1}{6}=2\\frac{5}{6}\\) m。<br><br />\nb. \\(1\\frac{2}{3}+1\\frac{1}{6}+2\\frac{5}{6}=5\\frac{2}{3}\\) m。<\/p>"}, {"label": "計算13", "kind": "計算", "stem": "<p>A person spent \\(\\frac{1}{4}\\) of their money on food and \\(\\frac{3}{8}\\) on a book. What fraction of the money remained?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>把全部的錢看成 1。先相加花掉的比例，再用 1 減掉已花比例。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>\\(\\frac{3}{8}\\) of the money remained.<\/p>", "sol": "<h3>解析<\/h3>\n<p>Spent: \\(\\frac{1}{4}+\\frac{3}{8}=\\frac{5}{8}\\). Remaining: \\(1-\\frac{5}{8}=\\frac{3}{8}\\).<\/p>"}, {"label": "計算14", "kind": "計算", "stem": "<p>Two equal-sized bottles contain \\(\\frac{7}{8}\\) quart and \\(\\frac{3}{8}\\) quart of water. How much water should be poured from the fuller bottle into the other bottle so that they contain equal amounts?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>先求兩瓶的水量差。倒水後一瓶減少、另一瓶增加相同的量，所以要倒差的一半。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>\\(\\frac{1}{4}\\) quart should be poured.<\/p>", "sol": "<h3>解析<\/h3>\n<p>The difference is \\(\\frac{7}{8}-\\frac{3}{8}=\\frac{1}{2}\\) quart. Half of the difference is \\(\\frac{1}{4}\\) quart. Each bottle then contains \\(\\frac{5}{8}\\) quart.<\/p>"}, {"label": "計算15", "kind": "計算", "stem": "<p>A gardener painted \\(\\frac{3}{8}\\) of a fence and used \\(\\frac{3}{4}\\) liter of paint. Later, the gardener painted another \\(\\frac{1}{4}\\) of the fence and used \\(\\frac{1}{2}\\) liter. How much paint is needed for the unpainted part if the same rate continues?<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>兩次的「每一份工程」用漆率相同。先算已完成比例，再求剩下比例及對應油漆量。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>\\(\\frac{3}{4}\\) liter is needed.<\/p>", "sol": "<h3>解析<\/h3>\n<p>Each whole fence needs \\(\\frac{3}{4}\\div\\frac{3}{8}=2\\) liters. Painted fraction: \\(\\frac{3}{8}+\\frac{1}{4}=\\frac{5}{8}\\); remaining fraction is \\(\\frac{3}{8}\\). Paint needed: \\(2\\times\\frac{3}{8}=\\frac{3}{4}\\) liter.<\/p>"}, {"label": "計算16", "kind": "計算", "stem": "<p>A container has \\(\\frac{5}{6}\\) liter of paint left. The remaining work needs \\(\\frac{3}{4}\\) liter. Is there enough paint? Justify your answer.<\/p>\n<details class=\"hint\"><summary>繁體中文提示<\/summary><p>把兩個分數通分比較；說明 Yes/No，並寫出多出或不足的量。<\/p><\/details>", "opts": {}, "key": "", "ans": "<p>Yes. There is enough paint, with \\(\\frac{1}{12}\\) liter left over.<\/p>", "sol": "<h3>解析<\/h3>\n<p>\\(\\frac{5}{6}=\\frac{10}{12}\\) and \\(\\frac{3}{4}=\\frac{9}{12}\\). The amount left is \\(\\frac{1}{12}\\) liter more than needed.<\/p>"}]}];
+const KEY = 'mq-g5-en-math-02';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const typeset = (node) => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([node]).catch(() => {}); };
+
+const themeBtn = $('#theme');
+const paintTheme = () => { themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ 淺色' : '🌙 深色'; };
+themeBtn.onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('deck-theme', r.dataset.theme); } catch (e) {} paintTheme(); };
+paintTheme();
+
+let filter = '全部';
+const kinds = ['全部', ...new Set(DATA.flatMap(g => g.items.map(q => q.kind)))];
+const bar = $('#bar');
+[...kinds, '只看錯題'].forEach(k => {
+  const b = el('button', 'chip' + (k === filter ? ' on' : ''), k);
+  b.onclick = () => { filter = k; bar.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); applyFilter(); };
+  bar.appendChild(b);
+});
+const reset = el('button', 'chip', '清除紀錄');
+reset.onclick = () => { if (confirm('清除這一頁的作答紀錄？')) { st = {}; save(); location.reload(); } };
+bar.appendChild(reset);
+const prog = el('span', 'prog'); bar.appendChild(prog);
+
+function updateProg() {
+  const all = DATA.flatMap((g, gi) => g.items.map((q, qi) => gi + '-' + qi));
+  const done = all.filter(id => st[id]).length, bad = all.filter(id => st[id] === 'bad').length;
+  prog.innerHTML = `已作答 ${done} / ${all.length}　<span class="wrong-dot">錯 ${bad}</span>`;
+}
+
+function applyFilter() {
+  let shown = 0;
+  document.querySelectorAll('.group').forEach(g => {
+    let any = false;
+    g.querySelectorAll('.q').forEach(q => {
+      const ok = filter === '全部' || (filter === '只看錯題' ? st[q.dataset.id] === 'bad' : q.dataset.kind === filter);
+      q.hidden = !ok; any = any || ok;
+    });
+    g.hidden = !any; if (any) shown++;
+  });
+  $('#empty') && $('#empty').remove();
+  if (!shown) $('#list').appendChild(el('div', 'empty', filter === '只看錯題' ? '目前沒有錯題 🎉' : '沒有符合的題目'));
+  const e = $('.empty'); if (e) e.id = 'empty';
+}
+
+function reveal(qd, which) {
+  const box = qd.querySelector('.box.' + which);
+  if (box) { box.hidden = !box.hidden; if (!box.dataset.ts) { box.dataset.ts = 1; typeset(box); } }
+}
+
+function mark(qd, id, v) {
+  st[id] = v; save(); updateProg();
+  qd.querySelectorAll('.mark-ok,.mark-bad').forEach(b => b.style.fontWeight = '400');
+  const b = qd.querySelector(v === 'ok' ? '.mark-ok' : '.mark-bad'); if (b) b.style.fontWeight = '900';
+}
+
+const list = $('#list');
+DATA.forEach((g, gi) => {
+  const gd = el('section', 'group');
+  const head = el('div', 'gh');
+  head.appendChild(el('h2', '', g.title));
+  head.appendChild(el('span', 'meta', [g.no, g.diff, g.src].filter(Boolean).join('　')));
+  gd.appendChild(head);
+  if (g.photo) {
+    const b = el('button', 'btn', '📷 補充圖'); const img = el('img', 'photo'); img.hidden = true;
+    b.onclick = () => { if (!img.src) img.src = g.photo; img.hidden = !img.hidden; };
+    const row = el('div', 'btns'); row.appendChild(b); gd.appendChild(row); gd.appendChild(img);
+  }
+  g.items.forEach((q, qi) => {
+    const id = gi + '-' + qi;
+    const qd = el('div', 'q'); qd.dataset.id = id; qd.dataset.kind = q.kind;
+    qd.appendChild(el('div', '', `<span class="qlabel">${q.label}</span><span class="tag">${q.kind}</span>`));
+    qd.appendChild(el('div', 'stem', q.stem));
+    const fb = el('div', 'fb');
+    if (q.key) {
+      const opts = el('div', 'opts');
+      Object.entries(q.opts).forEach(([k, v]) => {
+        const o = el('button', 'opt', `<b>(${k})</b> ${v}`);
+        o.onclick = () => {
+          if (k === q.key) {
+            o.classList.add('ok'); fb.className = 'fb ok'; fb.textContent = '答對了！';
+            if (!st[id]) mark(qd, id, 'ok');
+            const a = qd.querySelector('.box.ans'); if (a.hidden) reveal(qd, 'ans');
+          } else {
+            o.classList.add('bad'); fb.className = 'fb bad'; fb.textContent = '再想想，或按「看解析」。';
+            mark(qd, id, 'bad');
+          }
+        };
+        opts.appendChild(o);
+      });
+      qd.appendChild(opts);
+    }
+    qd.appendChild(fb);
+    const btns = el('div', 'btns');
+    const bs = el('button', 'btn', '💡 看解析'); bs.onclick = () => reveal(qd, 'sol'); btns.appendChild(bs);
+    const ba = el('button', 'btn', '✅ 看答案'); ba.onclick = () => reveal(qd, 'ans'); btns.appendChild(ba);
+    if (!q.key) {
+      const ok = el('button', 'btn mark-ok', '○ 我答對了'); ok.onclick = () => mark(qd, id, 'ok');
+      const bad = el('button', 'btn mark-bad', '✗ 我答錯了'); bad.onclick = () => mark(qd, id, 'bad');
+      btns.appendChild(ok); btns.appendChild(bad);
+    }
+    qd.appendChild(btns);
+    const sol = el('div', 'box sol', q.sol || '（這題沒有另外的解析）'); sol.hidden = true; qd.appendChild(sol);
+    const ans = el('div', 'box ans', q.ans); ans.hidden = true; qd.appendChild(ans);
+    if (st[id]) mark(qd, id, st[id]);
+    gd.appendChild(qd);
+  });
+  if (g.extra) {
+    const b = el('button', 'btn', '📌 本組重點'); const box = el('div', 'box extra', g.extra); box.hidden = true;
+    b.onclick = () => { box.hidden = !box.hidden; if (!box.dataset.ts) { box.dataset.ts = 1; typeset(box); } };
+    const row = el('div', 'btns'); row.appendChild(b); gd.appendChild(row); gd.appendChild(box);
+  }
+  list.appendChild(gd);
+});
+updateProg(); applyFilter();
+list.addEventListener('click', e => {
+  if (e.target.matches('img.fig, img.photo')) e.target.classList.toggle('zoomed');
+});
+document.querySelectorAll('.stem,.opts').forEach(n => n.dataset.ts = 1);
+window.addEventListener('load', () => typeset(list));
+</script>
+</body>
+</html>

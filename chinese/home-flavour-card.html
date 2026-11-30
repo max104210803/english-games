@@ -159,6 +159,13 @@
       color: var(--muted); font-size: 12px; cursor: pointer;
     }
     .chip:hover { border-color: var(--leaf); color: var(--leaf); }
+    .chip-more {
+      border: 0; padding: 3px 2px; background: transparent; color: var(--leaf);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .chip-more:hover { text-decoration: underline; }
+    .chips.extra { margin-top: 6px; padding-top: 7px; border-top: 1px dashed var(--line); }
+    .chips.extra[hidden] { display: none; }
     .save-status { margin-left: auto; color: var(--muted); font-size: 12px; align-self: center; }
     .result { margin-top: 16px; border: 1px dashed var(--leaf); border-radius: 13px; background: #f8fafa; padding: 17px 18px; }
     .result-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 7px; }
@@ -259,11 +266,11 @@
     "use strict";
     const KEY = "ch-home-flavour-five-card-v1";
     const FIELDS = [
-      { key: "food", label: "描寫對象", hint: "選一樣你真的吃過或熟悉的台灣小吃。", placeholder: "例如：蚵仔煎", chips: ["臭豆腐", "蚵仔煎", "鳳梨酥", "我想寫的食物"] },
-      { key: "look", label: "外觀", hint: "顏色、形狀、大小、配料，看起來像什麼？", placeholder: "例如：外皮金黃，旁邊有翠綠的青菜。", chips: ["金黃色", "熱氣冒出來", "整齊排好", "配上酸甜醬汁"] },
-      { key: "feature", label: "特色", hint: "氣味、聲音、溫度、口感，挑兩三個最有印象的。", placeholder: "例如：鍋子滋滋作響，吃起來外酥內軟。", chips: ["香氣飄過來", "滋滋作響", "外酥內軟", "酸酸甜甜"] },
-      { key: "experience", label: "相關經驗", hint: "哪一天、在哪裡、和誰一起？發生了什麼事？", placeholder: "例如：星期六晚上，我和爸爸在夜市第一次點了這道小吃。", chips: ["有一次", "和家人一起", "我先聞到", "我咬下第一口"] },
-      { key: "thought", label: "聯想與感受", hint: "這個味道讓你想起誰、哪段回憶，或什麼心情？", placeholder: "例如：它讓我想起和家人逛夜市的快樂時光。", chips: ["讓我想起", "我原本以為", "沒想到", "每次想起"] }
+      { key: "food", label: "描寫對象", hint: "選一樣你真的吃過或熟悉的台灣小吃。點選會代入食物名稱。", placeholder: "例如：蚵仔煎", chips: ["臭豆腐", "蚵仔煎", "鳳梨酥", "肉圓", "芒果冰", "刈包"], more: ["蔥油餅", "烤地瓜", "豆花", "家裡常吃的一道菜", "其他我熟悉的食物"] },
+      { key: "look", label: "外觀", hint: "顏色、形狀、大小、配料，看起來像什麼？點詞會插入游標位置。", placeholder: "例如：外皮金黃，旁邊有翠綠的青菜。", chips: ["外皮金黃", "圓圓扁扁", "冒著白白熱氣", "醬汁亮亮的", "配料五顏六色", "小巧一口大小"], more: ["外層酥脆", "切開露出內餡", "表面油亮亮的", "整齊排在盤子上", "冰涼帶著碎冰"] },
+      { key: "feature", label: "特色", hint: "氣味、聲音、溫度、口感，挑兩三個最有印象的。點詞會插入游標位置。", placeholder: "例如：鍋子滋滋作響，吃起來外酥內軟。", chips: ["香氣飄過來", "滋滋作響", "喀滋一聲", "外酥內軟", "酸酸甜甜", "冰冰涼涼"], more: ["軟Q有嚼勁", "熱呼呼的", "入口即化", "越嚼越香", "鹹香中帶一點甜"] },
+      { key: "experience", label: "相關經驗", hint: "哪一天、在哪裡、和誰一起？發生了什麼事？點詞可當故事開頭。", placeholder: "例如：星期六晚上，我和爸爸在夜市第一次點了這道小吃。", chips: ["第一次品嘗時", "放學後和同學", "週末跟家人逛夜市", "看著老闆現做", "我幫忙準備食材", "大家分著吃"], more: ["下雨天回家後", "過年團聚時", "排隊等候時", "第一次自己點餐", "我本來不敢吃"] },
+      { key: "thought", label: "聯想與感受", hint: "這個味道讓你想起誰、哪段回憶，或什麼心情？點詞後可接著完成句子。", placeholder: "例如：它讓我想起和家人逛夜市的快樂時光。", chips: ["讓我想起家人", "代表家鄉的味道", "像一份溫暖的小禮物", "我原本不敢吃，後來……", "每次聞到香味就……", "和家人分享的快樂"], more: ["讓我想起某個節日", "吃完心情變好了", "想帶朋友一起品嘗", "那是我最懷念的味道", "提醒我珍惜……"] }
     ];
     const EXAMPLES = [
       {
@@ -318,7 +325,6 @@
     const panel = document.getElementById("panel");
     const tabs = Array.from(document.querySelectorAll(".tab"));
     let draft = readDraft();
-    let activeField = "look";
 
     function readDraft() {
       try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
@@ -404,12 +410,24 @@
       document.getElementById("field-food").focus();
     }
     function appendChip(key, text) {
-      const current = (draft[key] || "").trim();
-      draft[key] = current ? current + "，" + text : text;
-      renderWrite();
       const input = document.getElementById("field-" + key);
-      input.focus();
-      input.setSelectionRange(input.value.length, input.value.length);
+      if (!input) return;
+      if (key === "food") {
+        input.value = text;
+        input.focus({ preventScroll: true });
+        input.setSelectionRange(input.value.length, input.value.length);
+      } else {
+        const value = input.value;
+        const start = input.selectionStart ?? value.length;
+        const end = input.selectionEnd ?? start;
+        const before = value.slice(0, start);
+        const after = value.slice(end);
+        const leftSeparator = before && !/[，、。；：！？\s]$/.test(before) ? "，" : "";
+        const rightSeparator = after && !/^[，、。；：！？\s]/.test(after) ? "，" : "";
+        input.setRangeText(leftSeparator + text + rightSeparator, start, end, "end");
+        input.focus({ preventScroll: true });
+      }
+      draft[key] = input.value;
       storeDraft();
     }
     function compose() {
@@ -455,17 +473,37 @@
         control.placeholder = field.placeholder;
         control.value = draft[field.key] || "";
         control.setAttribute("aria-label", field.label);
-        control.addEventListener("focus", () => { activeField = field.key; });
         control.addEventListener("input", () => { draft[field.key] = control.value; storeDraft(); });
         wrap.append(control);
         const chips = node("div", "chips");
-        field.chips.forEach(text => {
-          const chip = node("button", "chip", "+ " + text);
-          chip.type = "button";
-          chip.addEventListener("click", () => appendChip(field.key, text));
-          chips.append(chip);
-        });
+        function addSuggestions(container, suggestions) {
+          suggestions.forEach(text => {
+            const chip = node("button", "chip", "+ " + text);
+            chip.type = "button";
+            chip.addEventListener("click", () => appendChip(field.key, text));
+            container.append(chip);
+          });
+        }
+        addSuggestions(chips, field.chips);
         wrap.append(chips);
+        if (field.more && field.more.length) {
+          const moreId = "more-" + field.key;
+          const more = node("div", "chips extra");
+          more.id = moreId;
+          more.hidden = true;
+          addSuggestions(more, field.more);
+          const toggle = node("button", "chip-more", "更多靈感＋");
+          toggle.type = "button";
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-controls", moreId);
+          toggle.addEventListener("click", () => {
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            more.hidden = expanded;
+            toggle.textContent = expanded ? "更多靈感＋" : "收起靈感−";
+          });
+          wrap.append(toggle, more);
+        }
         grid.append(wrap);
       });
       inner.append(grid);
