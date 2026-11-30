@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wonders 上課重點闖關</title>
+<!-- 五上英文 Wonders 上課重點闖關（build_wonders_class_notes_quest.py 產生，勿直接改本檔）。句子全部自編。 -->
+<style>
+:root{--bg:#f4f6fb;--bg2:#e9eefb;--card:#fff;--ink:#1f2937;--mute:#6b7280;--line:#e2e8f0;--blue:#2563eb;--accent:#7c3aed;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--chip:#eef2ff;--glow:rgba(124,58,237,.15)}
+:root[data-theme=dark]{--bg:#0b1020;--bg2:#141b34;--card:#18203a;--ink:#e8ecf6;--mute:#9aa6c3;--line:#2b3658;--blue:#7aa7ff;--accent:#b388ff;--ok:#4ade80;--okbg:#123d27;--bad:#fb7185;--badbg:#4a1420;--chip:#26315a;--glow:rgba(179,136,255,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0%,var(--bg2),var(--bg) 60%) fixed;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;transition:background .3s,color .3s}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tools{display:flex;gap:6px}
+.tools button{font-size:1.2rem;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+h1{font-size:1.5rem;margin:.3em 0 .1em}
+.small{font-size:.85rem;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;transition:transform .15s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 14px var(--glow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px var(--glow)}
+.hero{display:flex;gap:12px;align-items:center}
+.hero .big{font-size:2.6rem;line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+h2{font-size:1.15rem;margin:.1em 0 .4em}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.bank span{background:var(--chip);border-radius:8px;padding:2px 10px;transition:opacity .2s}
+.bank span{cursor:pointer}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vchips button{font:inherit;font-size:15px;border-radius:999px;padding:5px 14px;background:var(--chip);color:inherit;border:1.5px solid transparent;cursor:pointer}
+.vchips button.sel{border-color:currentColor;font-weight:700}
+.vtip{min-height:1.6em;font-size:15px}
+.bank span.used{opacity:.35;text-decoration:line-through}
+.q{margin:12px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.opts{display:grid;gap:6px;margin-top:6px}
+.opts button{text-align:left;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;transition:transform .1s}
+.opts button:active{transform:scale(.98)}
+.opts button.sel{border-color:var(--accent);outline:2px solid var(--accent)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.opts button.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{display:none;margin-top:6px;padding:6px 10px;border-radius:8px;font-size:.92rem}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+textarea{width:100%;min-height:70px;font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btns button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--accent);color:#fff}
+.btns button.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.prog{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px var(--glow)}
+.track{flex:1;margin:0 10px;height:10px;background:var(--chip);border-radius:999px;position:relative}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:999px;transition:width .3s}
+.rocket{position:absolute;top:-11px;left:0;font-size:1.1rem;transition:left .3s;transform:translateX(-50%)}
+.result{text-align:center}
+.score{font-size:1.4rem;font-weight:700}
+.stars{font-size:2rem;letter-spacing:4px}
+.mascot{font-size:3rem;display:inline-block;animation:bob 1.6s ease-in-out infinite}
+.hide{display:none}
+.confetti{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.pop{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+<style>
+.vgrp{margin:8px 0 4px;font-weight:700}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.vchips button{font:inherit;font-size:15px;border-radius:999px;padding:5px 14px;background:var(--chip);color:inherit;border:1.5px solid transparent;cursor:pointer}
+.vchips button.sel{border-color:currentColor;font-weight:700}
+.vtip{min-height:1.6em;font-size:15px;margin-top:6px}
+.say{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer;margin-left:6px}
+.zh{font-size:.88rem;color:var(--mute)}
+.spell{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.spell input{font:inherit;font-size:1.05rem;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:220px;max-width:100%}
+.spell input.ok{border-color:var(--ok);background:var(--okbg)}
+.spell input.bad{border-color:var(--bad);background:var(--badbg)}
+.tabs .done::after{content:" ⭐"}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><h1>📒 Wonders 上課重點闖關</h1><div class="small">U3 W3～U4 W2 上課筆記重點：詞性家族、同義詞、聽音拼字、句子訂正、句型、Alaska 優缺點</div></div>
+    <div class="tools"><button type="button" id="theme" title="切換深淺色">🌙</button><button type="button" id="sound" title="音效">🔊</button></div></div>
+  <div class="card"><h2>🔊 上課單字卡　點一下聽發音</h2><div class="small">先把每個字聽一遍、跟著念，再開始闖關。</div><div id="vocab"></div><div class="vtip" id="vtip"></div></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="stage"></div>
+  <p class="small" style="text-align:center;margin-top:28px"><a href="../index.html" style="color:inherit;text-decoration:none">← 回學習小站</a></p>
+</div>
+<script>
+const VOCAB = [ ["🌊 Into the Sea", [ ["active", "adj.", "活躍的"], ["earth", "n.", "泥土（大寫 Earth＝地球）"], ["explode", "v.", "爆炸"], ["island", "n.", "島"], ["local", "adj.", "當地的"], ["properties", "n.", "特性"], ["solid", "adj.", "固體的"], ["steep", "adj.", "陡峭的"], ["erosion", "n.", "侵蝕"] ]], ["🏔️ Alaska", [ ["eerie", "adj.", "怪異的"], ["growth", "n.", "生長"], ["layer", "n.", "層"], ["lively", "adj.", "充滿活力的"], ["location", "n.", "位置"], ["region", "n.", "地區"], ["season", "n.", "季節"], ["temperate", "adj.", "溫和的"] ]], ["🥁 They've Got the Beat", [ ["cheer", "v.", "歡呼"], ["concert", "n.", "音樂會"], ["instrument", "n.", "樂器"], ["movement", "n.", "動作"], ["music", "n.", "音樂"], ["rhythm", "n.", "節奏"], ["sound", "n./v.", "聲音；聽起來"], ["understand", "v.", "了解"] ]], ["💡 Lighting Lives", [ ["solution", "n.", "解決辦法"], ["lonely", "adj.", "寂寞的"], ["insist", "v.", "堅持"], ["village", "n.", "村莊"], ["across", "prep.", "橫越"], ["borrow", "v.", "借入"], ["countryside", "n.", "鄉下"], ["idea", "n.", "點子"], ["solar panels", "n.", "太陽能板"] ]], ["🌪️ Tornado", [ ["damage", "n./v.", "損壞"], ["dangerous", "adj.", "危險的"], ["destroy", "v.", "摧毀"], ["event", "n.", "事件"], ["harsh", "adj.", "嚴酷的"], ["prevent", "v.", "預防"], ["warning", "n.", "警告"], ["weather", "n.", "天氣"], ["funnel cloud", "n.", "漏斗雲"] ]], ["🌙 單字清單 A", [ ["adventure", "n.", "冒險"], ["delighted", "adj.", "高興的"], ["dream", "v.", "做夢、夢想"], ["enjoy", "v.", "享受"], ["nighttime", "n.", "夜晚"], ["neighbor", "n.", "鄰居"], ["moonlight", "n.", "月光"], ["grumble", "v.", "抱怨、嘀咕"], ["constellation", "n.", "星座"] ]] ];
+const STAGES = [{"id": "fam", "icon": "🧬", "name": "詞性家族", "tip": "看空格前後：a／the／形容詞後面要名詞；修飾名詞要形容詞；主詞後面要動詞。", "qs": [{"t": "mc", "q": "We heard a loud ___ from the factory last night.", "a": "explosion", "w": ["explode", "explosive", "explodes"], "why": "a loud 後面接名詞：explosion（爆炸）。", "zh": "昨晚我們聽到工廠傳來很大的爆炸聲。"}, {"t": "mc", "q": "Keep that ___ gas can far away from the fire.", "a": "explosive", "w": ["explosion", "explode", "exploded"], "why": "修飾名詞 gas can 要用形容詞：explosive（易爆炸的）。", "zh": "那個易爆的瓦斯罐要遠離火。"}, {"t": "mc", "q": "My aunt plays the cello in a band. She is a ___.", "a": "musician", "w": ["music", "musical", "musics"], "why": "a 後面要「人」：-ian 表示做這件事的人。", "zh": "我阿姨在樂團拉大提琴，她是音樂家。"}, {"t": "mc", "q": "Ben can play four ___ instruments.", "a": "musical", "w": ["music", "musician", "musicians"], "why": "修飾 instruments 要用形容詞 musical。", "zh": "Ben 會演奏四種樂器。"}, {"t": "mc", "q": "Our coach is always smiling. He is a ___ man.", "a": "cheerful", "w": ["cheer", "cheered", "cheers"], "why": "a ___ man：要形容詞，cheer＋ful。", "zh": "教練總是笑咪咪的，是個開朗的人。"}, {"t": "mc", "q": "Last night the crowd ___ when the goal went in.", "a": "cheered", "w": ["cheerful", "cheerfully", "cheering"], "why": "Last night 是過去時間，主詞後面要過去式動詞。", "zh": "昨晚球進的時候，觀眾歡呼。"}, {"t": "mc", "q": "Bamboo shows very fast ___ in spring.", "a": "growth", "w": ["grow", "grows", "grew"], "why": "fast 是形容詞，後面接名詞 growth（生長）。", "zh": "竹子在春天長得很快。"}, {"t": "mc", "q": "Many students catch ___ flu in winter.", "a": "seasonal", "w": ["season", "seasons", "seasoned"], "why": "修飾 flu 要形容詞 seasonal（季節性的）。", "zh": "很多學生冬天會得季節性流感。"}, {"t": "mc", "q": "The new song sounds ___!", "a": "amazing", "w": ["amaze", "amazes", "amazement"], "why": "sound 當動詞「聽起來」，後面接形容詞。", "zh": "這首新歌聽起來好棒！"}, {"t": "mc", "q": "Her ___ on the stage looked like a flying bird.", "a": "movements", "w": ["move", "moving", "moved"], "why": "Her 後面要名詞：movements（動作）。", "zh": "她在舞台上的動作像一隻飛翔的鳥。"}]}, {"id": "syn", "icon": "🔗", "name": "同義詞", "tip": "上課筆記的「＝」就是同義詞，考卷上下文線索最愛考。", "qs": [{"t": "mc", "q": "eerie ＝ ?", "a": "strange", "w": ["lively", "steep", "local"], "why": "eerie＝strange，怪怪的、毛毛的。", "zh": ""}, {"t": "mc", "q": "lively ＝ ?", "a": "full of life", "w": ["full of water", "very quiet", "very old"], "why": "lively＝full of life。注意它是形容詞，不是副詞。", "zh": ""}, {"t": "mc", "q": "location ＝ ?", "a": "place", "w": ["season", "layer", "rhythm"], "why": "location＝place（地點）。", "zh": ""}, {"t": "mc", "q": "region ＝ ?", "a": "area", "w": ["idea", "event", "village"], "why": "region＝area（地區）。", "zh": ""}, {"t": "mc", "q": "rhythm ＝ ?", "a": "beat", "w": ["sound", "concert", "instrument"], "why": "rhythm＝beat（節奏）。", "zh": ""}, {"t": "mc", "q": "explode ＝ ?", "a": "blow up", "w": ["calm down", "slow down", "wake up"], "why": "explode＝blow up（爆炸）。", "zh": ""}, {"t": "mc", "q": "A temperate place is ___.", "a": "not too hot and not too cold", "w": ["very hot all year", "very cold all year", "always rainy"], "why": "temperate＝not too hot, not too cold。", "zh": ""}, {"t": "mc", "q": "active volcano 的相反是？", "a": "dormant volcano", "w": ["steep volcano", "local volcano", "solid volcano"], "why": "活火山 active ↔ 休火山 dormant。", "zh": ""}, {"t": "mc", "q": "Which word means soil（泥土）?", "a": "earth（小寫）", "w": ["Earth（大寫）", "island", "layer"], "why": "小寫 earth＝泥土；大寫 Earth＝地球。", "zh": ""}, {"t": "mc", "q": "Dad ___ that I finish my homework before I play games.", "a": "insists", "w": ["assists", "invites", "borrows"], "why": "insist＝堅持。不要和 assist（協助）搞混！", "zh": "爸爸堅持我先寫完功課才能玩遊戲。"}]}, {"id": "spell", "icon": "🎧", "name": "聽音拼字", "tip": "按 🔊 聽發音，再打出拼字。大小寫不計。", "qs": [{"t": "sp", "a": "insist", "zh": "堅持", "why": "i-n-s-i-s-t，開頭是 in，不是 as。"}, {"t": "sp", "a": "rhythm", "zh": "節奏", "why": "r-h-y-t-h-m：兩個 h，中間沒有 a e i o u。"}, {"t": "sp", "a": "temperate", "zh": "溫和的", "why": "分段記：tem-per-ate。"}, {"t": "sp", "a": "dangerous", "zh": "危險的", "why": "danger＋ous，別漏掉 n。"}, {"t": "sp", "a": "medicine", "zh": "藥", "why": "med-i-cine：中間有 i。"}, {"t": "sp", "a": "natural", "zh": "自然的", "why": "nature 去 e＋al。"}, {"t": "sp", "a": "probably", "zh": "可能", "why": "prob-ab-ly：是 b 不是 p。"}, {"t": "sp", "a": "inconvenient", "zh": "不方便的", "why": "in＋convenient，連在一起寫，convenient 有 i。"}, {"t": "sp", "a": "weather", "zh": "天氣", "why": "w-e-a-t-h-e-r，只有一個 a。"}, {"t": "sp", "a": "countryside", "zh": "鄉下", "why": "country＋side。"}, {"t": "sp", "a": "explosion", "zh": "爆炸", "why": "explode 去 de＋sion。"}, {"t": "sp", "a": "understand", "zh": "了解", "why": "under＋stand。"}]}, {"id": "fix", "icon": "🔧", "name": "挑出正確句子", "tip": "上課筆記裡寫錯的地方，換個句子再考一次。", "qs": [{"t": "mc", "q": "哪一句正確？", "a": "If I were a bird, I would fly over the sea.", "w": ["If I were a bird, I will fly over the sea.", "If I am a bird, I would flies over the sea.", "If I were a bird, I would flew over the sea."], "why": "假設不可能的事：If I were …, I would＋原形動詞。", "zh": ""}, {"t": "mc", "q": "哪一句正確？", "a": "The park has tall rock walls.", "w": ["The park has a tall rock walls.", "The park has an tall rock walls.", "The park have tall rock walls."], "why": "a 不能接複數 walls；主詞 park 用 has。", "zh": ""}, {"t": "mc", "q": "哪一句正確？（種樹）", "a": "We plant trees to stop the soil from washing away.", "w": ["We plan trees to stop the soil from washing away.", "We planting trees to stop the soil from washing away.", "We plants trees to stop the soil from washing away."], "why": "plan 是計畫，plant 才是種植。", "zh": ""}, {"t": "mc", "q": "哪一句正確？", "a": "With nature's help, farmers grow rice.", "w": ["With nature's, farmers grow rice.", "With nature help's, farmers grow rice.", "With natures, farmers grow rice."], "why": "所有格 nature's 後面一定要接名詞。", "zh": ""}, {"t": "mc", "q": "哪一句正確？", "a": "The river flooded, and the bridge was washed away.", "w": ["The river flooded, the bridge was washed away.", "The river flooded and, the bridge was washed away.", "The river flooded, so and the bridge was washed away."], "why": "兩個完整句子不能只用逗號連，要加 and／so。", "zh": ""}, {"t": "mc", "q": "哪一句正確？", "a": "Although it was raining, we went to the beach.", "w": ["Although it was raining, but we went to the beach.", "Although it raining, we went to the beach.", "Although was raining, we went to the beach."], "why": "although 和 but 不能一起用。", "zh": ""}, {"t": "mc", "q": "哪一句正確？", "a": "Without rain, we will have a drought.", "w": ["Without raining, we will have drought.", "Without rain, we will has a drought.", "Without rain we will a drought."], "why": "without＋名詞 rain；drought 前面要 a。", "zh": ""}]}, {"id": "pat", "icon": "🧩", "name": "句型連接詞", "tip": "Without／With 後面接名詞；If／When／Although／As soon as 後面接完整句子。", "qs": [{"t": "mc", "q": "___ water, plants cannot grow.", "a": "Without", "w": ["If", "Although", "As soon as"], "why": "後面只有名詞 water，用 Without（沒有…）。", "zh": "沒有水，植物就不能生長。"}, {"t": "mc", "q": "___ it rains tomorrow, we will stay home.", "a": "If", "w": ["Without", "With", "Although"], "why": "條件：如果明天下雨。", "zh": "如果明天下雨，我們就待在家。"}, {"t": "mc", "q": "___ the bell rang, all the kids ran outside.", "a": "As soon as", "w": ["Without", "Although", "With"], "why": "鈴一響「就」跑出去：As soon as（一…就…）。", "zh": "鐘一響，孩子們就都跑出去。"}, {"t": "mc", "q": "___ the hill was steep, we climbed to the top.", "a": "Although", "w": ["If", "Without", "With"], "why": "雖然很陡，還是爬上去了：讓步用 Although。", "zh": "雖然山坡很陡，我們還是爬到了山頂。"}, {"t": "mc", "q": "___ I feel tired, I take a short nap.", "a": "When", "w": ["Without", "With", "Although"], "why": "「當…的時候」：When。", "zh": "我覺得累的時候，就小睡一下。"}, {"t": "mc", "q": "___ a map, we found the village easily.", "a": "With", "w": ["If", "When", "Although"], "why": "後面只有名詞 a map，「有了地圖」用 With。", "zh": "有了地圖，我們很容易就找到村莊。"}]}, {"id": "pro", "icon": "❄️", "name": "Alaska 優缺點", "tip": "判斷每一句是住在阿拉斯加的優點（Pro）還是缺點（Con）。", "qs": [{"t": "mc", "q": "You can see animals like moose and bears.", "a": "Pro 優點", "w": ["Con 缺點"], "why": "能看到不同的動物，是優點。", "zh": "可以看到駝鹿和熊等動物。"}, {"t": "mc", "q": "You have to clear snow before you drive.", "a": "Con 缺點", "w": ["Pro 優點"], "why": "鏟雪很麻煩：inconvenient。", "zh": "開車前得先鏟雪。"}, {"t": "mc", "q": "Summer nights stay bright, so you can play late.", "a": "Pro 優點", "w": ["Con 缺點"], "why": "夏天晚上很亮，可以玩到很晚。", "zh": "夏天晚上很亮，可以玩到很晚。"}, {"t": "mc", "q": "You must wear many layers of clothes in winter.", "a": "Con 缺點", "w": ["Pro 優點"], "why": "要穿好幾層衣服。", "zh": "冬天要穿好幾層衣服。"}, {"t": "mc", "q": "Winter days are short and dark, and some people feel sad.", "a": "Con 缺點", "w": ["Pro 優點"], "why": "冬天白天短又暗，有人會心情低落（seasonal depression）。", "zh": "冬天白天短又暗，有些人會心情不好。"}, {"t": "mc", "q": "You can build a snowman almost every day.", "a": "Pro 優點", "w": ["Con 缺點"], "why": "可以玩雪。", "zh": "幾乎每天都能堆雪人。"}]}];
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a };
+function load(k){ try { return JSON.parse(localStorage.getItem(k)) } catch(e) { return null } }
+function save(k,v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e) {} }
+
+let theme = load('cnq-theme') || 'dark';
+function applyTheme(){ document.documentElement.dataset.theme = theme; $('#theme').textContent = theme === 'dark' ? '🌙' : '☀️' }
+$('#theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; save('cnq-theme', theme); applyTheme(); sfx('click') };
+applyTheme();
+
+let muted = !!load('cnq-mute'), ac = null;
+function tone(f, t0, dur, type='sine', vol=.15){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, ac.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t0 + dur);
+  o.connect(g); g.connect(ac.destination); o.start(ac.currentTime + t0); o.stop(ac.currentTime + t0 + dur);
+}
+function sfx(kind){
+  if (muted) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(e) { return; }
+  if (kind === 'click') tone(660, 0, .08, 'triangle', .12);
+  if (kind === 'pick') { tone(520, 0, .07, 'triangle', .12); tone(780, .05, .08, 'triangle', .1); }
+  if (kind === 'good') [523,659,784].forEach((f,i)=>tone(f, i*.12, .25, 'triangle'));
+  if (kind === 'win') [523,659,784,1047,784,1047].forEach((f,i)=>tone(f, i*.11, .3, 'triangle', .2));
+  if (kind === 'try') [392,330,294].forEach((f,i)=>tone(f, i*.14, .25, 'sine', .14));
+}
+function applySound(){ $('#sound').textContent = muted ? '🔇' : '🔊' }
+$('#sound').onclick = () => { muted = !muted; save('cnq-mute', muted); applySound(); if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); sfx('click') };
+applySound();
+
+let enVoice = null;
+function pickVoice(){ try { const vs = speechSynthesis.getVoices();
+  enVoice = vs.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Zira/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch(e) {} }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, rate){
+  if (muted || !('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/___/g, 'blank').replace(/（.*?）/g, '')); u.lang = 'en-US'; if (enVoice) u.voice = enVoice; u.rate = rate || .8; speechSynthesis.speak(u); } catch(e) {}
+}
+
+$('#vocab').innerHTML = VOCAB.map((g, gi) => `<div class="vgrp">${esc(g[0])}</div><div class="vchips">${g[1].map((v, i) => `<button type="button" data-g="${gi}" data-i="${i}">🔈 ${esc(v[0])}</button>`).join('')}</div>`).join('');
+$('#vocab').querySelectorAll('button').forEach(b => b.onclick = () => {
+  const v = VOCAB[b.dataset.g][1][b.dataset.i];
+  $('#vocab').querySelectorAll('button').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+  $('#vtip').innerHTML = `<b>${esc(v[0])}</b> <span class="small">${esc(v[1])}</span>　${esc(v[2])}`;
+  say(v[0]);
+});
+
+const best = load('cnq-best') || {};
+let cur = null;
+function tabs(){
+  $('#tabs').innerHTML = STAGES.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${cur === i}" class="${best[s.id] === 100 ? 'done' : ''}">${s.icon} 第${i+1}關 ${esc(s.name)}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { sfx('click'); show(+b.dataset.i) });
+}
+
+function show(i){
+  cur = i; tabs(); save('cnq-last', i);
+  const S = STAGES[i];
+  const body = S.qs.map((q, k) => {
+    if (q.t === 'sp') return `<div class="q" data-k="${k}"><b>${k+1}.</b> <button type="button" class="say" data-say="${esc(q.a)}">🔊 聽發音</button> <span class="zh">${esc(q.zh)}（${q.a.length} 個字母，開頭 ${esc(q.a[0])}）</span>
+      <div class="spell"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here"></div><div class="fb"></div></div>`;
+    const opts = shuffle([q.a].concat(q.w));
+    const speakable = /[A-Za-z]{3,}/.test(q.q) && !/^[a-z ]+ ＝/.test(q.q) ? `<button type="button" class="say" data-say="${esc(q.q)}">🔊</button>` : '';
+    return `<div class="q" data-k="${k}"><b>${k+1}.</b> ${esc(q.q)} ${speakable}${q.zh ? `<div class="zh">${esc(q.zh)}</div>` : ''}
+      <div class="opts">${opts.map(o => `<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+  }).join('');
+  $('#stage').innerHTML = `<div class="card hero"><div class="big">${S.icon}</div><div><h2>第${i+1}關　${esc(S.name)}</h2><div class="small">💡 ${esc(S.tip)}</div></div></div>
+    <div class="prog"><span id="pcount">0/${S.qs.length}</span><div class="track"><div class="fill" id="pfill"></div><div class="rocket" id="rocket">🚀</div></div><span>🏁</span></div>
+    <div class="card">${body}</div>
+    <div class="btns"><button type="button" id="submit">📮 對答案</button><button type="button" class="alt" id="redo">🔁 只重做錯題</button><button type="button" class="alt" id="reset">🆕 重來</button>${i < STAGES.length-1 ? '<button type="button" class="alt" id="next">➡️ 下一關</button>' : ''}</div>
+    <div class="card result hide" id="result"><div class="mascot" id="mascot">🦉</div><div class="stars" id="stars"></div><div class="score" id="score"></div><div class="small" id="note"></div></div>`;
+  $('#stage').querySelectorAll('.say').forEach(b => b.onclick = () => say(b.dataset.say));
+  $('#stage').querySelectorAll('.opts').forEach(box => box.querySelectorAll('button').forEach(b => b.onclick = () => {
+    if (box.dataset.locked) return;
+    box.querySelectorAll('button').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); sfx('pick'); progress();
+  }));
+  $('#stage').querySelectorAll('.spell input').forEach(inp => {
+    inp.oninput = progress;
+    inp.onkeydown = e => { if (e.key === 'Enter') { const n = inp.closest('.q').nextElementSibling; const ni = n && n.querySelector('input'); if (ni) ni.focus(); } };
+  });
+  $('#submit').onclick = grade;
+  $('#redo').onclick = redo;
+  $('#reset').onclick = () => { sfx('click'); show(i) };
+  if ($('#next')) $('#next').onclick = () => { sfx('click'); show(i+1) };
+  progress(); window.scrollTo(0, 0);
+}
+
+function answerOf(q){
+  const inp = $('input', q); if (inp) return inp.value.trim().toLowerCase();
+  const s = $('.opts .sel', q); return s ? s.dataset.v : '';
+}
+function visible(){ return [...$('#stage').querySelectorAll('.q')].filter(q => q.style.display !== 'none') }
+function progress(){
+  const qs = visible(), done = qs.filter(q => answerOf(q)).length, pct = qs.length ? done*100/qs.length : 0;
+  $('#pcount').textContent = `${done}/${qs.length}`; $('#pfill').style.width = pct + '%'; $('#rocket').style.left = pct + '%';
+}
+function grade(){
+  const S = STAGES[cur], qs = visible();
+  const blank = qs.filter(q => !answerOf(q)).length;
+  if (blank && !confirm(`還有 ${blank} 題沒作答，確定要對答案嗎？`)) return;
+  let right = 0;
+  qs.forEach(q => {
+    const it = S.qs[+q.dataset.k], a = answerOf(q), ok = a === it.a, fb = $('.fb', q);
+    if (ok) right++;
+    const box = $('.opts', q);
+    if (box) { box.dataset.locked = 1; box.querySelectorAll('button').forEach(b => { b.classList.toggle('ok', b.dataset.v === it.a); b.classList.toggle('bad', b.classList.contains('sel') && b.dataset.v !== it.a) }) }
+    const inp = $('input', q); if (inp) { inp.readOnly = true; inp.className = ok ? 'ok' : 'bad' }
+    q.dataset.ok = ok ? 1 : 0;
+    fb.className = 'fb show ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = (ok ? '✅ 答對了！' : `❌ 正確答案：<b>${esc(it.a)}</b>`) + (it.why ? `　${esc(it.why)}` : '');
+    if (!ok) { q.classList.remove('shake'); void q.offsetWidth; q.classList.add('shake') }
+  });
+  const pct = Math.round(right * 100 / qs.length), full = right === qs.length;
+  if (qs.length === S.qs.length) { best[S.id] = Math.max(best[S.id] || 0, pct); save('cnq-best', best); tabs() }
+  $('#result').classList.remove('hide');
+  $('#score').textContent = `${right} / ${qs.length}　(${pct}%)`;
+  $('#stars').textContent = pct === 100 ? '⭐⭐⭐' : pct >= 70 ? '⭐⭐☆' : pct >= 40 ? '⭐☆☆' : '☆☆☆';
+  $('#mascot').textContent = full ? '🏆' : pct >= 70 ? '😺' : '🦉';
+  $('#note').textContent = full ? '全對！這一關過關了 🎉' : '按「只重做錯題」再練一次錯的題目。';
+  sfx(full ? 'win' : pct >= 70 ? 'good' : 'try');
+  if (full) confetti(36);
+  $('#result').scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+function redo(){
+  sfx('click');
+  $('#stage').querySelectorAll('.q').forEach(q => {
+    if (q.dataset.ok === '1') { q.style.display = 'none'; return }
+    q.style.display = ''; q.removeAttribute('data-ok');
+    const box = $('.opts', q); if (box) { delete box.dataset.locked; box.querySelectorAll('button').forEach(b => b.classList.remove('ok','bad','sel')) }
+    const inp = $('input', q); if (inp) { inp.readOnly = false; inp.className = ''; inp.value = '' }
+    $('.fb', q).className = 'fb';
+  });
+  $('#result').classList.add('hide'); progress(); window.scrollTo(0, 0);
+}
+function confetti(n){
+  const pool = ['🎉','⭐','🌟','🎊','✨', STAGES[cur].icon];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div'); s.className = 'confetti';
+    s.textContent = pool[i % pool.length]; s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (1.8 + Math.random()*1.6) + 's'; s.style.animationDelay = Math.random()*.5 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 4200);
+  }
+}
+const last = load('cnq-last');
+show(Number.isInteger(last) && last < STAGES.length ? last : 0);
+</script>
+</body>
+</html>
