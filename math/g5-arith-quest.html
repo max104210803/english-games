@@ -44,8 +44,10 @@ h1 { margin:0; font-size:1.5rem; } .sub { color:var(--muted); font-size:.95rem; 
 .box { border-left:4px solid var(--accent); background:var(--callout); border-radius:8px; padding:8px 14px; margin:8px 0; overflow-x:auto; }
 .box.ans { border-color:var(--ok); }
 .box h2, .box h3, .box h4 { font-size:1rem; margin:.8em 0 .3em; }
-.fig { display:block; max-width:100%; height:auto; margin:8px auto; border-radius:8px; background:#fff; }
-.photo { max-width:100%; border-radius:8px; margin-top:8px; background:#fff; }
+.fig { display:block; max-width:min(100%, 460px); height:auto; margin:10px auto; border-radius:10px; background:#fff; cursor:zoom-in; transition:max-width .2s ease; }
+.fig.zoomed { max-width:100%; cursor:zoom-out; }
+.photo { display:block; max-width:min(100%, 560px); height:auto; border-radius:10px; margin:10px auto 0; background:#fff; cursor:zoom-in; transition:max-width .2s ease; }
+.photo.zoomed { max-width:100%; cursor:zoom-out; }
 .callout { border:1px solid var(--line); border-left:4px solid #d97706; border-radius:8px; padding:6px 12px; margin:8px 0; background:var(--panel); }
 .callout.tip { border-left-color:var(--ok); } .callout.warning { border-left-color:var(--bad); } .callout.note { border-left-color:var(--accent); }
 .callout .ct { font-weight:800; } .callout p { margin:.3em 0; }
@@ -187,6 +189,9 @@ DATA.forEach((g, gi) => {
   list.appendChild(gd);
 });
 updateProg(); applyFilter();
+list.addEventListener('click', e => {
+  if (e.target.matches('img.fig, img.photo')) e.target.classList.toggle('zoomed');
+});
 document.querySelectorAll('.stem,.opts').forEach(n => n.dataset.ts = 1);
 window.addEventListener('load', () => typeset(list));
 </script>

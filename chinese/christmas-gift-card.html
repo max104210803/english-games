@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f0e6">
+<title>耶誕禮物・雙視角劇場與特別的禮物寫作卡</title>
+<!-- 五上國語第十一課〈耶誕禮物〉延伸：雙視角互動劇場、禮物寫作靈感庫、時間軸寫作卡與四字詞庫（全原創自編） -->
+<style>
+  :root {
+    --bg: #f5f0e6;
+    --grid-line: rgba(90, 108, 98, 0.08);
+    --surface: #fffdf8;
+    --surface-2: #efe7d7;
+    --ink: #242625;
+    --muted: #656157;
+    --line: #ddd2be;
+    --pine: #285d4d;
+    --pine-soft: #e0efe8;
+    --berry: #b34237;
+    --berry-soft: #fae2de;
+    --gold: #b47a1c;
+    --gold-soft: #f9edd0;
+    --sky: #345c85;
+    --sky-soft: #e1ecf7;
+    --shadow: 0 12px 30px rgba(45, 36, 22, 0.08), 0 2px 6px rgba(45, 36, 22, 0.05);
+    --serif: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", serif;
+    --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #15191f;
+    --grid-line: rgba(155, 190, 175, 0.06);
+    --surface: #1f252e;
+    --surface-2: #28303b;
+    --ink: #eee8dc;
+    --muted: #a3aab4;
+    --line: #36414f;
+    --pine: #6bc8ad;
+    --pine-soft: #1a3830;
+    --berry: #f08d82;
+    --berry-soft: #432422;
+    --gold: #f0bc5e;
+    --gold-soft: #3d3118;
+    --sky: #8eb7f5;
+    --sky-soft: #1e2e47;
+    --shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: repeating-linear-gradient(0deg, transparent 0 31px, var(--grid-line) 32px);
+    font: 16px/1.75 var(--sans);
+    transition: background-color .2s, color .2s;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 68px; }
+
+  /* 頂部列 */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--pine); }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--berry); color: #fff;
+    display: grid; place-items: center; font-size: 18px;
+  }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px;
+    font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+    transition: transform .15s, border-color .15s;
+  }
+  .pill:hover { border-color: var(--pine); transform: translateY(-1px); }
+
+  /* Hero */
+  .hero {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+    display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+  }
+  .eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .16em; color: var(--berry); }
+  .hero h1 { margin: 5px 0 8px; font: 900 clamp(25px, 4.5vw, 38px)/1.2 var(--serif); }
+  .hero p { margin: 0; color: var(--muted); font-size: 15px; max-width: 660px; }
+  .seal {
+    width: 98px; height: 98px; border-radius: 50%; border: 2px solid var(--berry);
+    color: var(--berry); display: grid; place-items: center; text-align: center;
+    font: 900 13px/1.45 var(--serif); transform: rotate(7deg); padding: 10px;
+    box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px rgba(179,66,55,.28);
+  }
+
+  /* 四大主分頁 */
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+  .tab {
+    text-align: left; padding: 12px 14px; border-radius: 15px; border: 1.5px solid var(--line);
+    background: var(--surface); transition: all .18s;
+  }
+  .tab:hover { border-color: var(--pine); transform: translateY(-2px); }
+  .tab.active {
+    background: var(--pine); border-color: var(--pine); color: #fff;
+    box-shadow: 0 8px 20px rgba(40, 93, 77, 0.24);
+  }
+  [data-theme="dark"] .tab.active { color: #0f201a; }
+  .tab small { display: block; font-size: 12px; opacity: .82; font-weight: 700; }
+  .tab strong { display: block; font: 800 16px/1.35 var(--serif); margin-top: 2px; }
+
+  /* 主面板 */
+  .sheet {
+    position: relative; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 22px 24px; box-shadow: var(--shadow); animation: rise .24s ease;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+  }
+  .sec-head h2 { margin: 0 0 4px; font: 900 clamp(21px, 3.5vw, 27px)/1.25 var(--serif); color: var(--pine); }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .btn {
+    border: 0; border-radius: 12px; padding: 10px 18px; font-weight: 800; font-size: 15px;
+    background: var(--pine); color: #fff; display: inline-flex; align-items: center; gap: 6px;
+    transition: transform .12s, opacity .15s;
+  }
+  [data-theme="dark"] .btn { color: #0f201a; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: .94; }
+  .btn.sec { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .btn.berry { background: var(--berry); color: #fff; }
+  [data-theme="dark"] .btn.berry { color: #1f0c0a; }
+  .btn.gold { background: var(--gold); color: #fff; }
+  [data-theme="dark"] .btn.gold { color: #1c1304; }
+  .btn.sm { padding: 7px 13px; font-size: 14px; border-radius: 10px; }
+
+  /* ===== Tab 1：雙視角劇場 ===== */
+  .act-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .act-btn {
+    padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg);
+    font-weight: 800; font-size: 14px; transition: all .15s;
+  }
+  .act-btn:hover { border-color: var(--pine); }
+  .act-btn.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+  .theater-stage {
+    border-radius: 18px; border: 2px solid var(--line); background: var(--bg); padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .pov-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pov-toggle {
+    display: inline-flex; background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 999px; padding: 4px; gap: 4px;
+  }
+  .pov-btn {
+    border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 15px;
+    transition: all .2s;
+  }
+  .pov-btn.della { background: var(--berry); color: #fff; }
+  .pov-btn.jim { background: var(--sky); color: #fff; }
+  [data-theme="dark"] .pov-btn.della, [data-theme="dark"] .pov-btn.jim { color: #111; }
+
+  .story-card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    border-left: 5px solid var(--berry); transition: border-color .2s;
+  }
+  .story-card.jim { border-left-color: var(--sky); }
+  .story-scene-tag { font-size: 13px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+  .story-text { font: 700 18px/1.8 var(--serif); margin: 0 0 14px; }
+  .os-bubble {
+    background: var(--gold-soft); border: 1.5px dashed var(--gold); border-radius: 14px;
+    padding: 12px 15px; margin-bottom: 12px; font-size: 15px;
+  }
+  .os-bubble b { color: var(--gold); }
+  .clue-strip {
+    display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px;
+  }
+  .clue-pill {
+    padding: 4px 10px; border-radius: 999px; background: var(--pine-soft); color: var(--pine); font-weight: 800;
+  }
+
+  .choice-box {
+    margin-top: 14px; background: var(--sky-soft); border: 1.5px solid var(--sky);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .choice-box h4 { margin: 0 0 8px; font-size: 15px; color: var(--sky); }
+  .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice-opt {
+    text-align: left; padding: 10px 13px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface); font-size: 14px; font-weight: 700; transition: all .15s;
+  }
+  .choice-opt:hover { border-color: var(--sky); }
+  .choice-opt.picked { border-color: var(--pine); background: var(--pine-soft); }
+  .choice-reply { margin-top: 10px; font-size: 14px; color: var(--ink); font-weight: 600; }
+
+  .mini-quiz {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  }
+  .mq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; margin-bottom: 11px; }
+  .mq-item:last-child { margin-bottom: 0; }
+  .mq-q { font-weight: 800; margin: 0 0 9px; font-size: 16px; }
+  .mq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mq-btn {
+    text-align: left; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--bg); font-size: 14px; font-weight: 700;
+  }
+  .mq-btn.ok { background: var(--pine-soft); border-color: var(--pine); }
+  .mq-btn.no { background: var(--berry-soft); border-color: var(--berry); }
+  .mq-exp { margin-top: 8px; font-size: 14px; color: var(--pine); font-weight: 600; }
+
+  /* ===== Tab 2：靈感點子庫 ===== */
+  .idea-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 16px; }
+  .idea-tab {
+    text-align: left; padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--line);
+    background: var(--bg); transition: all .15s;
+  }
+  .idea-tab:hover { border-color: var(--gold); }
+  .idea-tab.on { background: var(--berry-soft); border-color: var(--berry); }
+  .idea-tab span { font-size: 20px; display: block; }
+  .idea-tab strong { font: 800 14px/1.4 var(--serif); display: block; margin-top: 2px; }
+
+  .arc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .arc-card {
+    border-radius: 14px; padding: 14px 15px; border: 1px solid var(--line); background: var(--bg);
+  }
+  .arc-card.c1 { background: var(--sky-soft); border-color: rgba(52,92,133,.25); }
+  .arc-card.c2 { background: var(--pine-soft); border-color: rgba(40,93,77,.25); }
+  .arc-card.c3 { background: var(--gold-soft); border-color: rgba(180,122,28,.25); }
+  .arc-card h4 { margin: 0 0 6px; font: 900 15px var(--serif); }
+  .arc-card p { margin: 0; font-size: 15px; line-height: 1.65; }
+
+  details.model {
+    border: 1.5px solid var(--gold); border-radius: 14px; background: var(--gold-soft); margin-bottom: 14px;
+  }
+  details.model summary {
+    padding: 12px 16px; cursor: pointer; font: 900 15px var(--serif); color: var(--gold);
+  }
+  .model-body { padding: 0 18px 16px; }
+  .model-body p { margin: 0 0 10px; text-indent: 2em; line-height: 1.9; font-size: 16px; }
+  .model-body mark { background: var(--surface); color: var(--ink); border-bottom: 2px solid var(--berry); padding: 0 3px; border-radius: 3px; font-weight: 700; }
+
+  /* ===== Tab 3：時間軸寫作卡 + 詞庫抽屜 ===== */
+  .write-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+  .meta-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .meta-field { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .meta-field label { display: block; font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+  .meta-field input {
+    width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+    background: var(--surface); font-size: 1rem; font-weight: 700;
+  }
+
+  /* 寫作區字級遵守知識庫標準：標題 1.25rem、句框 1.2rem、例句與輸入框 1.05rem */
+  .write {
+    background: var(--bg); border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 14px; transition: border-color .15s;
+  }
+  .write.active-box { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine-soft); }
+  .write h3 { margin: 0 0 8px; font-size: 1.25rem; color: var(--pine); display: flex; align-items: center; gap: 8px; }
+  .write .frame {
+    font-size: 1.2rem; line-height: 1.65; padding: 14px 16px; border-radius: 11px;
+    background: var(--surface); border-left: 4px solid var(--gold); margin-bottom: 9px; font-weight: 700;
+  }
+  .write .ex { font-size: 1.05rem; color: var(--muted); margin: 0 0 10px; line-height: 1.65; }
+  .write textarea {
+    width: 100%; min-height: 104px; padding: 12px 14px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface); font-size: 1.05rem; line-height: 1.7;
+    resize: vertical;
+  }
+
+  /* 右側詞庫抽屜與雷達 */
+  .sidebar { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .side-card {
+    background: var(--bg); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  }
+  .side-card h4 { margin: 0 0 8px; font: 900 15px var(--serif); color: var(--pine); }
+  .radar-list { display: grid; gap: 6px; margin-top: 8px; }
+  .radar-item {
+    font-size: 13px; padding: 6px 10px; border-radius: 9px; background: var(--surface);
+    border: 1px solid var(--line); color: var(--muted); font-weight: 700;
+  }
+  .radar-item.lit { background: var(--pine-soft); border-color: var(--pine); color: var(--pine); }
+
+  .bank-group { margin-bottom: 10px; }
+  .bank-group:last-child { margin-bottom: 0; }
+  .bank-label { font-size: 12px; font-weight: 900; color: var(--berry); margin-bottom: 6px; }
+  .word-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .w-chip {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 13px; font-weight: 800; transition: all .15s;
+  }
+  .w-chip:hover { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+  .word-meaning {
+    margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: var(--surface);
+    border: 1px dashed var(--gold); font-size: 13px; color: var(--muted); min-height: 44px;
+  }
+
+  /* ===== Tab 4：作文小報預覽 ===== */
+  .paper-preview {
+    background: var(--surface); border: 2px solid var(--line); border-radius: 16px;
+    padding: 28px 30px; box-shadow: inset 0 0 0 6px var(--bg); margin-bottom: 16px;
+  }
+  .paper-title { text-align: center; font: 900 26px/1.4 var(--serif); margin: 0 0 6px; }
+  .paper-sub { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 20px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .paper-body p {
+    font: 500 18px/2 var(--serif); text-indent: 2em; margin: 0 0 14px; white-space: pre-wrap;
+  }
+  .paper-body .hi-word {
+    background: var(--gold-soft); border-bottom: 2px solid var(--gold); padding: 0 3px; border-radius: 3px; font-weight: 800;
+  }
+  .empty-paper { text-align: center; color: var(--muted); padding: 32px 12px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; }
+    .seal { display: none; }
+    .tabs, .idea-tabs { grid-template-columns: 1fr 1fr; }
+    .arc-grid, .write-layout, .choice-row, .mq-opts, .meta-inputs { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .sheet { padding: 16px; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .topbar, .hero, .tabs, .sec-head, .no-print, footer { display: none !important; }
+    .sheet { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+    .paper-preview { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🎁</div>
+      <span>耶誕禮物・故事劇場 × 寫作工坊</span>
+      <a href="../index.html" style="color:inherit;text-decoration:none">← 回學習小站</a>
+    </div>
+    <div class="tools">
+      <span class="pill" id="wordCountBadge">✍️ 已寫 0 字</span>
+      <button class="pill" id="btnTheme" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">五上國語・第十一課延伸閱讀與寫作</div>
+      <h1>走進〈耶誕禮物〉，寫下你的一份特別禮物</h1>
+      <p>先切換雙視角偷看故事裡的秘密與感動，再從靈感庫挑點子，搭配魔法詞庫與時間軸寫作卡，一步步完成動人的好文章。</p>
+    </div>
+    <div class="seal">時間軸<br>寫作工坊<br>五上國語</div>
+  </section>
+
+  <nav class="tabs" id="mainTabs" aria-label="四步驟導覽"></nav>
+  <main class="sheet" id="panel"></main>
+
+  <footer>故事導讀、靈感範例與詞庫皆為原創自編・草稿自動保存在這臺裝置的瀏覽器裡。</footer>
+</div>
+
+<script>
+const STORE_KEY = "ch-gift-workshop-g5-v1";
+
+const TABS = [
+  { id: "theater", step: "步驟 1・讀故事", name: "🎭 雙視角互動劇場" },
+  { id: "ideas",   step: "步驟 2・找靈感", name: "🧭 特別禮物點子庫" },
+  { id: "write",   step: "步驟 3・動手寫", name: "✍️ 時間軸寫作卡" },
+  { id: "preview", step: "步驟 4・看成品", name: "📜 作文小報預覽" }
+];
+
+/* ================= Tab 1：雙視角互動劇場資料（全自編改寫） ================= */
+const ACTS = [
+  {
+    name: "第一幕・耶誕前夕的煩惱",
+    scene: "時間：耶誕節前一天下午｜地點：租來的小公寓",
+    della: {
+      text: "她把桌上的硬幣來回數了三次，還是湊不齊買禮物的錢。望著鏡子裡如瀑布般亮麗的長髮，她忽然擦乾眼淚，披上舊外套走出門。",
+      os: "「明天就是耶誕節了，吉姆平常那麼辛苦，我一定要送他一條配得上那支傳家金錶的漂亮錶鍊！頭髮剪了還會再長，但這份驚喜不能錯過！」",
+      clues: ["動作：數了三次硬幣、擦乾眼淚", "內心轉折：失落 → 下定決心"]
+    },
+    jim: {
+      text: "走在寒風刺骨的街頭，他停在百貨公司櫥窗前，盯著那組鑲著亮麗裝飾的梳子。摸了摸口袋裡滴答作響的祖傳金錶，他深吸一口氣，轉身走進轉角的收購店。",
+      os: "「黛拉每次經過這家店，眼睛總是離不開那組梳子。金錶雖然是我最珍貴的寶貝，但只要能看見她戴上梳子時的笑容，一切都值得！」",
+      clues: ["動作：停在櫥窗前、深吸一口氣", "內心轉折：不捨 → 為了愛付出"]
+    },
+    choice: {
+      q: "💭 如果你是主角，手邊錢不夠，但非常想送最珍惜的人一份驚喜，你會怎麼選？",
+      opts: [
+        { label: "割愛自己最心愛的寶貝，只為圓對方的心願", reply: "這正是黛拉與吉姆不約而同做出的決定！他們心裡裝著的，永遠比自己更先想到對方。" },
+        { label: "親手做一張心意滿滿的卡片，等以後存夠錢再買", reply: "這個選擇也很溫暖踏實！其實不管是哪種做法，讓禮物發光的關鍵都是「為對方著想的心意」。" }
+      ]
+    }
+  },
+  {
+    name: "第二幕・門開的那一秒",
+    scene: "時間：耶誕夜傍晚｜地點：點著暖黃燈光的小客廳",
+    della: {
+      text: "樓梯口傳來熟悉的腳步聲，她緊緊攥著裝有白金錶鍊的小盒子，飛快對著鏡子整理短短的捲髮，小聲祈禱著他別嫌自己不好看。",
+      os: "「門開了！咦？吉姆怎麼站在門口一動也不動？眼睛睜得那麼大、一句話也不說……他是不是不喜歡我剪短頭髮了？怎麼辦！」",
+      clues: ["動作：緊緊攥著盒子", "言語：小聲祈禱", "情緒：既期待又忐忑"]
+    },
+    jim: {
+      text: "他推開門，原本準備好給她一個大擁抱，卻在看見她俏麗短髮的瞬間愣在原地，眼睛睜得大大的，像被施了定身術一樣說不出半句話。",
+      os: "「天哪……她把引以為傲的長髮剪了？可是我大衣口袋裡，正放著我剛賣掉金錶買回來的漂亮梳子啊……這到底是怎麼一回事！」",
+      clues: ["表情：眼睛睜得大大的、愣在原地", "伏筆：不說破真相，讓讀者充滿好奇"]
+    },
+    choice: {
+      q: "🔎 偵探眼力考驗：吉姆呆站在門口不說話，真正的原因是什麼？",
+      opts: [
+        { label: "他覺得黛拉剪短頭髮變不好看了，有點生氣", reply: "哈哈，黛拉當下也差點誤會了！但切換到「吉姆視角」就會發現，他其實是因為口袋裡的「梳子」而震驚到反應不過來！" },
+        { label: "他發現自己賣錶買來的「梳子」正好撞上黛拉剪髮，一時腦袋當機", reply: "答對了！這就是作家最厲害的「伏筆與反轉」——前面埋下懸念，等拆禮物那一刻一次揭曉！" }
+      ]
+    }
+  },
+  {
+    name: "第三幕・拆開禮物的微笑",
+    scene: "時間：耶誕夜餐桌旁｜地點：充滿笑聲的小屋",
+    della: {
+      text: "拆開紙盒看見那組夢寐以求的梳子，她先是驚喜得熱淚盈眶，接著又破涕為笑，把梳子緊緊抱在胸前：「別擔心，我的頭髮長得很快的！」",
+      os: "「原來他一直都記得我偷偷喜歡這組梳子！快把我的白金錶鍊拿出來，換他驚喜一下吧！」",
+      clues: ["表情：熱淚盈眶 → 破涕為笑", "動作：把梳子緊緊抱在胸前"]
+    },
+    jim: {
+      text: "看到那條閃亮的白金錶鍊，他先是一愣，隨即放鬆地坐進沙發，把雙手枕在腦後哈哈大笑起來：「太巧了！先把禮物收好吧，我們現在可是最幸福的夫妻！」",
+      os: "「我們為了給對方驚喜，剛好把最用得上禮物的東西都賣掉了。禮物雖然暫時派不上用場，但我們收到了比金錶和長髮更貴重的東西——彼此滿滿的愛。」",
+      clues: ["動作：放鬆坐下、雙手枕在腦後", "言語：幽默化解遺憾", "主題：禮輕意重、心意無價"]
+    },
+    choice: null
+  }
+];
+
+const THEATER_QUIZ = [
+  {
+    q: "1. 故事中作家用「古代帝王與皇后都會羨慕」來形容長髮與金錶，這種誇張幽默的寫法有什麼效果？",
+    opts: ["讓讀者深刻感受到這兩樣東西對主角有多珍貴", "為了證明主角家裡其實非常富有"],
+    ans: 0,
+    exp: "透過有趣的誇飾假設，能凸顯他們有多「引以為傲」，後面願意為愛割愛就更令人動容！"
+  },
+  {
+    q: "2. 為什麼這兩份「暫時派不上用場」的禮物，反而被稱為最棒的禮物？",
+    opts: ["因為它們的價錢非常昂貴，以後可以轉賣", "因為禮物裡藏著兩人願意為對方付出、處處為對方著想的真心"],
+    ans: 1,
+    exp: "禮物真正的價值不在價格或實不實用，而在送禮人的心意與陪伴——這也是寫《一份特別的禮物》最好的結尾立意！"
+  }
+];
+
+/* ================= Tab 2：靈感點子庫（4 類原創生活故事） ================= */
+const IDEAS = [
+  {
+    ico: "🚲", name: "翻新老物件", title: "阿公的藍天腳踏車",
+    who: "阿公", gift: "一輛重新除鏽上漆的二手腳踏車",
+    arc: [
+      { h: "1. 開頭・背景起因", t: "升上五年級後我很想學騎兩輪車，但市面上的新車很貴，我沒敢向家裡開口。" },
+      { h: "2. 中段・轉折與畫面", t: "某個週末阿公神祕地把我叫到院子，原來他花了一星期幫舊車換煞車、刷上我最愛的天藍色油漆，手上還沾著點點藍漆，笑得滿臉皺紋。" },
+      { h: "3. 結尾・收穫與感動", t: "它沒有華麗貼紙，卻載著阿公的汗水與疼愛，是全世界獨一無二的坐騎。" }
+    ],
+    model: [
+      "在我收過的所有禮物中，最特別的不是最新款的玩具，而是十歲暑假阿公送我的一輛「藍天腳踏車」。升上中年級後，看著同學在公園裡自在兜風，擁有一輛屬於自己的兩輪車，一直是我<mark>夢寐以求</mark>的心願。",
+      "生日前一週，我發現阿公常一個人待在車庫裡敲敲打打，每次我靠近，他總神祕地揮揮手叫我先去寫功課。直到生日那天早晨，阿公牽出一輛刷得亮晶晶的天藍色腳踏車，車頭還掛著一個清脆的小銅鈴。原來，他把表哥留下的舊車拆開除鏽、換上新鏈條，還親手漆成我最喜歡的顏色。我<mark>欣喜若狂</mark>地摸著光滑的車身，看見阿公指縫裡還留著沒洗掉的藍漆，眼眶頓時熱了起來。",
+      "從那天起，阿公每天傍晚都在河濱步道扶著車尾陪我練習。雖然這輛車不是百貨公司裡昂貴的新品，但它<mark>別出心裁</mark>又<mark>獨一無二</mark>，讓我學會平衡與勇敢，更永遠記住阿公默默付出的愛。"
+    ]
+  },
+  {
+    ico: "🌱", name: "承擔一份責任", title: "陽臺上的迷迭香夥伴",
+    who: "媽媽", gift: "一盆需要每天細心照顧的小香草苗",
+    arc: [
+      { h: "1. 開頭・背景起因", t: "以前我做事常常三分鐘熱度，媽媽在開學前送我一盆小小香草苗，約定要我負責它的成長。" },
+      { h: "2. 中段・轉折與畫面", t: "一開始我差點忘記澆水讓葉子垂頭喪氣；後來我自製照顧紀錄表，每天早起觀察新芽，某天驚喜發現葉片變得翠綠挺拔、香氣撲鼻。" },
+      { h: "3. 結尾・收穫與感動", t: "這盆小苗不只是一株植物，更像一位無聲的老師，教會我耐心與負責任的態度。" }
+    ],
+    model: [
+      "開學前夕，媽媽沒有送我華麗的文具，反而遞給我一盆巴掌大的迷迭香小苗。當時我愣了一下，心想一盆小草有什麼特別的？沒想到，它竟成了改變我習慣的<mark>意義非凡</mark>的禮物。",
+      "起初我興致勃勃地替它取了名字，但過了幾天便忘了澆水。某天放學，我看見原本挺立的葉片垂頭喪氣地低著頭，心裡一陣愧疚，趕緊查資料補救，還在書桌旁貼了一張照顧表。每當我細心鬆土、幫它曬太陽，看見枝頭冒出嫩綠新芽時，心裡總有說不出的成就感。雙手輕輕拂過葉片，清新的香氣立刻散滿整個陽臺。",
+      "幾個月過去，小苗長成茂盛的小樹叢，我也改掉了半途而廢的壞毛病。這份<mark>禮輕意重</mark>的禮物，讓我收穫了生命的驚喜，更學會了對自己許下的承諾負責。"
+    ]
+  },
+  {
+    ico: "📒", name: "無形的力量", title: "一本寫滿加油的筆記本",
+    who: "好朋友與同學", gift: "轉學前大家合寫的祝福筆記本",
+    arc: [
+      { h: "1. 開頭・背景起因", t: "得知要搬家轉學那天，我悶悶不樂，擔心在新環境會孤單寂寞。" },
+      { h: "2. 中段・轉折與畫面", t: "歡送會上，同學遞來一本貼滿醜萌貼紙的筆記本，每一頁都寫著我們一起打球、鬧笑話的回憶，讀著讀著我不禁又哭又笑。" },
+      { h: "3. 結尾・收穫與感動", t: "每當在新學校覺得緊張時，翻開它就像聽見老朋友在耳邊替我加油打氣。" }
+    ],
+    model: [
+      "四年級下學期，爸爸因為工作調動，我們全家必須搬到另一個城市。離開熟悉的教室前，班上同學送我一本厚厚的「祕密筆記本」，成了我心中最珍貴、最<mark>與眾不同</mark>的寶物。",
+      "歡送會那天，我低著頭把書包拉鍊拉了又開，心裡像壓了一塊大石頭。這時，平常最愛開玩笑的班長遞來一個牛皮紙袋。我打開一看，竟是一本貼滿可愛貼紙的手寫本，裡頭有三十位同學的塗鴉與祝福，有人畫了我們大隊接力掉棒的糗事，還有人寫著「不管搬多遠，你永遠是我們的隊友」。讀到最後一頁，我的視線模糊了，嘴角卻忍不住大大揚起。",
+      "現在，每當我在新環境遇到挫折，總會翻開這本<mark>獨一無二</mark>的筆記本。原來，最棒的禮物能跨越距離，把溫暖與勇氣一直留在身邊。"
+    ]
+  },
+  {
+    ico: "🍳", name: "手作的溫暖", title: "發燒夜裡的手工笑臉蛋包飯",
+    who: "哥哥／家人", gift: "笨拙卻誠意滿滿的愛心晚餐",
+    arc: [
+      { h: "1. 開頭・背景起因", t: "期末考前我突然重感冒發燒，躺在床上什麼都吃不下，爸媽又剛好加班晚歸。" },
+      { h: "2. 中段・轉折與畫面", t: "平常只會打電動的哥哥竟然走進廚房忙得滿頭大汗，端出一盤蛋皮破了個小洞、卻用番茄醬畫了歪扭笑臉的蛋包飯。" },
+      { h: "3. 結尾・收穫與感動", t: "賣相雖然不完美，卻是我吃過最香甜的一餐，讓我真切感受到家人的守護。" }
+    ],
+    model: [
+      "去年冬天我重感冒發燒，全身軟綿綿地躺在床上，連平時最愛吃的炸雞都提不起食慾。那天晚上，平常總愛跟我鬥嘴的哥哥，竟送了我一份<mark>出乎意料</mark>又暖進心坎裡的禮物。",
+      "窗外冷風呼呼吹著，客廳卻傳來一陣叮叮噹噹的鍋碗聲。過了半小時，哥哥端著盤子小心翼翼推開房門，臉上還沾著一點麵粉。盤子裡是一份蛋皮煎得有點焦、邊緣還破了個小洞的蛋包飯，上面用番茄醬歪歪扭扭畫著一個大太陽笑臉。哥哥抓抓頭，不好意思地說：「賣相不好看，但你趁熱吃才有力氣好起來。」我<mark>愛不釋手</mark>地舀起一口，覺得比大飯店的料理還要美味。",
+      "那盤不完美的蛋包飯，沒有華麗包裝，卻比任何昂貴贈品都更<mark>意義非凡</mark>。它讓我<mark>恍然大悟</mark>，原來家人最深的愛，就藏在這些平凡又真誠的小行動裡。"
+    ]
+  }
+];
+
+/* ================= Tab 3：魔法詞庫資料 ================= */
+const WORD_BANK = [
+  {
+    group: "🎁 形容禮物（四字語詞）",
+    words: [
+      ["別出心裁", "獨具巧思，設計得和別人不一樣。"],
+      ["獨一無二", "全世界只有這一個，無可取代。"],
+      ["意義非凡", "價值和意義特別重大、不平凡。"],
+      ["禮輕意重", "禮物雖不昂貴，但送禮的心意非常深厚。"],
+      ["與眾不同", "和一般常見的東西不一樣，很有特色。"],
+      ["巧奪天工", "手藝精巧得像大自然鬼斧神工般厲害。"]
+    ]
+  },
+  {
+    group: "💓 形容心情與感受",
+    words: [
+      ["夢寐以求", "連作夢都想得到，形容非常渴望。"],
+      ["欣喜若狂", "高興到了極點，幾乎要跳起來。"],
+      ["出乎意料", "完全超出原本的猜想，充滿驚喜。"],
+      ["恍然大悟", "忽然間完全明白其中的道理或心意。"],
+      ["愛不釋手", "喜歡得捨不得放下。"],
+      ["熱淚盈眶", "感動得眼眶裡充滿溫熱的淚水。"]
+    ]
+  },
+  {
+    group: "🔗 時間轉折與好句型",
+    words: [
+      ["每當……總是……", "寫出這份禮物反覆帶給你的溫暖回憶。"],
+      ["雖然……但是……", "帶出轉折（例如：禮物雖小，但心意無限）。"],
+      ["沒想到，", "製造故事的驚喜反轉！"],
+      ["從此以後，", "承接結尾，寫出這份禮物帶來的生活改變。"]
+    ]
+  }
+];
+
+const ALL_FOUR_WORDS = WORD_BANK.slice(0, 2).flatMap(g => g.words.map(w => w[0]));
+
+/* ================= 狀態管理 ================= */
+let state = loadState();
+let curTab = "theater";
+let curAct = 0, curPov = "della", actChoices = {}, mqAns = {};
+let curIdea = 0;
+let activeFieldId = "f1";
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    return {
+      theme: raw.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      draft: Object.assign({ title: "", who: "", f1: "", f2: "", f3: "", f4: "" }, raw.draft || {})
+    };
+  } catch (e) {
+    return { theme: "light", draft: { title: "", who: "", f1: "", f2: "", f3: "", f4: "" } };
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function totalChars() {
+  const d = state.draft;
+  return (d.f1 + d.f2 + d.f3 + d.f4).replace(/\s+/g, "").length;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ 淺色" : "🌙 深色";
+  document.getElementById("wordCountBadge").textContent = `✍️ 已寫 ${totalChars()} 字`;
+}
+
+function renderTabs() {
+  document.getElementById("mainTabs").innerHTML = TABS.map(t => `
+    <button type="button" class="tab ${curTab === t.id ? "active" : ""}" onclick="curTab='${t.id}';renderAll()">
+      <small>${t.step}</small>
+      <strong>${t.name}</strong>
+    </button>
+  `).join("");
+}
+
+function renderAll() {
+  applyTheme();
+  renderTabs();
+  if (curTab === "theater") renderTheater();
+  else if (curTab === "ideas") renderIdeas();
+  else if (curTab === "write") renderWrite();
+  else renderPreview();
+}
+
+/* ================= Tab 1 渲染 ================= */
+function renderTheater() {
+  const act = ACTS[curAct];
+  const p = act[curPov];
+  const chosen = actChoices[curAct];
+
+  document.getElementById("panel").innerHTML = `
+    <div class="sec-head">
+      <div>
+        <h2>🎭 雙視角互動劇場：《禮物背後的秘密》</h2>
+        <p>切換「黛拉」與「吉姆」的視角，看看同一幕裡兩個人藏在心底的想法，順便學作家的伏筆技巧！</p>
+      </div>
+      <button class="btn sm" type="button" onclick="curTab='ideas';renderAll()">下一步：找我的靈感 →</button>
+    </div>
+
+    <div class="act-bar">
+      ${ACTS.map((a, i) => `<button type="button" class="act-btn ${i === curAct ? "on" : ""}" onclick="curAct=${i};renderTheater()">${a.name}</button>`).join("")}
+    </div>
+
+    <div class="theater-stage">
+      <div class="pov-bar">
+        <div class="pov-toggle" role="group" aria-label="切換故事角色視角">
+          <button type="button" class="pov-btn ${curPov === "della" ? "della" : ""}" onclick="curPov='della';renderTheater()">👧 黛拉視角</button>
+          <button type="button" class="pov-btn ${curPov === "jim" ? "jim" : ""}" onclick="curPov='jim';renderTheater()">👨 吉姆視角</button>
+        </div>
+        <span style="font-size:13px;color:var(--muted);font-weight:700;">💡 點擊左邊開關，偷看另一半的心聲！</span>
+      </div>
+
+      <div class="story-card ${curPov}">
+        <div class="story-scene-tag">📍 ${act.scene}</div>
+        <p class="story-text">${p.text}</p>
+        <div class="os-bubble">
+          <b>💭 ${curPov === "della" ? "黛拉" : "吉姆"}的內心 OS：</b><br>${p.os}
+        </div>
+        <div class="clue-strip">
+          ${p.clues.map(c => `<span class="clue-pill">🔎 ${c}</span>`).join("")}
+        </div>
+      </div>
+
+      ${act.choice ? `
+        <div class="choice-box">
+          <h4>${act.choice.q}</h4>
+          <div class="choice-row">
+            ${act.choice.opts.map((o, idx) => `
+              <button type="button" class="choice-opt ${chosen === idx ? "picked" : ""}" onclick="actChoices[${curAct}]=${idx};renderTheater()">
+                ${o.label}
+              </button>
+            `).join("")}
+          </div>
+          ${chosen !== undefined ? `<div class="choice-reply">✨ ${act.choice.opts[chosen].reply}</div>` : ""}
+        </div>
+      ` : ""}
+    </div>
+
+    <div class="mini-quiz">
+      <h3 style="margin:0 0 10px;font:900 17px var(--serif);color:var(--pine);">🔍 讀懂作家心法（2 題小探案）</h3>
+      ${THEATER_QUIZ.map((q, qi) => {
+        const picked = mqAns[qi];
+        return `
+          <div class="mq-item">
+            <div class="mq-q">${q.q}</div>
+            <div class="mq-opts">
+              ${q.opts.map((o, oi) => {
+                let cls = "";
+                if (picked !== undefined) {
+                  if (oi === q.ans) cls = "ok";
+                  else if (oi === picked) cls = "no";
+                }
+                return `<button type="button" class="mq-btn ${cls}" onclick="mqAns[${qi}]=${oi};renderTheater()">${o}</button>`;
+              }).join("")}
+            </div>
+            ${picked !== undefined ? `<div class="mq-exp">${picked === q.ans ? "✅ 答對了！" : "💡 參考解析："}${q.exp}</div>` : ""}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+/* ================= Tab 2 渲染 ================= */
+function renderIdeas() {
+  const it = IDEAS[curIdea];
+  document.getElementById("panel").innerHTML = `
+    <div class="sec-head">
+      <div>
+        <h2>🧭 特別禮物點子庫：四種一定寫得出的好題材</h2>
+        <p>禮物不一定要很貴！挑一個和你有共鳴的方向，看看「收到前 → 收到後 → 生命改變」怎麼鋪陳。</p>
+      </div>
+      <button class="btn sm" type="button" onclick="curTab='write';renderAll()">直接去寫我的故事 →</button>
+    </div>
+
+    <div class="idea-tabs">
+      ${IDEAS.map((x, i) => `
+        <button type="button" class="idea-tab ${i === curIdea ? "on" : ""}" onclick="curIdea=${i};renderIdeas()">
+          <span>${x.ico}</span>
+          <strong>${x.name}</strong>
+          <small style="color:var(--muted);font-size:12px;">${x.title}</small>
+        </button>
+      `).join("")}
+    </div>
+
+    <div style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div>
+        <span style="font-size:13px;font-weight:900;color:var(--berry);">參考靈感卡片</span>
+        <h3 style="margin:2px 0 0;font:900 22px var(--serif);">${it.ico} ${it.title}（送禮人：${it.who}）</h3>
+      </div>
+      <button class="btn gold sm" type="button" onclick="adoptIdea(${curIdea})">✨ 借用這個題材結構去寫</button>
+    </div>
+
+    <div class="arc-grid">
+      ${it.arc.map((a, idx) => `
+        <div class="arc-card c${idx + 1}">
+          <h4>${a.h}</h4>
+          <p>${a.t}</p>
+        </div>
+      `).join("")}
+    </div>
+
+    <details class="model">
+      <summary>📖 展開示範短文（看標註的四字語詞與情緒畫面）</summary>
+      <div class="model-body">
+        ${it.model.map(p => `<p>${p}</p>`).join("")}
+        <p style="text-indent:0;font-size:13px;color:var(--muted);margin:0;">💡 秘訣：先看範文怎麼寫出「動作、表情、一句話」，等等在「步驟 3」換成你自己的真實故事！</p>
+      </div>
+    </details>
+  `;
+}
+
+function adoptIdea(idx) {
+  const it = IDEAS[idx];
+  if (!state.draft.title) state.draft.title = it.title + "（可改成你的題目）";
+  if (!state.draft.who) state.draft.who = it.who;
+  saveState();
+  curTab = "write";
+  renderAll();
+}
+
+/* ================= Tab 3 渲染（時間軸寫作卡＋詞庫抽屜） ================= */
+function renderWrite() {
+  const d = state.draft;
+  document.getElementById("panel").innerHTML = `
+    <div class="sec-head">
+      <div>
+        <h2>✍️ 《一份特別的禮物》時間軸寫作卡</h2>
+        <p>照著四格時間軸慢慢寫，點右邊「魔法詞庫」可以把四字語詞直接放進你正在寫的句子裡！</p>
+      </div>
+      <button class="btn berry sm" type="button" onclick="curTab='preview';renderAll()">📜 預覽我的作文小報 →</button>
+    </div>
+
+    <div class="write-layout">
+      <div>
+        <div class="meta-inputs">
+          <div class="meta-field">
+            <label for="inTitle">🏷️ 我的文章題目（預設：一份特別的禮物）</label>
+            <input id="inTitle" type="text" placeholder="一份特別的禮物" value="${escapeAttr(d.title)}" oninput="updateDraft('title', this.value)">
+          </div>
+          <div class="meta-field">
+            <label for="inWho">🎁 誰送的？是什麼禮物？</label>
+            <input id="inWho" type="text" placeholder="例：外婆送的手織圍巾" value="${escapeAttr(d.who)}" oninput="updateDraft('who', this.value)">
+          </div>
+        </div>
+
+        <div class="write ${activeFieldId === "f1" ? "active-box" : ""}" id="box_f1">
+          <h3>① 開頭・點明主題</h3>
+          <div class="frame">說明獲得禮物的時間、背景起因，以及是誰送了什麼禮物？</div>
+          <p class="ex">提示句框：在我收過的所有禮物中，最令我難忘的是＿＿那年，＿＿送我的＿＿……</p>
+          <textarea id="f1" onfocus="setActiveField('f1')" oninput="updateDraft('f1', this.value)" placeholder="寫下開頭（約 2～3 句）…">${escapeHtml(d.f1)}</textarea>
+        </div>
+
+        <div class="write ${activeFieldId === "f2" ? "active-box" : ""}" id="box_f2">
+          <h3>② 中段上・收到禮物之前</h3>
+          <div class="frame">收到前發生了什麼事？你當時的心情、期待或準備過程是什麼？</div>
+          <p class="ex">提示句框：原本我以為……／在等待的那段日子裡，我每天……沒想到……</p>
+          <textarea id="f2" onfocus="setActiveField('f2')" oninput="updateDraft('f2', this.value)" placeholder="寫出收到前的鋪陳與心情轉折…">${escapeHtml(d.f2)}</textarea>
+        </div>
+
+        <div class="write ${activeFieldId === "f3" ? "active-box" : ""}" id="box_f3">
+          <h3>③ 中段下・收到當下（把情緒演出來！）</h3>
+          <div class="frame">禮物長什麼樣子、有什麼特色？試著寫出你的「表情、動作或一句話」！</div>
+          <p class="ex">提示句框：打開那一刻，我看見……，我忍不住（做什麼動作），心想／喊著：「……」</p>
+          <textarea id="f3" onfocus="setActiveField('f3')" oninput="updateDraft('f3', this.value)" placeholder="讓讀者用眼睛看見禮物和你的驚喜表情！">${escapeHtml(d.f3)}</textarea>
+        </div>
+
+        <div class="write ${activeFieldId === "f4" ? "active-box" : ""}" id="box_f4">
+          <h3>④ 結尾・扣回主題與收穫</h3>
+          <div class="frame">這份禮物帶來什麼改變？為什麼它對你獨一無二？想對送禮人說什麼？</div>
+          <p class="ex">提示句框：這份＿＿的禮物，不只讓我獲得了……，更讓我學會了……</p>
+          <textarea id="f4" onfocus="setActiveField('f4')" oninput="updateDraft('f4', this.value)" placeholder="寫出心中的感謝與收穫，漂亮收尾！">${escapeHtml(d.f4)}</textarea>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h4>📡 寫作小雷達（即時亮燈）</h4>
+          <div style="font-size:14px;color:var(--muted);">目前字數：<b id="radarChars" style="color:var(--pine);">${totalChars()}</b> 字（建議 250 字以上）</div>
+          <div class="radar-list" id="radarList"></div>
+        </div>
+
+        <div class="side-card">
+          <h4>✨ 魔法詞庫抽屜（點一下直接插入）</h4>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">目前作用格：<b id="activeFieldLabel" style="color:var(--berry);">① 開頭</b>（先點左邊想寫的框，再點詞語！）</p>
+          ${WORD_BANK.map(g => `
+            <div class="bank-group">
+              <div class="bank-label">${g.group}</div>
+              <div class="word-chips">
+                ${g.words.map(([w, m]) => `
+                  <button type="button" class="w-chip"
+                    onmouseenter="showWordMeaning('${w}','${m}')"
+                    onfocus="showWordMeaning('${w}','${m}')"
+                    onclick="insertWord('${w}','${m}')">${w}</button>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+          <div class="word-meaning" id="wordMeaning">💡 滑過或點擊任何詞語，這裡會顯示白話意思，並自動放進你正在寫的格子！</div>
+        </div>
+      </aside>
+    </div>
+  `;
+  updateRadar();
+  updateActiveLabel();
+}
+
+function setActiveField(fid) {
+  activeFieldId = fid;
+  ["f1", "f2", "f3", "f4"].forEach(id => {
+    const el = document.getElementById("box_" + id);
+    if (el) el.classList.toggle("active-box", id === fid);
+  });
+  updateActiveLabel();
+}
+function updateActiveLabel() {
+  const map = { f1: "① 開頭", f2: "② 中段上（收到前）", f3: "③ 中段下（收到當下）", f4: "④ 結尾" };
+  const el = document.getElementById("activeFieldLabel");
+  if (el) el.textContent = map[activeFieldId] || "① 開頭";
+}
+function showWordMeaning(w, m) {
+  const el = document.getElementById("wordMeaning");
+  if (el) el.innerHTML = `<b style="color:var(--pine);">【${w}】</b>${m}`;
+}
+function insertWord(w, m) {
+  showWordMeaning(w, m);
+  const ta = document.getElementById(activeFieldId);
+  if (!ta) return;
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  ta.value = ta.value.slice(0, start) + w + ta.value.slice(end);
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = start + w.length;
+  updateDraft(activeFieldId, ta.value);
+}
+
+function updateDraft(key, val) {
+  state.draft[key] = val;
+  saveState();
+  document.getElementById("wordCountBadge").textContent = `✍️ 已寫 ${totalChars()} 字`;
+  updateRadar();
+}
+
+function updateRadar() {
+  const d = state.draft;
+  const full = d.f1 + d.f2 + d.f3 + d.f4;
+  const rc = document.getElementById("radarChars");
+  if (rc) rc.textContent = totalChars();
+  const rl = document.getElementById("radarList");
+  if (!rl) return;
+
+  const checks = [
+    { ok: d.f1.trim().length >= 12, label: "📍 開頭：點出禮物與送禮人" },
+    { ok: d.f2.trim().length >= 15, label: "🔄 中段上：寫出收到前的鋪陳" },
+    { ok: /[「『]|眼|笑|抱|摸|跳|淚|喊|說/.test(d.f3), label: "🎬 中段下：出現表情、動作或言語" },
+    { ok: ALL_FOUR_WORDS.some(w => full.includes(w)), label: "💎 詞庫魔法：成功用上亮眼四字語詞" },
+    { ok: d.f4.trim().length >= 15, label: "🌟 結尾：寫出收穫與感謝" }
+  ];
+  rl.innerHTML = checks.map(c => `
+    <div class="radar-item ${c.ok ? "lit" : ""}">${c.ok ? "✅" : "⬜"} ${c.label}</div>
+  `).join("");
+}
+
+/* ================= Tab 4 渲染（成品預覽與匯出） ================= */
+function renderPreview() {
+  const d = state.draft;
+  const title = d.title.trim() || "一份特別的禮物";
+  const paras = [d.f1, d.f2, d.f3, d.f4].map(s => s.trim()).filter(Boolean);
+  const full = paras.join("\n\n");
+  const usedWords = ALL_FOUR_WORDS.filter(w => full.includes(w));
+
+  const highlight = txt => {
+    let safe = escapeHtml(txt);
+    ALL_FOUR_WORDS.forEach(w => {
+      safe = safe.split(w).join(`<span class="hi-word">${w}</span>`);
+    });
+    return safe;
+  };
+
+  document.getElementById("panel").innerHTML = `
+    <div class="sec-head">
+      <div>
+        <h2>📜 我的作文小報預覽</h2>
+        <p>自動幫你把四段文字排成完整文章，並標出你用到的亮眼四字語詞！</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <button class="btn sm" type="button" id="btnCopyEssay" ${paras.length ? "" : "disabled"}>📋 複製全文</button>
+        <button class="btn gold sm" type="button" onclick="window.print()" ${paras.length ? "" : "disabled"}>🖨️ 列印作文</button>
+        <button class="btn sec sm" type="button" onclick="curTab='write';renderAll()">← 回去修改</button>
+      </div>
+    </div>
+
+    <article class="paper-preview">
+      <h3 class="paper-title">${escapeHtml(title)}</h3>
+      <div class="paper-sub">
+        ${d.who.trim() ? `特別的禮物：${escapeHtml(d.who.trim())}　｜　` : ""}總字數：${totalChars()} 字
+        ${usedWords.length ? `　｜　✨ 用上亮眼詞彙：${usedWords.join("、")}` : ""}
+      </div>
+      <div class="paper-body">
+        ${paras.length
+          ? paras.map(p => `<p>${highlight(p)}</p>`).join("")
+          : `<div class="empty-paper">還沒有寫入段落喔！點上方「✍️ 時間軸寫作卡」開始創作你的專屬故事吧。</div>`
+        }
+      </div>
+    </article>
+
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <span style="font-size:14px;color:var(--muted);">💡 寫完後可以把全文複製貼到筆記，或直接列印當作作文草稿！</span>
+      <button class="btn sec sm" type="button" onclick="clearDraft()">🗑️ 清空草稿重新寫</button>
+    </div>
+  `;
+
+  const copyBtn = document.getElementById("btnCopyEssay");
+  if (copyBtn) {
+    copyBtn.onclick = () => {
+      const out = `${title}\n\n${paras.map(p => "　　" + p).join("\n\n")}`;
+      navigator.clipboard?.writeText(out).then(() => {
+        copyBtn.textContent = "✅ 已複製全文！";
+        setTimeout(() => copyBtn.textContent = "📋 複製全文", 1600);
+      });
+    };
+  }
+}
+
+function clearDraft() {
+  if (confirm("確定要清空目前寫好的全部草稿嗎？")) {
+    state.draft = { title: "", who: "", f1: "", f2: "", f3: "", f4: "" };
+    saveState();
+    renderAll();
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, "&#39;");
+}
+
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+};
+
+renderAll();
+</script>
+</body>
+</html>

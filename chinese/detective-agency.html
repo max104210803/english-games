@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5efe4">
+<title>語文超能力偵探局・五上國語互動探案</title>
+<!-- 五上國語（事實與觀點、議論文三要素、褒貶義詞、人物情緒描寫、聯想三法與誇飾假設）全自編互動練習 -->
+<style>
+  :root {
+    --bg: #f5efe4;
+    --bg-dot: rgba(45, 76, 67, 0.06);
+    --surface: #fffdf8;
+    --surface-2: #f0e8d8;
+    --ink: #222422;
+    --muted: #656054;
+    --line: #dfd4be;
+    --teal: #246355;
+    --teal-soft: #dcefe9;
+    --amber: #b87414;
+    --amber-soft: #faeccc;
+    --red: #be4336;
+    --red-soft: #fae0dc;
+    --indigo: #335482;
+    --indigo-soft: #e0eaf7;
+    --purple: #6b468c;
+    --purple-soft: #eee4f7;
+    --shadow: 0 10px 28px rgba(40, 34, 22, 0.08), 0 2px 6px rgba(40, 34, 22, 0.05);
+    --serif: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", serif;
+    --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #15191f;
+    --bg-dot: rgba(155, 200, 185, 0.05);
+    --surface: #1f252e;
+    --surface-2: #28303b;
+    --ink: #ece7dc;
+    --muted: #a1a8b3;
+    --line: #36404e;
+    --teal: #66c4ad;
+    --teal-soft: #1a3832;
+    --amber: #efb657;
+    --amber-soft: #3d3018;
+    --red: #f08a7e;
+    --red-soft: #432422;
+    --indigo: #8ab4f8;
+    --indigo-soft: #1f2e47;
+    --purple: #c59ef0;
+    --purple-soft: #312342;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    font: 16px/1.75 var(--sans);
+    transition: background-color .2s, color .2s;
+  }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+  }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 18px 16px 70px; }
+
+  /* 頂部列 */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--teal); }
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--teal); color: #fff;
+    display: grid; place-items: center; font-size: 18px; box-shadow: 0 3px 10px rgba(36,99,85,.25);
+  }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill-btn {
+    border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px;
+    font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+    transition: transform .15s, border-color .15s;
+  }
+  .pill-btn:hover { border-color: var(--teal); transform: translateY(-1px); }
+  .pill-btn.accent { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+  /* Hero */
+  .hero {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+    display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+  }
+  .hero .eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .16em; color: var(--amber); }
+  .hero h1 { margin: 4px 0 6px; font: 900 clamp(24px, 4.5vw, 36px)/1.2 var(--serif); }
+  .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* 偵探徽章列 */
+  .stamps { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .stamp {
+    width: 68px; padding: 7px 4px; border-radius: 14px; border: 1.5px dashed var(--line);
+    text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); background: var(--bg);
+    transition: all .25s;
+  }
+  .stamp .ico { font-size: 22px; display: block; filter: grayscale(1) opacity(.45); transition: all .25s; }
+  .stamp.earned {
+    border-style: solid; border-color: var(--amber); background: var(--amber-soft); color: var(--ink);
+    transform: rotate(-2deg); box-shadow: 0 4px 12px rgba(184,116,20,.18);
+  }
+  .stamp.earned .ico { filter: none; transform: scale(1.1); }
+
+  /* 任務分頁 */
+  .mission-nav {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;
+  }
+  .m-tab {
+    text-align: left; padding: 12px 14px; border-radius: 15px; border: 1.5px solid var(--line);
+    background: var(--surface); transition: all .18s; position: relative;
+  }
+  .m-tab:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .m-tab.active {
+    background: var(--teal); border-color: var(--teal); color: #fff;
+    box-shadow: 0 8px 20px rgba(36, 99, 85, 0.25);
+  }
+  [data-theme="dark"] .m-tab.active { color: #0e1e1a; }
+  .m-tab small { display: block; font-size: 12px; opacity: .82; font-weight: 700; }
+  .m-tab strong { display: block; font: 800 16px/1.35 var(--serif); margin-top: 2px; }
+  .m-tab .done-dot {
+    position: absolute; top: 8px; right: 10px; font-size: 14px; display: none;
+  }
+  .m-tab.cleared .done-dot { display: inline; }
+
+  /* 卡片與區塊 */
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 22px 24px; box-shadow: var(--shadow); animation: fadeUp .24s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .mission-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+  }
+  .mission-head h2 { margin: 0 0 4px; font: 900 clamp(21px, 3.5vw, 27px)/1.25 var(--serif); color: var(--teal); }
+  .mission-head p { margin: 0; color: var(--muted); font-size: 15px; }
+  .lesson-tag {
+    display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: var(--indigo-soft); color: var(--indigo);
+  }
+
+  /* 子階段切換 */
+  .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .subtab {
+    padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--bg); font-weight: 700; font-size: 14px; transition: all .15s;
+  }
+  .subtab:hover { border-color: var(--teal); }
+  .subtab.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+  /* 共用按鈕與提示框 */
+  .btn {
+    border: 0; border-radius: 12px; padding: 10px 18px; font-weight: 800; font-size: 15px;
+    background: var(--teal); color: #fff; display: inline-flex; align-items: center; gap: 6px;
+    transition: transform .12s, opacity .15s;
+  }
+  [data-theme="dark"] .btn { color: #0f201b; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: .94; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.sec { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .btn.amber { background: var(--amber); color: #fff; }
+  [data-theme="dark"] .btn.amber { color: #1b1305; }
+  .btn.sm { padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+
+  .tip-box {
+    background: var(--indigo-soft); border-left: 4px solid var(--indigo); border-radius: 10px;
+    padding: 12px 15px; margin-bottom: 16px; font-size: 15px;
+  }
+  .tip-box b { color: var(--indigo); }
+  .feedback {
+    margin-top: 14px; padding: 13px 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--bg); font-size: 15px; display: none;
+  }
+  .feedback.show { display: block; animation: fadeUp .2s ease; }
+  .feedback.ok { background: var(--teal-soft); border-color: var(--teal); }
+  .feedback.warn { background: var(--red-soft); border-color: var(--red); }
+
+  /* ===== 任務一：事實與觀點 + 議論文 ===== */
+  .case-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .news-sheet {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+  }
+  .news-title { font: 900 19px/1.4 var(--serif); margin: 0 0 12px; border-bottom: 2px double var(--line); padding-bottom: 8px; }
+  .sent-row {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--line);
+    margin-bottom: 9px; transition: border-color .15s;
+  }
+  .sent-row.correct { border-color: var(--teal); background: var(--teal-soft); }
+  .sent-row.wrong { border-color: var(--red); background: var(--red-soft); }
+  .sent-text { flex: 1 1 320px; font-size: 16px; line-height: 1.65; }
+  .sent-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .tag-choice {
+    padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg);
+    font-size: 13px; font-weight: 800; transition: all .15s;
+  }
+  .tag-choice.sel-f { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .tag-choice.sel-o { background: var(--amber); border-color: var(--amber); color: #fff; }
+  [data-theme="dark"] .tag-choice.sel-f, [data-theme="dark"] .tag-choice.sel-o { color: #111; }
+  .sent-why { width: 100%; font-size: 14px; color: var(--muted); padding-top: 6px; border-top: 1px dashed var(--line); margin-top: 4px; }
+
+  /* 議論文三槽 */
+  .arg-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .arg-slot {
+    min-height: 132px; border: 2px dashed var(--line); border-radius: 14px; padding: 12px;
+    background: var(--bg); display: flex; flex-direction: column; gap: 6px; transition: all .15s;
+    text-align: left;
+  }
+  .arg-slot.ready { border-color: var(--amber); background: var(--amber-soft); }
+  .arg-slot.filled { border-style: solid; border-color: var(--teal); background: var(--surface); }
+  .arg-slot .sl-head { font-size: 13px; font-weight: 900; color: var(--teal); }
+  .arg-slot .sl-body { font-size: 15px; line-height: 1.6; flex: 1; }
+  .arg-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .arg-card {
+    text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); font-size: 15px; line-height: 1.6; transition: all .15s;
+  }
+  .arg-card:hover:not(:disabled) { border-color: var(--amber); transform: translateY(-2px); }
+  .arg-card.selected { border-color: var(--amber); background: var(--amber-soft); box-shadow: 0 0 0 2px var(--amber); }
+  .arg-card:disabled { opacity: .4; cursor: not-allowed; }
+  .meter { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 10px 0 6px; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--amber), var(--teal)); transition: width .35s ease; }
+
+  /* ===== 任務二：褒貶濾鏡機 ===== */
+  .filter-stage {
+    border-radius: 18px; border: 2px solid var(--line); padding: 18px 20px; background: var(--bg);
+    transition: background .25s, border-color .25s; margin-bottom: 16px;
+  }
+  .filter-stage.pos { border-color: var(--teal); background: var(--teal-soft); }
+  .filter-stage.neg { border-color: var(--red); background: var(--red-soft); }
+  .filter-toggle {
+    display: inline-flex; background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 14px;
+  }
+  .ft-btn {
+    border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 15px;
+    transition: all .2s;
+  }
+  .ft-btn.on-pos { background: var(--teal); color: #fff; }
+  .ft-btn.on-neg { background: var(--red); color: #fff; }
+  [data-theme="dark"] .ft-btn.on-pos, [data-theme="dark"] .ft-btn.on-neg { color: #111; }
+  .filter-scene { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+  .filter-quote { font: 800 clamp(19px, 3vw, 23px)/1.6 var(--serif); margin: 0 0 10px; }
+  .filter-quote .hl-pos { background: var(--teal); color: #fff; padding: 2px 9px; border-radius: 8px; }
+  .filter-quote .hl-neg { background: var(--red); color: #fff; padding: 2px 9px; border-radius: 8px; }
+  [data-theme="dark"] .filter-quote .hl-pos, [data-theme="dark"] .filter-quote .hl-neg { color: #111; }
+
+  .quiz-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .quiz-q { font-size: 18px; font-weight: 800; margin: 0 0 12px; line-height: 1.6; }
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt-btn {
+    text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); font-size: 15px; font-weight: 700; transition: all .15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); }
+  .opt-btn.ok { background: var(--teal-soft); border-color: var(--teal); }
+  .opt-btn.no { background: var(--red-soft); border-color: var(--red); }
+
+  /* ===== 任務三：情緒顯微鏡 ===== */
+  .director-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+  .dir-col { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .dir-col h4 { margin: 0 0 8px; font-size: 14px; color: var(--teal); }
+  .chip-choice {
+    display: block; width: 100%; text-align: left; padding: 9px 11px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--surface); font-size: 14px; margin-bottom: 7px;
+    line-height: 1.5; transition: all .15s;
+  }
+  .chip-choice:last-child { margin-bottom: 0; }
+  .chip-choice:hover { border-color: var(--amber); }
+  .chip-choice.on { border-color: var(--teal); background: var(--teal-soft); font-weight: 700; }
+  .compare-box { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 14px; }
+  .cmp-card { border-radius: 14px; padding: 14px 16px; border: 1.5px solid var(--line); background: var(--bg); }
+  .cmp-card.upgraded { border-color: var(--amber); background: var(--amber-soft); }
+  .cmp-card small { display: block; font-weight: 900; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .cmp-card.upgraded small { color: var(--amber); }
+
+  /* ===== 任務四：聯想拉霸機 & 誇飾 ===== */
+  .slot-machine {
+    background: linear-gradient(135deg, var(--indigo-soft), var(--amber-soft));
+    border: 2px solid var(--amber); border-radius: 18px; padding: 18px 20px; text-align: center;
+    margin-bottom: 16px;
+  }
+  .slot-display {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--surface);
+    border: 2px solid var(--line); border-radius: 14px; padding: 10px 22px; margin: 8px 0 12px;
+    font: 900 clamp(22px, 4vw, 30px)/1.3 var(--serif); box-shadow: inset 0 2px 6px rgba(0,0,0,.08);
+  }
+  .assoc-wings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .wing {
+    border-radius: 15px; border: 1.5px solid var(--line); background: var(--bg); padding: 14px;
+    transition: transform .15s;
+  }
+  .wing:hover { transform: translateY(-2px); }
+  .wing.sim { border-top: 4px solid var(--indigo); }
+  .wing.rel { border-top: 4px solid var(--teal); }
+  .wing.opp { border-top: 4px solid var(--amber); }
+  .wing h4 { margin: 0 0 6px; font-size: 15px; }
+  .wing p { margin: 0; font-size: 15px; line-height: 1.65; }
+
+  .hyper-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .hyper-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .hyper-box label { display: block; font-size: 12px; font-weight: 900; color: var(--muted); margin-bottom: 5px; }
+  .hyper-box select {
+    width: 100%; padding: 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 15px; font-weight: 700;
+  }
+  .hyper-result {
+    background: var(--purple-soft); border: 1.5px solid var(--purple); border-radius: 14px;
+    padding: 15px 18px; font: 800 18px/1.65 var(--serif); margin-bottom: 12px;
+  }
+
+  /* 換你寫（遵守知識庫字級比例標準：標題 1.25rem、句框 1.2rem、例句與輸入框 1.05rem） */
+  .write {
+    margin-top: 22px; background: var(--bg); border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 18px 20px;
+  }
+  .write h3 { margin: 0 0 10px; font-size: 1.25rem; color: var(--teal); }
+  .write .frame {
+    font-size: 1.2rem; line-height: 1.65; padding: 14px 16px; border-radius: 12px;
+    background: var(--surface); border-left: 4px solid var(--amber); margin-bottom: 10px; font-weight: 700;
+  }
+  .write .ex { font-size: 1.05rem; color: var(--muted); margin: 0 0 12px; line-height: 1.65; }
+  .write textarea {
+    width: 100%; min-height: 92px; padding: 12px 14px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--surface); font-size: 1.05rem; line-height: 1.65;
+    resize: vertical;
+  }
+  .write-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .ban-alert {
+    margin-top: 8px; padding: 9px 13px; border-radius: 10px; background: var(--red-soft);
+    border: 1px solid var(--red); color: var(--red); font-weight: 700; font-size: 14px; display: none;
+  }
+  .ban-alert.show { display: block; }
+
+  /* 靈感存摺 Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15, 18, 22, 0.58); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: min(620px, 100%); max-height: 84vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; font: 900 20px var(--serif); color: var(--teal); }
+  .note-item {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-bottom: 10px;
+  }
+  .note-item small { display: block; color: var(--amber); font-weight: 800; font-size: 12px; margin-bottom: 3px; }
+  .note-item p { margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+
+  /* 結案祝賀橫幅 */
+  .grand-banner {
+    display: none; background: linear-gradient(135deg, var(--teal-soft), var(--amber-soft));
+    border: 2px solid var(--amber); border-radius: 16px; padding: 16px 20px; margin-bottom: 18px;
+    align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .grand-banner.show { display: flex; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .stamps { justify-content: flex-start; }
+    .mission-nav { grid-template-columns: 1fr 1fr; }
+    .arg-slots, .director-grid, .assoc-wings, .hyper-row, .compare-box { grid-template-columns: 1fr; }
+    .arg-cards, .opt-grid { grid-template-columns: 1fr; }
+    .panel { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🕵️</div>
+      <span>語文超能力偵探局</span>
+      <a href="../index.html" style="color:inherit;text-decoration:none">← 回學習小站</a>
+    </div>
+    <div class="tools">
+      <button class="pill-btn accent" id="btnNotebook" type="button">📓 靈感存摺 (<span id="noteCount">0</span>)</button>
+      <button class="pill-btn" id="btnSound" type="button" aria-pressed="true">🔊 音效：開</button>
+      <button class="pill-btn" id="btnTheme" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">五上國語・四個語文超能力任務</div>
+      <h1>把讀書和寫作，變成好玩的小探案</h1>
+      <p>不用死背名詞！動手貼標籤、切換高情商濾鏡、當情緒小導演、拉動聯想轉盤，集滿 4 枚偵探章就升級「特級語文偵探」。</p>
+    </div>
+    <div class="stamps" id="stampsBar" aria-label="偵探徽章進度"></div>
+  </section>
+
+  <div class="grand-banner" id="grandBanner">
+    <div>
+      <strong>🏆 恭喜集滿四枚偵探章！你已經晉升「特級語文偵探」！</strong><br>
+      <span>事實觀點、褒貶濾鏡、情緒演出、聯想誇飾四招全解鎖，打開靈感存摺看看你的金句吧！</span>
+    </div>
+    <button class="btn amber sm" type="button" onclick="openNotebook()">打開靈感存摺</button>
+  </div>
+
+  <nav class="mission-nav" id="missionNav" aria-label="四大任務選單"></nav>
+
+  <main class="panel" id="stage"></main>
+
+  <footer>
+    情境與範例皆為原創自編・進度與靈感存摺保存在這臺裝置的瀏覽器裡。
+    <button type="button" id="btnReset" style="background:none;border:0;text-decoration:underline;color:inherit;margin-left:8px;">重設徽章</button>
+  </footer>
+</div>
+
+<!-- 靈感存摺 Modal -->
+<div class="modal-bg" id="notebookModal" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="nbTitle">📓 我的偵探靈感存摺</h3>
+      <button class="pill-btn" type="button" onclick="closeNotebook()">✕ 關閉</button>
+    </div>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">你在各任務中寫下的「換你寫」與酷炫句子都會存在這裡，寫作文時隨時拿來用！</p>
+    <div id="notebookList"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn sm" type="button" id="btnCopyNotes">📋 複製全部靈感</button>
+      <button class="btn sec sm" type="button" id="btnClearNotes">🗑️ 清空存摺</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 狀態與音效 ================= */
+const STORE_KEY = "ch-detective-bureau-g5-v1";
+const MISSIONS = [
+  { id: "m1", num: "任務 1", name: "真相濾鏡室", ico: "🔍", seal: "真相章", sub: "事實與觀點・論點論據" },
+  { id: "m2", num: "任務 2", name: "高情商濾鏡機", ico: "🎭", seal: "語感章", sub: "褒義詞與貶義詞" },
+  { id: "m3", num: "任務 3", name: "情緒顯微鏡", ico: "🎬", seal: "導演章", sub: "表情・動作・言語" },
+  { id: "m4", num: "任務 4", name: "腦洞聯想轉盤", ico: "💡", seal: "聯想章", sub: "聯想三法・誇飾假設" }
+];
+
+let state = loadState();
+let currentMission = "m1";
+let audioCtx = null;
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    return {
+      badges: raw.badges || { m1: false, m2: false, m3: false, m4: false },
+      notes: Array.isArray(raw.notes) ? raw.notes : [],
+      sound: raw.sound !== false,
+      theme: raw.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    };
+  } catch (e) {
+    return { badges: { m1: false, m2: false, m3: false, m4: false }, notes: [], sound: true, theme: "light" };
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function beep(type) {
+  if (!state.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const play = (freq, start, dur, wave = "sine", vol = 0.08) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = wave; o.frequency.setValueAtTime(freq, now + start);
+      g.gain.setValueAtTime(vol, now + start);
+      g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + start); o.stop(now + start + dur);
+    };
+    if (type === "ok") { play(523, 0, 0.12); play(659, 0.09, 0.18); }
+    else if (type === "no") { play(220, 0, 0.14, "triangle", 0.09); play(185, 0.1, 0.18, "triangle", 0.08); }
+    else if (type === "win") { play(523, 0, 0.12); play(659, 0.1, 0.12); play(784, 0.2, 0.15); play(1046, 0.32, 0.28); }
+    else if (type === "click") { play(420, 0, 0.05, "triangle", 0.05); }
+  } catch (e) {}
+}
+
+function earnBadge(id) {
+  if (!state.badges[id]) {
+    state.badges[id] = true;
+    saveState();
+    beep("win");
+    renderChrome();
+  }
+}
+
+function addNote(missionLabel, text) {
+  const t = text.trim();
+  if (!t) return false;
+  state.notes.unshift({ tag: missionLabel, text: t, time: new Date().toLocaleDateString("zh-TW") });
+  saveState();
+  renderChrome();
+  beep("ok");
+  return true;
+}
+
+/* ================= 頂部與導覽渲染 ================= */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ 淺色" : "🌙 深色";
+  document.getElementById("btnSound").textContent = state.sound ? "🔊 音效：開" : "🔇 音效：關";
+  document.getElementById("btnSound").setAttribute("aria-pressed", String(state.sound));
+}
+
+function renderChrome() {
+  document.getElementById("noteCount").textContent = state.notes.length;
+  const bar = document.getElementById("stampsBar");
+  bar.innerHTML = MISSIONS.map(m => `
+    <div class="stamp ${state.badges[m.id] ? "earned" : ""}">
+      <span class="ico">${m.ico}</span>
+      ${m.seal}
+    </div>
+  `).join("");
+
+  const allDone = MISSIONS.every(m => state.badges[m.id]);
+  document.getElementById("grandBanner").classList.toggle("show", allDone);
+
+  const nav = document.getElementById("missionNav");
+  nav.innerHTML = MISSIONS.map(m => `
+    <button type="button" class="m-tab ${currentMission === m.id ? "active" : ""} ${state.badges[m.id] ? "cleared" : ""}"
+            onclick="switchMission('${m.id}')">
+      <span class="done-dot" title="已獲得徽章">🏅</span>
+      <small>${m.num}・${m.ico}</small>
+      <strong>${m.name}</strong>
+      <small style="margin-top:2px;font-weight:500;">${m.sub}</small>
+    </button>
+  `).join("");
+}
+
+function switchMission(id) {
+  beep("click");
+  currentMission = id;
+  renderChrome();
+  renderMission();
+}
+
+function renderMission() {
+  if (currentMission === "m1") renderM1();
+  else if (currentMission === "m2") renderM2();
+  else if (currentMission === "m3") renderM3();
+  else renderM4();
+}
+
+/* =========================================================
+   任務 1：真相濾鏡室（事實與觀點 ＋ 議論文三要素）
+   ========================================================= */
+const M1_NEWS = [
+  {
+    title: "校園快報①：五年級小隊把荒廢花圃變成香草角",
+    sents: [
+      { t: "今年十月，五位五年級同學利用午休時間，清理了圖書館旁的舊花圃。", a: "F", why: "時間（十月）、人數（五位）、行動（清理花圃）都可以查證，這是「事實」。" },
+      { t: "我覺得這五位同學真是全校最有行動力的小英雄！", a: "O", why: "出現「我覺得」「最有行動力」，是說話者的感受與評價，屬於「觀點」。" },
+      { t: "他們向里長募集了十二盆薄荷與迷迭香，並手繪植物介紹牌。", a: "F", why: "募集十二盆植物與手繪介紹牌都是客觀發生、可驗證的事件，屬於「事實」。" },
+      { t: "下課時，只要走過香草角，就會覺得整天的疲勞都神奇地消失了。", a: "O", why: "每個人的感受不同，沒有標準答案，這是主觀的「觀點」。" },
+      { t: "短短一個月內，已經有超過八十位同學在留言本上寫下觀察心得。", a: "F", why: "「一個月內」「超過八十位」翻開留言本就能數出來，屬於「事實」。" },
+      { t: "只要願意彎下腰多做一點小事，原本不起眼的角落也能閃閃發亮。", a: "O", why: "這是作者從這件事延伸出的想法與體悟，屬於「觀點」。" }
+    ]
+  },
+  {
+    title: "校園快報②：小宇發起「二手童書漂流箱」計畫",
+    sents: [
+      { t: "小宇發現班上許多人看完故事書後，書本便一直放在櫃子裡生灰塵。", a: "F", why: "描述實際觀察到的現象（書本放著沒再看），可查證，屬於「事實」。" },
+      { t: "上週三，他在教室後方放了一個紙箱，並貼上「分享好書」的標語。", a: "F", why: "時間、地點與具體動作皆可驗證，屬於「事實」。" },
+      { t: "這個點子既環保又聰明，比買新書還有意義多了！", a: "O", why: "「聰明」「比……還有意義」是個人的價值判斷，屬於「觀點」。" },
+      { t: "活動啟動五天後，紙箱裡一共收集到三十四本漫畫、繪本與小說。", a: "F", why: "天數（五天）與數量（三十四本）皆能直接點算，屬於「事實」。" },
+      { t: "相信這個漂流箱一定會讓全班同學都變成愛看書的小書蟲。", a: "O", why: "「相信……一定會」是推測與期待，還沒有發生也無法驗證，屬於「觀點」。" }
+    ]
+  }
+];
+
+const M1_ARGS = [
+  {
+    topic: "辯題 1：小學生也能靠小小行動改變環境",
+    cards: [
+      { id: "c1", role: "claim", text: "別以為自己年紀小就做不到，只要願意跨出一步，小學生也能為地球帶來改變。" },
+      { id: "c2", role: "evidence", text: "例如五年甲班同學自備環保餐具，一學期下來，全班就少用了兩千多個免洗碗和塑膠袋。" },
+      { id: "c3", role: "conclusion", text: "這個例子證明，累積每個人的微薄力量就能產生大效果；從今天開始，一起行動吧！" },
+      { id: "c4", role: "decoy", text: "總之大家都要保護地球，保護地球非常重要，非常重要！" }
+    ],
+    decoyHint: "這張只是重複喊口號，沒有提出具體事例或推理過程，說服力不夠喔！"
+  },
+  {
+    topic: "辯題 2：下課十分鐘應該離開座位動一動",
+    cards: [
+      { id: "c1", role: "claim", text: "下課十分鐘與其趴在桌上發呆，不如站起來走動，反而能讓下一堂課更專心。" },
+      { id: "c2", role: "evidence", text: "根據校園健康調查，有規律在下課眺望遠方與伸展的班級，下午打瞌睡的人數明顯減少一半。" },
+      { id: "c3", role: "conclusion", text: "可見適度活動能讓眼睛和大腦重新開機，下課鐘一響，快和同學去走廊透透氣吧！" },
+      { id: "c4", role: "decoy", text: "我覺得操場的溜滑梯是藍色的，而且昨天體育課我們有跑接力賽。" }
+    ],
+    decoyHint: "這張跟「下課動一動能更專心」的主題無關，放進議論文會離題喔！"
+  },
+  {
+    topic: "辯題 3：面對失敗，檢討原因比沮喪更有用",
+    cards: [
+      { id: "c1", role: "claim", text: "比賽落敗並不丟臉，把每一次失敗當成線索來檢討，才是進步最快的捷徑。" },
+      { id: "c2", role: "evidence", text: "就像發明家愛迪生在實驗燈絲時歷經上千次失敗，他記錄每次錯誤材料，最後終於找到合適燈絲。" },
+      { id: "c3", role: "conclusion", text: "名人實例告訴我們，失敗不是終點，而是排除錯誤的墊腳石，下次跌倒時別忘了先找原因！" },
+      { id: "c4", role: "decoy", text: "沒有人喜歡輸掉比賽，輸掉比賽真的很討厭，所以我希望以後永遠都贏。" }
+    ],
+    decoyHint: "這張只是在抒發情緒，沒有支撐「檢討比沮喪更有用」這個論點喔！"
+  }
+];
+
+let m1Tab = "a", m1NewsIdx = 0, m1Picks = {}, m1Checked = false;
+let m1ArgIdx = 0, m1Slots = { claim: null, evidence: null, conclusion: null }, m1SelCard = null, m1ArgCleared = false, m1NewsCleared = false;
+
+function renderM1() {
+  const st = document.getElementById("stage");
+  st.innerHTML = `
+    <div class="mission-head">
+      <div>
+        <span class="lesson-tag">對應：第九課〈小小力量將世界照亮〉＋ 語文天地三</span>
+        <h2>🔍 任務 1：真相濾鏡室</h2>
+        <p>學會分辨「可驗證的事實」與「個人觀點」，再用「論點・論據・論證」組出超強說服力！</p>
+      </div>
+    </div>
+    <div class="subtabs">
+      <button class="subtab ${m1Tab === "a" ? "active" : ""}" type="button" onclick="m1Tab='a';renderM1()">① 事實 vs. 觀點貼標 ${m1NewsCleared ? "✅" : ""}</button>
+      <button class="subtab ${m1Tab === "b" ? "active" : ""}" type="button" onclick="m1Tab='b';renderM1()">② 議論文三要素法庭 ${m1ArgCleared ? "✅" : ""}</button>
+      <button class="subtab ${m1Tab === "c" ? "active" : ""}" type="button" onclick="m1Tab='c';renderM1()">✍️ 換你寫一段說理</button>
+    </div>
+    <div id="m1Body"></div>
+  `;
+  if (m1Tab === "a") renderM1News();
+  else if (m1Tab === "b") renderM1Arg();
+  else renderM1Write();
+}
+
+function renderM1News() {
+  const item = M1_NEWS[m1NewsIdx];
+  const body = document.getElementById("m1Body");
+  body.innerHTML = `
+    <div class="tip-box">
+      <b>🕵️ 偵探判別口訣：</b>
+      能不能拿紀錄、數字、照片去「驗證真假」？能驗證＝<b>事實</b>；帶有「我覺得、最、很、應該、一定會」等主觀看法＝<b>觀點</b>。
+    </div>
+    <div class="case-picker">
+      ${M1_NEWS.map((n, i) => `<button type="button" class="pill-btn ${i === m1NewsIdx ? "accent" : ""}" onclick="m1NewsIdx=${i};m1Picks={};m1Checked=false;renderM1News()">案卷 ${i + 1}</button>`).join("")}
+    </div>
+    <div class="news-sheet">
+      <div class="news-title">📰 ${item.title}</div>
+      ${item.sents.map((s, idx) => {
+        const pick = m1Picks[idx];
+        const cls = m1Checked ? (pick === s.a ? "correct" : "wrong") : "";
+        return `
+          <div class="sent-row ${cls}">
+            <div class="sent-text">${idx + 1}. ${s.t}</div>
+            <div class="sent-btns">
+              <button type="button" class="tag-choice ${pick === "F" ? "sel-f" : ""}" onclick="m1Pick(${idx},'F')">🔍 事實</button>
+              <button type="button" class="tag-choice ${pick === "O" ? "sel-o" : ""}" onclick="m1Pick(${idx},'O')">💬 觀點</button>
+            </div>
+            ${m1Checked ? `<div class="sent-why">${pick === s.a ? "✅ 答對！" : `❌ 這句是「${s.a === "F" ? "事實" : "觀點"}」喔！`}${s.why}</div>` : ""}
+          </div>
+        `;
+      }).join("")}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        <button class="btn" type="button" onclick="checkM1News()">🔎 檢驗全部標籤</button>
+        <button class="btn sec" type="button" onclick="m1Picks={};m1Checked=false;renderM1News()">重選</button>
+      </div>
+      <div class="feedback" id="m1NewsFb"></div>
+    </div>
+  `;
+}
+
+function m1Pick(idx, val) {
+  beep("click");
+  m1Picks[idx] = val;
+  m1Checked = false;
+  renderM1News();
+}
+
+function checkM1News() {
+  const item = M1_NEWS[m1NewsIdx];
+  if (Object.keys(m1Picks).length < item.sents.length) {
+    beep("no");
+    const fb = document.getElementById("m1NewsFb");
+    fb.className = "feedback show warn";
+    fb.innerHTML = "⚠️ 還有句子沒有蓋章喔！請幫每一句都貼上「🔍 事實」或「💬 觀點」。";
+    return;
+  }
+  m1Checked = true;
+  renderM1News();
+  const okCount = item.sents.filter((s, i) => m1Picks[i] === s.a).length;
+  const fb = document.getElementById("m1NewsFb");
+  if (okCount === item.sents.length) {
+    m1NewsCleared = true;
+    beep("ok");
+    fb.className = "feedback show ok";
+    fb.innerHTML = `🎉 <b>全數命中（${okCount}/${item.sents.length}）！</b>你已經練成媒體識讀的火眼金睛！接著點上方「② 議論文三要素法庭」完成任務 1 拿徽章吧！`;
+    if (m1NewsCleared && m1ArgCleared) earnBadge("m1");
+  } else {
+    beep("no");
+    fb.className = "feedback show warn";
+    fb.innerHTML = `目前答對 <b>${okCount}/${item.sents.length}</b> 句。看看紅框底下的偵探說明，再挑戰一次就能全對！`;
+  }
+}
+
+function renderM1Arg() {
+  const item = M1_ARGS[m1ArgIdx];
+  const usedIds = new Set(Object.values(m1Slots).filter(Boolean));
+  const cardById = id => item.cards.find(c => c.id === id);
+  const body = document.getElementById("m1Body");
+  body.innerHTML = `
+    <div class="tip-box">
+      <b>⚖️ 玩法：</b>先點下面一張「發言卡片」，再點上方想放入的槽位（點槽位可取出）。小心裡面混了 <b>1 張沒有說服力的干擾卡</b>！
+    </div>
+    <div class="case-picker">
+      ${M1_ARGS.map((a, i) => `<button type="button" class="pill-btn ${i === m1ArgIdx ? "accent" : ""}" onclick="m1ArgIdx=${i};m1Slots={claim:null,evidence:null,conclusion:null};m1SelCard=null;renderM1Arg()">辯題 ${i + 1}</button>`).join("")}
+    </div>
+    <h3 style="margin:6px 0 12px;font-family:var(--serif);">🏛️ ${item.topic}</h3>
+    <div class="arg-slots">
+      ${[
+        ["claim", "1️⃣ 論點（我的主張立場）"],
+        ["evidence", "2️⃣ 論據（真實例子／數據）"],
+        ["conclusion", "3️⃣ 論證與結論（怎麼證明＋收尾）"]
+      ].map(([k, label]) => {
+        const cid = m1Slots[k];
+        const card = cid ? cardById(cid) : null;
+        return `
+          <button type="button" class="arg-slot ${card ? "filled" : ""} ${m1SelCard && !card ? "ready" : ""}" onclick="m1TapSlot('${k}')">
+            <span class="sl-head">${label}</span>
+            <span class="sl-body">${card ? card.text : (m1SelCard ? "👉 點這裡放入選中的卡片" : "（待放入卡片）")}</span>
+            ${card ? `<small style="color:var(--muted);">點擊可移回</small>` : ""}
+          </button>
+        `;
+      }).join("")}
+    </div>
+    <div style="font-weight:800;font-size:14px;color:var(--muted);margin-bottom:8px;">📦 發言卡片區（4 選 3，挑出有說服力的 3 張）：</div>
+    <div class="arg-cards">
+      ${item.cards.map(c => `
+        <button type="button" class="arg-card ${m1SelCard === c.id ? "selected" : ""}"
+                ${usedIds.has(c.id) ? "disabled" : ""} onclick="m1SelectCard('${c.id}')">
+          ${c.text}
+        </button>
+      `).join("")}
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn" type="button" onclick="checkM1Arg()">📣 送出說服！</button>
+      <button class="btn sec" type="button" onclick="m1Slots={claim:null,evidence:null,conclusion:null};m1SelCard=null;renderM1Arg()">清空重排</button>
+    </div>
+    <div class="meter"><i id="m1Meter" style="width:0%"></i></div>
+    <div class="feedback" id="m1ArgFb"></div>
+  `;
+}
+
+function m1SelectCard(cid) {
+  beep("click");
+  m1SelCard = (m1SelCard === cid) ? null : cid;
+  renderM1Arg();
+}
+function m1TapSlot(slotKey) {
+  beep("click");
+  if (m1SelCard) {
+    m1Slots[slotKey] = m1SelCard;
+    m1SelCard = null;
+  } else if (m1Slots[slotKey]) {
+    m1Slots[slotKey] = null;
+  }
+  renderM1Arg();
+}
+function checkM1Arg() {
+  const item = M1_ARGS[m1ArgIdx];
+  const fb = document.getElementById("m1ArgFb");
+  const meter = document.getElementById("m1Meter");
+  if (!m1Slots.claim || !m1Slots.evidence || !m1Slots.conclusion) {
+    beep("no");
+    fb.className = "feedback show warn";
+    fb.innerHTML = "⚠️ 三個槽位都要放卡片，才能完成一段完整的說理喔！";
+    return;
+  }
+  const getRole = id => item.cards.find(c => c.id === id).role;
+  const roles = [getRole(m1Slots.claim), getRole(m1Slots.evidence), getRole(m1Slots.conclusion)];
+  if (roles.includes("decoy")) {
+    beep("no");
+    meter.style.width = "35%";
+    fb.className = "feedback show warn";
+    fb.innerHTML = `😅 <b>陪審團搖搖頭：</b>你放進了干擾卡！${item.decoyHint}`;
+    return;
+  }
+  const score = (roles[0] === "claim") + (roles[1] === "evidence") + (roles[2] === "conclusion");
+  if (score === 3) {
+    m1ArgCleared = true;
+    meter.style.width = "100%";
+    fb.className = "feedback show ok";
+    fb.innerHTML = `🎉 <b>說服力 100%！</b>先亮出「論點」，再用真實「論據」支撐，最後「論證收尾」，這就是議論文最強結構！`
+      + (m1NewsCleared ? `<br>🏅 <b>已解鎖「真相章」！</b>` : `<br>💡 再完成「① 事實 vs. 觀點貼標」就能解鎖「真相章」喔！`);
+    if (m1NewsCleared && m1ArgCleared) earnBadge("m1");
+    else beep("ok");
+  } else {
+    beep("no");
+    meter.style.width = (score * 33) + "%";
+    fb.className = "feedback show warn";
+    fb.innerHTML = `🤔 三張牌都選對了，但<b>順序放錯了</b>（目前對了 ${score}/3 格）！提示：「論點」先說看法，「論據」通常是例子或數據，「結論」會有「可見、證明、總結」的味道。`;
+  }
+}
+
+function renderM1Write() {
+  const body = document.getElementById("m1Body");
+  body.innerHTML = `
+    <div class="write" style="margin-top:0;">
+      <h3>✍️ 換你寫：我的迷你議論文</h3>
+      <div class="frame">【論點】我認為＿＿＿＿＿＿，因為【論據】例如＿＿＿＿＿＿，【結論】可見只要＿＿＿＿＿＿，就能＿＿＿＿＿＿。</div>
+      <p class="ex">範例：我認為每天睡前看十分鐘課外書很有幫助，因為上個月開始閱讀後，我的作文靈感明顯變多了，可見只要養成小小習慣，語文能力就會慢慢進步。</p>
+      <textarea id="m1Txt" placeholder="試著寫下一個你想說服別人的主張，加上一個生活例子！"></textarea>
+      <div class="write-actions">
+        <button class="btn" type="button" onclick="saveWrite('m1Txt','🔍 任務1・迷你議論文','m1SaveFb')">⭐ 存進靈感存摺</button>
+        <span id="m1SaveFb" style="font-size:14px;color:var(--teal);font-weight:700;"></span>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   任務 2：高情商濾鏡機（褒義詞與貶義詞）
+   ========================================================= */
+const M2_FILTERS = [
+  {
+    scene: "場景 1：同學看到教室走廊有紙屑，主動提醒大家一起撿起來。",
+    posWord: "熱心公益", negWord: "多管閒事",
+    posSent: "他總是{W}，把大家的環境當成自己的事在照顧。",
+    negSent: "他又在{W}，管得也太寬了吧！",
+    tip: "同一件「主動幫忙」的行為，欣賞時用「熱心公益」，不耐煩時就變成了「多管閒事」。"
+  },
+  {
+    scene: "場景 2：分組討論時，小芸大聲提出和其他人不一樣的點子。",
+    posWord: "勇於表達", negWord: "愛唱反調",
+    posSent: "小芸在討論時一向{W}，幫大家發現了沒想到的盲點。",
+    negSent: "小芸每次都{W}，故意不跟大家一樣！",
+    tip: "提出不同看法，善意解讀是「勇於表達」，帶偏見解讀就變成「愛唱反調」。"
+  },
+  {
+    scene: "場景 3：哥哥買文具前，一家一家比價、確認筆芯好不好寫。",
+    posWord: "精打細算", negWord: "斤斤計較",
+    posSent: "哥哥花零用錢非常{W}，從不浪費一毛錢。",
+    negSent: "哥哥買支筆也要{W}，真是太小氣了。",
+    tip: "把錢花在刀口上，稱讚是「精打細算」，批評就成了「斤斤計較」。"
+  },
+  {
+    scene: "場景 4：班長上臺介紹園遊會攤位，講話流利、笑話連發。",
+    posWord: "能言善道", negWord: "巧言令色",
+    posSent: "班長{W}，三言兩語就把全場氣氛炒熱了！",
+    negSent: "班長只是{W}，專門講好聽話來討好大家。",
+    tip: "口才好如果帶著真誠叫「能言善道」；若懷疑對方虛偽討好，就變成貶義的「巧言令色」。"
+  },
+  {
+    scene: "場景 5：阿哲寫完考卷，連標點符號和字體工整度都逐行檢查。",
+    posWord: "一絲不苟", negWord: "吹毛求疵",
+    posSent: "阿哲做事{W}，交出來的報告幾乎零錯誤。",
+    negSent: "阿哲連這麼小的細節都要挑，未免太{W}了吧。",
+    tip: "對細節的堅持，正面看是「一絲不苟」，負面嫌煩就變成「吹毛求疵」。"
+  }
+];
+
+const M2_QUIZ = [
+  {
+    q: "💣 危機拆彈：小威舉手自願上臺示範，卻被隔壁同學酸說「真愛出風頭」。想幫小威說公道話，哪一個褒義詞最適合替換「愛出風頭」？",
+    opts: ["大大方方、勇於表現", "多管閒事、愛管閒事", "斤斤計較、錙銖必較", "指桑罵槐、含沙射影"],
+    ans: 0,
+    exp: "「愛出風頭」是貶義詞；換成「大大方方、勇於表現」就能肯定他的自信與勇氣！"
+  },
+  {
+    q: "🔎 語氣辨識：下面哪一句話裡的畫線詞屬於「稱讚別人的褒義詞」？",
+    opts: ["他對同學總是【尖酸刻薄】，常讓人下不了臺。", "消防員【奮不顧身】衝進濃煙裡救出小狗。", "妹妹整理書包總是【拖拖拉拉】，差點遲到。", "為了贏得比賽，他居然想出這種【卑鄙無恥】的招數。"],
+    ans: 1,
+    exp: "「奮不顧身」讚美勇敢助人的精神，是褒義詞；其他三個都是批評的貶義詞。"
+  },
+  {
+    q: "💣 危機拆彈：小晴很堅持要把班上壁報的字寫整齊，同學嫌她「固執己見」。哪一個詞能把這句話變成稱讚？",
+    opts: ["堅持原則、追求完美", "三心二意、半途而廢", "自以為是、目中無人", "敷衍了事、馬馬虎虎"],
+    ans: 0,
+    exp: "「固執己見」帶著批評意味；轉個角度看，其實是「堅持原則、追求完美」！"
+  },
+  {
+    q: "🔎 語氣辨識：媽媽說「阿姨很會過日子，從來不會亂買東西」，如果用一個成語稱讚阿姨，哪個最恰當？",
+    opts: ["勤儉持家", "一毛不拔", "貪小便宜", "揮霍無度"],
+    ans: 0,
+    exp: "「勤儉持家」是褒義詞；「一毛不拔」「貪小便宜」則是貶義的說法喔！"
+  },
+  {
+    q: "💣 危機拆彈：班上男女生分成兩派吵架，外公提醒大家別把對方的好意都說成壞話。下列哪一組「褒義詞 ↔ 貶義詞」配對完全正確？",
+    opts: ["熱心公益 ↔ 多管閒事", "光明磊落 ↔ 坦坦蕩蕩", "精打細算 ↔ 節儉樸素", "吹毛求疵 ↔ 斤斤計較"],
+    ans: 0,
+    exp: "只有「熱心公益（褒）↔ 多管閒事（貶）」是一褒一貶！其餘三組要嘛兩個都褒，要嘛兩個都貶。"
+  }
+];
+
+let m2Tab = "a", m2FilterIdx = 0, m2Mode = "pos", m2Explored = new Set(["0-pos"]);
+let m2QIdx = 0, m2QScore = 0, m2QAnswered = false, m2QDone = false, m2CurOrder = [];
+
+function shuffleIdx(n) {
+  const arr = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderM2() {
+  const st = document.getElementById("stage");
+  st.innerHTML = `
+    <div class="mission-head">
+      <div>
+        <span class="lesson-tag">對應：第十課〈男生說，女生說〉加油小站</span>
+        <h2>🎭 任務 2：高情商濾鏡機</h2>
+        <p>同樣一件事，為什麼換一個詞就從「稱讚」變「吵架」？來玩濾鏡開關，體驗詞語的魔法！</p>
+      </div>
+    </div>
+    <div class="subtabs">
+      <button class="subtab ${m2Tab === "a" ? "active" : ""}" type="button" onclick="m2Tab='a';renderM2()">① 褒貶濾鏡實驗室</button>
+      <button class="subtab ${m2Tab === "b" ? "active" : ""}" type="button" onclick="m2Tab='b';renderM2()">② 高情商危機拆彈 ${m2QDone ? "✅" : ""}</button>
+      <button class="subtab ${m2Tab === "c" ? "active" : ""}" type="button" onclick="m2Tab='c';renderM2()">✍️ 換你寫高情商翻譯</button>
+    </div>
+    <div id="m2Body"></div>
+  `;
+  if (m2Tab === "a") renderM2Filter();
+  else if (m2Tab === "b") renderM2Quiz();
+  else renderM2Write();
+}
+
+function renderM2Filter() {
+  const item = M2_FILTERS[m2FilterIdx];
+  const isPos = m2Mode === "pos";
+  const word = isPos ? item.posWord : item.negWord;
+  const sent = (isPos ? item.posSent : item.negSent).replace("{W}", `<span class="${isPos ? "hl-pos" : "hl-neg"}">${word}</span>`);
+  document.getElementById("m2Body").innerHTML = `
+    <div class="case-picker">
+      ${M2_FILTERS.map((_, i) => `<button type="button" class="pill-btn ${i === m2FilterIdx ? "accent" : ""}" onclick="m2SetFilter(${i}, m2Mode)">情境 ${i + 1}</button>`).join("")}
+    </div>
+    <div class="filter-stage ${isPos ? "pos" : "neg"}">
+      <div class="filter-toggle" role="group" aria-label="切換褒義或貶義濾鏡">
+        <button type="button" class="ft-btn ${isPos ? "on-pos" : ""}" onclick="m2SetFilter(m2FilterIdx,'pos')">😇 誇獎濾鏡（褒義詞）</button>
+        <button type="button" class="ft-btn ${!isPos ? "on-neg" : ""}" onclick="m2SetFilter(m2FilterIdx,'neg')">😈 吐槽濾鏡（貶義詞）</button>
+      </div>
+      <div class="filter-scene">📍 ${item.scene}</div>
+      <p class="filter-quote">「${sent}」</p>
+      <div style="font-size:14px;color:var(--ink);background:var(--surface);padding:10px 13px;border-radius:10px;border:1px solid var(--line);">
+        💡 <b>偵探解密：</b>${item.tip}
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <span style="font-size:14px;color:var(--muted);">已試玩切換 ${m2Explored.size} 次・試著每個情境都正反切換看看！</span>
+      <button class="btn sm" type="button" onclick="m2Tab='b';renderM2()">挑戰② 高情商危機拆彈 →</button>
+    </div>
+  `;
+}
+function m2SetFilter(idx, mode) {
+  beep("click");
+  m2FilterIdx = idx;
+  m2Mode = mode;
+  m2Explored.add(idx + "-" + mode);
+  renderM2Filter();
+}
+
+function renderM2Quiz() {
+  const body = document.getElementById("m2Body");
+  if (m2QIdx >= M2_QUIZ.length) {
+    const pass = m2QScore >= 4;
+    if (pass) { m2QDone = true; earnBadge("m2"); }
+    body.innerHTML = `
+      <div class="quiz-card" style="text-align:center;">
+        <div style="font-size:44px;">${pass ? "🏅" : "💪"}</div>
+        <h3 style="margin:6px 0;font-family:var(--serif);">拆彈完成！得分 ${m2QScore} / ${M2_QUIZ.length}</h3>
+        <p style="color:var(--muted);">${pass ? "太厲害了！你已獲得「語感章」，懂得用溫暖精準的詞語化解衝突！" : "答對 4 題以上就能拿到「語感章」，再試一次吧！"}</p>
+        <button class="btn" type="button" onclick="m2QIdx=0;m2QScore=0;m2QAnswered=false;renderM2Quiz()">🔄 再玩一次</button>
+      </div>
+    `;
+    return;
+  }
+  const q = M2_QUIZ[m2QIdx];
+  m2CurOrder = shuffleIdx(q.opts.length);
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px;">
+      <span>第 ${m2QIdx + 1} / ${M2_QUIZ.length} 題</span>
+      <span>目前已拆彈：${m2QScore} 顆</span>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q">${q.q}</div>
+      <div class="opt-grid">
+        ${m2CurOrder.map((origIdx, dispIdx) => `<button type="button" class="opt-btn" id="m2opt${dispIdx}" onclick="answerM2(${dispIdx})">${q.opts[origIdx]}</button>`).join("")}
+      </div>
+      <div class="feedback" id="m2Fb"></div>
+      <div style="margin-top:12px;display:none;" id="m2NextWrap">
+        <button class="btn sm" type="button" onclick="m2QIdx++;m2QAnswered=false;renderM2Quiz()">下一題 →</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerM2(dispIdx) {
+  if (m2QAnswered) return;
+  m2QAnswered = true;
+  const q = M2_QUIZ[m2QIdx];
+  const chosenOrig = m2CurOrder[dispIdx];
+  const ok = chosenOrig === q.ans;
+  if (ok) { m2QScore++; beep("ok"); } else { beep("no"); }
+  m2CurOrder.forEach((origIdx, idx) => {
+    const b = document.getElementById("m2opt" + idx);
+    b.disabled = true;
+    if (origIdx === q.ans) b.classList.add("ok");
+    else if (idx === dispIdx) b.classList.add("no");
+  });
+  const fb = document.getElementById("m2Fb");
+  fb.className = "feedback show " + (ok ? "ok" : "warn");
+  fb.innerHTML = (ok ? "✅ <b>拆彈成功！</b>" : "❌ <b>差一點點！</b>") + q.exp;
+  document.getElementById("m2NextWrap").style.display = "block";
+}
+
+function renderM2Write() {
+  document.getElementById("m2Body").innerHTML = `
+    <div class="write" style="margin-top:0;">
+      <h3>✍️ 換你寫：高情商翻譯機</h3>
+      <div class="frame">把刺耳的吐槽句，換成讓人開心的「褒義詞」重寫：<br>原句：「弟弟愛管閒事，每次我忘記關燈，他就要一直唸個不停。」</div>
+      <p class="ex">範例：弟弟非常細心又熱心，總是主動提醒我隨手關燈、節約能源，是我最棒的環保小管家！</p>
+      <textarea id="m2Txt" placeholder="試著幫上面的原句（或你生活裡遇過的一句吐槽話）套上誇獎濾鏡吧！"></textarea>
+      <div class="write-actions">
+        <button class="btn" type="button" onclick="saveWrite('m2Txt','🎭 任務2・高情商翻譯','m2SaveFb')">⭐ 存進靈感存摺</button>
+        <span id="m2SaveFb" style="font-size:14px;color:var(--teal);font-weight:700;"></span>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   任務 3：情緒顯微鏡（表情・動作・言語 Show, Don't Tell）
+   ========================================================= */
+const M3_CASES = [
+  {
+    clue: "他一推開門，眼睛睜得像銅鈴一樣大，張著嘴，半天擠不出半個字。",
+    tags: ["😳 表情（眼睛睜大）", "💬 言語（說不出話）"],
+    opts: ["非常驚訝", "十分得意", "覺得無聊", "感到疲累"],
+    ans: 0,
+    exp: "一個「驚訝」都沒寫，但「眼睛睜大＋一句話也說不出來」立刻讓讀者看見他的震驚！"
+  },
+  {
+    clue: "鐘聲一響，她三步併作兩步衝出教室，書包在背上咚咚作響，嘴裡還哼著輕快的小曲。",
+    tags: ["🏃 動作（衝出教室）", "💬 言語／聲音（哼歌）"],
+    opts: ["緊張不安", "興奮又期待", "生氣不滿", "困惑猶豫"],
+    ans: 1,
+    exp: "透過「三步併作兩步」和「哼著小曲」，把迫不及待、開心的情緒活靈活現演出來了。"
+  },
+  {
+    clue: "他低著頭，手指不停把考卷的邊角捲了又折、折了又捲，小聲說：「我……下次會早點準備的。」",
+    tags: ["🏃 動作（低頭捲考卷）", "💬 言語（結巴道歉）"],
+    opts: ["傲慢炫耀", "愧疚難過", "哈哈大笑", "輕鬆自在"],
+    ans: 1,
+    exp: "把「心裡不好受」藏在不安的手指動作和猶豫的語氣裡，比只寫「他很難過」動人十倍！"
+  },
+  {
+    clue: "輪到她上臺前，她的手心瞬間冒出一層薄汗，手裡的講稿微微發抖，深吸了三口氣才邁開腳步。",
+    tags: ["🏃 動作（手心冒汗、講稿發抖、深呼吸）"],
+    opts: ["非常緊張", "生氣發火", "洋洋得意", "冷漠不在乎"],
+    ans: 0,
+    exp: "寫出身體的細微反應（冒汗、發抖、深呼吸），讀者馬上就能感同身受那份緊張。"
+  },
+  {
+    clue: "他猛地把筆往桌上一拍，眉頭皺得像打結一樣，嘟囔著：「憑什麼每次都叫我收拾！」",
+    tags: ["🏃 動作（拍筆）", "😳 表情（皺眉）", "💬 言語（抱怨）"],
+    opts: ["生氣不滿", "驚喜感動", "害羞不好意思", "安心放心"],
+    ans: 0,
+    exp: "動作＋表情＋言語三管齊下，整個人物就像站在你面前發脾氣一樣立體！"
+  }
+];
+
+const M3_SCRIPTS = [
+  {
+    title: "劇本 1：收到夢想禮物",
+    plain: "收到期待已久的生日禮物，我好開心。",
+    face: ["我的眼睛瞬間亮了起來，嘴角怎麼壓都壓不住。", "我先是愣了一秒，接著露出大大的笑容，連眉毛都在跳舞。"],
+    action: ["我小心翼翼拆開緞帶，把禮物緊緊抱在胸前，捨不得放手。", "我開心得在客廳原地轉了兩圈，還忍不住跳起來擊掌。"],
+    speech: ["「天哪！這真的是送給我的嗎？我太喜歡了！」", "「謝謝爸爸媽媽！我一定會像寶貝一樣好好珍惜它！」"]
+  },
+  {
+    title: "劇本 2：打破心愛馬克杯",
+    plain: "我不小心打破媽媽的杯子，心裡很緊張。",
+    face: ["我的臉刷地一下變白，眼睛死死盯著地上的碎片。", "我咬著下唇，眉頭緊緊鎖在一起，連大氣都不敢喘。"],
+    action: ["我的手微微發抖，心臟像打鼓一樣撲通撲通狂跳，趕緊拿來掃把。", "我僵在原地動也不敢動，耳朵仔細聽著客廳傳來的腳步聲。"],
+    speech: ["「完了完了……怎麼辦，我要馬上跟媽媽坦白！」", "「對不起媽媽，我不是故意的，我現在就幫忙清理乾淨！」"]
+  },
+  {
+    title: "劇本 3：讀到好友的卡片",
+    plain: "看到好朋友寫給我的離別卡片，我好感動。",
+    face: ["讀到最後一行時，我的眼眶漸漸熱了起來，視線變得有點模糊。", "我吸了吸鼻子，眼角閃著淚光，卻還是對著卡片微微一笑。"],
+    action: ["我輕輕撫平卡片的折痕，仔細收進書桌最上層的鐵盒裡。", "我把卡片貼在胸口靜靜坐了一會兒，翻開相簿重溫我們的合照。"],
+    speech: ["「原來你都記得我們一起笑過的每一件小事……」", "「就算不在同一間學校，我們永遠都是最好的朋友！」"]
+  }
+];
+
+const M3_CHALLENGES = [
+  { mood: "超緊張", banned: ["緊張", "害怕", "擔心"], hint: "試試寫：心跳像打鼓、手心冒汗、深吸一口氣、小聲碎念…" },
+  { mood: "超開心", banned: ["開心", "高興", "快樂", "興奮"], hint: "試試寫：眼睛發亮、蹦蹦跳跳、嘴角上揚、哼起歌來…" },
+  { mood: "超生氣", banned: ["生氣", "憤怒", "氣死", "發火"], hint: "試試寫：眉頭緊鎖、雙手叉腰、重重放下東西、大聲抗議…" }
+];
+
+let m3Tab = "a", m3CIdx = 0, m3Score = 0, m3Ans = false, m3QuizDone = false, m3CurOrder = [];
+let m3SIdx = 0, m3Pick = { f: 0, a: 0, s: 0 }, m3ChIdx = 0;
+
+function renderM3() {
+  document.getElementById("stage").innerHTML = `
+    <div class="mission-head">
+      <div>
+        <span class="lesson-tag">對應：第十一課〈耶誕禮物〉加油小站</span>
+        <h2>🎬 任務 3：情緒顯微鏡</h2>
+        <p>大作家寫情緒時，不愛只說「他很開心／很驚訝」，而是透過<b>表情、動作、言語</b>讓讀者親眼「看見」心情！</p>
+      </div>
+    </div>
+    <div class="subtabs">
+      <button class="subtab ${m3Tab === "a" ? "active" : ""}" type="button" onclick="m3Tab='a';renderM3()">① 讀心術推理 ${m3QuizDone ? "✅" : ""}</button>
+      <button class="subtab ${m3Tab === "b" ? "active" : ""}" type="button" onclick="m3Tab='b';renderM3()">② 情緒升級導演臺</button>
+      <button class="subtab ${m3Tab === "c" ? "active" : ""}" type="button" onclick="m3Tab='c';renderM3()">✍️ 禁語大挑戰（換你演）</button>
+    </div>
+    <div id="m3Body"></div>
+  `;
+  if (m3Tab === "a") renderM3Quiz();
+  else if (m3Tab === "b") renderM3Director();
+  else renderM3Write();
+}
+
+function renderM3Quiz() {
+  const body = document.getElementById("m3Body");
+  if (m3CIdx >= M3_CASES.length) {
+    const pass = m3Score >= 4;
+    if (pass) { m3QuizDone = true; earnBadge("m3"); }
+    body.innerHTML = `
+      <div class="quiz-card" style="text-align:center;">
+        <div style="font-size:44px;">${pass ? "🎬" : "🔍"}</div>
+        <h3 style="margin:6px 0;font-family:var(--serif);">讀心術破案率：${m3Score} / ${M3_CASES.length}</h3>
+        <p style="color:var(--muted);">${pass ? "恭喜拿到「導演章」！再去「② 情緒升級導演臺」和「✍️ 禁語大挑戰」玩玩看吧！" : "答對 4 題以上就能解鎖「導演章」，再挑戰一次！"}</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn" type="button" onclick="m3CIdx=0;m3Score=0;m3Ans=false;renderM3Quiz()">🔄 再玩一次</button>
+          <button class="btn amber" type="button" onclick="m3Tab='b';renderM3()">前往導演臺 →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  const c = M3_CASES[m3CIdx];
+  m3CurOrder = shuffleIdx(c.opts.length);
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px;">
+      <span>檔案 ${m3CIdx + 1} / ${M3_CASES.length}</span>
+      <span>答對：${m3Score} 題</span>
+    </div>
+    <div class="quiz-card">
+      <div style="font-size:13px;font-weight:900;color:var(--amber);margin-bottom:6px;">🔎 現場線索（猜猜主角是什麼心情）：</div>
+      <div class="quiz-q" style="font-family:var(--serif);">「${c.clue}」</div>
+      <div class="opt-grid">
+        ${m3CurOrder.map((origIdx, dispIdx) => `<button type="button" class="opt-btn" id="m3opt${dispIdx}" onclick="answerM3(${dispIdx})">${c.opts[origIdx]}</button>`).join("")}
+      </div>
+      <div class="feedback" id="m3Fb"></div>
+      <div style="margin-top:12px;display:none;" id="m3NextWrap">
+        <button class="btn sm" type="button" onclick="m3CIdx++;m3Ans=false;renderM3Quiz()">下一份檔案 →</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerM3(dispIdx) {
+  if (m3Ans) return;
+  m3Ans = true;
+  const c = M3_CASES[m3CIdx];
+  const chosenOrig = m3CurOrder[dispIdx];
+  const ok = chosenOrig === c.ans;
+  if (ok) { m3Score++; beep("ok"); } else { beep("no"); }
+  m3CurOrder.forEach((origIdx, idx) => {
+    const b = document.getElementById("m3opt" + idx);
+    b.disabled = true;
+    if (origIdx === c.ans) b.classList.add("ok");
+    else if (idx === dispIdx) b.classList.add("no");
+  });
+  const fb = document.getElementById("m3Fb");
+  fb.className = "feedback show " + (ok ? "ok" : "warn");
+  fb.innerHTML = `${ok ? "✅ <b>神準讀心！</b>" : "❌ <b>再看看線索！</b>"}用到的演出線索：<b>${c.tags.join(" ＋ ")}</b>。<br>${c.exp}`;
+  document.getElementById("m3NextWrap").style.display = "block";
+}
+
+function renderM3Director() {
+  const sc = M3_SCRIPTS[m3SIdx];
+  const combined = `${sc.face[m3Pick.f]}${sc.action[m3Pick.a]}我忍不住喊道：${sc.speech[m3Pick.s]}`;
+  document.getElementById("m3Body").innerHTML = `
+    <div class="tip-box">
+      <b>🎥 導演任務：</b>點選下面三欄的表情、動作、言語卡片，看看平淡的「白開水句子」怎麼瞬間升級成小說級描寫！
+    </div>
+    <div class="case-picker">
+      ${M3_SCRIPTS.map((s, i) => `<button type="button" class="pill-btn ${i === m3SIdx ? "accent" : ""}" onclick="m3SIdx=${i};m3Pick={f:0,a:0,s:0};beep('click');renderM3Director()">${s.title}</button>`).join("")}
+    </div>
+    <div class="director-grid">
+      <div class="dir-col">
+        <h4>😳 ① 挑一個表情</h4>
+        ${sc.face.map((t, i) => `<button type="button" class="chip-choice ${m3Pick.f === i ? "on" : ""}" onclick="m3Pick.f=${i};beep('click');renderM3Director()">${t}</button>`).join("")}
+      </div>
+      <div class="dir-col">
+        <h4>🏃 ② 挑一個動作</h4>
+        ${sc.action.map((t, i) => `<button type="button" class="chip-choice ${m3Pick.a === i ? "on" : ""}" onclick="m3Pick.a=${i};beep('click');renderM3Director()">${t}</button>`).join("")}
+      </div>
+      <div class="dir-col">
+        <h4>💬 ③ 挑一句言語</h4>
+        ${sc.speech.map((t, i) => `<button type="button" class="chip-choice ${m3Pick.s === i ? "on" : ""}" onclick="m3Pick.s=${i};beep('click');renderM3Director()">${t}</button>`).join("")}
+      </div>
+    </div>
+    <div class="compare-box">
+      <div class="cmp-card">
+        <small>📄 升級前（白開水句）</small>
+        <div style="font-size:16px;color:var(--muted);">${sc.plain}</div>
+      </div>
+      <div class="cmp-card upgraded">
+        <small>✨ 升級後（電影畫面級描寫）</small>
+        <div style="font:700 17px/1.7 var(--serif);">${combined}</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn sm" type="button" onclick="saveM3Director(this)">⭐ 收藏這段描寫</button>
+      <button class="btn sec sm" type="button" onclick="m3Tab='c';renderM3()">去玩「禁語大挑戰」→</button>
+    </div>
+  `;
+}
+
+function saveM3Director(btn) {
+  const sc = M3_SCRIPTS[m3SIdx];
+  const combined = `${sc.face[m3Pick.f]}${sc.action[m3Pick.a]}我忍不住喊道：${sc.speech[m3Pick.s]}`;
+  addNote("🎬 任務3・導演臺佳句", combined);
+  btn.textContent = "✅ 已存進靈感存摺！";
+}
+
+function renderM3Write() {
+  const ch = M3_CHALLENGES[m3ChIdx];
+  document.getElementById("m3Body").innerHTML = `
+    <div class="case-picker">
+      ${M3_CHALLENGES.map((c, i) => `<button type="button" class="pill-btn ${i === m3ChIdx ? "accent" : ""}" onclick="m3ChIdx=${i};beep('click');renderM3Write()">挑戰：${c.mood}</button>`).join("")}
+    </div>
+    <div class="write" style="margin-top:0;">
+      <h3>✍️ 禁語大挑戰：演出「${ch.mood}」，但不准說出禁語！</h3>
+      <div class="frame">🚫 禁用字詞：<b>${ch.banned.join("、")}</b><br>請用「表情、動作或一句話」讓讀者猜出你現在${ch.mood}！</div>
+      <p class="ex">💡 導演提示：${ch.hint}</p>
+      <textarea id="m3Txt" oninput="checkM3Ban()" placeholder="開始你的演出吧！（如果偷偷寫到禁用詞，小導演會吹哨喔！）"></textarea>
+      <div class="ban-alert" id="m3BanAlert"></div>
+      <div class="write-actions">
+        <button class="btn" type="button" id="m3SaveBtn" onclick="saveM3Write()">⭐ 存進靈感存摺</button>
+        <span id="m3SaveFb" style="font-size:14px;color:var(--teal);font-weight:700;"></span>
+      </div>
+    </div>
+  `;
+}
+
+function checkM3Ban() {
+  const ch = M3_CHALLENGES[m3ChIdx];
+  const val = document.getElementById("m3Txt").value;
+  const hit = ch.banned.filter(w => val.includes(w));
+  const alertEl = document.getElementById("m3BanAlert");
+  if (hit.length) {
+    alertEl.className = "ban-alert show";
+    alertEl.textContent = `🚨 嗶嗶！抓到直接說出「${hit.join("、")}」囉！試著刪掉它，改用表情、動作或對話演出來！`;
+    return true;
+  }
+  alertEl.className = "ban-alert";
+  return false;
+}
+function saveM3Write() {
+  if (checkM3Ban()) { beep("no"); return; }
+  const ch = M3_CHALLENGES[m3ChIdx];
+  saveWrite("m3Txt", `🎬 任務3・演出「${ch.mood}」`, "m3SaveFb");
+}
+
+/* =========================================================
+   任務 4：腦洞聯想轉盤（聯想三法 ＋ 誇飾假設）
+   ========================================================= */
+const M4_ITEMS = [
+  {
+    ico: "🧑‍🏫", name: "墨綠色的黑板",
+    sim: "擦乾淨時像一片平靜的湖面，寫滿粉筆字時又像星空裡密密麻麻的流星。",
+    rel: "讓我想起一年級那位聲音溫柔的老師，總愛在角落畫一顆小太陽幫大家打氣。",
+    opp: "上課時滿滿都是算式與筆記，放學後卻空蕩蕩一片靜悄悄，反差超大！",
+    quiz: {
+      q: "「看著黑板槽裡一截截白粉筆，讓我想到老師天天站在講臺上辛苦講解的背影。」這用了哪一種聯想法？",
+      opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+      ans: 1,
+      exp: "從眼前的粉筆聯想到相關的人物與日常回憶，屬於「找相關」！"
+    }
+  },
+  {
+    ico: "🍉", name: "冰涼的大西瓜",
+    sim: "切開來像一彎鮮紅的微笑月亮，黑亮亮的西瓜籽像躲在紅毯上的小黑豆。",
+    rel: "一聞到西瓜香，立刻想到暑假和阿公在陽臺邊吹電風扇、邊比賽吐籽的下午。",
+    opp: "外表硬邦邦又深綠樸素，切開裡頭卻又甜又脆又多汁，真是「外剛內柔」！",
+    quiz: {
+      q: "「炎熱午後咬下一口冰西瓜，爽脆的口感像把一陣清涼山風裝進嘴巴裡！」這用了哪一種聯想法？",
+      opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+      ans: 0,
+      exp: "透過味覺與觸覺感受，找到特質相似的「清涼山風」來譬喻，就是「找相似」！"
+    }
+  },
+  {
+    ico: "🚲", name: "老舊的腳踏車",
+    sim: "踩動時鏈條喀啦喀啦響，像一位邊散步邊輕聲哼歌的老爺爺。",
+    rel: "想起爸爸小時候曾騎著它穿過稻田去買冰棒，車鈴裡藏著兩代人的回憶。",
+    opp: "雖然比不上光鮮亮麗的新款電動車，卻載著滿滿的溫暖故事，一點也不遜色。",
+    quiz: {
+      q: "「旁邊全新的碳纖維公路車帥氣又輕巧，相比之下這輛舊鐵馬滿是刮痕，卻陪我走過最難忘的童年。」這用了哪一種聯想法？",
+      opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+      ans: 2,
+      exp: "故意拉出「全新輕巧的公路車」和「滿是刮痕的舊鐵馬」形成鮮明對比，這招是「找相反」！"
+    }
+  },
+  {
+    ico: "☂️", name: "雨天的傘海",
+    sim: "放學時從樓上往下看，五顏六色的雨傘像一群會走路的彩色小香菇。",
+    rel: "提醒我上次忘記帶傘，同學二話不說把大半邊傘面傾向我的那份暖意。",
+    opp: "晴天時大家各自飛奔回家，雨天裡卻得靠著一把小傘緊緊並肩同行。",
+    quiz: {
+      q: "「聽見雨滴敲打傘面的答答聲，立刻讓我想起去年校外教學全員擠在涼亭唱歌的那場大雨。」這用了哪一種聯想法？",
+      opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+      ans: 1,
+      exp: "由雨聲串起過去在涼亭躲雨的時空記憶，屬於「找相關」！"
+    }
+  },
+  {
+    ico: "🎒", name: "鼓鼓的書包",
+    sim: "塞滿課本和便當盒的書包，背起來沉甸甸的，簡直像背著一隻吃飽的胖企鵝。",
+    rel: "拉鍊上掛著去年校外教學買的鑰匙圈，每次碰它就想起那趟歡樂旅程。",
+    opp: "星期一早上沉得像石頭，星期五放學時卻覺得輕飄飄得像裝滿空氣！",
+    quiz: {
+      q: "「如果傳說中的大力士來背我考前塞滿參考書的書包，一定也會皺起眉頭大喊好重！」這運用了哪種寫作魔法？",
+      opts: ["🔍 客觀數據查證", "✨ 有趣的誇飾假設", "📋 議論文舉實例"],
+      ans: 1,
+      exp: "用幽默誇張的「如果……一定會……」假設，生動凸顯書包有多重！"
+    }
+  },
+  {
+    ico: "🍚", name: "熱騰騰的滷肉飯",
+    sim: "晶亮的白飯淋上深琥珀色滷汁，在燈光下閃閃發光，像一碗溫暖的寶石。",
+    rel: "總是讓我想起補習下課又累又餓時，巷口麵攤老闆娘笑咪咪端上來的那一碗。",
+    opp: "沒有高級餐廳華麗的擺盤，吃進嘴裡卻比昂貴大餐更讓人安心滿足。",
+    quiz: {
+      q: "「油亮亮的肉燥蓋在雪白米飯上，看起來就像一座灑滿焦糖碎鑽的小山丘。」這用了哪一種聯想法？",
+      opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+      ans: 0,
+      exp: "觀察外型與光澤，比喻成「灑滿焦糖碎鑽的小山丘」，正是「找相似」！"
+    }
+  }
+];
+
+const M4_QUIZ_POOL = [
+  {
+    id: "p1",
+    q: "「海邊圖書館彎彎的白色屋頂，遠遠望去就像一隻準備展翅起飛的大海鷗！」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 0,
+    exp: "用眼睛觀察形狀特徵，找到長得相像的事物來比喻，就是「找相似」！"
+  },
+  {
+    id: "p2",
+    q: "「聞到走廊飄來淡淡桂花香，立刻讓我想起外婆家後院的秋天。」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 1,
+    exp: "由氣味聯想到相關的地點、人物與往事，把取材往時空延伸，就是「找相關」！"
+  },
+  {
+    id: "p3",
+    q: "「寫『守信用又負責的隊長』時，順手舉一位總是找藉口推託的隊員來襯托他。」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 2,
+    exp: "故意拉出相反或相對的例子來對比，讓主題更鮮明，這招叫做「找相反」！"
+  },
+  {
+    id: "p4",
+    q: "「如果愛吃鬼大熊聞到媽媽煮的咖哩香，一定會連冬眠都忘記，衝出山洞來排隊！」這運用了哪種寫作魔法？",
+    opts: ["🔍 客觀數據查證", "✨ 有趣的誇飾假設", "📋 議論文舉實例"],
+    ans: 1,
+    exp: "故意用幽默誇張的「如果……一定會……」假設，能把咖哩有多香寫得讓讀者印象深刻！"
+  },
+  {
+    id: "p5",
+    q: "「操場上整齊排隊的黃色校車，從高處看過去活像一排準備出發的小鴨子。」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 0,
+    exp: "從顏色與排列形狀聯想到「小鴨子」，屬於五感譬喻的「找相似」！"
+  },
+  {
+    id: "p6",
+    q: "「一看到抽屜裡那張磨破邊的動物園門票，我就想起全家頂著大太陽看長頸鹿的那天。」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 1,
+    exp: "透過門票連結到當時一起去玩的家人與時間點，屬於「找相關」！"
+  },
+  {
+    id: "p7",
+    q: "「寫運動會『團結合作』的精神時，先舉前一年因為各自搶功而掉棒的反例，再對比今年互相補位的成功。」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 2,
+    exp: "用反面經驗來襯托正面主題，讓說服力加倍，這就是「找相反」！"
+  },
+  {
+    id: "p8",
+    q: "「如果森林之王大獅子聽見妹妹彈錯音時的超高尖叫聲，一定會嚇得立刻摀住耳朵躲進草叢！」這運用了哪種寫作魔法？",
+    opts: ["🔍 客觀數據查證", "📋 議論文舉實例", "✨ 有趣的誇飾假設"],
+    ans: 2,
+    exp: "借用大獅子的浮誇反應做幽默假設，讓畫面既好笑又讓人印象深刻！"
+  },
+  {
+    id: "p9",
+    q: "「夜晚高速公路上一條條紅色尾燈，流動起來就像一條發光的岩漿長河。」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 0,
+    exp: "抓住車燈的顏色與流動感，聯想到形狀顏色相像的「岩漿長河」，屬於「找相似」！"
+  },
+  {
+    id: "p10",
+    q: "「白天的老街人聲鼎沸、香氣四溢；但夜深人靜後，只剩石板路和溫暖路燈靜靜守候。」這用了哪一種聯想法？",
+    opts: ["🔵 找相似（五感譬喻）", "🟢 找相關（時空回憶）", "🟠 找相反（對比反例）"],
+    ans: 2,
+    exp: "把熱鬧的白天與安靜的夜晚並排對照，製造強烈畫面張力，這是「找相反」！"
+  }
+];
+
+const HYPER_WHO = ["愛吃鬼大熊", "齊天大聖孫悟空", "暴龍霸王", "傳說中的埃及豔后", "森林之王大獅子", "愛睡懶覺的樹懶"];
+const HYPER_WHAT = ["媽媽煮的紅燒牛肉麵", "我的衝刺跑步速度", "妹妹驚天動地的歌聲", "我珍藏的樂高太空船", "阿嬤烤的香脆地瓜"];
+const HYPER_REACT = ["羨慕得口水淹滿整條街！", "佩服得連連鼓掌、吹鬍子瞪眼睛！", "嚇得抱頭鼠竄，直接躲回洞裡！", "驚訝得下巴差點掉到地上！", "甘拜下風，馬上拜我為師！"];
+
+let m4Tab = "a", m4Idx = 0, m4Spins = 0, m4QIdx = 0, m4QScore = 0, m4QAns = false, m4QDone = false;
+let m4Round = [], m4LastPoolIds = new Set(), m4FreshNotice = false;
+let hWho = 0, hWhat = 0, hReact = 0;
+
+function buildM4Round() {
+  const it = M4_ITEMS[m4Idx];
+  const topicQ = Object.assign({ topicTag: `🎯 本次主題連動題：${it.ico} ${it.name}` }, it.quiz);
+  const freshPool = M4_QUIZ_POOL.filter(q => !m4LastPoolIds.has(q.id));
+  const backupPool = M4_QUIZ_POOL.filter(q => m4LastPoolIds.has(q.id));
+  const pickFrom = arr => shuffleIdx(arr.length).map(i => arr[i]);
+  const extras = pickFrom(freshPool).concat(pickFrom(backupPool)).slice(0, 3);
+  m4LastPoolIds = new Set(extras.map(q => q.id));
+  m4Round = [topicQ, ...extras];
+  m4QIdx = 0;
+  m4QScore = 0;
+  m4QAns = false;
+}
+buildM4Round();
+
+function renderM4() {
+  document.getElementById("stage").innerHTML = `
+    <div class="mission-head">
+      <div>
+        <span class="lesson-tag">對應：語文天地三〈如何運用聯想〉＋ 第十一課〈有趣的假設〉</span>
+        <h2>💡 任務 4：腦洞聯想轉盤</h2>
+        <p>寫作最怕「腦袋一片空白」！用<b>找相似・找相關・找相反</b>三把鑰匙，再加上<b>幽默誇飾假設</b>，靈感立刻噴發！</p>
+      </div>
+    </div>
+    <div class="subtabs">
+      <button class="subtab ${m4Tab === "a" ? "active" : ""}" type="button" onclick="m4Tab='a';renderM4()">① 三向聯想拉霸機</button>
+      <button class="subtab ${m4Tab === "b" ? "active" : ""}" type="button" onclick="m4Tab='b';m4FreshNotice=false;renderM4()">② 聯想辨識快答 ${m4FreshNotice ? "🆕" : (m4QDone ? "✅" : "")}</button>
+      <button class="subtab ${m4Tab === "c" ? "active" : ""}" type="button" onclick="m4Tab='c';renderM4()">③ 誇飾假設產生器 ＋ 換你寫</button>
+    </div>
+    <div id="m4Body"></div>
+  `;
+  if (m4Tab === "a") renderM4Slot();
+  else if (m4Tab === "b") renderM4Quiz();
+  else renderM4Hyper();
+}
+
+function renderM4Slot() {
+  const it = M4_ITEMS[m4Idx];
+  document.getElementById("m4Body").innerHTML = `
+    <div class="slot-machine">
+      <div style="font-size:13px;font-weight:900;color:var(--amber);">🎰 靈感拉霸機（點按鈕隨機抽一個日常主題，並自動更新②快答題組）</div>
+      <div class="slot-display" id="slotDisplay"><span>${it.ico}</span><span>${it.name}</span></div>
+      <div>
+        <button class="btn amber" type="button" onclick="spinSlot()">🎲 拉下拉霸抽新題目！</button>
+      </div>
+      ${m4FreshNotice ? `<div style="margin-top:8px;font-size:13px;font-weight:800;color:var(--teal);">✨ 已為「${it.ico} ${it.name}」換上全新 4 題快答題組！</div>` : ""}
+    </div>
+    <div class="assoc-wings">
+      <div class="wing sim">
+        <h4>🔵 1. 找相似（五感譬喻）</h4>
+        <p>${it.sim}</p>
+      </div>
+      <div class="wing rel">
+        <h4>🟢 2. 找相關（時空回憶）</h4>
+        <p>${it.rel}</p>
+      </div>
+      <div class="wing opp">
+        <h4>🟠 3. 找相反（對比反例）</h4>
+        <p>${it.opp}</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <span style="font-size:14px;color:var(--muted);">已抽過 ${m4Spins} 次靈感・每次重抽都會同步刷新下方快答題組！</span>
+      <button class="btn sm" type="button" onclick="m4Tab='b';m4FreshNotice=false;renderM4()">挑戰② 聯想辨識快答（本題新出題）→</button>
+    </div>
+  `;
+}
+
+function spinSlot() {
+  beep("click");
+  let next = Math.floor(Math.random() * M4_ITEMS.length);
+  if (next === m4Idx) next = (m4Idx + 1) % M4_ITEMS.length;
+  m4Idx = next;
+  m4Spins++;
+  buildM4Round();
+  m4FreshNotice = true;
+  renderM4();
+}
+
+function renderM4Quiz() {
+  const body = document.getElementById("m4Body");
+  if (m4QIdx >= m4Round.length) {
+    const pass = m4QScore >= 3;
+    if (pass) { m4QDone = true; earnBadge("m4"); }
+    body.innerHTML = `
+      <div class="quiz-card" style="text-align:center;">
+        <div style="font-size:44px;">${pass ? "💡" : "🔄"}</div>
+        <h3 style="margin:6px 0;font-family:var(--serif);">聯想快答完成！得分 ${m4QScore} / ${m4Round.length}</h3>
+        <p style="color:var(--muted);">${pass ? "恭喜獲得「聯想章」！想多練可以按下方換全新題組，或去玩「③ 誇飾假設產生器」！" : "答對 3 題以上就能解鎖「聯想章」，換一組新題再挑戰吧！"}</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn" type="button" onclick="buildM4Round();renderM4Quiz()">🔄 換一組新題目再玩</button>
+          <button class="btn amber" type="button" onclick="m4Tab='c';renderM4()">玩誇飾假設產生器 →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  const q = m4Round[m4QIdx];
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted);margin-bottom:8px;">
+      <span>第 ${m4QIdx + 1} / ${m4Round.length} 題 ${q.topicTag ? `<b style="color:var(--amber);margin-left:6px;">${q.topicTag}</b>` : ""}</span>
+      <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" onclick="buildM4Round();beep('click');renderM4Quiz()">🎲 換一組新題</button>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q">${q.q}</div>
+      <div style="display:grid;gap:9px;">
+        ${q.opts.map((o, i) => `<button type="button" class="opt-btn" id="m4opt${i}" onclick="answerM4(${i})">${o}</button>`).join("")}
+      </div>
+      <div class="feedback" id="m4Fb"></div>
+      <div style="margin-top:12px;display:none;" id="m4NextWrap">
+        <button class="btn sm" type="button" onclick="m4QIdx++;m4QAns=false;renderM4Quiz()">下一題 →</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerM4(i) {
+  if (m4QAns) return;
+  m4QAns = true;
+  const q = m4Round[m4QIdx];
+  const ok = i === q.ans;
+  if (ok) { m4QScore++; beep("ok"); } else { beep("no"); }
+  q.opts.forEach((_, idx) => {
+    const b = document.getElementById("m4opt" + idx);
+    b.disabled = true;
+    if (idx === q.ans) b.classList.add("ok");
+    else if (idx === i) b.classList.add("no");
+  });
+  const fb = document.getElementById("m4Fb");
+  fb.className = "feedback show " + (ok ? "ok" : "warn");
+  fb.innerHTML = (ok ? "✅ <b>答對了！</b>" : "❌ <b>小提醒：</b>") + q.exp;
+  document.getElementById("m4NextWrap").style.display = "block";
+}
+
+function renderM4Hyper() {
+  const sent = `如果${HYPER_WHO[hWho]}住在我們家對面，見識到${HYPER_WHAT[hWhat]}，一定會${HYPER_REACT[hReact]}`;
+  document.getElementById("m4Body").innerHTML = `
+    <div class="tip-box">
+      <b>✨ 有趣的假設（幽默誇飾）：</b>拉動三個選單或按「隨機亂搭」，造出讓人哈哈大笑又印象深刻的句子！
+    </div>
+    <div class="hyper-row">
+      <div class="hyper-box">
+        <label for="selWho">① 邀請哪位大人物？</label>
+        <select id="selWho" onchange="hWho=+this.value;beep('click');renderM4Hyper()">
+          ${HYPER_WHO.map((w, i) => `<option value="${i}" ${i === hWho ? "selected" : ""}>${w}</option>`).join("")}
+        </select>
+      </div>
+      <div class="hyper-box">
+        <label for="selWhat">② 見識我的什麼寶貝／本事？</label>
+        <select id="selWhat" onchange="hWhat=+this.value;beep('click');renderM4Hyper()">
+          ${HYPER_WHAT.map((w, i) => `<option value="${i}" ${i === hWhat ? "selected" : ""}>${w}</option>`).join("")}
+        </select>
+      </div>
+      <div class="hyper-box">
+        <label for="selReact">③ 會有什麼浮誇反應？</label>
+        <select id="selReact" onchange="hReact=+this.value;beep('click');renderM4Hyper()">
+          ${HYPER_REACT.map((w, i) => `<option value="${i}" ${i === hReact ? "selected" : ""}>${w}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+    <div class="hyper-result">「${sent}」</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <button class="btn amber sm" type="button" onclick="randHyper()">🎲 隨機亂搭！</button>
+      <button class="btn sm" type="button" onclick="saveM4Hyper(this)">⭐ 收藏這句爆笑誇飾</button>
+    </div>
+
+    <div class="write">
+      <h3>✍️ 換你寫：我的腦洞聯想句</h3>
+      <div class="frame">挑一招（找相似／找相關／找相反／誇飾假設），寫出你自己的創意句子：<br>「如果＿＿＿＿＿＿看到＿＿＿＿＿＿，一定會＿＿＿＿＿＿！」</div>
+      <p class="ex">範例：如果愛睡覺的樹懶聞到阿嬤煎蘿蔔糕的香味，一定會瞬間清醒，像閃電一樣衝下樹來搶第一塊！</p>
+      <textarea id="m4Txt" placeholder="寫一句你獨一無二的聯想或誇飾假設吧！"></textarea>
+      <div class="write-actions">
+        <button class="btn" type="button" onclick="saveWrite('m4Txt','💡 任務4・我的創意聯想','m4SaveFb')">⭐ 存進靈感存摺</button>
+        <span id="m4SaveFb" style="font-size:14px;color:var(--teal);font-weight:700;"></span>
+      </div>
+    </div>
+  `;
+}
+
+function randHyper() {
+  beep("click");
+  hWho = Math.floor(Math.random() * HYPER_WHO.length);
+  hWhat = Math.floor(Math.random() * HYPER_WHAT.length);
+  hReact = Math.floor(Math.random() * HYPER_REACT.length);
+  renderM4Hyper();
+}
+function saveM4Hyper(btn) {
+  const sent = `如果${HYPER_WHO[hWho]}住在我們家對面，見識到${HYPER_WHAT[hWhat]}，一定會${HYPER_REACT[hReact]}`;
+  addNote("💡 任務4・誇飾假設", sent);
+  btn.textContent = "✅ 已存進靈感存摺！";
+}
+
+/* ================= 換你寫儲存 & 靈感存摺 ================= */
+function saveWrite(inputId, tag, fbId) {
+  const el = document.getElementById(inputId);
+  const fb = document.getElementById(fbId);
+  if (!addNote(tag, el.value)) {
+    beep("no");
+    fb.style.color = "var(--red)";
+    fb.textContent = "先寫幾個字再收藏喔！";
+    return;
+  }
+  fb.style.color = "var(--teal)";
+  fb.textContent = "✅ 已存進右上角「📓 靈感存摺」！";
+}
+
+function openNotebook() {
+  beep("click");
+  const list = document.getElementById("notebookList");
+  if (!state.notes.length) {
+    list.innerHTML = `<div class="note-item"><p style="color:var(--muted);">存摺目前是空的！去各任務的「✍️ 換你寫」或「⭐ 收藏」按鈕存下你的好句子吧。</p></div>`;
+  } else {
+    list.innerHTML = state.notes.map((n, idx) => `
+      <div class="note-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <small>${n.tag}・${n.time}</small>
+          <button type="button" style="background:none;border:0;color:var(--muted);font-size:12px;" onclick="delNote(${idx})">刪除</button>
+        </div>
+        <p>${escapeHtml(n.text)}</p>
+      </div>
+    `).join("");
+  }
+  document.getElementById("notebookModal").classList.add("open");
+}
+function closeNotebook() {
+  document.getElementById("notebookModal").classList.remove("open");
+}
+function delNote(idx) {
+  state.notes.splice(idx, 1);
+  saveState();
+  renderChrome();
+  openNotebook();
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+}
+
+/* ================= 事件綁定與初始化 ================= */
+document.getElementById("btnNotebook").onclick = openNotebook;
+document.getElementById("notebookModal").onclick = e => { if (e.target.id === "notebookModal") closeNotebook(); };
+document.getElementById("btnSound").onclick = () => {
+  state.sound = !state.sound;
+  saveState();
+  applyTheme();
+  if (state.sound) beep("click");
+};
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+  beep("click");
+};
+document.getElementById("btnCopyNotes").onclick = () => {
+  if (!state.notes.length) return;
+  const txt = state.notes.map(n => `【${n.tag}】\n${n.text}`).join("\n\n");
+  navigator.clipboard?.writeText(txt).then(() => {
+    document.getElementById("btnCopyNotes").textContent = "✅ 已複製！";
+    setTimeout(() => document.getElementById("btnCopyNotes").textContent = "📋 複製全部靈感", 1600);
+  });
+};
+document.getElementById("btnClearNotes").onclick = () => {
+  if (state.notes.length && confirm("確定要清空所有靈感存摺紀錄嗎？")) {
+    state.notes = [];
+    saveState();
+    renderChrome();
+    openNotebook();
+  }
+};
+document.getElementById("btnReset").onclick = () => {
+  if (confirm("確定要重設四枚偵探徽章的進度嗎？（靈感存摺會保留）")) {
+    state.badges = { m1: false, m2: false, m3: false, m4: false };
+    saveState();
+    m1NewsCleared = m1ArgCleared = m2QDone = m3QuizDone = m4QDone = false;
+    renderChrome();
+    renderMission();
+  }
+};
+
+applyTheme();
+renderChrome();
+renderMission();
+</script>
+</body>
+</html>
