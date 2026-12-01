@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中 2000 單字・主題複習測驗</title>
+<!-- 國中 2000 單字主題複習：例句與題目皆為原創。 -->
+<style>
+/* 一律深色主題（使用者 2026-12-01 指定） */
+:root{
+  color-scheme:dark;
+  --bg:#141a21; --paper:#1d252f; --ink:#e8eef5; --muted:#a3b0bf; --line:#334050;
+  --acc:#7aa7ff; --acc-soft:#22324d; --ok:#6fdc8c; --ok-soft:#1d3527; --bad:#ff8a8a; --bad-soft:#3d2222;
+  --hl:#7a5f12; --shadow:0 2px 10px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:1.5rem;margin:8px 0 2px}
+.sub{color:var(--muted);font-size:.92rem;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;color:inherit}
+.tab{border:1px solid var(--line);background:var(--paper);padding:6px 14px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#0d1520}
+.voice{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--muted)}
+.voice select{padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--paper);padding:6px 14px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0d1520;font-weight:700}
+.spk{border:none;background:var(--acc-soft);color:var(--acc);border-radius:8px;padding:2px 9px;cursor:pointer;font-size:.95rem;line-height:1.6}
+.spk:hover{filter:brightness(.95)}
+.tips{background:var(--acc-soft);border-radius:12px;padding:10px 14px;margin:8px 0 14px}
+.tips b{color:var(--acc)}
+.tips ul{margin:4px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.w{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.w{position:relative;transition:transform .15s,border-color .15s}
+.w:hover{transform:translateY(-2px);border-color:var(--acc)}
+.w .ic{float:right;font-size:2.3rem;line-height:1;margin:0 0 4px 8px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.w .en{font-size:1.25rem;font-weight:700}
+.w .pos{color:var(--muted);font-size:.85rem;margin-left:4px}
+.w .zh{color:var(--muted)}
+.w .ex{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;font-size:.98rem}
+.w .exz{color:var(--muted);font-size:.9rem}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.hidezh .zh,.hidezh .exz{filter:blur(6px);cursor:pointer}
+.hidezh .zh.show,.hidezh .exz.show{filter:none}
+.hero{display:flex;align-items:center;gap:12px;margin:4px 0 6px}
+.hero .big{font-size:3rem;line-height:1;background:var(--acc-soft);border-radius:16px;padding:8px 12px}
+.hero h2{margin:0;font-size:1.3rem}
+.hero .n{color:var(--muted);font-size:.9rem}
+.fb .ic{font-size:2rem;float:right;line-height:1}
+.wl .ic{font-size:1.3rem;margin-right:4px}
+.ch-title{font-weight:700;margin:10px 0 4px;color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;cursor:pointer;font-size:.92rem}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#0d1520}
+.opts label{display:inline-flex;align-items:center;gap:4px;margin:3px 12px 3px 0;cursor:pointer}
+.q-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.prompt{font-size:1.5rem;font-weight:700;text-align:center;margin:10px 0 4px}
+.prompt.sent{font-size:1.2rem;font-weight:500;line-height:1.8}
+.hint{text-align:center;color:var(--muted);margin-bottom:12px}
+.big-spk{display:block;margin:10px auto;font-size:2rem;padding:10px 26px;border-radius:16px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.choices{grid-template-columns:1fr}.voice{margin-left:0}}
+.choice{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:1.05rem}
+.choice:hover:not(:disabled){border-color:var(--acc)}
+.choice.ok{border-color:var(--ok);background:var(--ok-soft)}
+.choice.bad{border-color:var(--bad);background:var(--bad-soft)}
+.choice:disabled{cursor:default}
+.spell{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.spell input{font-size:1.3rem;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);width:min(320px,90%);text-align:center}
+.fb{margin-top:14px;border-radius:12px;padding:10px 14px}
+.fb.ok{background:var(--ok-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb .t{font-weight:700}
+.result{text-align:center}
+.result .score{font-size:2.6rem;font-weight:800;color:var(--acc)}
+.wl{list-style:none;padding:0;margin:0}
+.wl li{border-bottom:1px solid var(--line);padding:6px 0}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="small" href="../index.html" style="color:var(--acc);text-decoration:none">← 回學習小站</a>
+  <h1>📚✨ 國中 2000 單字・主題複習測驗 🎧</h1>
+  <p class="sub">國中常考單字依生活主題分組；例句與會考辨析題都是原創的。🔊 用裝置內建語音朗讀，第一次按可能要等一秒。</p>
+
+  <nav>
+    <button class="tab on" data-view="learn">📖 單字總覽</button>
+    <button class="tab" data-view="quiz">🎯 測驗</button>
+    <button class="tab" data-view="wrong">📕 錯題複習 <span id="wrongN"></span></button>
+    <span class="voice">語速
+      <select id="rate"><option value="0.7">🐢 慢</option><option value="0.85" selected>普通</option><option value="1">快</option></select>
+    </span>
+  </nav>
+
+  <!-- 單字總覽 -->
+  <section id="v-learn">
+    <div class="card">
+      <div id="topicChips"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="readAll">▶ 整課朗讀</button>
+        <button class="btn" id="stopAll">■ 停止</button>
+        <label class="small"><input type="checkbox" id="hideZh"> 遮住中文（點一下才顯示，自我測試用）</label>
+      </div>
+    </div>
+    <div id="learnBody"></div>
+  </section>
+
+  <!-- 測驗 -->
+  <section id="v-quiz" hidden>
+    <div class="card" id="setup">
+      <div class="row" style="justify-content:space-between">
+        <b>🗂️ 1. 選主題</b>
+        <span><button class="btn small" id="selAll">全選</button> <button class="btn small" id="selNone">全不選</button></span>
+      </div>
+      <div id="quizTopics"></div>
+      <p style="margin:14px 0 4px"><b>🧩 2. 題型</b></p>
+      <div class="opts" id="modes"></div>
+      <p style="margin:14px 0 4px"><b>🔢 3. 題數</b></p>
+      <div class="opts">
+        <label><input type="radio" name="cnt" value="10" checked> 10 題</label>
+        <label><input type="radio" name="cnt" value="20"> 20 題</label>
+        <label><input type="radio" name="cnt" value="40"> 40 題</label>
+        <label><input type="radio" name="cnt" value="999"> 全部</label>
+      </div>
+      <p class="opts" style="margin:10px 0">
+        <label><input type="checkbox" id="autoSay" checked> 作答後自動念例句</label>
+      </p>
+      <button class="btn pri" id="start">開始測驗 ▶</button>
+      <span class="muted small" id="poolInfo"></span>
+    </div>
+    <div class="card" id="play" hidden></div>
+  </section>
+
+  <!-- 錯題複習 -->
+  <section id="v-wrong" hidden>
+    <div class="card">
+      <p class="small muted" style="margin-top:0">答錯的題目會自動收進來（存在這台裝置的瀏覽器裡）；在任何測驗中答對一次就會移出。</p>
+      <div class="row">
+        <button class="btn pri" id="drillWrong">只練錯題 ▶</button>
+        <button class="btn" id="clearWrong">清空錯題複習</button>
+      </div>
+    </div>
+    <div class="card" id="wrongList"></div>
+  </section>
+</div>
+
+<script>
+const TOPICS = [{"id":"52","ch":"Ch.11","en":"Sports","zh":"運動","ic":"🏀","tips":["play + 球類運動（不加 the）：play soccer、play badminton。","go + V-ing（戶外／移動的活動）：go bowling、go swimming、go jogging。","do + 個人鍛鍊：do yoga、do gymnastics。"],"words":[{"en":"basketball","pos":"n.","zh":"籃球","s":"Tom plays {basketball} with his friends after school.","sz":"湯姆放學後和朋友打籃球。","ic":"🏀"},{"en":"volleyball","pos":"n.","zh":"排球","s":"We hit the {volleyball} over the net.","sz":"我們把排球打過網子。","ic":"🏐"},{"en":"bowling","pos":"n.","zh":"保齡球","s":"Let's go {bowling} this Saturday night.","sz":"這個星期六晚上我們去打保齡球吧。","ic":"🎳"},{"en":"roll","pos":"v.","zh":"滾動","s":"The coin {rolled} under the sofa.","sz":"硬幣滾到沙發底下了。","ic":"🔄"},{"en":"golf","pos":"n.","zh":"高爾夫球","s":"My grandpa plays {golf} on Sunday mornings.","sz":"我爺爺星期天早上打高爾夫球。","ic":"⛳"},{"en":"baseball","pos":"n.","zh":"棒球","s":"Our {baseball} team won the game last night.","sz":"我們的棒球隊昨晚贏了比賽。","ic":"⚾"},{"en":"bat","pos":"n.","zh":"球棒","s":"Don't forget to bring your {bat} to practice.","sz":"別忘了帶你的球棒去練習。","ic":"🏏"},{"en":"softball","pos":"n.","zh":"壘球","s":"The girls practice {softball} on the school field.","sz":"女生們在學校操場練壘球。","ic":"🥎"},{"en":"dodge ball","pos":"n.","zh":"躲避球","s":"In {dodge ball}, you must run away from the ball.","sz":"玩躲避球時，你必須躲開球。","ic":"🔴"},{"en":"soccer","pos":"n.","zh":"足球","s":"Each {soccer} team has eleven players on the field.","sz":"每支足球隊在場上有十一名球員。","ic":"⚽"},{"en":"football","pos":"n.","zh":"美式足球；（英式）足球","s":"Many Americans watch {football} on TV on Sundays.","sz":"很多美國人星期天看電視上的美式足球。","ic":"🏈"},{"en":"sports event","pos":"n. phr.","zh":"運動賽事","s":"The school {sports event} will be held next Friday.","sz":"學校運動賽事將在下星期五舉行。","ic":"🏟️"},{"en":"fun","pos":"n.","zh":"樂趣","s":"Playing games with friends is great {fun}.","sz":"和朋友玩遊戲非常有趣。","ic":"😄"},{"en":"racket","pos":"n.","zh":"球拍","s":"I need a new {racket} for my tennis class.","sz":"我的網球課需要一支新球拍。","ic":"🎾"},{"en":"badminton","pos":"n.","zh":"羽毛球","s":"My sister and I play {badminton} in the yard.","sz":"我和姊姊在院子裡打羽毛球。","ic":"🏸"},{"en":"tennis","pos":"n.","zh":"網球","s":"She has a {tennis} lesson every Tuesday.","sz":"她每星期二有一堂網球課。","ic":"🎾"},{"en":"table tennis","pos":"n.","zh":"桌球；乒乓球","s":"We play {table tennis} in the gym at lunchtime.","sz":"我們午休時間在體育館打桌球。","ic":"🏓"}],"focus":[{"q":"My cousin likes to ___ volleyball on the beach.","o":["play","go","do","make"],"a":0,"why":"球類運動用 play，而且不加 the。"},{"q":"Let's go ___ after school.","o":["bowl","bowling","to bowling","bowled"],"a":1,"why":"go + V-ing 表示去從事某活動：go bowling。"}]},{"id":"53","ch":"Ch.11","en":"Outdoor Activities","zh":"戶外活動","ic":"⛺","tips":["go hiking 是在步道上走路健行；go mountain climbing 是比較費力的登山。","搭帳篷：set up / put up a tent；受詞是代名詞要放中間：set it up。"],"words":[{"en":"swim","pos":"v.","zh":"游泳","s":"Ducks can {swim}, but chickens can't.","sz":"鴨子會游泳，但雞不會。","ic":"🏊"},{"en":"swimming race","pos":"n. phr.","zh":"游泳比賽","s":"Ben came in first in the {swimming race}.","sz":"班在游泳比賽中得了第一名。","ic":"🏊"},{"en":"sail","pos":"v.","zh":"航行；揚帆","s":"The small boat {sailed} across the lake.","sz":"小船航行越過了湖面。","ic":"⛵"},{"en":"surf","pos":"v.","zh":"衝浪","s":"Kevin learned to {surf} in Hualien last summer.","sz":"凱文去年夏天在花蓮學衝浪。","ic":"🏄"},{"en":"go fishing","pos":"v. phr.","zh":"去釣魚","s":"Grandpa likes to {go fishing} by the river.","sz":"爺爺喜歡在河邊釣魚。","ic":"🎣"},{"en":"go skiing","pos":"v. phr.","zh":"去滑雪","s":"Many people {go skiing} in Japan in winter.","sz":"很多人冬天去日本滑雪。","ic":"⛷️"},{"en":"go skating","pos":"v. phr.","zh":"去溜冰","s":"We {went skating} on the frozen pond.","sz":"我們在結冰的池塘上溜冰。","ic":"⛸️"},{"en":"go roller-skating","pos":"v. phr.","zh":"去溜直排輪","s":"The kids {go roller-skating} in the park on weekends.","sz":"孩子們週末在公園溜直排輪。","ic":"🛼"},{"en":"play frisbee","pos":"v. phr.","zh":"玩飛盤","s":"Let's {play frisbee} on the grass.","sz":"我們在草地上玩飛盤吧。","ic":"🥏"},{"en":"have a picnic","pos":"v. phr.","zh":"野餐","s":"We {had a picnic} under a big tree.","sz":"我們在一棵大樹下野餐。","ic":"🧺"},{"en":"go jogging","pos":"v. phr.","zh":"去慢跑","s":"Dad {goes jogging} before breakfast.","sz":"爸爸早餐前會去慢跑。","ic":"🏃"},{"en":"run","pos":"v.","zh":"跑步","s":"I can {run} faster than my brother.","sz":"我跑得比我弟弟快。","ic":"🏃"},{"en":"go mountain climbing","pos":"v. phr.","zh":"去登山","s":"You need strong shoes to {go mountain climbing}.","sz":"去登山需要一雙堅固的鞋子。","ic":"🧗"},{"en":"go camping","pos":"v. phr.","zh":"去露營","s":"Our class will {go camping} by the lake.","sz":"我們班要去湖邊露營。","ic":"🏕️"},{"en":"set up a tent","pos":"v. phr.","zh":"搭帳篷","s":"It took us an hour to {set up the tent}.","sz":"我們花了一小時才把帳篷搭好。","ic":"⛺"},{"en":"go hiking","pos":"v. phr.","zh":"去健行","s":"They {went hiking} on a mountain trail.","sz":"他們去山上的步道健行。","ic":"🥾"}],"focus":[{"q":"Here is the tent. Can you help me set ___?","o":["up it","it up","up them","them up"],"a":1,"why":"set up 是可拆片語，代名詞受詞放中間：set it up；tent 是單數，用 it。"},{"q":"It's sunny today. Let's go ___ in the mountains.","o":["hike","hiking","to hike","hiked"],"a":1,"why":"go + V-ing：go hiking。"}]},{"id":"54","ch":"Ch.11","en":"Traveling","zh":"旅行","ic":"✈️","tips":["scenery 不可數（不能說 a scenery／sceneries）；view 可數（從某個角度看到的景）。","book 當動詞＝預訂（= reserve）：book a room、book a ticket。","travel 多當動詞或不可數名詞；trip 是可數名詞：a day trip。"],"words":[{"en":"travel","pos":"v./n.","zh":"旅行","s":"I want to {travel} around the world someday.","sz":"我希望有一天能環遊世界。","ic":"🧳"},{"en":"exciting","pos":"adj.","zh":"令人興奮的","s":"The roller coaster ride was really {exciting}.","sz":"坐雲霄飛車真的很刺激。","ic":"🤩"},{"en":"interesting","pos":"adj.","zh":"有趣的","s":"This museum has many {interesting} old maps.","sz":"這間博物館有很多有趣的古地圖。","ic":"🧐"},{"en":"foreign","pos":"adj.","zh":"外國的","s":"Can you speak any {foreign} languages?","sz":"你會說任何外語嗎？","ic":"🌐"},{"en":"local","pos":"adj.","zh":"當地的","s":"We ate noodles at a {local} market.","sz":"我們在當地的市場吃麵。","ic":"📍"},{"en":"foreigner","pos":"n.","zh":"外國人","s":"A {foreigner} asked me the way to the station.","sz":"一位外國人問我去車站的路。","ic":"🧑‍🦰"},{"en":"culture","pos":"n.","zh":"文化","s":"Food is an important part of every {culture}.","sz":"食物是每個文化中重要的一部分。","ic":"🎎"},{"en":"custom","pos":"n.","zh":"習俗","s":"Giving red envelopes is a Chinese New Year {custom}.","sz":"發紅包是農曆新年的習俗。","ic":"🧧"},{"en":"tour","pos":"n.","zh":"觀光；遊覽","s":"We took a bus {tour} of the city.","sz":"我們搭巴士遊覽了這座城市。","ic":"🚍"},{"en":"famous","pos":"adj.","zh":"有名的","s":"Sun Moon Lake is a {famous} place in Taiwan.","sz":"日月潭是臺灣有名的地方。","ic":"⭐"},{"en":"temple","pos":"n.","zh":"廟宇","s":"Many people pray at the {temple} on New Year's Day.","sz":"很多人在元旦到廟裡拜拜。","ic":"🛕"},{"en":"tower","pos":"n.","zh":"塔","s":"You can see the whole city from the top of the {tower}.","sz":"從塔頂可以看到整座城市。","ic":"🗼"},{"en":"church","pos":"n.","zh":"教堂","s":"They got married in a small {church}.","sz":"他們在一間小教堂結婚。","ic":"⛪"},{"en":"priest","pos":"n.","zh":"牧師；神父","s":"The {priest} smiled and said hello to everyone.","sz":"神父微笑著跟大家打招呼。","ic":"🙏"},{"en":"scenery","pos":"n. [U]","zh":"風景","s":"The {scenery} along the east coast is beautiful.","sz":"東海岸沿途的風景很美。","ic":"🏞️"},{"en":"marvelous","pos":"adj.","zh":"極好的；了不起的","s":"We had a {marvelous} time at the beach.","sz":"我們在海邊玩得很開心。","ic":"✨"},{"en":"plan","pos":"v.","zh":"計畫","s":"Let's {plan} our trip to Tainan together.","sz":"我們一起計畫去臺南的旅行吧。","ic":"🗓️"},{"en":"book","pos":"v.","zh":"預訂","s":"Mom {booked} a hotel room online.","sz":"媽媽在網路上訂了一間飯店房間。","ic":"🏨"},{"en":"pack","pos":"v.","zh":"打包","s":"Don't forget to {pack} your toothbrush.","sz":"別忘了把牙刷打包進去。","ic":"🎒"}],"focus":[{"q":"The ___ in the mountains is amazing.","o":["sceneries","scenery","a scenery","scenerys"],"a":1,"why":"scenery 是不可數名詞，不加 a、不加 s。"},{"q":"We took a three-day ___ to Kenting.","o":["travel","trip","travels","traveling"],"a":1,"why":"trip 是可數名詞，可以說 a three-day trip。"},{"q":"Did you ___ a room at the hotel for us?","o":["book","read","write","open"],"a":0,"why":"book 當動詞是「預訂」。"}]},{"id":"56","ch":"Ch.11","en":"Music","zh":"音樂","ic":"🎵","tips":["演奏樂器加 the：play the piano、play the guitar。","球類運動不加 the：play basketball。口訣：球不戴帽子，樂器要戴帽子。"],"words":[{"en":"jazz","pos":"n.","zh":"爵士樂","s":"My uncle plays {jazz} in a small café at night.","sz":"我叔叔晚上在一間小咖啡館演奏爵士樂。","ic":"🎷"},{"en":"pop music","pos":"n.","zh":"流行音樂","s":"Most of my classmates listen to {pop music}.","sz":"我大部分的同學都聽流行音樂。","ic":"🎧"},{"en":"classical music","pos":"n.","zh":"古典音樂","s":"Listening to {classical music} helps me relax.","sz":"聽古典音樂幫助我放鬆。","ic":"🎻"},{"en":"rock","pos":"n.","zh":"搖滾樂","s":"The {rock} concert was very loud.","sz":"那場搖滾演唱會非常大聲。","ic":"🎸"},{"en":"instrument","pos":"n.","zh":"樂器","s":"Which {instrument} can you play?","sz":"你會演奏哪一種樂器？","ic":"🎼"},{"en":"piano","pos":"n.","zh":"鋼琴","s":"Amy practices the {piano} for an hour every day.","sz":"艾咪每天練一小時鋼琴。","ic":"🎹"},{"en":"violin","pos":"n.","zh":"小提琴","s":"A {violin} has four strings.","sz":"小提琴有四根弦。","ic":"🎻"},{"en":"guitar","pos":"n.","zh":"吉他","s":"He sang a song and played the {guitar}.","sz":"他一邊唱歌一邊彈吉他。","ic":"🎸"},{"en":"drum","pos":"n.","zh":"鼓","s":"The boy hit the {drum} with two sticks.","sz":"男孩用兩根棒子敲鼓。","ic":"🥁"},{"en":"trumpet","pos":"n.","zh":"小號；喇叭","s":"The {trumpet} sounds bright and loud.","sz":"小號的聲音明亮又響亮。","ic":"🎺"},{"en":"flute","pos":"n.","zh":"長笛","s":"She plays the {flute} in the school band.","sz":"她在學校樂隊吹長笛。","ic":"🪈"},{"en":"band","pos":"n.","zh":"樂團；樂隊","s":"Our school {band} will play at the opening.","sz":"我們學校樂隊會在開幕時演奏。","ic":"🎶"},{"en":"album","pos":"n.","zh":"專輯","s":"The singer's new {album} has twelve songs.","sz":"那位歌手的新專輯有十二首歌。","ic":"💿"},{"en":"fan","pos":"n.","zh":"迷；粉絲","s":"I'm a big {fan} of that singer.","sz":"我是那位歌手的超級粉絲。","ic":"🙋"},{"en":"recorder","pos":"n.","zh":"錄音機","s":"Mom used an old {recorder} to save my first words.","sz":"媽媽用一台舊錄音機錄下我說的第一句話。","ic":"📼"},{"en":"cassette","pos":"n.","zh":"卡帶","s":"Grandma still keeps her old {cassette} tapes.","sz":"奶奶還留著她的舊卡帶。","ic":"📼"},{"en":"CD","pos":"n.","zh":"光碟","s":"Can you put the {CD} into the player?","sz":"你可以把光碟放進播放器嗎？","ic":"💿"},{"en":"pause","pos":"v.","zh":"暫停","s":"Please {pause} the video. I need some water.","sz":"請把影片暫停，我要去喝水。","ic":"⏸️"}],"focus":[{"q":"Jenny plays ___ violin, and her brother plays ___ tennis.","o":["the / the","the / ×（不填）","×（不填）/ the","×（不填）/ ×（不填）"],"a":1,"why":"樂器加 the（play the violin）；球類不加 the（play tennis）。"},{"q":"Can you play ___ drums?","o":["a","the","an","×（不填）"],"a":1,"why":"演奏樂器要加 the：play the drums。"}]},{"id":"59","ch":"Ch.11","en":"Action Verbs","zh":"動作動詞","ic":"🤸","tips":["三態：hit-hit-hit；strike-struck-struck；dig-dug-dug。","短母音＋單子音要雙寫：rub→rubbed、drop→dropped、clap→clapped。","敲門：knock on the door。"],"words":[{"en":"hit","pos":"v.","zh":"打；擊中（hit-hit-hit）","s":"The ball {hit} the window and broke it.","sz":"球打中窗戶，把它打破了。","ic":"💥"},{"en":"home run","pos":"n.","zh":"全壘打","s":"The crowd cheered when Lin hit a {home run}.","sz":"林選手擊出全壘打時，觀眾都歡呼了。","ic":"⚾"},{"en":"strike","pos":"v.","zh":"打擊；撞擊（struck）","s":"Lightning {struck} the tall tree.","sz":"閃電擊中了那棵高大的樹。","ic":"⚡"},{"en":"lift","pos":"v.","zh":"舉起","s":"This bag is too heavy for me to {lift}.","sz":"這個袋子太重了，我舉不起來。","ic":"🏋️"},{"en":"drop","pos":"v.","zh":"掉落；放下","s":"Be careful! Don't {drop} the eggs.","sz":"小心！別把蛋弄掉了。","ic":"🥚"},{"en":"clap","pos":"v.","zh":"拍手","s":"Everyone {clapped} at the end of the show.","sz":"表演結束時大家都鼓掌了。","ic":"👏"},{"en":"knock","pos":"v.","zh":"敲","s":"Please {knock} on the door before you come in.","sz":"進來前請先敲門。","ic":"🚪"},{"en":"beat","pos":"v.","zh":"打敗；打","s":"Our team {beat} Class 7 by two points.","sz":"我們隊以兩分打敗七班。","ic":"🏆"},{"en":"kick","pos":"v.","zh":"踢","s":"He {kicked} the ball into the goal.","sz":"他把球踢進球門。","ic":"🦵"},{"en":"throw","pos":"v.","zh":"丟；扔（threw）","s":"Can you {throw} the ball to me?","sz":"你可以把球丟給我嗎？","ic":"🤾"},{"en":"rub","pos":"v.","zh":"揉；擦","s":"The sleepy boy {rubbed} his eyes.","sz":"想睡的男孩揉了揉眼睛。","ic":"😪"},{"en":"dig","pos":"v.","zh":"挖（dug）","s":"The dog {dug} a hole in the garden.","sz":"那隻狗在花園裡挖了一個洞。","ic":"🕳️"},{"en":"walk","pos":"v.","zh":"走路","s":"We {walk} to school when the weather is nice.","sz":"天氣好的時候我們走路上學。","ic":"🚶"}],"focus":[{"q":"Yesterday the boy ___ a big hole in the sand.","o":["digged","dug","dig","digging"],"a":1,"why":"dig 是不規則動詞：dig-dug-dug。"},{"q":"Last night everyone ___ their hands for the singer.","o":["claped","clapped","clap","claping"],"a":1,"why":"clap 字尾要雙寫 p：clapped。"},{"q":"Yesterday Ken ___ the ball over the fence.","o":["hitted","hit","hits","hitting"],"a":1,"why":"hit 三態同形：hit-hit-hit。"}]},{"id":"60","ch":"Ch.12","en":"Getting Information","zh":"獲取資訊","ic":"📰","tips":["discuss 是及物動詞，後面直接接內容，不加 about。","news 不可數，動詞用單數：The news is…。"],"words":[{"en":"information","pos":"n. [U]","zh":"資訊","s":"You can find more {information} on the website.","sz":"你可以在網站上找到更多資訊。","ic":"ℹ️"},{"en":"newspaper","pos":"n.","zh":"報紙","s":"Grandpa reads the {newspaper} every morning.","sz":"爺爺每天早上看報紙。","ic":"📰"},{"en":"Internet","pos":"n.","zh":"網際網路","s":"We searched the {Internet} for pictures of whales.","sz":"我們上網搜尋鯨魚的照片。","ic":"🌐"},{"en":"news","pos":"n. [U]","zh":"新聞；消息","s":"Have you heard the good {news}?","sz":"你聽到那個好消息了嗎？","ic":"🗞️"},{"en":"opinion","pos":"n.","zh":"意見；看法","s":"In my {opinion}, this movie is too long.","sz":"我認為這部電影太長了。","ic":"💭"},{"en":"comment","pos":"n.","zh":"評論；留言","s":"She left a nice {comment} under my post.","sz":"她在我的貼文下留了一則好留言。","ic":"💬"},{"en":"channel","pos":"n.","zh":"頻道","s":"Which {channel} is the baseball game on?","sz":"棒球比賽在哪一台播？","ic":"📺"},{"en":"program","pos":"n.","zh":"節目","s":"This TV {program} teaches kids about animals.","sz":"這個電視節目教小朋友認識動物。","ic":"📺"},{"en":"radio","pos":"n.","zh":"收音機；廣播","s":"Dad listens to the {radio} while he drives.","sz":"爸爸開車時會聽廣播。","ic":"📻"},{"en":"broadcast","pos":"v.","zh":"廣播；播送","s":"The game will be {broadcast} live tonight.","sz":"這場比賽今晚會現場轉播。","ic":"📡"},{"en":"cellphone","pos":"n.","zh":"手機","s":"Please turn off your {cellphone} in class.","sz":"上課時請把手機關機。","ic":"📱"},{"en":"call","pos":"v.","zh":"打電話","s":"I'll {call} you when I get home.","sz":"我到家時會打電話給你。","ic":"📞"},{"en":"dial","pos":"v.","zh":"撥（號）","s":"In an emergency, {dial} 119.","sz":"緊急的時候撥 119。","ic":"☎️"},{"en":"message","pos":"n.","zh":"訊息；簡訊","s":"I sent Mom a {message} to say I'd be late.","sz":"我傳訊息跟媽媽說我會晚到。","ic":"✉️"},{"en":"file","pos":"n.","zh":"檔案","s":"Save the {file} before you turn off the computer.","sz":"關電腦前先把檔案存起來。","ic":"📁"},{"en":"e-mail","pos":"n.","zh":"電子郵件","s":"I got an {e-mail} from my pen pal in Canada.","sz":"我收到加拿大筆友寄來的電子郵件。","ic":"📧"},{"en":"discuss","pos":"v.","zh":"討論","s":"We {discussed} the class trip at the meeting.","sz":"我們在會議上討論了班級旅行。","ic":"🗣️"}],"focus":[{"q":"We ___ the problem in class yesterday.","o":["discussed about","discussed","discussed with","discussing about"],"a":1,"why":"discuss 直接接受詞，不加 about。"},{"q":"The news ___ really surprising.","o":["are","is","were","be"],"a":1,"why":"news 是不可數名詞，用單數動詞 is。"}]},{"id":"62","ch":"Ch.12","en":"Crime","zh":"犯罪","ic":"🚨","tips":["steal + 東西（from 人／地方）：steal a bike from him。","rob + 人／地方（of 財物）：rob the store、rob her of her bag。","affect 是動詞（影響）；effect 是名詞：have an effect on…。"],"words":[{"en":"crime","pos":"n.","zh":"犯罪；罪行","s":"Stealing is a {crime}.","sz":"偷竊是一種犯罪。","ic":"🚔"},{"en":"law","pos":"n.","zh":"法律","s":"Riding a scooter without a helmet is against the {law}.","sz":"騎機車不戴安全帽是違法的。","ic":"⚖️"},{"en":"influence","pos":"n./v.","zh":"影響","s":"Good friends can have a good {influence} on you.","sz":"好朋友能對你有好的影響。","ic":"🌊"},{"en":"affect","pos":"v.","zh":"影響","s":"Lack of sleep can {affect} your grades.","sz":"睡眠不足會影響你的成績。","ic":"↘️"},{"en":"safety","pos":"n.","zh":"安全","s":"Wearing a seat belt is for your {safety}.","sz":"繫安全帶是為了你的安全。","ic":"🦺"},{"en":"steal","pos":"v.","zh":"偷（stole）","s":"Someone {stole} my umbrella at the station.","sz":"有人在車站偷了我的雨傘。","ic":"🦹"},{"en":"rob","pos":"v.","zh":"搶劫","s":"Two men {robbed} a bank in the city yesterday.","sz":"昨天兩名男子搶了市區的一家銀行。","ic":"💰"},{"en":"kill","pos":"v.","zh":"殺死","s":"Too much sun can {kill} these plants.","sz":"太多陽光會讓這些植物死掉。","ic":"☠️"},{"en":"attack","pos":"v.","zh":"攻擊","s":"The dog {attacked} the thief.","sz":"那隻狗攻擊了小偷。","ic":"🐕"},{"en":"thief","pos":"n.","zh":"小偷","s":"The police caught the {thief} at the airport.","sz":"警察在機場抓到了小偷。","ic":"🦹"},{"en":"horrible","pos":"adj.","zh":"可怕的","s":"I had a {horrible} dream last night.","sz":"我昨晚做了一個可怕的夢。","ic":"😱"},{"en":"terrible","pos":"adj.","zh":"糟糕的；可怕的","s":"The food at that restaurant was {terrible}.","sz":"那家餐廳的食物很難吃。","ic":"🤢"},{"en":"sneaky","pos":"adj.","zh":"鬼鬼祟祟的","s":"The {sneaky} cat took a fish from the kitchen.","sz":"那隻鬼鬼祟祟的貓從廚房叼走一條魚。","ic":"🐈‍⬛"},{"en":"hero","pos":"n.","zh":"英雄","s":"The firefighter became a {hero} after saving the baby.","sz":"那位消防員救了寶寶後成了英雄。","ic":"🦸"},{"en":"police","pos":"n.","zh":"警察","s":"The {police} are looking for the missing boy.","sz":"警方正在尋找失蹤的男孩。","ic":"👮"},{"en":"guard","pos":"n.","zh":"警衛；守衛","s":"A {guard} stands at the gate of the museum.","sz":"一名警衛站在博物館門口。","ic":"💂"},{"en":"detect","pos":"v.","zh":"察覺；偵測","s":"This machine can {detect} smoke.","sz":"這台機器可以偵測到煙。","ic":"🔍"},{"en":"trace","pos":"v.","zh":"追蹤；追查","s":"The police {traced} the phone call to a hotel.","sz":"警方追查到那通電話是從一家飯店打的。","ic":"🔎"},{"en":"chase","pos":"v.","zh":"追趕","s":"The cat {chased} the mouse around the room.","sz":"貓在房間裡追著老鼠跑。","ic":"🏃‍♂️"},{"en":"catch","pos":"v.","zh":"抓住（caught）","s":"Did they {catch} the bad guy?","sz":"他們抓到壞人了嗎？","ic":"🫴"}],"focus":[{"q":"Someone ___ my wallet on the bus.","o":["robbed","stole","robs","rob"],"a":1,"why":"被拿走的是「東西」（wallet）用 steal → stole。"},{"q":"The man ___ the old lady of her bag.","o":["stole","robbed","steal","stealing"],"a":1,"why":"rob + 人 + of + 財物：robbed the old lady of her bag。"},{"q":"Playing games too late can ___ your health.","o":["effect","affect","effects","affective"],"a":1,"why":"動詞「影響」是 affect；effect 是名詞。"}]},{"id":"63","ch":"Ch.12","en":"War","zh":"戰爭","ic":"🪖","tips":["beat + 對手（人／隊伍／敵人）：beat Class 5。","win + 比賽／獎項／勝利：win the game、win a victory。"],"words":[{"en":"war","pos":"n.","zh":"戰爭","s":"Many people lost their homes in the {war}.","sz":"很多人在戰爭中失去了家園。","ic":"⚔️"},{"en":"cause","pos":"n.","zh":"原因","s":"What was the {cause} of the fire?","sz":"那場火災的原因是什麼？","ic":"❓"},{"en":"fight","pos":"n.","zh":"打架；爭鬥","s":"The two boys got into a {fight} over a ball.","sz":"兩個男孩為了一顆球打起架來。","ic":"🥊"},{"en":"weapon","pos":"n.","zh":"武器","s":"Guns and bombs are {weapons}.","sz":"槍和炸彈都是武器。","ic":"🗡️"},{"en":"bomb","pos":"n.","zh":"炸彈","s":"An old {bomb} was found under the bridge.","sz":"橋下發現了一顆舊炸彈。","ic":"💣"},{"en":"poison","pos":"n.","zh":"毒；毒藥","s":"Some mushrooms have {poison} in them, so don't eat them.","sz":"有些蘑菇有毒，所以別吃。","ic":"☠️"},{"en":"gun","pos":"n.","zh":"槍","s":"The soldier cleaned his {gun}.","sz":"士兵清理他的槍。","ic":"🔫"},{"en":"shoot","pos":"v.","zh":"射擊（shot）","s":"The hunter {shot} at the bird but missed.","sz":"獵人朝鳥開槍，但沒打中。","ic":"🎯"},{"en":"aim","pos":"n.","zh":"目標","s":"Our {aim} is to finish the project by Friday.","sz":"我們的目標是星期五前完成這個專題。","ic":"🎯"},{"en":"enemy","pos":"n.","zh":"敵人","s":"The soldiers kept the {enemy} out of the city.","sz":"士兵們把敵人擋在城外。","ic":"👿"},{"en":"victory","pos":"n.","zh":"勝利","s":"The team celebrated its {victory} with a party.","sz":"球隊辦了派對慶祝勝利。","ic":"🏆"},{"en":"flag","pos":"n.","zh":"旗子","s":"Students raise the {flag} every morning.","sz":"學生每天早上升旗。","ic":"🚩"},{"en":"peace","pos":"n.","zh":"和平","s":"Everyone hopes for world {peace}.","sz":"大家都希望世界和平。","ic":"🕊️"},{"en":"general","pos":"n.","zh":"將軍","s":"The {general} told his army to move north.","sz":"將軍命令軍隊向北前進。","ic":"🎖️"},{"en":"leader","pos":"n.","zh":"領導者","s":"A good {leader} listens to others.","sz":"好的領導者會聽別人的意見。","ic":"🧭"},{"en":"command","pos":"n.","zh":"命令","s":"The soldiers waited for the {command} to start.","sz":"士兵們等待開始的命令。","ic":"📢"},{"en":"decision","pos":"n.","zh":"決定","s":"Choosing a high school is a big {decision}.","sz":"選高中是一個重大的決定。","ic":"🤔"},{"en":"soldier","pos":"n.","zh":"士兵","s":"My cousin is a {soldier} in the army.","sz":"我表哥是陸軍的一名士兵。","ic":"💂"},{"en":"obey","pos":"v.","zh":"服從；遵守","s":"Students should {obey} the school rules.","sz":"學生應該遵守校規。","ic":"✅"}],"focus":[{"q":"Our class ___ Class 5 in the final game.","o":["won","beat","win","wins"],"a":1,"why":"後面接的是「對手」（Class 5），用 beat。"},{"q":"Which team ___ the race yesterday?","o":["beat","won","win","beats"],"a":1,"why":"後面接的是「比賽」（the race），用 win → won。"}]},{"id":"67","ch":"Ch.14","en":"Home","zh":"家","ic":"🏠","tips":["house 是建築物本身；home 是有感情的「家」。go home、at home 不加 to。","door 是房門；gate 是院子、圍牆、學校或機場的大門。"],"words":[{"en":"home","pos":"n./adv.","zh":"家","s":"After a long trip, it's nice to be {home}.","sz":"長途旅行後，回到家真好。","ic":"🏡"},{"en":"apartment","pos":"n.","zh":"公寓","s":"We live in an {apartment} on the fifth floor.","sz":"我們住在五樓的公寓。","ic":"🏢"},{"en":"building","pos":"n.","zh":"建築物；大樓","s":"That {building} has thirty floors.","sz":"那棟大樓有三十層樓。","ic":"🏙️"},{"en":"house","pos":"n.","zh":"房子","s":"My aunt's {house} has three bedrooms.","sz":"我阿姨的房子有三間臥室。","ic":"🏠"},{"en":"room","pos":"n.","zh":"房間","s":"My {room} is small but cozy.","sz":"我的房間很小但很舒服。","ic":"🛏️"},{"en":"door","pos":"n.","zh":"門","s":"Close the {door}, please. It's cold.","sz":"請關門，好冷。","ic":"🚪"},{"en":"key","pos":"n.","zh":"鑰匙","s":"I can't find my {key} anywhere!","sz":"我到處都找不到我的鑰匙！","ic":"🔑"},{"en":"lock","pos":"v./n.","zh":"鎖上；鎖","s":"Remember to {lock} the door when you leave.","sz":"離開時記得鎖門。","ic":"🔒"},{"en":"balcony","pos":"n.","zh":"陽臺","s":"Mom grows herbs on the {balcony}.","sz":"媽媽在陽臺種香草。","ic":"🪴"},{"en":"yard","pos":"n.","zh":"院子","s":"The kids are playing in the {yard}.","sz":"孩子們在院子裡玩。","ic":"🌳"},{"en":"gate","pos":"n.","zh":"大門","s":"Wait for me at the school {gate}.","sz":"在學校大門口等我。","ic":"⛩️"},{"en":"fence","pos":"n.","zh":"籬笆；圍欄","s":"A white {fence} goes around the garden.","sz":"一道白色圍欄圍著花園。","ic":"🚧"},{"en":"garden","pos":"n.","zh":"花園","s":"There are roses in our {garden}.","sz":"我們的花園裡有玫瑰。","ic":"🌷"},{"en":"flower","pos":"n.","zh":"花","s":"She picked a yellow {flower} for her mom.","sz":"她摘了一朵黃色的花給媽媽。","ic":"🌼"},{"en":"garage","pos":"n.","zh":"車庫","s":"Dad parks the car in the {garage}.","sz":"爸爸把車停在車庫裡。","ic":"🚗"},{"en":"roof","pos":"n.","zh":"屋頂","s":"A cat is sleeping on the {roof}.","sz":"一隻貓在屋頂上睡覺。","ic":"🏠"}],"focus":[{"q":"It's late. Let's go ___.","o":["to home","home","to the home","at home"],"a":1,"why":"home 當副詞，go home 不加 to。"},{"q":"Please meet me at the front ___ of the school.","o":["door","gate","roof","fence"],"a":1,"why":"學校、圍牆的大門用 gate。"}]},{"id":"68","ch":"Ch.14","en":"The Living Room","zh":"客廳","ic":"🛋️","tips":["furniture、equipment 都不可數：不能加 s，也不能說 a furniture。","一件家具：a piece of furniture；兩件：two pieces of furniture。","couch potato：整天窩在沙發看電視的人。"],"words":[{"en":"living room","pos":"n.","zh":"客廳","s":"We watch TV in the {living room} after dinner.","sz":"我們晚餐後在客廳看電視。","ic":"🛋️"},{"en":"furniture","pos":"n. [U]","zh":"家具","s":"We bought some new {furniture} for the bedroom.","sz":"我們為臥室買了一些新家具。","ic":"🪑"},{"en":"sofa","pos":"n.","zh":"長沙發","s":"The {sofa} is big enough for four people.","sz":"這張沙發夠坐四個人。","ic":"🛋️"},{"en":"couch","pos":"n.","zh":"沙發","s":"My brother fell asleep on the {couch}.","sz":"我弟弟在沙發上睡著了。","ic":"🛋️"},{"en":"armchair","pos":"n.","zh":"扶手椅","s":"Grandpa reads in his favorite {armchair}.","sz":"爺爺坐在他最愛的扶手椅上看書。","ic":"💺"},{"en":"light","pos":"n.","zh":"燈","s":"Please turn off the {light} when you leave.","sz":"離開時請關燈。","ic":"💡"},{"en":"lamp","pos":"n.","zh":"檯燈；燈","s":"Turn on the {lamp}. It's too dark to read.","sz":"把檯燈打開，太暗了沒辦法看書。","ic":"🪔"},{"en":"decoration","pos":"n.","zh":"裝飾品","s":"We put up {decorations} for the party.","sz":"我們為派對掛上裝飾。","ic":"🎈"},{"en":"curtain","pos":"n.","zh":"窗簾","s":"Open the {curtains} and let the sunshine in.","sz":"打開窗簾讓陽光照進來。","ic":"🪟"},{"en":"carpet","pos":"n.","zh":"地毯","s":"The baby is crawling on the soft {carpet}.","sz":"寶寶在柔軟的地毯上爬。","ic":"🟥"},{"en":"equipment","pos":"n. [U]","zh":"設備；器材","s":"The gym has a lot of new {equipment}.","sz":"體育館有很多新器材。","ic":"🧰"},{"en":"TV set","pos":"n.","zh":"電視機","s":"Our old {TV set} doesn't work anymore.","sz":"我們的舊電視機壞了。","ic":"📺"},{"en":"speaker","pos":"n.","zh":"喇叭；揚聲器","s":"Turn the {speaker} down. It's too loud.","sz":"把喇叭轉小聲，太吵了。","ic":"🔊"},{"en":"video","pos":"n.","zh":"影片","s":"We watched a funny {video} of a cat.","sz":"我們看了一支好笑的貓咪影片。","ic":"🎬"},{"en":"power","pos":"n.","zh":"電力","s":"The {power} went out during the storm.","sz":"暴風雨時停電了。","ic":"🔌"},{"en":"telephone","pos":"n.","zh":"電話","s":"The {telephone} is ringing. Can you get it?","sz":"電話在響，你可以接一下嗎？","ic":"☎️"}],"focus":[{"q":"We need some new ___ for the living room.","o":["furnitures","furniture","a furniture","furniture's"],"a":1,"why":"furniture 是不可數名詞，不加 s。"},{"q":"He bought three ___ of furniture yesterday.","o":["piece","pieces","a piece","pieces's"],"a":1,"why":"數不可數名詞要用量詞，三件用 three pieces of。"}]},{"id":"79","ch":"Ch.15","en":"Preparing for a Test","zh":"準備考試","ic":"📝","tips":["考試作弊：cheat on the test（用 on）。","hand in 可拆：代名詞放中間 hand it in，不可說 hand in it。","fail the test（不及格）；fail to + 原形動詞（沒能做到）。"],"words":[{"en":"test","pos":"n.","zh":"測驗","s":"We have a math {test} tomorrow.","sz":"我們明天有數學考試。","ic":"📝"},{"en":"exam","pos":"n.","zh":"考試","s":"She studied hard for the final {exam}.","sz":"她為期末考努力讀書。","ic":"📝"},{"en":"review","pos":"v.","zh":"複習","s":"Let's {review} Chapter 3 together.","sz":"我們一起複習第三章吧。","ic":"🔁"},{"en":"textbook","pos":"n.","zh":"課本","s":"Open your {textbook} to page 20.","sz":"把課本翻到第 20 頁。","ic":"📘"},{"en":"notes","pos":"n.","zh":"筆記","s":"Can I borrow your {notes}? I was sick yesterday.","sz":"可以借你的筆記嗎？我昨天生病。","ic":"🗒️"},{"en":"underline","pos":"v.","zh":"在…下面畫線","s":"Please {underline} the key words in each sentence.","sz":"請把每個句子的關鍵字畫底線。","ic":"✍️"},{"en":"mark","pos":"n.","zh":"記號","s":"Put a {mark} next to the questions you don't understand.","sz":"在你看不懂的題目旁邊做記號。","ic":"✔️"},{"en":"homework","pos":"n. [U]","zh":"作業","s":"I finish my {homework} before dinner.","sz":"我在晚餐前寫完作業。","ic":"📓"},{"en":"question","pos":"n.","zh":"問題","s":"May I ask a {question}?","sz":"我可以問一個問題嗎？","ic":"❓"},{"en":"mistake","pos":"n.","zh":"錯誤","s":"Everyone makes {mistakes}.","sz":"每個人都會犯錯。","ic":"❌"},{"en":"quiz","pos":"n.","zh":"小考","s":"The teacher gave us a short {quiz} on new words.","sz":"老師給我們考了一個新單字的小考。","ic":"📋"},{"en":"result","pos":"n.","zh":"結果","s":"When will we get the {result} of the test?","sz":"我們什麼時候會拿到考試結果？","ic":"📊"},{"en":"pass","pos":"v.","zh":"通過；及格","s":"I hope I can {pass} the English test.","sz":"我希望英文考試能及格。","ic":"🎉"},{"en":"fail","pos":"v.","zh":"不及格；失敗","s":"He {failed} the test because he didn't study.","sz":"他沒讀書，所以考試不及格。","ic":"😢"},{"en":"grade","pos":"n.","zh":"成績","s":"Mary got a good {grade} in science.","sz":"瑪莉自然科拿到好成績。","ic":"🅰️"},{"en":"score","pos":"n.","zh":"分數","s":"My {score} on the quiz was 95.","sz":"我小考考了 95 分。","ic":"💯"},{"en":"cheat","pos":"v.","zh":"作弊","s":"It's wrong to {cheat} on a test.","sz":"考試作弊是不對的。","ic":"🙈"},{"en":"hand in","pos":"v. phr.","zh":"繳交","s":"Please {hand in} your papers now.","sz":"請現在交卷。","ic":"📤"},{"en":"blank","pos":"adj.","zh":"空白的","s":"Write your name on the {blank} line.","sz":"把你的名字寫在空白的線上。","ic":"⬜"}],"focus":[{"q":"Here is my homework. Let me hand ___.","o":["in it","it in","in them","them in"],"a":1,"why":"hand in 是可拆片語，代名詞受詞放中間：hand it in。"},{"q":"He was caught cheating ___ the math test.","o":["in","on","at","for"],"a":1,"why":"考試作弊固定用 cheat on。"}]},{"id":"80","ch":"Ch.15","en":"Stationery","zh":"文具","ic":"✏️","tips":["stationery、paper 不可數：一張紙 a piece / sheet of paper。","寫日記：keep a diary。","拼字陷阱：diary（日記）≠ dairy（乳製品）。"],"words":[{"en":"stationery","pos":"n. [U]","zh":"文具","s":"That shop sells cute {stationery}.","sz":"那家店賣可愛的文具。","ic":"🖊️"},{"en":"pencil","pos":"n.","zh":"鉛筆","s":"Can I borrow a {pencil}?","sz":"我可以借一枝鉛筆嗎？","ic":"✏️"},{"en":"eraser","pos":"n.","zh":"橡皮擦","s":"I used an {eraser} to fix my mistake.","sz":"我用橡皮擦把錯的地方擦掉。","ic":"🧽"},{"en":"pen","pos":"n.","zh":"原子筆；筆","s":"Please write your answers with a blue {pen}.","sz":"請用藍筆寫答案。","ic":"🖊️"},{"en":"ink","pos":"n.","zh":"墨水","s":"My pen is out of {ink}.","sz":"我的筆沒水了。","ic":"🖋️"},{"en":"marker","pos":"n.","zh":"麥克筆；白板筆","s":"The teacher wrote on the whiteboard with a red {marker}.","sz":"老師用紅色白板筆在白板上寫字。","ic":"🖍️"},{"en":"board","pos":"n.","zh":"黑板；白板","s":"Look at the {board}, please.","sz":"請看黑板。","ic":"🧑‍🏫"},{"en":"pencil case","pos":"n.","zh":"鉛筆盒","s":"My {pencil case} has a zipper.","sz":"我的鉛筆盒有拉鍊。","ic":"👝"},{"en":"backpack","pos":"n.","zh":"背包","s":"Her {backpack} is full of books.","sz":"她的背包裝滿了書。","ic":"🎒"},{"en":"box","pos":"n.","zh":"盒子；箱子","s":"Put the toys back in the {box}.","sz":"把玩具放回箱子裡。","ic":"📦"},{"en":"colored pencil","pos":"n.","zh":"色鉛筆","s":"She drew a rainbow with {colored pencils}.","sz":"她用色鉛筆畫了一道彩虹。","ic":"🖍️"},{"en":"crayon","pos":"n.","zh":"蠟筆","s":"Little kids like to draw with {crayons}.","sz":"小小孩喜歡用蠟筆畫畫。","ic":"🖍️"},{"en":"glue","pos":"n.","zh":"膠水","s":"Use some {glue} to stick the picture on the card.","sz":"用一點膠水把圖片黏在卡片上。","ic":"🧴"},{"en":"paste","pos":"v.","zh":"黏貼","s":"He {pasted} the photo into his notebook.","sz":"他把照片貼在筆記本裡。","ic":"📌"},{"en":"tape","pos":"n.","zh":"膠帶","s":"Fix the torn page with some {tape}.","sz":"用膠帶把破掉的那頁補好。","ic":"🩹"},{"en":"paper","pos":"n. [U]","zh":"紙","s":"May I have a piece of {paper}?","sz":"可以給我一張紙嗎？","ic":"📄"},{"en":"envelope","pos":"n.","zh":"信封","s":"Put the letter in the {envelope}.","sz":"把信放進信封。","ic":"✉️"},{"en":"postcard","pos":"n.","zh":"明信片","s":"I sent a {postcard} to my teacher from Japan.","sz":"我從日本寄了一張明信片給老師。","ic":"🏞️"},{"en":"notebook","pos":"n.","zh":"筆記本","s":"Write the new words in your {notebook}.","sz":"把新單字寫在筆記本上。","ic":"📓"},{"en":"page","pos":"n.","zh":"頁","s":"The answer is on the next {page}.","sz":"答案在下一頁。","ic":"📃"},{"en":"workbook","pos":"n.","zh":"習作；練習簿","s":"Do the exercises in your {workbook}.","sz":"做習作裡的練習題。","ic":"📒"},{"en":"diary","pos":"n.","zh":"日記","s":"She keeps a {diary} in English.","sz":"她用英文寫日記。","ic":"📔"}],"focus":[{"q":"My sister has kept a ___ since she was ten.","o":["dairy","diary","daily","dairies"],"a":1,"why":"日記是 d-i-a-r-y；dairy 是乳製品。"},{"q":"Please give me two ___ of paper.","o":["paper","sheets","papers","sheet"],"a":1,"why":"paper 不可數，用量詞：two sheets of paper。"}]},{"id":"81","ch":"Ch.15","en":"Writing a Term Paper","zh":"寫學期報告","ic":"📑","tips":["terrific 是好的（很棒）；terrible 是壞的（很糟）。","discuss + 受詞（不加 about）；have a discussion about + 受詞。"],"words":[{"en":"term paper","pos":"n.","zh":"學期報告","s":"Our {term paper} is due next month.","sz":"我們的學期報告下個月要交。","ic":"📑"},{"en":"project","pos":"n.","zh":"專題；計畫","s":"We are working on a science {project}.","sz":"我們正在做一個自然科專題。","ic":"🔬"},{"en":"topic","pos":"n.","zh":"題目；主題","s":"What's the {topic} of your report?","sz":"你報告的題目是什麼？","ic":"🏷️"},{"en":"terrific","pos":"adj.","zh":"極好的","s":"What a {terrific} idea!","sz":"多棒的點子啊！","ic":"👍"},{"en":"Mars","pos":"n.","zh":"火星","s":"Scientists want to send people to {Mars}.","sz":"科學家想把人送上火星。","ic":"🔴"},{"en":"climate","pos":"n.","zh":"氣候","s":"Taiwan has a warm {climate}.","sz":"臺灣的氣候溫暖。","ic":"🌡️"},{"en":"surf the Internet","pos":"v. phr.","zh":"上網","s":"Don't {surf the Internet} too late at night.","sz":"晚上別上網到太晚。","ic":"💻"},{"en":"discussion","pos":"n.","zh":"討論","s":"We had a long {discussion} about the trip.","sz":"我們針對這趟旅行討論了很久。","ic":"👥"},{"en":"classmate","pos":"n.","zh":"同學","s":"My {classmate} helped me with math.","sz":"我的同學教我數學。","ic":"🧑‍🤝‍🧑"},{"en":"brainstorm","pos":"v.","zh":"腦力激盪","s":"Let's {brainstorm} ideas for the poster.","sz":"我們來為海報腦力激盪吧。","ic":"🧠"},{"en":"idea","pos":"n.","zh":"主意；想法","s":"I have an {idea}! Let's make a video.","sz":"我有個主意！我們來拍影片。","ic":"💡"},{"en":"revise","pos":"v.","zh":"修改","s":"I {revised} my essay three times.","sz":"我的作文改了三次。","ic":"✏️"},{"en":"correct","pos":"v./adj.","zh":"改正；正確的","s":"Please {correct} the spelling mistakes.","sz":"請改正拼字錯誤。","ic":"✅"},{"en":"complete","pos":"v.","zh":"完成","s":"It took me two weeks to {complete} the report.","sz":"我花了兩個星期完成這份報告。","ic":"🏁"}],"focus":[{"q":"The food was ___. I never want to eat there again.","o":["terrific","terrible","wonderful","excellent"],"a":1,"why":"後半句說不想再去，表示很糟：terrible。"},{"q":"We had a discussion ___ the project yesterday.","o":["×（不填）","about","on to","with"],"a":1,"why":"名詞 discussion 後面接 about；動詞 discuss 才不加 about。"}]},{"id":"82","ch":"Ch.15","en":"Preparing for a Speech Contest","zh":"準備演說比賽","ic":"🎤","tips":["發表演講：make / give / deliver a speech，不說 say / speak a speech。","對某人微笑：smile at + 人。","forget to + 原形（忘了要去做）；forget + V-ing（忘了做過）。"],"words":[{"en":"speech","pos":"n.","zh":"演講","s":"Tina will give a {speech} about saving water.","sz":"蒂娜要發表一場關於節約用水的演講。","ic":"🎤"},{"en":"contest","pos":"n.","zh":"比賽","s":"Who won the singing {contest}?","sz":"誰贏了歌唱比賽？","ic":"🏅"},{"en":"select","pos":"v.","zh":"挑選","s":"The coach {selected} five players for the team.","sz":"教練為球隊挑選了五名球員。","ic":"👆"},{"en":"excellent","pos":"adj.","zh":"優秀的","s":"Your English is {excellent}!","sz":"你的英文很棒！","ic":"🌟"},{"en":"practice","pos":"v.","zh":"練習","s":"You need to {practice} every day.","sz":"你必須每天練習。","ic":"🔁"},{"en":"role model","pos":"n.","zh":"榜樣","s":"My older sister is my {role model}.","sz":"我姊姊是我的榜樣。","ic":"🦸‍♀️"},{"en":"record","pos":"v.","zh":"錄（音）","s":"I {recorded} my voice and listened to it.","sz":"我錄下自己的聲音再聽一遍。","ic":"🎙️"},{"en":"voice","pos":"n.","zh":"聲音","s":"She has a sweet {voice}.","sz":"她的聲音很甜美。","ic":"🗣️"},{"en":"mirror","pos":"n.","zh":"鏡子","s":"He looked at himself in the {mirror}.","sz":"他看著鏡子裡的自己。","ic":"🪞"},{"en":"improve","pos":"v.","zh":"改進；增進","s":"Reading more can {improve} your writing.","sz":"多閱讀能增進你的寫作能力。","ic":"📈"},{"en":"remember","pos":"v.","zh":"記得","s":"I can't {remember} his name.","sz":"我想不起他的名字。","ic":"🧠"},{"en":"forget","pos":"v.","zh":"忘記","s":"Don't {forget} to bring your lunch.","sz":"別忘了帶午餐。","ic":"🤦"},{"en":"smile","pos":"v.","zh":"微笑","s":"The baby {smiled} at me.","sz":"寶寶對我微笑。","ic":"😊"},{"en":"perfect","pos":"adj.","zh":"完美的","s":"Nobody is {perfect}.","sz":"沒有人是完美的。","ic":"💯"},{"en":"purpose","pos":"n.","zh":"目的","s":"What is the {purpose} of your visit?","sz":"你來訪的目的是什麼？","ic":"🎯"},{"en":"prize","pos":"n.","zh":"獎；獎品","s":"He won first {prize} in the drawing contest.","sz":"他在畫畫比賽得到第一名。","ic":"🥇"}],"focus":[{"q":"She is going to ___ a speech at the meeting.","o":["say","speak","give","talk"],"a":2,"why":"發表演講用 give / make / deliver a speech。"},{"q":"Don't forget ___ at the judges during your speech.","o":["smiling","to smile","smile","smiled"],"a":1,"why":"提醒「等一下要去做」用 forget to + 原形：forget to smile。"}]},{"id":"87","ch":"Ch.16","en":"At the Playground","zh":"遊樂場","ic":"🛝","tips":["玩遊樂設施用 on：play on the swing / seesaw / slide。","remind sb to + 原形（提醒某人去做）；remind sb of…（讓人想起）。","lie 躺：lie-lay-lain；lie 說謊：lie-lied-lied；兩者 V-ing 都是 lying。"],"words":[{"en":"playground","pos":"n.","zh":"遊樂場；操場","s":"The children are running around the {playground}.","sz":"孩子們在遊樂場跑來跑去。","ic":"🛝"},{"en":"swing","pos":"n.","zh":"鞦韆","s":"My little sister likes to play on the {swing}.","sz":"我妹妹喜歡盪鞦韆。","ic":"🎠"},{"en":"seesaw","pos":"n.","zh":"蹺蹺板","s":"You need two people to play on a {seesaw}.","sz":"玩蹺蹺板需要兩個人。","ic":"⚖️"},{"en":"slide","pos":"n.","zh":"溜滑梯","s":"The kids took turns going down the {slide}.","sz":"孩子們輪流溜滑梯。","ic":"🛝"},{"en":"hide-and-seek","pos":"n.","zh":"捉迷藏","s":"Let's play {hide-and-seek}! You count to ten.","sz":"我們來玩捉迷藏！你數到十。","ic":"🙈"},{"en":"funny","pos":"adj.","zh":"好笑的","s":"Dad told a {funny} story at dinner.","sz":"爸爸晚餐時說了一個好笑的故事。","ic":"🤣"},{"en":"laugh","pos":"v.","zh":"笑","s":"Everyone {laughed} at the clown.","sz":"大家都被小丑逗笑了。","ic":"😂"},{"en":"aloud","pos":"adv.","zh":"出聲地；大聲地","s":"Read the poem {aloud}, please.","sz":"請把這首詩唸出來。","ic":"📢"},{"en":"lie","pos":"v.","zh":"躺（lay-lain）","s":"The cat is {lying} in the sun.","sz":"貓正躺在陽光下。","ic":"😴"},{"en":"ground","pos":"n.","zh":"地面","s":"Some leaves fell to the {ground}.","sz":"有些葉子掉到地上。","ic":"🟫"},{"en":"kindergarten","pos":"n.","zh":"幼稚園","s":"My little brother goes to {kindergarten}.","sz":"我弟弟在讀幼稚園。","ic":"🧸"},{"en":"kid","pos":"n.","zh":"小孩","s":"The {kids} are having fun in the sand.","sz":"孩子們在沙子裡玩得很開心。","ic":"🧒"},{"en":"remind","pos":"v.","zh":"提醒","s":"Please {remind} me to buy milk.","sz":"請提醒我買牛奶。","ic":"⏰"},{"en":"safely","pos":"adv.","zh":"安全地","s":"Ride your bike {safely}.","sz":"騎腳踏車要注意安全。","ic":"🦺"},{"en":"wait for","pos":"v. phr.","zh":"等待","s":"I'll {wait for} you at the gate.","sz":"我會在大門口等你。","ic":"⏳"}],"focus":[{"q":"Mom reminded me ___ my homework before dinner.","o":["finish","to finish","finishing","finished"],"a":1,"why":"remind sb to + 原形動詞。"},{"q":"Look! The dog is ___ on the grass.","o":["lying","lieing","lay","lied"],"a":0,"why":"lie 的 V-ing 是 lying（ie 改 y 再加 ing）。"},{"q":"This song reminds me ___ my grandma.","o":["to","of","for","with"],"a":1,"why":"remind sb of…：讓某人想起某人或某事。"}]},{"id":"88","ch":"Ch.16","en":"An Old Village","zh":"老村莊","ic":"🌾","tips":["人口多寡用 large / small，不用 many / few。","問人口數用 What：What is the population of…？","lack 當動詞直接接受詞（lack water）；當名詞說 a lack of…。"],"words":[{"en":"village","pos":"n.","zh":"村莊","s":"My grandma lives in a quiet {village}.","sz":"我奶奶住在一個安靜的村莊。","ic":"🏘️"},{"en":"wonderful","pos":"adj.","zh":"很棒的","s":"We had a {wonderful} time on the farm.","sz":"我們在農場玩得很愉快。","ic":"🌈"},{"en":"country","pos":"n.","zh":"鄉下","s":"Life in the {country} is slower than in the city.","sz":"鄉下的生活步調比城市慢。","ic":"🌄"},{"en":"scene","pos":"n.","zh":"景色；場面","s":"The snowy mountain made a beautiful {scene}.","sz":"白雪覆蓋的山形成一幅美麗的景色。","ic":"🏔️"},{"en":"tradition","pos":"n.","zh":"傳統","s":"Eating rice dumplings is a Dragon Boat Festival {tradition}.","sz":"吃粽子是端午節的傳統。","ic":"🏮"},{"en":"traditional","pos":"adj.","zh":"傳統的","s":"She wore a {traditional} dress at the festival.","sz":"她在節慶時穿了傳統服裝。","ic":"👘"},{"en":"modern","pos":"adj.","zh":"現代的","s":"Taipei is a {modern} city with many tall buildings.","sz":"臺北是一座有許多高樓的現代城市。","ic":"🏙️"},{"en":"boring","pos":"adj.","zh":"無聊的","s":"The movie was so {boring} that I fell asleep.","sz":"那部電影無聊到我都睡著了。","ic":"🥱"},{"en":"population","pos":"n.","zh":"人口","s":"The {population} of this town is small.","sz":"這個小鎮的人口很少。","ic":"👪"},{"en":"lack","pos":"n./v.","zh":"缺乏","s":"Many plants died because of a {lack} of rain.","sz":"很多植物因為缺雨而死了。","ic":"🈳"},{"en":"job","pos":"n.","zh":"工作","s":"My uncle is looking for a new {job}.","sz":"我叔叔正在找新工作。","ic":"💼"},{"en":"opportunity","pos":"n.","zh":"機會","s":"Studying abroad is a great {opportunity}.","sz":"出國讀書是很好的機會。","ic":"🚪"},{"en":"farmer","pos":"n.","zh":"農夫","s":"The {farmer} grows rice and corn.","sz":"這位農夫種稻米和玉米。","ic":"🧑‍🌾"},{"en":"farm","pos":"n.","zh":"農場","s":"There are cows and pigs on the {farm}.","sz":"農場上有牛和豬。","ic":"🐄"},{"en":"hunter","pos":"n.","zh":"獵人","s":"The {hunter} walked quietly into the forest.","sz":"獵人悄悄地走進森林。","ic":"🏹"},{"en":"hunt","pos":"v.","zh":"打獵","s":"Owls {hunt} at night.","sz":"貓頭鷹在夜間獵食。","ic":"🦉"},{"en":"fisherman","pos":"n.","zh":"漁夫","s":"The {fisherman} caught a big fish this morning.","sz":"漁夫今天早上捕到一條大魚。","ic":"🎣"},{"en":"expect","pos":"v.","zh":"預期；期待","s":"I didn't {expect} to see you here!","sz":"我沒想到會在這裡見到你！","ic":"🤞"},{"en":"wild","pos":"adj.","zh":"野生的","s":"Lions are {wild} animals.","sz":"獅子是野生動物。","ic":"🦁"},{"en":"trade","pos":"n.","zh":"交易；貿易","s":"Long ago, people made {trades} with salt instead of money.","sz":"很久以前，人們用鹽代替錢來交易。","ic":"🤝"}],"focus":[{"q":"Tokyo has a very ___ population.","o":["many","large","much","lot"],"a":1,"why":"population 的多寡用 large / small。"},{"q":"___ is the population of your town?","o":["How many","What","How much","Which"],"a":1,"why":"問人口數用 What is the population…？"}]},{"id":"89","ch":"Ch.16","en":"The World","zh":"世界","ic":"🌏","tips":["-ese 結尾的國籍單複數同形：two Taiwanese、three Japanese。","Americans、Canadians 複數要加 s。","state 可以是「州」，也可以是「狀態」或動詞「陳述」。"],"words":[{"en":"world","pos":"n.","zh":"世界","s":"Mount Everest is the highest mountain in the {world}.","sz":"聖母峰是世界上最高的山。","ic":"🌍"},{"en":"international","pos":"adj.","zh":"國際的","s":"English is an {international} language.","sz":"英語是一種國際語言。","ic":"🌐"},{"en":"country","pos":"n.","zh":"國家","s":"Japan is a {country} near Taiwan.","sz":"日本是臺灣附近的一個國家。","ic":"🗾"},{"en":"nation","pos":"n.","zh":"國家；全國人民","s":"The whole {nation} watched the game on TV.","sz":"全國人民都在電視上看那場比賽。","ic":"🏛️"},{"en":"national","pos":"adj.","zh":"國家的；全國的","s":"Today is a {national} holiday, so there's no school.","sz":"今天是國定假日，所以不用上學。","ic":"🎌"},{"en":"America","pos":"n.","zh":"美國；美洲","s":"My cousin goes to college in {America}.","sz":"我表姊在美國讀大學。","ic":"🇺🇸"},{"en":"state","pos":"n.","zh":"州","s":"Texas is a big {state} in the US.","sz":"德州是美國的一個大州。","ic":"🗺️"},{"en":"California","pos":"n.","zh":"加州","s":"Many movies are made in {California}.","sz":"很多電影在加州拍攝。","ic":"🌴"},{"en":"government","pos":"n.","zh":"政府","s":"The {government} built a new hospital.","sz":"政府蓋了一間新醫院。","ic":"🏛️"},{"en":"official","pos":"n.","zh":"官員","s":"A city {official} opened the new library.","sz":"一位市府官員為新圖書館揭幕。","ic":"👔"},{"en":"society","pos":"n.","zh":"社會","s":"Old people are important members of our {society}.","sz":"老人家是我們社會的重要成員。","ic":"👥"},{"en":"social","pos":"adj.","zh":"社會的；社交的","s":"Many teens use {social} media every day.","sz":"很多青少年每天使用社群媒體。","ic":"📲"},{"en":"American","pos":"n.","zh":"美國人","s":"Mr. Smith is an {American} who teaches at our school.","sz":"史密斯先生是在我們學校教書的美國人。","ic":"🧑"},{"en":"Taiwanese","pos":"n.","zh":"臺灣人","s":"Many {Taiwanese} love bubble tea.","sz":"很多臺灣人喜歡珍珠奶茶。","ic":"🧋"},{"en":"Chinese","pos":"n.","zh":"中文；中國人","s":"We write {Chinese} characters in calligraphy class.","sz":"我們在書法課寫中文字。","ic":"🀄"}],"focus":[{"q":"There are three ___ in my class.","o":["Japaneses","Japanese","Japaneseses","Japan"],"a":1,"why":"-ese 結尾的國籍單複數同形。"},{"q":"Two ___ visited our school today.","o":["American","Americans","Americanes","America"],"a":1,"why":"American 的複數要加 s。"}]},{"id":"91","ch":"Ch.17","en":"Public Transportation","zh":"公共運輸","ic":"🚌","tips":["traffic 不可數：車多 heavy traffic，車少 light traffic（不說 many / crowded traffic）。","by bus / by train / by MRT：by 後面不加 a / the。","加了冠詞要換介系詞：on the bus、in a taxi。"],"words":[{"en":"transportation","pos":"n. [U]","zh":"運輸；交通工具","s":"The MRT is a fast kind of public {transportation}.","sz":"捷運是一種快速的大眾運輸。","ic":"🚦"},{"en":"bus","pos":"n.","zh":"公車","s":"I take the {bus} to school every day.","sz":"我每天搭公車上學。","ic":"🚌"},{"en":"bus stop","pos":"n.","zh":"公車站","s":"Wait at the {bus stop} on the corner.","sz":"在轉角的公車站等。","ic":"🚏"},{"en":"train","pos":"n.","zh":"火車","s":"The {train} to Kaohsiung leaves at nine.","sz":"往高雄的火車九點開。","ic":"🚆"},{"en":"station","pos":"n.","zh":"車站","s":"Let's meet at the train {station}.","sz":"我們在火車站碰面吧。","ic":"🚉"},{"en":"subway","pos":"n.","zh":"地鐵","s":"The {subway} is crowded in the morning.","sz":"早上的地鐵很擠。","ic":"🚇"},{"en":"MRT","pos":"n.","zh":"捷運","s":"It takes ten minutes by {MRT}.","sz":"搭捷運要十分鐘。","ic":"🚇"},{"en":"taxi","pos":"n.","zh":"計程車","s":"We were late, so we took a {taxi}.","sz":"我們遲到了，所以搭計程車。","ic":"🚕"},{"en":"ship","pos":"n.","zh":"船；輪船","s":"The big {ship} carries thousands of boxes.","sz":"那艘大船載著上千個貨櫃。","ic":"🚢"},{"en":"ferryboat","pos":"n.","zh":"渡輪","s":"We rode a {ferryboat} to the island.","sz":"我們搭渡輪去那座島。","ic":"⛴️"},{"en":"airplane","pos":"n.","zh":"飛機","s":"The {airplane} flew above the clouds.","sz":"飛機飛在雲層上方。","ic":"✈️"},{"en":"airport","pos":"n.","zh":"機場","s":"We need to be at the {airport} two hours early.","sz":"我們要提早兩小時到機場。","ic":"🛫"},{"en":"airline","pos":"n.","zh":"航空公司","s":"Which {airline} are you flying with?","sz":"你搭哪一家航空公司？","ic":"🛩️"},{"en":"flight","pos":"n.","zh":"班機","s":"Our {flight} was late because of the typhoon.","sz":"我們的班機因為颱風延誤了。","ic":"🛫"},{"en":"traffic","pos":"n. [U]","zh":"交通；車流","s":"The {traffic} is heavy on Friday evenings.","sz":"星期五晚上車流量很大。","ic":"🚗"},{"en":"traffic jam","pos":"n.","zh":"塞車","s":"A {traffic jam} made us miss the movie.","sz":"塞車害我們錯過了電影。","ic":"🚗"}],"focus":[{"q":"The traffic is very ___ in the morning.","o":["many","heavy","crowded","much"],"a":1,"why":"車流量大用 heavy traffic。"},{"q":"I go to school ___ bus.","o":["by a","on","by","in"],"a":2,"why":"by + 交通工具，中間不加冠詞：by bus。"}]},{"id":"92","ch":"Ch.17","en":"Other Kinds of Transportation","zh":"其他交通工具","ic":"🚲","tips":["兩輪用 ride（ride a bike / scooter）；四輪用 drive（drive a car / truck）。","take off：飛機起飛，也可以是脫掉衣帽鞋子。","爆胎：have / get a flat tire。"],"words":[{"en":"car","pos":"n.","zh":"汽車","s":"My dad washes the {car} every Sunday.","sz":"我爸爸每個星期天洗車。","ic":"🚗"},{"en":"gas","pos":"n.","zh":"汽油","s":"We need to fill up with {gas} before the trip.","sz":"出發前我們得加滿油。","ic":"⛽"},{"en":"jeep","pos":"n.","zh":"吉普車","s":"We drove a {jeep} up the rocky road.","sz":"我們開吉普車上了那條石頭路。","ic":"🚙"},{"en":"truck","pos":"n.","zh":"卡車","s":"A big {truck} is carrying sand.","sz":"一輛大卡車載著沙子。","ic":"🚚"},{"en":"bicycle","pos":"n.","zh":"腳踏車","s":"I ride my {bicycle} to the park.","sz":"我騎腳踏車去公園。","ic":"🚲"},{"en":"ride","pos":"v.","zh":"騎；搭乘（rode）","s":"She {rode} her bike along the river.","sz":"她沿著河邊騎腳踏車。","ic":"🚴"},{"en":"scooter","pos":"n.","zh":"機車；速克達","s":"Many people in Taiwan go to work by {scooter}.","sz":"很多臺灣人騎機車上班。","ic":"🛵"},{"en":"helmet","pos":"n.","zh":"安全帽","s":"Always wear a {helmet} on a scooter.","sz":"騎機車一定要戴安全帽。","ic":"⛑️"},{"en":"motorcycle","pos":"n.","zh":"摩托車","s":"The {motorcycle} made a loud noise.","sz":"那輛摩托車發出很大的聲音。","ic":"🏍️"},{"en":"boat","pos":"n.","zh":"小船","s":"We rowed a small {boat} on the lake.","sz":"我們在湖上划小船。","ic":"🚣"},{"en":"fly","pos":"v.","zh":"飛","s":"Some birds {fly} south in winter.","sz":"有些鳥冬天會往南飛。","ic":"🕊️"},{"en":"land","pos":"v.","zh":"降落","s":"The plane will {land} in Tokyo at noon.","sz":"飛機中午會降落在東京。","ic":"🛬"},{"en":"take off","pos":"v. phr.","zh":"起飛；脫掉","s":"Please sit down. The plane is about to {take off}.","sz":"請坐好，飛機快要起飛了。","ic":"🛫"},{"en":"helicopter","pos":"n.","zh":"直升機","s":"A {helicopter} took the sick man to the hospital.","sz":"一架直升機把病人送到醫院。","ic":"🚁"},{"en":"engine","pos":"n.","zh":"引擎","s":"The car {engine} won't start.","sz":"車子的引擎發不動。","ic":"⚙️"},{"en":"tire","pos":"n.","zh":"輪胎","s":"We got a flat {tire} on the highway.","sz":"我們在高速公路上爆胎了。","ic":"🛞"},{"en":"speed","pos":"n.","zh":"速度","s":"The train goes at a {speed} of 300 kilometers an hour.","sz":"這班火車時速 300 公里。","ic":"💨"},{"en":"speed up","pos":"v. phr.","zh":"加速","s":"The car {sped up} when the light turned green.","sz":"綠燈一亮，車子就加速了。","ic":"⏩"},{"en":"slow down","pos":"v. phr.","zh":"減速","s":"Please {slow down} near the school.","sz":"學校附近請減速。","ic":"🐢"},{"en":"fast","pos":"adj.","zh":"快的","s":"Cheetahs are very {fast}.","sz":"獵豹跑得非常快。","ic":"🐆"},{"en":"quick","pos":"adj.","zh":"迅速的","s":"Let's have a {quick} lunch.","sz":"我們快速吃個午餐吧。","ic":"⚡"}],"focus":[{"q":"Can you ___ a motorcycle?","o":["drive","ride","fly","sail"],"a":1,"why":"兩輪交通工具用 ride。"},{"q":"Please ___ your shoes before you come in.","o":["take off","put on","take up","land on"],"a":0,"why":"take off 也有「脫掉」的意思。"},{"q":"My uncle ___ a truck for a living.","o":["rides","drives","flies","sails"],"a":1,"why":"四輪車用 drive。"}]},{"id":"93","ch":"Ch.17","en":"Ways and Facilities","zh":"道路與設施","ic":"🛣️","tips":["問路常用：Go straight for two blocks and turn left.","park：名詞「公園」，動詞「停車」（No Parking 禁止停車）。","cross 是動詞；across 是介系詞：cross the bridge = walk across the bridge。"],"words":[{"en":"highway","pos":"n.","zh":"高速公路；公路","s":"Cars drive fast on the {highway}.","sz":"車子在高速公路上開得很快。","ic":"🛣️"},{"en":"tunnel","pos":"n.","zh":"隧道","s":"The train went through a long {tunnel}.","sz":"火車穿過一條長長的隧道。","ic":"🚇"},{"en":"sidewalk","pos":"n.","zh":"人行道","s":"Walk on the {sidewalk}, not on the road.","sz":"走在人行道上，不要走在馬路上。","ic":"🚶"},{"en":"block","pos":"n.","zh":"街區","s":"The bookstore is three {blocks} away.","sz":"書店在三個街區外。","ic":"🏘️"},{"en":"path","pos":"n.","zh":"小路；步道","s":"A narrow {path} leads to the lake.","sz":"一條窄窄的小路通往湖邊。","ic":"🥾"},{"en":"overpass","pos":"n.","zh":"天橋；陸橋","s":"Use the {overpass} to get over the busy road.","sz":"走天橋越過那條車多的路。","ic":"🌉"},{"en":"cross","pos":"v.","zh":"越過；穿過","s":"Look both ways before you {cross} the street.","sz":"過馬路前先看兩邊。","ic":"🚸"},{"en":"underpass","pos":"n.","zh":"地下道","s":"The {underpass} is dark at night.","sz":"地下道晚上很暗。","ic":"⬇️"},{"en":"bridge","pos":"n.","zh":"橋","s":"There is an old stone {bridge} over the river.","sz":"河上有一座古老的石橋。","ic":"🌉"},{"en":"railroad","pos":"n.","zh":"鐵路","s":"The {railroad} runs along the coast.","sz":"鐵路沿著海岸延伸。","ic":"🛤️"},{"en":"platform","pos":"n.","zh":"月臺","s":"The train leaves from {platform} 2.","sz":"火車從第二月臺發車。","ic":"🚉"},{"en":"parking lot","pos":"n.","zh":"停車場","s":"The {parking lot} is full.","sz":"停車場已經滿了。","ic":"🅿️"},{"en":"park","pos":"v.","zh":"停車","s":"You can't {park} here.","sz":"這裡不能停車。","ic":"🅿️"},{"en":"traffic sign","pos":"n.","zh":"交通號誌","s":"Look at the {traffic sign}. It says \"One Way.\"","sz":"看那個交通號誌，上面寫「單行道」。","ic":"🚸"},{"en":"notice","pos":"v.","zh":"注意到","s":"Did you {notice} the red car outside?","sz":"你有注意到外面那輛紅色的車嗎？","ic":"👀"},{"en":"facility","pos":"n.","zh":"設施","s":"Our school has good sports {facilities}.","sz":"我們學校有很好的運動設施。","ic":"🏟️"}],"focus":[{"q":"The library is two ___ away from here.","o":["block","blocks","blocking","a block"],"a":1,"why":"兩個街區要用複數 blocks。"},{"q":"Let's ___ the street at the corner.","o":["across","cross","crossing","acrossing"],"a":1,"why":"Let's 後面接原形動詞，「過（馬路）」的動詞是 cross；across 是介系詞。"}]},{"id":"94","ch":"Ch.17","en":"Passengers and Drivers","zh":"乘客與駕駛","ic":"🧳","tips":["arrive 不及物：小地方 arrive at、大地方（城市、國家）arrive in。","get to + 地點；遇到 home / here / there 不加 to：get home。","reach 及物：直接接地點，不加介系詞（reach Tokyo）。"],"words":[{"en":"passenger","pos":"n.","zh":"乘客","s":"The bus has room for forty {passengers}.","sz":"這輛公車可以載四十名乘客。","ic":"🧍"},{"en":"driver","pos":"n.","zh":"司機；駕駛","s":"The bus {driver} said good morning to us.","sz":"公車司機跟我們說早安。","ic":"🧑‍✈️"},{"en":"rent","pos":"v.","zh":"租","s":"We {rented} bikes at the beach.","sz":"我們在海邊租了腳踏車。","ic":"🔑"},{"en":"drive","pos":"v.","zh":"開車","s":"Mom {drives} me to school when it rains.","sz":"下雨時媽媽開車載我上學。","ic":"🚘"},{"en":"turn","pos":"v.","zh":"轉彎","s":"Please {turn} left at the next corner.","sz":"請在下一個轉角左轉。","ic":"↪️"},{"en":"rush","pos":"v.","zh":"趕；衝","s":"Don't {rush}. We still have time.","sz":"別趕，我們還有時間。","ic":"🏃"},{"en":"hurry up","pos":"v. phr.","zh":"趕快","s":"We need to {hurry up}, or we'll miss the bus.","sz":"我們得快一點，不然會趕不上公車。","ic":"⏱️"},{"en":"fine","pos":"n.","zh":"罰款","s":"He had to pay a {fine} for parking there.","sz":"他因為在那裡停車而被罰款。","ic":"💸"},{"en":"ticket","pos":"n.","zh":"票","s":"I bought two movie {tickets}.","sz":"我買了兩張電影票。","ic":"🎫"},{"en":"board","pos":"v.","zh":"登上（車、船、飛機）","s":"Passengers can {board} the plane now.","sz":"乘客現在可以登機了。","ic":"🛫"},{"en":"get on","pos":"v. phr.","zh":"上（車）","s":"Let people off before you {get on} the train.","sz":"先讓人下車，你再上車。","ic":"⬆️"},{"en":"get off","pos":"v. phr.","zh":"下（車）","s":"We {get off} at the next stop.","sz":"我們下一站下車。","ic":"⬇️"},{"en":"change","pos":"v.","zh":"轉乘；換","s":"You have to {change} trains at Taipei Main Station.","sz":"你得在臺北車站換車。","ic":"🔀"},{"en":"arrive","pos":"v.","zh":"抵達","s":"We {arrived} at the hotel at six.","sz":"我們六點抵達飯店。","ic":"📍"},{"en":"depart","pos":"v.","zh":"出發；離開","s":"The ship {departs} at 8 a.m.","sz":"這艘船早上八點出發。","ic":"🚀"},{"en":"reach","pos":"v.","zh":"到達","s":"We finally {reached} the top of the hill.","sz":"我們終於到達山頂。","ic":"🏁"},{"en":"get to","pos":"v. phr.","zh":"到達","s":"How do I {get to} the museum?","sz":"我要怎麼到博物館？","ic":"➡️"}],"focus":[{"q":"We arrived ___ Taipei at noon.","o":["at","in","to","×（不填）"],"a":1,"why":"城市、國家等大地方用 arrive in。"},{"q":"We ___ the airport at seven.","o":["reached","arrived","got","arrived to"],"a":0,"why":"reach 直接接地點；arrive 要加 at，get 要加 to。"},{"q":"I got ___ late last night.","o":["to home","home","at home","to the home"],"a":1,"why":"home 是副詞，get home 不加 to。"}]},{"id":"95","ch":"Ch.17","en":"A Traffic Accident","zh":"交通事故","ic":"🚑","tips":["happen / occur 是不及物動詞，不能用被動：An accident happened.（不是 was happened）","hit 三態同形：hit-hit-hit。","tell the truth（加 the）；tell a lie（加 a）。"],"words":[{"en":"accident","pos":"n.","zh":"意外；事故","s":"Nobody was hurt in the {accident}.","sz":"這場事故沒有人受傷。","ic":"💥"},{"en":"reason","pos":"n.","zh":"原因；理由","s":"Tell me the {reason} why you were late.","sz":"告訴我你遲到的原因。","ic":"❓"},{"en":"speed limit","pos":"n.","zh":"速限","s":"The {speed limit} here is 50 kilometers an hour.","sz":"這裡的速限是時速 50 公里。","ic":"🚫"},{"en":"seek","pos":"v.","zh":"尋求","s":"If you get lost, {seek} help from a police officer.","sz":"如果迷路，就向警察求助。","ic":"🆘"},{"en":"hospital","pos":"n.","zh":"醫院","s":"They took the hurt man to the {hospital}.","sz":"他們把受傷的男子送到醫院。","ic":"🏥"},{"en":"ambulance","pos":"n.","zh":"救護車","s":"Someone called an {ambulance} right away.","sz":"有人立刻叫了救護車。","ic":"🚑"},{"en":"ease","pos":"v.","zh":"減輕","s":"This medicine will {ease} your headache.","sz":"這個藥會減輕你的頭痛。","ic":"💊"},{"en":"pain","pos":"n.","zh":"疼痛","s":"I have a {pain} in my left leg.","sz":"我的左腿會痛。","ic":"🤕"},{"en":"report","pos":"v.","zh":"報告；報案","s":"She {reported} the lost wallet to the police.","sz":"她向警察報案說錢包掉了。","ic":"📝"},{"en":"case","pos":"n.","zh":"案件","s":"The police are working on the {case}.","sz":"警方正在調查這個案件。","ic":"🗂️"},{"en":"explain","pos":"v.","zh":"解釋","s":"Can you {explain} this word to me?","sz":"你可以跟我解釋這個字嗎？","ic":"💬"},{"en":"happen","pos":"v.","zh":"發生","s":"What {happened} to your arm?","sz":"你的手臂怎麼了？","ic":"❗"},{"en":"truth","pos":"n.","zh":"實話；真相","s":"Always tell the {truth}.","sz":"永遠要說實話。","ic":"✅"},{"en":"fact","pos":"n.","zh":"事實","s":"It's a {fact} that the earth goes around the sun.","sz":"地球繞著太陽轉是一個事實。","ic":"📚"}],"focus":[{"q":"The accident ___ near my school last night.","o":["was happened","happened","is happened","happening"],"a":1,"why":"happen 是不及物動詞，不能用被動語態。"},{"q":"Please tell ___ truth.","o":["a","the","an","×（不填）"],"a":1,"why":"說實話：tell the truth。"}]},{"id":"96","ch":"Ch.18","en":"Units of Measurement","zh":"測量單位","ic":"📏","tips":["foot 的複數是 feet：six feet tall。","數字-單位-形容詞連在一起修飾名詞時，單位用單數：a six-foot-tall man、a ten-kilometer race。","問高／長用 How tall / How long；問距離用 How far；問重量用 How heavy。"],"words":[{"en":"measure","pos":"v.","zh":"測量","s":"The nurse {measured} my height.","sz":"護理師量了我的身高。","ic":"📏"},{"en":"length","pos":"n.","zh":"長度","s":"The {length} of the table is two meters.","sz":"這張桌子長兩公尺。","ic":"📐"},{"en":"centimeter","pos":"n.","zh":"公分","s":"This pencil is 15 {centimeters} long.","sz":"這枝鉛筆長 15 公分。","ic":"📏"},{"en":"meter","pos":"n.","zh":"公尺","s":"The pool is 25 {meters} long.","sz":"這座泳池長 25 公尺。","ic":"📏"},{"en":"kilometer","pos":"n.","zh":"公里","s":"My school is three {kilometers} from my home.","sz":"我的學校離家三公里。","ic":"🛣️"},{"en":"inch","pos":"n.","zh":"英寸","s":"The screen is 13 {inches} wide.","sz":"這個螢幕寬 13 英寸。","ic":"📺"},{"en":"foot","pos":"n.","zh":"英尺（複數 feet）","s":"The fence is six {feet} high.","sz":"這道圍欄高六英尺。","ic":"🦶"},{"en":"yard","pos":"n.","zh":"碼","s":"The ball landed ten {yards} away.","sz":"球落在十碼外。","ic":"📐"},{"en":"mile","pos":"n.","zh":"英里","s":"He walks two {miles} every morning.","sz":"他每天早上走兩英里。","ic":"🛣️"},{"en":"distance","pos":"n.","zh":"距離","s":"What's the {distance} between the two cities?","sz":"這兩座城市之間的距離是多少？","ic":"↔️"},{"en":"far","pos":"adj.","zh":"遠的","s":"Is the park {far} from here?","sz":"公園離這裡遠嗎？","ic":"🔭"},{"en":"distant","pos":"adj.","zh":"遙遠的","s":"We could see {distant} mountains from the window.","sz":"從窗戶可以看到遠方的山。","ic":"🏔️"},{"en":"near","pos":"prep./adj.","zh":"近的；在…附近","s":"There's a store {near} my house.","sz":"我家附近有一家商店。","ic":"📍"},{"en":"weight","pos":"n.","zh":"重量","s":"Check the {weight} of your bag before the flight.","sz":"搭機前檢查你行李的重量。","ic":"⚖️"},{"en":"gram","pos":"n.","zh":"公克","s":"This letter weighs 20 {grams}.","sz":"這封信重 20 公克。","ic":"⚖️"},{"en":"kilogram","pos":"n.","zh":"公斤","s":"I bought two {kilograms} of apples.","sz":"我買了兩公斤的蘋果。","ic":"🍎"},{"en":"pound","pos":"n.","zh":"磅","s":"The baby weighed seven {pounds} at birth.","sz":"寶寶出生時重七磅。","ic":"👶"},{"en":"liter","pos":"n.","zh":"公升","s":"Try to drink two {liters} of water a day.","sz":"試著每天喝兩公升的水。","ic":"🥛"}],"focus":[{"q":"My dad is six ___ tall.","o":["foot","feet","foots","feets"],"a":1,"why":"foot 的複數是 feet。"},{"q":"We ran in a ten-___ race last Sunday.","o":["kilometers","kilometer","kilometres","kilometer's"],"a":1,"why":"連字號複合形容詞裡的單位用單數。"},{"q":"How ___ is the station from here? About two kilometers.","o":["long","far","heavy","tall"],"a":1,"why":"問距離用 How far。"}]}];
+
+/* ---------- 朗讀 ---------- */
+const synth = window.speechSynthesis;
+let VOICE = null;
+function pickVoice(){
+  if(!synth) return;
+  const vs = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+  const us = vs.filter(v => /en[-_]us/i.test(v.lang));
+  const pool = us.length ? us : vs;
+  VOICE = pool.find(v => /natural|neural|google|samantha|aria|jenny/i.test(v.name)) || pool[0] || null;
+}
+if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
+function plain(s){ return s.replace(/[{}]/g,""); }
+function say(text, onend){
+  if(!synth){ alert("這個瀏覽器不支援語音朗讀，請改用 Chrome、Edge 或 Safari。"); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(plain(text));
+  u.lang = "en-US"; if(VOICE) u.voice = VOICE;
+  u.rate = parseFloat(document.getElementById("rate").value);
+  if(onend) u.onend = onend;
+  synth.speak(u);
+}
+function sayQueue(list){
+  let i = 0; const next = () => { if(i < list.length) say(list[i++], next); };
+  next();
+}
+
+/* ---------- 工具 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hl = s => esc(s).replace(/\{([^}]+)\}/, "<mark>$1</mark>");
+const blank = s => esc(s).replace(/\{([^}]+)\}/, "<b>＿＿＿＿</b>");
+const target = s => (s.match(/\{([^}]+)\}/) || [,""])[1];
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function spkBtn(text, label){ return `<button class="spk" data-say="${esc(plain(text))}" title="朗讀">${label||"🔊"}</button>`; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]"); if(b){ say(b.dataset.say); return; }
+  const z = e.target.closest(".hidezh .zh, .hidezh .exz"); if(z) z.classList.toggle("show");
+});
+
+/* 每個單字、辨析題給固定 id，錯題複習用 */
+const ITEMS = {};
+TOPICS.forEach(t => {
+  t.words.forEach((w,i) => { w.id = t.id+"-"+i; w.t = t; ITEMS[w.id] = w; });
+  t.focus.forEach((f,i) => { f.id = "F"+t.id+"-"+i; f.t = t; ITEMS[f.id] = f; });
+});
+
+/* ---------- 分頁 ---------- */
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===b));
+  ["learn","quiz","wrong"].forEach(v => $("#v-"+v).hidden = (v !== b.dataset.view));
+  if(synth) synth.cancel();
+  if(b.dataset.view === "wrong") renderWrong();
+});
+
+/* ---------- 單字總覽 ---------- */
+const CH_ICON = {"Ch.11":"⚽","Ch.12":"📡","Ch.14":"🏡","Ch.15":"🏫","Ch.16":"🗺️","Ch.17":"🚦","Ch.18":"📐"};
+let curTopic = TOPICS[0].id;
+function chapters(){
+  const m = new Map();
+  TOPICS.forEach(t => { if(!m.has(t.ch)) m.set(t.ch, []); m.get(t.ch).push(t); });
+  return m;
+}
+function renderChips(){
+  let h = "";
+  for(const [ch, ts] of chapters()){
+    h += `<div class="ch-title">${CH_ICON[ch]||"📘"} ${ch}</div><div class="chips">` +
+      ts.map(t => `<button class="chip ${t.id===curTopic?"on":""}" data-t="${t.id}">${t.ic} ${t.zh}</button>`).join("") + "</div>";
+  }
+  $("#topicChips").innerHTML = h;
+  $("#topicChips").querySelectorAll(".chip").forEach(c => c.onclick = () => { curTopic = c.dataset.t; renderChips(); renderLearn(); });
+}
+function renderLearn(){
+  const t = TOPICS.find(x => x.id === curTopic);
+  let h = `<div class="hero"><span class="big">${t.ic}</span><div><h2>${t.zh} <span class="muted" style="font-weight:400">${esc(t.en)}</span></h2><div class="n">${CH_ICON[t.ch]||""} ${t.ch} － ${t.id}　｜　🔤 ${t.words.length} 個單字　🎯 ${t.focus.length} 題辨析</div></div></div>`;
+  h += `<div class="tips"><b>💡 會考重點・必背</b><ul>${t.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  h += `<div class="grid">` + t.words.map(w => `
+    <div class="w">
+      ${w.ic ? `<span class="ic">${w.ic}</span>` : ""}
+      <div><span class="en">${esc(w.en)}</span><span class="pos">${esc(w.pos)}</span> ${spkBtn(w.en)}</div>
+      <div class="zh">${esc(w.zh)}</div>
+      <div class="ex">${hl(w.s)} ${spkBtn(w.s,"🔊 例句")}</div>
+      <div class="exz">${esc(w.sz)}</div>
+    </div>`).join("") + `</div>`;
+  $("#learnBody").innerHTML = h;
+}
+$("#hideZh").onchange = e => document.body.classList.toggle("hidezh", e.target.checked);
+$("#readAll").onclick = () => {
+  const t = TOPICS.find(x => x.id === curTopic);
+  sayQueue(t.words.flatMap(w => [w.en, w.s]));
+};
+$("#stopAll").onclick = () => synth && synth.cancel();
+
+/* ---------- 錯題複習（localStorage） ---------- */
+const KEY = "vocab2000_wrong_v1";
+let MEM = {};   // 瀏覽器不給存（手機 App 內開啟、隱私模式）時，錯題複習只存在這次開啟的頁面裡
+function loadWrong(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return Object.assign({}, MEM); } }
+function saveWrong(m){ MEM = Object.assign({}, m); try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} updateWrongN(); }
+function updateWrongN(){ const n = Object.keys(loadWrong()).filter(k => ITEMS[k]).length; $("#wrongN").textContent = n ? `(${n})` : ""; }
+function markWrong(id, mode){ const m = loadWrong(); m[id] = mode; saveWrong(m); }
+function markRight(id){ const m = loadWrong(); if(id in m){ delete m[id]; saveWrong(m); } }
+function renderWrong(){
+  const m = loadWrong(); const ids = Object.keys(m).filter(k => ITEMS[k]);
+  if(!ids.length){ $("#wrongList").innerHTML = `<div class="empty">目前沒有錯題 🎉</div>`; return; }
+  $("#wrongList").innerHTML = `<ul class="wl">` + ids.map(id => {
+    const it = ITEMS[id];
+    if(id[0] === "F") return `<li><span class="ic">${it.t.ic}</span><span class="muted small">[${it.t.zh}・會考辨析]</span> ${esc(it.q.replace("___", "【"+it.o[it.a]+"】"))}<br><span class="small muted">${esc(it.why)}</span></li>`;
+    return `<li><span class="ic">${it.ic||it.t.ic}</span><span class="muted small">[${it.t.zh}]</span> <b>${esc(it.en)}</b> ${spkBtn(it.en)} ${esc(it.zh)}<br><span class="small">${hl(it.s)} ${spkBtn(it.s,"🔊")}</span></li>`;
+  }).join("") + `</ul>`;
+}
+$("#clearWrong").onclick = () => { if(confirm("確定要清空錯題複習嗎？")){ saveWrong({}); renderWrong(); } };
+
+/* ---------- 測驗設定 ---------- */
+const MODES = [
+  ["mix","🎲 綜合"], ["en2zh","英→中 選意思"], ["zh2en","中→英 選單字"], ["listen","👂 聽音選意思"],
+  ["cloze","📝 例句填空"], ["spell","⌨️ 拼字"], ["focus","🎯 會考辨析"]
+];
+$("#modes").innerHTML = MODES.map((m,i) => `<label><input type="radio" name="mode" value="${m[0]}" ${i?"":"checked"}> ${m[1]}</label>`).join("");
+let selected = new Set(TOPICS.map(t => t.id));
+function renderQuizTopics(){
+  let h = "";
+  for(const [ch, ts] of chapters()){
+    h += `<div class="ch-title">${CH_ICON[ch]||"📘"} ${ch}</div><div class="chips">` +
+      ts.map(t => `<button class="chip ${selected.has(t.id)?"on":""}" data-t="${t.id}">${t.ic} ${t.zh}</button>`).join("") + "</div>";
+  }
+  $("#quizTopics").innerHTML = h;
+  $("#quizTopics").querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    selected.has(c.dataset.t) ? selected.delete(c.dataset.t) : selected.add(c.dataset.t);
+    renderQuizTopics();
+  });
+  const ts = TOPICS.filter(t => selected.has(t.id));
+  $("#poolInfo").textContent = `已選 ${ts.length} 個主題：${ts.reduce((a,t)=>a+t.words.length,0)} 個單字、${ts.reduce((a,t)=>a+t.focus.length,0)} 題辨析`;
+}
+$("#selAll").onclick = () => { selected = new Set(TOPICS.map(t => t.id)); renderQuizTopics(); };
+$("#selNone").onclick = () => { selected = new Set(); renderQuizTopics(); };
+
+/* ---------- 出題 ---------- */
+function distractors(w, n, key){
+  // 先找同主題，再找同章，最後全部；key 值不可和正解相同、彼此不重複
+  const seen = new Set([w[key].toLowerCase(), w.en.toLowerCase()]);
+  const out = [];
+  const pools = [w.t.words, TOPICS.filter(t => t.ch === w.t.ch).flatMap(t => t.words), TOPICS.flatMap(t => t.words)];
+  for(const p of pools){
+    for(const x of shuffle(p)){
+      if(out.length >= n) break;
+      const v = x[key].toLowerCase();
+      if(seen.has(v) || seen.has(x.en.toLowerCase())) continue;
+      seen.add(v); seen.add(x.en.toLowerCase()); out.push(x);
+    }
+  }
+  return out;
+}
+function makeQ(item, mode){
+  if(item.id[0] === "F"){
+    const order = shuffle(item.o.map((o,i) => i));
+    return {item, mode:"focus", opts: order.map(i => item.o[i]), ans: order.indexOf(item.a)};
+  }
+  if(mode === "spell") return {item, mode};
+  if(mode === "cloze"){
+    const ds = distractors(item, 3, "s").map(x => target(x.s));
+    const all = shuffle([target(item.s), ...ds.filter((v,i,a) => a.indexOf(v)===i && v.toLowerCase() !== target(item.s).toLowerCase())].slice(0,4));
+    return {item, mode, opts: all, ans: all.indexOf(target(item.s))};
+  }
+  const key = mode === "zh2en" ? "en" : "zh";
+  const ds = distractors(item, 3, key);
+  const all = shuffle([item, ...ds]);
+  return {item, mode, opts: all.map(x => x[key]), ans: all.indexOf(item)};
+}
+function buildQuiz(items, mode, count){
+  const words = items.filter(x => x.id[0] !== "F"), focus = items.filter(x => x.id[0] === "F");
+  let pool;
+  if(mode === "focus") pool = focus;
+  else if(mode === "mix") pool = items;
+  else pool = words;
+  pool = shuffle(pool).slice(0, count);
+  const wordModes = ["en2zh","zh2en","listen","cloze","spell"];
+  return pool.map(it => makeQ(it, mode === "mix" ? wordModes[Math.floor(Math.random()*wordModes.length)] : mode));
+}
+
+/* ---------- 作答 ---------- */
+let Q = [], qi = 0, right = 0, wrongs = [], answered = false;
+function startQuiz(qs){
+  if(!qs.length){ alert("沒有可以出的題目，請多選幾個主題或換題型。"); return; }
+  Q = qs; qi = 0; right = 0; wrongs = [];
+  $("#setup").hidden = true; $("#play").hidden = false;
+  showQ();
+}
+$("#start").onclick = () => {
+  const mode = document.querySelector("[name=mode]:checked").value;
+  const cnt = +document.querySelector("[name=cnt]:checked").value;
+  const items = TOPICS.filter(t => selected.has(t.id)).flatMap(t => [...t.words, ...t.focus]);
+  startQuiz(buildQuiz(items, mode, cnt));
+};
+$("#drillWrong").onclick = () => {
+  const m = loadWrong(); const ids = Object.keys(m).filter(k => ITEMS[k]);
+  if(!ids.length){ alert("錯題複習是空的！"); return; }
+  document.querySelector('.tab[data-view="quiz"]').click();
+  startQuiz(shuffle(ids).map(id => makeQ(ITEMS[id], m[id] === "focus" ? "focus" : (m[id] || "en2zh"))));
+};
+const MODE_NAME = Object.fromEntries(MODES);
+function showQ(){
+  answered = false;
+  const q = Q[qi], w = q.item;
+  let h = `<div class="q-top"><span>第 ${qi+1} / ${Q.length} 題・${MODE_NAME[q.mode]}・${w.t.ic} ${w.t.zh}</span><span>⭐ 答對 ${right}</span></div>
+    <div class="bar"><i style="width:${qi/Q.length*100}%"></i></div>`;
+  if(q.mode === "focus"){
+    h += `<div class="prompt sent">${esc(w.q).replace("___","<b>＿＿＿＿</b>")}</div><div class="hint">選出最適合填入空格的答案</div>`;
+  } else if(q.mode === "en2zh"){
+    h += `<div class="prompt">${esc(w.en)} ${spkBtn(w.en)}</div><div class="hint">${esc(w.pos)}　選出中文意思</div>`;
+  } else if(q.mode === "zh2en"){
+    h += `<div class="prompt">${esc(w.zh)}</div><div class="hint">${esc(w.pos)}　選出英文單字</div>`;
+  } else if(q.mode === "listen"){
+    h += `<button class="spk big-spk" data-say="${esc(w.en)}">🔊</button><div class="hint">聽發音，選出中文意思（可以重複按）</div>`;
+  } else if(q.mode === "cloze"){
+    h += `<div class="prompt sent">${blank(w.s)}</div><div class="hint">${esc(w.sz)}</div>`;
+  } else if(q.mode === "spell"){
+    h += `<div class="prompt">${esc(w.zh)} ${spkBtn(w.en)}</div><div class="hint">${esc(w.pos)}　拼出英文（字母數 ${w.en.replace(/[^A-Za-z]/g,"").length}）</div>
+      <div class="spell"><input id="spellIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文">
+      <button class="btn pri" id="spellGo">確定</button><button class="btn" id="spellHint">提示首字</button></div>`;
+  }
+  if(q.opts) h += `<div class="choices">` + q.opts.map((o,i) => `<button class="choice" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("") + `</div>`;
+  h += `<div id="fb"></div>`;
+  $("#play").innerHTML = h;
+  $("#play").querySelectorAll(".choice").forEach(b => b.onclick = () => answer(+b.dataset.i === q.ans, +b.dataset.i));
+  if(q.mode === "spell"){
+    const inp = $("#spellIn"); inp.focus();
+    const go = () => { if(!answered && inp.value.trim()) answer(norm(inp.value) === norm(w.en)); };
+    $("#spellGo").onclick = go;
+    inp.onkeydown = e => { if(e.key === "Enter"){ e.stopPropagation(); answered ? next() : go(); } };
+    $("#spellHint").onclick = () => { inp.value = w.en[0]; inp.focus(); };
+  }
+  if(q.mode === "listen" || q.mode === "en2zh") setTimeout(() => say(w.en), 250);
+}
+function norm(s){ return s.trim().toLowerCase().replace(/\s+/g," ").replace(/[’]/g,"'"); }
+function answer(ok, picked){
+  if(answered) return; answered = true;
+  const q = Q[qi], w = q.item;
+  $("#play").querySelectorAll(".choice").forEach((b,i) => {
+    b.disabled = true;
+    if(i === q.ans) b.classList.add("ok"); else if(i === picked) b.classList.add("bad");
+  });
+  if(q.mode === "spell") $("#spellIn").disabled = true;
+  if(ok){ right++; markRight(w.id); } else { wrongs.push(q); markWrong(w.id, q.mode); }
+  let body;
+  if(q.mode === "focus"){
+    body = `<div>${esc(w.q).replace("___", "<mark>"+esc(w.o[w.a])+"</mark>")} ${spkBtn(w.q.replace("___", w.o[w.a]))}</div><div class="small">💡 ${esc(w.why)}</div>`;
+  } else {
+    body = `${w.ic ? `<span class="ic">${w.ic}</span>` : ""}<div><b>${esc(w.en)}</b> ${spkBtn(w.en)} <span class="muted">${esc(w.pos)}</span> ${esc(w.zh)}</div>
+      <div>${hl(w.s)} ${spkBtn(w.s,"🔊 例句")}</div><div class="small muted">${esc(w.sz)}</div>`;
+  }
+  $("#fb").innerHTML = `<div class="fb ${ok?"ok":"bad"}"><div class="t">${ok?"✅ 答對了！":"❌ 再記一次"}</div>${body}
+    <div style="margin-top:8px"><button class="btn pri" id="nextBtn">${qi+1<Q.length?"下一題 ▶":"看結果"}</button> <span class="small muted">（或按 <kbd>Enter</kbd>）</span></div></div>`;
+  $("#nextBtn").onclick = next;
+  $("#nextBtn").focus();
+  if($("#autoSay").checked){
+    if(q.mode === "focus") say(w.q.replace("___", w.o[w.a]));
+    else say(w.s);
+  }
+}
+function next(){
+  if(synth) synth.cancel();
+  qi++;
+  if(qi < Q.length) showQ(); else showResult();
+}
+document.addEventListener("keydown", e => {
+  if($("#play").hidden || e.target.tagName === "INPUT") return;
+  if(e.key === "Enter" && answered){ e.preventDefault(); next(); }
+  else if(!answered && /^[1-4a-dA-D]$/.test(e.key)){
+    const i = /\d/.test(e.key) ? +e.key-1 : e.key.toUpperCase().charCodeAt(0)-65;
+    const b = $("#play").querySelector(`.choice[data-i="${i}"]`); if(b) b.click();
+  }
+});
+function showResult(){
+  const pct = Math.round(right / Q.length * 100);
+  const msg = pct === 100 ? "全對！太厲害了 🏆" : pct >= 80 ? "很棒！再把錯的看一次 👍" : pct >= 60 ? "及格了，錯題再練一次 💪" : "多聽幾次例句，再挑戰一次！📖";
+  let h = `<div class="result"><div class="score">${right} / ${Q.length}</div><p>${msg}</p></div>`;
+  if(wrongs.length){
+    h += `<h3>🔁 這次答錯的</h3><ul class="wl">` + wrongs.map(q => {
+      const w = q.item;
+      if(q.mode === "focus") return `<li>${esc(w.q.replace("___","【"+w.o[w.a]+"】"))}<br><span class="small muted">${esc(w.why)}</span></li>`;
+      return `<li><span class="ic">${w.ic||w.t.ic}</span><b>${esc(w.en)}</b> ${spkBtn(w.en)} ${esc(w.zh)}<br><span class="small">${hl(w.s)} ${spkBtn(w.s,"🔊")}</span></li>`;
+    }).join("") + `</ul>`;
+  }
+  h += `<div class="row" style="justify-content:center;margin-top:14px">
+    ${wrongs.length ? `<button class="btn pri" id="redo">只練這次錯的 ▶</button>` : ""}
+    <button class="btn" id="again">回到設定</button></div>`;
+  $("#play").innerHTML = h;
+  if(wrongs.length) $("#redo").onclick = () => startQuiz(shuffle(wrongs).map(q => makeQ(q.item, q.mode)));
+  $("#again").onclick = () => { $("#play").hidden = true; $("#setup").hidden = false; };
+}
+
+renderChips(); renderLearn(); renderQuizTopics(); updateWrongN();
+</script>
+</body>
+</html>
