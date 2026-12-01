@@ -904,5 +904,78 @@ $("resetBtn").onclick = function(){
 
 })();
 </script>
+<script>
+/* 闖關頁朗讀：用裝置內建語音（Web Speech API）念題目，不用 mp3，vault 版與網站版都能用。
+ * 由 build_wonders_*_quest.py 內嵌到頁面最後（引擎渲染完題目之後才執行）。
+ * - 每題題幹旁加 🔊：念題目；選擇題接著念 (A)～(D)；點線索題、分類題念句子。底線空格念成 "blank"，中文略過。
+ * - 有 h3 含 "Diary" 的卡片加「🔊 朗讀日記」。
+ * - 單字卡不另外處理（引擎本身已會念）。
+ */
+(function () {
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) return;     // 不支援語音的瀏覽器就不加按鈕
+  var css = document.createElement("style");
+  css.textContent = ".qtts{margin-left:8px;border:1px solid var(--line,#ccc);background:transparent;border-radius:8px;" +
+    "padding:2px 8px;cursor:pointer;font-size:15px;line-height:1.4;color:inherit;vertical-align:middle}" +
+    ".qtts.on{background:rgba(250,204,21,.35)}";
+  document.head.appendChild(css);
+  var voice = null;
+  function pick() {
+    var vs = synth.getVoices().filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    if (!vs.length) vs = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+    voice = vs.filter(function (v) { return /google|natural|neural|samantha|aria|jenny/i.test(v.name); })[0] || vs[0] || null;
+  }
+  pick();
+  if (synth.addEventListener) synth.addEventListener("voiceschanged", pick);   // 不覆蓋引擎自己的 onvoiceschanged
+  function clean(s) {
+    return s.replace(/_{2,}/g, " blank ").replace(/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]+/g, " ")
+            .replace(/[★✅❌⚠️🔊]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var active = null;
+  function stop() { synth.cancel(); if (active) active.classList.remove("on"); active = null; }
+  function say(btn, parts) {
+    if (active === btn) { stop(); return; }
+    stop();
+    var list = parts.map(clean).filter(Boolean);
+    if (!list.length) return;
+    active = btn; btn.classList.add("on");
+    list.forEach(function (t, i) {
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = "en-US"; u.rate = 0.85; if (voice) u.voice = voice;
+      if (i === list.length - 1) u.onend = u.onerror = function () { if (active === btn) stop(); };
+      synth.speak(u);
+    });
+  }
+  function button(title) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "qtts"; b.textContent = "🔊"; b.title = title;
+    return b;
+  }
+  document.querySelectorAll(".q .stem").forEach(function (stem) {
+    var q = stem.closest(".q"), b = button("朗讀題目");
+    b.onclick = function (e) {
+      e.stopPropagation();
+      var body = stem.cloneNode(true);
+      body.querySelectorAll(".num,.qtts").forEach(function (x) { x.remove(); });
+      var parts = [body.textContent];
+      var sent = q.querySelector(".sent");
+      if (sent) parts.push(sent.textContent);
+      q.querySelectorAll(".opts .opt").forEach(function (o) { parts.push(o.textContent.replace(/^\(([A-D])\)/, "$1.")); });
+      say(b, parts);
+    };
+    stem.appendChild(b);
+  });
+  document.querySelectorAll(".card h3").forEach(function (h) {
+    if (!/Diary/.test(h.textContent)) return;
+    var card = h.parentNode, b = button("朗讀日記");
+    b.textContent = "🔊 朗讀日記";
+    b.onclick = function () {
+      say(b, Array.prototype.map.call(card.querySelectorAll("p:not(.small)"), function (p) { return p.textContent; }));
+    };
+    h.appendChild(b);
+  });
+  // 單字卡：引擎的 renderVocab 已經會念單字、提供念例句按鈕，這裡不重複
+})();
+</script>
 </body>
 </html>
