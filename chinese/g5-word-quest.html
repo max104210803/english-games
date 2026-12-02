@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五上國語字詞闖關</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#23201b;--muted:#6d665a;--line:#e2d9c8;--accent:#2f6f5e;--accent-soft:#dcefe7;--bad:#b23a2e;--bad-soft:#f9e1dd;--gold:#a56a12}
+@media (prefers-color-scheme:dark){:root{--bg:#171a1d;--card:#22272b;--ink:#ece8df;--muted:#a8a294;--line:#3a4046;--accent:#6fc5ab;--accent-soft:#1f3a33;--bad:#ef9488;--bad-soft:#442825;--gold:#e0b060}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:680px;margin:0 auto;padding:18px 16px 48px}
+a.back{color:var(--muted);text-decoration:none;font-size:15px}
+h1{font-size:30px;line-height:1.3;margin:12px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.stage{display:flex;width:100%;gap:14px;align-items:center;text-align:left;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;font:inherit;cursor:pointer}
+.stage:hover{border-color:var(--accent)}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:800}
+.stage b{display:block}.stage small{color:var(--muted);font-size:14px;line-height:1.5;display:block}
+.score{margin-left:auto;flex:none;color:var(--gold);font-weight:800;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:15px}
+.passage{background:var(--card);border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.q{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:inherit;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:9px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}.opt:disabled{cursor:default}
+.opt.ok{background:var(--accent-soft);border-color:var(--accent);font-weight:700}.opt.no{background:var(--bad-soft);border-color:var(--bad)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:6px}.ex b{color:var(--accent)}.ex.wrong b{color:var(--bad)}
+.go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--card);font:inherit;font-weight:800;padding:12px;margin-top:14px;cursor:pointer}
+.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.big{font-size:52px;font-weight:800;color:var(--accent);margin:8px 0 0}
+.miss{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:9px}.miss small{color:var(--muted);display:block;line-height:1.6}
+figure.art{margin:0 0 16px}figure.art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--card)}figure.art figcaption{color:var(--muted);font-size:15px;line-height:1.6;margin-top:7px}
+.claim{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:20px;font-weight:700;line-height:1.6}.claim small{display:block;color:var(--accent);font-size:14px;font-weight:800}
+.step{color:var(--gold);font-weight:800;font-size:15px;margin:0 0 8px}
+.hint{color:var(--muted);margin:0 0 10px}
+.sent{display:flex;gap:10px;align-items:flex-start}.sent .sn{flex:none;width:26px;height:26px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px;font-weight:800;line-height:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// 選擇題：o 陣列第一個是正解，作答時才隨機排列。
+// 找證據句（ev:true）：c 結論、x 短文逐句、a 證據句位置（從 0 起算），句子不打亂。
+// 文言短篇（有 texts）：每篇三題，t 是篇號；選擇題的短文和找證據句的句子都在載入時由 texts 補上。
+var STAGES = [
+{t:"漫遊詩情",d:"唐詩裡的形近字、詩人雅號，讀懂詩中的聲、色、景、情。",q:[
+ {s:"「歸心似（　）」形容想回家的心非常急切，括號裡該填哪個字？",o:["箭","劍","艦","鑑"],e:"箭射出去又快又直，用來比喻回家的心很急。劍是兵器，艦是大船，鑑是鏡子。"},
+ {s:"下列哪個詞語的用字完全正確？",o:["航空母艦","刻舟求箭","歸心似劍","航空母箭"],e:"艦（舟字旁）是大型軍船；刻舟求劍是寶劍掉進水裡；歸心似箭是像射出的箭一樣快。"},
+ {s:"「一望無際、（ㄌㄧㄠˊ）闊的草原」，括號該填哪個字？",o:["遼","繚","撩","僚"],e:"遼闊＝又廣又遠，辵字旁和路途有關。繚繞是纏繞，撩人是挑動，官僚是官員。"},
+ {s:"「山頂雲霧（ㄌㄧㄠˊ）繞」，括號該填哪個字？",o:["繚","遼","僚","瞭"],e:"繚是糸字旁，雲霧像絲線一樣一圈圈纏繞。"},
+ {s:"「一隻麻雀停在樹（ㄕㄠ）上」，括號該填哪個字？",o:["梢","稍","捎","哨"],e:"樹梢是樹枝的末端，和樹木有關，用木字旁。稍微的「稍」是禾字旁。"},
+ {s:"「請你（ㄕㄠ）微等我一下」，括號該填哪個字？",o:["稍","梢","捎","消"],e:"稍微＝一點點、略微，用禾字旁的「稍」。"},
+ {s:"「下課鐘響後，教室（ㄑㄧㄠˇ）然無聲」，括號該填哪個字？",o:["悄","俏","峭","銷"],e:"悄然＝靜靜的、沒有聲音，心字旁。俏是漂亮，峭是山很陡。"},
+ {s:"下列哪一句的用字正確？",o:["樹林裡傳來猿猴的叫聲","他住在很猿的地方","天上有遙猿的星星","我們去猿足旅行"],e:"猿是犭（犬）字旁的動物；表示距離的「遠」是辵字旁。"},
+ {s:"唐朝詩人中，被稱為「詩仙」的是誰？",o:["李白","杜甫","王維","白居易"],e:"李白詩風飄逸豪放，好像從天上下凡的神仙。杜甫是詩聖，王維是詩佛，白居易是詩魔。"},
+ {s:"王維被稱為「詩佛」，是因為他的詩常有什麼特色？",o:["充滿禪意，寧靜悠閒","描寫戰爭與百姓的辛苦","想像奇特，帶有神祕色彩","豪放飄逸，氣勢很大"],e:"王維信佛，詩裡常寫安靜的山林和悠閒的心境，充滿禪意。"},
+ {s:"「人閒桂花落，夜靜春山空。」（王維〈鳥鳴澗〉）詩人為什麼能察覺桂花落下？",o:["因為他的心很閒靜","因為桂花掉得很大聲","因為有人告訴他","因為颳起大風"],e:"關鍵在「人閒」：心靜下來，連花落這麼細微的動靜都感覺得到。"},
+ {s:"「月出驚山鳥，時鳴春澗中。」「澗」是什麼？",o:["兩山之間的流水","山頂的大石頭","鳥兒的巢","寺廟的大鐘"],e:"澗是山谷間的溪流，所以有水字旁。"},
+ {s:"〈鳥鳴澗〉寫月夜裡偶爾傳來鳥叫聲，這是什麼寫法？",o:["以動襯靜：用一點聲音反襯山林更安靜","用誇飾法寫山林很吵","用對話推動故事","用排比列出很多種鳥"],e:"四周很安靜，偶爾一聲鳥鳴反而讓人覺得山更靜，這叫「以動襯靜」。"},
+ {s:"「朝辭白帝彩雲間，千里江陵一日還。」（李白〈早發白帝城〉）的「朝」是什麼意思？",o:["早晨","朝代","朝向","朝廷"],e:"朝讀ㄓㄠ，是早晨。題目「早發」就是早上出發。"},
+ {s:"「兩岸猿聲啼不住，輕舟已過萬重山。」這兩句表現了什麼？",o:["船走得很快，詩人心情輕快","旅途很慢，詩人很無聊","猿猴擋住了小船","詩人害怕猿猴的叫聲"],e:"猿聲還沒停，船已經過了萬重山。全詩沒有「快」字，卻寫出船很快，也寫出李白剛獲赦免的輕鬆心情。"},
+ {s:"「輕舟已過萬重山」的「輕舟」是什麼？",o:["輕快的小船","很輕的行李","水上的落葉","空空的船艙"],e:"舟就是船，輕舟是輕快的小船。"},
+ {s:"「空山不見人，但聞人語響。」（王維〈鹿柴〉）詩人怎麼知道山裡有人？",o:["聽到有人說話的聲音","看到有人走過","看到煮飯的炊煙","聞到飯菜的香味"],e:"「但聞」＝只聽到。看不見人，只聽到人聲，更顯得山很空、很靜。"},
+ {s:"「勸君更盡一杯酒，西出陽關無故人。」（王維〈送元二使安西〉）描寫什麼情景？",o:["替朋友送別","和家人團聚","在雨中賞風景","慶祝考上狀元"],e:"朋友元二要出使遠方，王維勸他再喝一杯，因為出了陽關就沒有老朋友了。"},
+ {s:"「渭城朝雨浥輕塵，客舍青青柳色新。」描寫的是什麼時間？",o:["春天的清晨","秋天的晚上","夏天的中午","冬天的深夜"],e:"朝雨是早上的雨；柳色新是柳樹剛發新芽，是春天。"},
+ {s:"哪一句的意思和「行到水窮處，坐看雲起時」最接近？",o:["山重水複疑無路，柳暗花明又一村","千山鳥飛絕，萬徑人蹤滅","欲窮千里目，更上一層樓","浮雲遊子意，落日故人情"],e:"兩句都在說：看似走到盡頭，換個角度又有新風景。遇到困難不要輕易放棄。"}
+]},
+{t:"男生說，女生說",d:"一字多音、形近字、語詞運用，還有褒義詞和貶義詞。",q:[
+ {s:"下列哪個「擔」要讀ㄉㄢˋ？",o:["肩上的重擔","擔心下雨","擔任班長","勇於擔當"],e:"當名詞（擔子、重擔）讀ㄉㄢˋ；當動詞（擔心、擔任、擔當）讀ㄉㄢ。"},
+ {s:"「出門前先繫好鞋帶」的「繫」怎麼讀？",o:["ㄐㄧˋ","ㄒㄧˋ","ㄐㄧˊ","ㄒㄧ"],e:"打結、綁住的意思讀ㄐㄧˋ，如繫鞋帶、繫安全帶；聯繫、維繫讀ㄒㄧˋ。"},
+ {s:"「我們抬頭（ㄓㄢ）仰偉人的銅像」，括號該填哪個字？",o:["瞻","擔","詹","贍"],e:"瞻是目字旁，意思是抬頭往上看。"},
+ {s:"「草葉上的露珠晶（ㄧㄥˊ）剔透」，括號該填哪個字？",o:["瑩","螢","營","縈"],e:"瑩是玉字底，像玉一樣光亮透明。螢是會發光的蟲，營是營地、陣營。"},
+ {s:"「童軍在河邊搭起（ㄧㄥˊ）地」，括號該填哪個字？",o:["營","螢","瑩","縈"],e:"營地、軍營、陣營都用「營」。"},
+ {s:"「他今天說話怪怪的，好像在鬧（ㄅㄧㄝˋ）扭」，括號該填哪個字？",o:["彆","憋","鱉","蹩"],e:"彆扭＝不順、不自在，或彼此合不來。"},
+ {s:"下列哪個詞語的用字正確？",o:["完璧歸趙","投入硬弊","發現幣端","貨弊流通"],e:"璧是玉，完璧＝完整的玉。錢用巾字底的「幣」（硬幣、貨幣）；壞處用廾字底的「弊」（弊端）。"},
+ {s:"「手機收到一則新的（ㄒㄩㄣˋ）息」，括號該填哪個字？",o:["訊","迅","汛","遜"],e:"訊有言字旁，和消息有關；迅是快（迅速）；汛是定期漲的大水（汛期）。"},
+ {s:"「老師苦口婆心的（　），希望他改掉遲到的習慣。」括號裡填哪個詞最恰當？",o:["規勸","陣營","郊遊","音訊"],e:"規勸＝好好勸人改正錯誤。"},
+ {s:"「搬家以後，我們仍然用電話保持（　），友誼沒有中斷。」括號裡填哪個詞最恰當？",o:["聯繫","究竟","陣營","弊端"],e:"聯繫＝聯絡、保持往來。"},
+ {s:"「登山客失聯三天，（　）全無，家人非常著急。」括號裡填哪個詞最恰當？",o:["音訊","郊遊","情誼","規勸"],e:"音訊＝消息。音訊全無就是一點消息都沒有。"},
+ {s:"「畢業多年的老同學再次相聚，大家的（　）依然深厚。」括號裡填哪個詞最恰當？",o:["情誼","陣營","音訊","弊端"],e:"情誼＝人和人之間的感情。"},
+ {s:"他嘴上罵小狗偷懶，其實是在暗指弟弟。這種說話方式叫做什麼？",o:["指桑罵槐","多管閒事","斤斤計較","步步為營"],e:"指著桑樹罵槐樹：表面罵甲，其實罵的是乙。"},
+ {s:"小華熱心提醒同學，卻被不喜歡她的人說得很難聽。下列哪個是帶有批評意思的貶義詞？",o:["多管閒事","熱心助人","大大方方","勇於表達"],e:"同一件事，用稱讚的口氣說是「熱心助人」，用批評的口氣說就變成「多管閒事」。"},
+ {s:"下列哪一句裡的詞語帶有「稱讚」的意思（褒義詞）？",o:["她總是勇於表達自己的想法","他總是愛出風頭","他說話尖酸刻薄","她做事拖拖拉拉"],e:"勇於表達是稱讚；愛出風頭、尖酸刻薄、拖拖拉拉都是批評。"},
+ {s:"想稱讚一個人花錢很仔細、不浪費，下列哪個說法最適合？",o:["精打細算","斤斤計較","一毛不拔","小氣巴拉"],e:"精打細算是稱讚會計畫；斤斤計較、一毛不拔、小氣巴拉都是批評的說法。"},
+ {s:"「步步為營」比喻什麼？",o:["行動謹慎，防備周全","走路的速度很慢","到處搭帳篷露營","急著往前衝"],e:"軍隊每前進一段就建一座營壘防守，比喻做事小心、一步一步防好。"},
+ {s:"下列哪個情況最適合用「步步為營」形容？",o:["下棋時每一步都想清楚，不給對手機會","小嬰兒扶著牆學走路","小貓整天守在洞口等老鼠","大家在門口排隊買票"],e:"步步為營重點是「謹慎防備」，不只是一步一步走。"},
+ {s:"「對方故意挑釁，我們不要上當。」「挑釁」是什麼意思？",o:["故意找麻煩、引起衝突","大聲稱讚對方","主動向人道歉","躲起來不出聲"],e:"挑釁＝故意惹事，想引起爭端。"},
+ {s:"「這兩首詩有異曲同工之妙」，「異曲同工」是什麼意思？",o:["做法不同，卻一樣精彩","兩首曲子都很難聽","工人一邊工作一邊唱歌","結果完全不一樣"],e:"曲子不同（異曲），效果一樣好（同工），比喻方法不同而效果相同。"}
+]},
+{t:"句型練習",d:"一……就……、不但……還……、即使……也……：選對關聯詞，看範例句學造句。",q:[
+ {s:"「弟弟（　）聽到下課鐘聲，（　）衝到操場去玩。」括號裡填哪一組最恰當？",o:["一……就……","雖然……但是……","即使……也……","不但……還……"],e:"「一……就……」表示前一件事發生，後一件事馬上接著發生（連貫）。範例：我一打開門，小狗就撲上來。"},
+ {s:"下列哪一句「一……就……」用得最恰當？",o:["妹妹一回到家，就先把書包放好","妹妹一很喜歡畫畫，就畫得很好","妹妹一雖然很累，就繼續寫功課","妹妹一不但會唱歌，就會跳舞"],e:"「一」後面接一個動作，「就」後面接馬上發生的另一個動作。範例：天一亮，公雞就喔喔叫。"},
+ {s:"「小欣放學後（　）主動寫作業，（　）幫媽媽洗菜。」括號裡填哪一組最恰當？",o:["不但……還……","因為……所以……","雖然……但是……","如果……就……"],e:"「不但……還……」是遞進：做了一件事，又多做一件。範例：哥哥不但把房間打掃乾淨，還幫我整理書桌。"},
+ {s:"「姐姐（　）在校內比賽得名，（　）在全國比賽奪冠。」括號裡填哪一組最恰當？",o:["不僅……更……","即使……也……","一……就……","雖然……但是……"],e:"「不僅……更……」後面的成就要比前面更高、範圍更大。範例：他不僅是班上的跑步冠軍，更打破了全校紀錄。"},
+ {s:"下列哪一句的前後順序最恰當？",o:["他不僅在班上得名，更在全國比賽奪冠","他不僅在全國比賽奪冠，更在班上得名","他不僅在全國比賽奪冠，更沒有參加比賽","他不僅在班上得名，更不喜歡比賽"],e:"遞進句要「由小到大、由淺到深」，比較難得的成就放在後面。"},
+ {s:"「天空烏雲密布，眼看就要下雨了，（　）媽媽趕緊把衣服收進來。」括號裡填哪個詞最恰當？",o:["於是","但是","即使","不但"],e:"「……於是……」表示因為前面的情況，接著做了後面的事。範例：鬧鐘響了，我於是起床刷牙。"},
+ {s:"「（　）比賽跌倒受傷，小南（　）不會放棄。」括號裡填哪一組最恰當？",o:["即使……也……","因為……所以……","一……就……","不但……還……"],e:"「即使……也……」是假設：就算發生了困難的情況，結果還是不變。範例：即使下大雨，運動會也照常舉行。"},
+ {s:"下列哪一句「即使……也……」用得正確？",o:["即使沒拿到冠軍，她也不會氣餒","即使她拿到冠軍，所以很開心","即使今天天氣很好，就去郊遊","即使他很用功，因為考得很好"],e:"「即使」要配「也」，後面寫「結果不會改變」。範例：即使只剩最後一分鐘，我們也不放棄。"},
+ {s:"「（　）爺爺年紀大了，（　）每天早上還是去公園快走。」括號裡填哪一組最恰當？",o:["雖然……但是……","因為……所以……","不但……還……","一……就……"],e:"「雖然……但是……」是轉折：前後意思相反。範例：這份禮物雖然不貴，但是充滿心意。"},
+ {s:"「（　）萊恩知道非洲村落沒有乾淨的水，（　）決定幫忙挖井。」括號裡填哪一組最恰當？",o:["因為……所以……","雖然……但是……","即使……也……","不僅……更……"],e:"「因為……所以……」說明原因和結果。範例：因為我每天練習，所以進步很快。"},
+ {s:"下列哪一句的關聯詞用錯了？",o:["雖然天氣很冷，所以他穿短袖","因為下雨，所以運動會延期","雖然很累，但是他堅持跑完","即使很難，我也要試試看"],e:"「雖然」要配「但是／卻」，不能配「所以」。可以改成：雖然天氣很冷，他卻穿短袖。"},
+ {s:"寫信時想說「收到回信後，我馬上照著做」，用哪個句型最能表現「馬上」？",o:["我一看完您的回信，就照著您的方法去做","我雖然看完您的回信，但是照著您的方法去做","我即使看完您的回信，也照著您的方法去做","我不但看完您的回信"],e:"「一……就……」最能寫出動作接得很快。寫信、寫日記都很好用。"},
+ {s:"「如果每個人都願意跨出第一步，（　）能把世界照亮。」括號裡填哪個詞最恰當？",o:["就","但","卻","也不"],e:"「如果……就……」是假設：有了前面的條件，就會有後面的結果。範例：如果明天放晴，我們就去爬山。"},
+ {s:"下列哪一句是「先總說、再舉例」的寫法？",o:["交朋友有很多好處，例如能學到新知識、生活更豐富","例如能學到新知識，交朋友有很多好處","交朋友，學到新知識，生活很豐富，有很多好處，例如","好處，例如，交朋友"],e:"寫論點時，先用一句話說清楚想法，再用「例如」舉出例子，讀者最容易懂。"},
+ {s:"把「小偉主動打掃教室，真是多管閒事」換成稱讚的說法，哪一句最好？",o:["小偉總是熱心公益，主動打掃教室","小偉主動打掃教室，真是自不量力","小偉主動打掃教室，真是愛出風頭","小偉主動打掃教室，真是小題大作"],e:"同一件事，用褒義詞「熱心公益」就變成稱讚。說話、寫作時多用正面的詞，別人聽了更舒服。"},
+ {s:"「看到消防員衝進火場救人，我覺得他真是（　）。」括號填哪個詞是稱讚？",o:["奮不顧身","自不量力","魯莽衝動","多此一舉"],e:"奮不顧身＝勇敢向前，不顧自己的危險，是褒義詞；自不量力、魯莽衝動是批評。"}
+]}
+];
+
+var CAPS = [];
+var ART = [];
+
+var ROUND = 8; // 每關每次抽幾題
+var GROUPS = 3; // 文言短篇每次抽幾篇
+STAGES.forEach(function(s){ if(!s.texts)return; s.q.forEach(function(q){
+  var T=s.texts[q.t]; if(q.c){q.x=T.x; q.k+="　"+T.src} else q.p=T.x.join("")+"（"+T.src+"）";
+})});
+function size(s){return s.texts?GROUPS*3:Math.min(ROUND,s.q.length)}
+function draw(s){
+  var idx=s.q.map(function(_,k){return k});
+  if(!s.texts)return shuffle(idx).slice(0,ROUND);
+  var out=[]; shuffle(s.texts.map(function(_,k){return k})).slice(0,GROUPS).forEach(function(t){idx.forEach(function(k){if(s.q[k].t===t)out.push(k)})});
+  return out;
+}
+var KEY = "word-quest-g5-best-v1";
+function readBest(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}}
+function saveBest(b){try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}}
+var best = readBest();
+var app = document.getElementById("app");
+
+function el(tag, cls, text){var n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function clear(){app.textContent="";window.scrollTo(0,0)}
+function back(label,fn){var a=el("a","back",label);a.href=fn?"#":"../index.html";if(fn)a.onclick=function(e){e.preventDefault();fn()};app.appendChild(a)}
+
+function home(){
+  clear(); back("← 回學習小站");
+  app.appendChild(el("h1","","五上國語字詞闖關"));
+  app.appendChild(el("p","sub","國小五上國語的字詞與閱讀練習。第一、二關是〈漫遊詩情〉〈男生說，女生說〉，各 20 題；第三關「句型練習」16 題，每題解析附一個範例句。每關每次隨機抽 8 題，答完馬上看解析，答錯的可以再練。"));
+  STAGES.forEach(function(s,i){
+    var b=el("button","stage");
+    b.appendChild(el("span","num",String(i+1)));
+    var d=el("span"); d.appendChild(el("b","",s.t)); d.appendChild(el("small","",s.d)); b.appendChild(d);
+    if(best[i]!==undefined)b.appendChild(el("span","score","最佳 "+best[i]+"/"+size(s)));
+    b.onclick=function(){play(i,draw(s),[])};
+    app.appendChild(b);
+  });
+  app.appendChild(el("footer","","題目與短文皆為自編。進度只存在這台裝置的瀏覽器裡。"));
+}
+
+function play(si,order,missed,pos,isRetry){
+  pos=pos||0; var stage=STAGES[si], item=stage.q[order[pos]];
+  clear(); back("← 回關卡列表",home);
+  var m=el("div","meta"); m.appendChild(el("span","",(isRetry?"再練一次・":"")+stage.t)); m.appendChild(el("span","",(pos+1)+" / "+order.length)); app.appendChild(m);
+  var bar=el("div","bar"), fill=el("i"); fill.style.width=(pos/order.length*100)+"%"; bar.appendChild(fill); app.appendChild(bar);
+  if(pos===0&&!isRetry&&ART[si]){var fig=el("figure","art"),img=el("img");img.src=ART[si];img.alt=CAPS[si];img.width=640;img.height=427;fig.appendChild(img);fig.appendChild(el("figcaption","",CAPS[si]));app.appendChild(fig)}
+  if(item.k)app.appendChild(el("p","step",item.k));
+  if(item.x){playEv(si,order,missed,pos,isRetry,item);return}
+  if(item.p)app.appendChild(el("div","passage",item.p));
+  app.appendChild(el("p","q",item.s));
+  var right=item.o[0], boxes=[];
+  shuffle(item.o).forEach(function(t){
+    var b=el("button","opt",t); boxes.push(b);
+    b.onclick=function(){
+      var ok=t===right;
+      boxes.forEach(function(x){x.disabled=true; if(x.textContent===right)x.classList.add("ok")});
+      if(!ok){b.classList.add("no"); missed.push(order[pos])}
+      var ex=el("div","ex"+(ok?"":" wrong")); ex.appendChild(el("b","",ok?"答對了！":"再想想："));
+      ex.appendChild(document.createTextNode(item.e)); app.appendChild(ex);
+      var go=el("button","go",pos+1<order.length?"下一題":"看結果");
+      go.onclick=function(){pos+1<order.length?play(si,order,missed,pos+1,isRetry):result(si,order,missed,isRetry)};
+      app.appendChild(go); go.focus({preventScroll:true});
+    };
+    app.appendChild(b);
+  });
+}
+
+function playEv(si,order,missed,pos,isRetry,item){
+  var c=el("div","claim"); c.appendChild(el("small","","結論")); c.appendChild(document.createTextNode(item.c)); app.appendChild(c);
+  app.appendChild(el("p","hint","下面哪一句最能證明這個結論？點那一句。"));
+  var boxes=[];
+  item.x.forEach(function(t,k){
+    var b=el("button","opt sent"); b.appendChild(el("span","sn",String(k+1))); b.appendChild(el("span","",t)); boxes.push(b);
+    b.onclick=function(){
+      var ok=k===item.a;
+      boxes.forEach(function(x,n){x.disabled=true; if(n===item.a)x.classList.add("ok")});
+      if(!ok){b.classList.add("no"); missed.push(order[pos])}
+      var ex=el("div","ex"+(ok?"":" wrong")); ex.appendChild(el("b","",ok?"找到了！":"再想想："));
+      ex.appendChild(document.createTextNode(item.e)); app.appendChild(ex);
+      var go=el("button","go",pos+1<order.length?"下一題":"看結果");
+      go.onclick=function(){pos+1<order.length?play(si,order,missed,pos+1,isRetry):result(si,order,missed,isRetry)};
+      app.appendChild(go); go.focus({preventScroll:true});
+    };
+    app.appendChild(b);
+  });
+}
+
+function result(si,order,missed,isRetry){
+  var stage=STAGES[si], got=order.length-missed.length;
+  if(!isRetry){ if(best[si]===undefined||got>best[si]){best[si]=got;saveBest(best)} }
+  clear(); back("← 回關卡列表",home);
+  app.appendChild(el("h1","",(isRetry?"再練一次：":"")+stage.t));
+  app.appendChild(el("p","big",got+" / "+order.length));
+  app.appendChild(el("p","sub",missed.length?"把下面的題目再看一次，然後重練。":"全部答對，可以挑戰下一關！"));
+  missed.forEach(function(k){var q=stage.q[k],d=el("div","miss");d.appendChild(el("b","",q.s||q.c));d.appendChild(el("small","",q.o?"正解："+q.o[0]:"證據句："+q.x[q.a]));app.appendChild(d)});
+  if(missed.length){var r=el("button","go","只練答錯的題目");r.onclick=function(){play(si,shuffle(missed),[],0,true)};app.appendChild(r)}
+  var h=el("button","go ghost","回關卡列表");h.onclick=home;app.appendChild(h);
+}
+home();
+</script>
+</body>
+</html>
