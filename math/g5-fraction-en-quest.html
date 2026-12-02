@@ -8,8 +8,29 @@
 <script>
 try { var t = localStorage.getItem('deck-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 window.MathJax = { tex: { inlineMath: [ ['\\(', '\\)'] ], displayMath: [ ['\\[', '\\]'] ] }, svg: { fontCache: 'global' } };
+// 公式引擎依序試三個 CDN：某個 CDN 被網路擋掉時（2026-12-02 使用者回報整頁公式變成原始碼），自動改用下一個
+(function () {
+  var src = ['https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js',
+             'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+             'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'];
+  var i = 0;
+  function next() {
+    if (i >= src.length) {
+      var warn = function () {
+        var n = document.createElement('p'); n.className = 'mj-fail';
+        n.textContent = '數學公式載入失敗，請換個網路或稍後重新整理。';
+        document.body.insertBefore(n, document.body.firstChild);
+      };
+      if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', warn); else warn();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = src[i++]; s.async = true; s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
 <style>
 :root { --bg:#f5f7fb; --panel:#fff; --ink:#172033; --muted:#5b6578; --line:#dce3ee; --accent:#2563eb;
   --ok:#059669; --okbg:#e7f6ef; --bad:#e11d48; --badbg:#fdeef2; --chip:#eef2fa; --callout:#f3f6fc; }
@@ -60,6 +81,7 @@ mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:10
 .wrong-dot { color:var(--bad); font-weight:900; }
 footer { color:var(--muted); font-size:.85rem; margin:24px 0 40px; }
 .empty { color:var(--muted); text-align:center; padding:30px; }
+.mj-fail { margin:0; padding:10px 16px; background:#b91c1c; color:#fff; text-align:center; font-weight:700; }
 </style>
 </head>
 <body>
@@ -81,7 +103,7 @@ try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-const typeset = (node) => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([node]).catch(() => {}); };
+const typeset = (node) => { const M = window.MathJax; if (M && M.startup && M.startup.promise) M.startup.promise.then(() => M.typesetPromise([node])).catch(() => {}); };
 
 const themeBtn = $('#theme');
 const paintTheme = () => { themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ 淺色' : '🌙 深色'; };
