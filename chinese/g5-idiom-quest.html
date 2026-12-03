@@ -181,7 +181,7 @@ function play(si,order,missed,pos,isRetry){
   shuffle(item.o).forEach(function(t){
     var b=el("button","opt",t); boxes.push(b);
     b.onclick=function(){
-      var ok=t===right;
+      var ok=t===right;window.SFX&&SFX.judge(ok);
       boxes.forEach(function(x){x.disabled=true; if(x.textContent===right)x.classList.add("ok")});
       if(!ok){b.classList.add("no"); missed.push(order[pos])}
       var ex=el("div","ex"+(ok?"":" wrong")); ex.appendChild(el("b","",ok?"答對了！":"再想想："));
@@ -201,7 +201,7 @@ function playEv(si,order,missed,pos,isRetry,item){
   item.x.forEach(function(t,k){
     var b=el("button","opt sent"); b.appendChild(el("span","sn",String(k+1))); b.appendChild(el("span","",t)); boxes.push(b);
     b.onclick=function(){
-      var ok=k===item.a;
+      var ok=k===item.a;window.SFX&&SFX.judge(ok);
       boxes.forEach(function(x,n){x.disabled=true; if(n===item.a)x.classList.add("ok")});
       if(!ok){b.classList.add("no"); missed.push(order[pos])}
       var ex=el("div","ex"+(ok?"":" wrong")); ex.appendChild(el("b","",ok?"找到了！":"再想想："));
@@ -220,7 +220,7 @@ function result(si,order,missed,isRetry){
   clear(); back("← 回關卡列表",home);
   app.appendChild(el("h1","",(isRetry?"再練一次：":"")+stage.t));
   app.appendChild(el("p","big",got+" / "+order.length));
-  app.appendChild(el("p","sub",missed.length?"把下面的題目再看一次，然後重練。":"全部答對，可以挑戰下一關！"));
+  if(window.SFX&&!missed.length)SFX.win();app.appendChild(el("p","sub",missed.length?"把下面的題目再看一次，然後重練。":"全部答對，可以挑戰下一關！"));
   missed.forEach(function(k){var q=stage.q[k],d=el("div","miss");d.appendChild(el("b","",q.s||q.c));d.appendChild(el("small","",q.o?"正解："+q.o[0]:"證據句："+q.x[q.a]));app.appendChild(d)});
   if(missed.length){var r=el("button","go","只練答錯的題目");r.onclick=function(){play(si,shuffle(missed),[],0,true)};app.appendChild(r)}
   var h=el("button","go ghost","回關卡列表");h.onclick=home;app.appendChild(h);
@@ -357,5 +357,79 @@ function gallery(){
 
 home();
 </script>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime(v || 0.07, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
 </body>
 </html>
