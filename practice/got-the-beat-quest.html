@@ -580,67 +580,67 @@ footer a{color:var(--blue);text-decoration:none}
 var BLANKS = {
   1: {
     ans: ["school chorus", "chorus"],
-    evidence: "P.247 Para 1: That's because they are in the <strong>school chorus</strong> at Public School 22.",
+    evidence: "P.247 第 1 段：<strong>school chorus</strong>",
     diag: "前有不定冠詞 a，須接單數名詞或名詞片語。確立本課主角為公立 22 號學校的「學生合唱團」。"
   },
   2: {
     ans: ["staten island"],
-    evidence: "P.247 Para 2: These students from <strong>Staten Island</strong> had a concert at the White House.",
+    evidence: "P.247 第 2 段：<strong>Staten Island</strong>",
     diag: "專有名詞，史泰登島（紐約市五大區之一），點出合唱團學生的發源地與背景。"
   },
   3: {
     ans: ["the white house and a hollywood awards show", "the white house", "the white house and a hollywood award show"],
-    evidence: "P.247 Para 2: had a concert at <strong>the White House</strong>. They sang at a <strong>Hollywood awards show</strong>.",
+    evidence: "P.247 第 2 段：<strong>the White House</strong>、<strong>Hollywood awards show</strong>",
     diag: "信號詞 such as（例如）後接名詞片語舉例演出地點。"
   },
   4: {
     ans: ["groups", "sections", "types"],
-    evidence: "P.248 Para 1: The P.S.22 chorus is divided into two <strong>groups</strong>.",
+    evidence: "P.248 第 1 段：two <strong>groups</strong>",
     diag: "基數詞 two 後接名詞複數型態（two groups）。後續由 sopranos 與 altos 兩組構成。"
   },
   5: {
     ans: ["high notes"],
-    evidence: "P.248 Para 1: The sopranos sing <strong>high notes</strong>.",
+    evidence: "P.248 第 1 段：<strong>high notes</strong>",
     diag: "描述 soprano（女高音/高音部）的音域特點，與下句 low notes 形成對比。"
   },
   6: {
     ans: ["altos"],
-    evidence: "P.248 Para 1: The <strong>altos</strong> sing lower sounds.",
+    evidence: "P.248 第 1 段：<strong>altos</strong>",
     diag: "主詞必須為複數名詞 altos，才能與後方動詞原形 sing 保持主詞動詞一致！"
   },
   7: {
     ans: ["to use movements"],
-    evidence: "P.249 Para 2: Gregg Breinberg, their teacher, encourages the chorus <strong>to use movements</strong>.",
+    evidence: "P.249 第 2 段：<strong>to use movements</strong>",
     diag: "考查必考句型 encourage sb + to V（鼓勵某人去做……），此處必須使用不定詞 to use movements。"
   },
   8: {
     ans: ["move their hands"],
-    evidence: "P.249 Para 2: They <strong>move their hands</strong> to show how the songs make them feel.",
+    evidence: "P.249 第 2 段：<strong>move their hands</strong>",
     diag: "描述學生藉由手部律動詮釋音樂，動詞為現在式 move。"
   },
   9: {
     ans: ["make them feel"],
-    evidence: "P.249 Para 2: to show how the songs <strong>make them feel</strong>.",
+    evidence: "P.249 第 2 段：<strong>make them feel</strong>",
     diag: "間接問句 how + S + V 語序，名詞子句中 make them feel 為使役動詞用法（make + O + 原形V）。"
   },
   10: {
     ans: ["movements"],
-    evidence: "P.249 Para 2: They have their own <strong>movements</strong> because nobody feels music the same way.",
+    evidence: "P.249 第 2 段：own <strong>movements</strong>",
     diag: "名詞複數型態，呼應每位學生擁有專屬於自己的肢體律動。"
   },
   11: {
     ans: ["the same way", "in the same way"],
-    evidence: "P.249 Para 2: because nobody feels music <strong>the same way</strong>.",
+    evidence: "P.249 第 2 段：<strong>the same way</strong>",
     diag: "表方式的副詞片語，前面必須有定冠詞 the，點出每個人感受音樂的獨特性。"
   },
   12: {
     ans: ["for three hours each week", "three hours each week", "three hours a week", "for three hours a week"],
-    evidence: "P.249 Para 1: They practice <strong>for three hours each week</strong>.",
+    evidence: "P.249 第 1 段：<strong>for three hours each week</strong>",
     diag: "信號詞 For example 引導具體支持性事實，點出每週排練 3 小時的辛勤付出。"
   },
   13: {
     ans: ["give it their best", "give it our best"],
-    evidence: 'P.249 Para 3: "We just want to <strong>give it our best!</strong>" one student says.',
+    evidence: 'P.249 第 3 段：<strong>give it our best!</strong>',
     diag: "慣用片語 give it one's best（全力以赴）。在間接敘述中配合主詞轉換為 their best 亦屬正確。"
   }
 };
@@ -928,19 +928,19 @@ window.chooseMC = function(idx, optIdx) {
 var SIGNALS = {
   ex: {
     title: "For example（舉例）",
-    text: "引導具體的事實或數據來支持前述觀點。<br><b>課文例句：</b><i>For example, the chorus practices for three hours each week.</i>（支持前句：在合唱團唱歌很辛苦）"
+    text: "引導具體的事實或數據來支持前述觀點。<br><b>例句：</b><i>For example, our band practices for two hours every Friday.</i>（支持前句：在合唱團唱歌很辛苦）"
   },
   such: {
     title: "such as（例如……）",
-    text: "通常接在名詞片語後，引導同類事物的具體清單。<br><b>課文例句：</b><i>They sing at special places, such as the White House and a Hollywood awards show.</i>"
+    text: "通常接在名詞片語後，引導同類事物的具體清單。<br><b>例句：</b><i>We visited fun places, such as the zoo and a science museum.</i>"
   },
   thatwhy: {
     title: "That's because（那是因為……）",
-    text: "解釋前面發生的事情或結果的原因。<br><b>課文例句：</b><i>That's because they are in the school chorus at Public School 22.</i>"
+    text: "解釋前面發生的事情或結果的原因。<br><b>例句：</b><i>Tom is smiling. That's because his team won the game.</i>"
   },
   bec: {
     title: "because（因為……）",
-    text: "引導原因副詞子句。<br><b>課文例句：</b><i>They have their own movements because nobody feels music the same way.</i>"
+    text: "引導原因副詞子句。<br><b>例句：</b><i>We bring umbrellas because it may rain this afternoon.</i>"
   },
   while: {
     title: "while（然而……／而……）",
