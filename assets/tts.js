@@ -9,6 +9,9 @@
  *   <script src="../assets/tts.js"></script>
  * 頁面上每個 <audio>（含之後由 JS 動態產生的）都會換成朗讀控制列；
  * replace 有給時，換掉的是 audio 最近的那個外框。text(ctl) 在按下播放時才計算，回傳元素清單或字串陣列。
+ * 元素可加 data-tts-say="改念的文字"（修多音字、念法）與 data-tts-pitch="1.2"（音高，分角色用）。
+ * 單句朗讀：window.TTS.say("文字", 音高)（例：點詞庫的 🔈）。
+ * 朗讀中的控制列被頁面重繪移除時，會自動停止（2026-12-03）。
  */
 (function () {
   var CFG = window.TTS_CFG || {};
@@ -64,7 +67,8 @@
     Array.prototype.forEach.call(got || [], function (x) {
       var el = typeof x === "string" ? null : x;
       var t = typeof x === "string" ? x : (x.getAttribute && x.getAttribute("data-tts-say")) || x.textContent;
-      chunks(t || "").forEach(function (c) { items.push({ el: el, text: c }); });
+      var pitch = el && el.getAttribute ? parseFloat(el.getAttribute("data-tts-pitch")) : NaN;
+      chunks(t || "").forEach(function (c) { items.push({ el: el, text: c, pitch: pitch }); });
     });
     return items;
   }
@@ -93,6 +97,7 @@
     st.items.slice(st.pos).forEach(function (it, k) {
       var idx = st.pos + k, u = new SpeechSynthesisUtterance(it.text);
       u.lang = LANG; if (voice) u.voice = voice; u.rate = rate;
+      if (it.pitch > 0) u.pitch = it.pitch;
       u.onstart = function () { if (tok !== st.token) return; st.pos = idx; mark(st, it.el); st.st.textContent = "朗讀中 " + (idx + 1) + "／" + st.items.length; };
       u.onend = function () {
         if (tok !== st.token || idx !== st.items.length - 1) return;
@@ -147,10 +152,28 @@
     if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll("audio"), build);
   }
 
+  window.TTS = {
+    say: function (text, pitch) {
+      if (!synth || !window.SpeechSynthesisUtterance) return false;
+      if (current) stop(current);
+      synth.cancel();
+      var voice = pickVoice();
+      chunks(String(text || "")).forEach(function (c) {
+        var u = new SpeechSynthesisUtterance(c);
+        u.lang = LANG; if (voice) u.voice = voice; u.rate = CFG.rate || 1;
+        if (pitch > 0) u.pitch = pitch;
+        synth.speak(u);
+      });
+      return true;
+    },
+    stop: function () { if (current) stop(current); else if (synth) synth.cancel(); }
+  };
+
   function init() {
     scan(document);
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) scan(n); }); });
+      if (current && !document.body.contains(current.box)) stop(current);
     }).observe(document.body, { childList: true, subtree: true });
     if (synth) { synth.getVoices(); if ("onvoiceschanged" in synth) synth.addEventListener("voiceschanged", function () {}); }
     window.addEventListener("pagehide", function () { if (current) stop(current); });
