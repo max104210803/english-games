@@ -37,7 +37,8 @@ window.MathJax = { tex: { inlineMath: [ ['\\(', '\\)'] ], displayMath: [ ['\\[',
 html[data-theme="dark"] { --bg:#0f1524; --panel:#182035; --ink:#e7ecf5; --muted:#a3adc2; --line:#2c3652; --accent:#7aa2ff;
   --ok:#34d399; --okbg:#123329; --bad:#fb7185; --badbg:#3a1622; --chip:#232d47; --callout:#1f2840; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; }
+html { font-size:115%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; }
 .wrap { max-width:920px; margin:0 auto; padding:16px; }
 header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:flex-end; justify-content:space-between; margin:8px 0 14px; }
 h1 { margin:0; font-size:1.5rem; } .sub { color:var(--muted); font-size:.95rem; }
@@ -82,6 +83,12 @@ mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; max-width:10
 footer { color:var(--muted); font-size:.85rem; margin:24px 0 40px; }
 .empty { color:var(--muted); text-align:center; padding:30px; }
 .mj-fail { margin:0; padding:10px 16px; background:#b91c1c; color:#fff; text-align:center; font-weight:700; }
+.group.notes { border-color:var(--accent); }
+.notes-body h2 { font-size:1.05rem; color:var(--accent); margin:1.1em 0 .3em; padding-top:.6em; border-top:1px dashed var(--line); }
+.notes-body ul, .notes-body ol { padding-left:1.4em; margin:.3em 0; } .notes-body li { margin:.15em 0; }
+.notes-body table { width:100%; } .notes-body th { background:var(--chip); text-align:left; }
+.notes-body .tw { overflow-x:auto; }
+.hd-btns { display:flex; gap:8px; }
 </style>
 </head>
 <body>
@@ -89,7 +96,7 @@ footer { color:var(--muted); font-size:.85rem; margin:24px 0 40px; }
 <a class="back" href="../index.html">← 回學習小站</a>
 <header>
   <div><h1>五上・四則運算英文闖關</h1><div class="sub">自編英文變式題 12 題：運算語意、數量關係、餘數與購物情境</div></div>
-  <button class="btn" id="theme">☀ 淺色</button>
+  <div class="hd-btns"><button class="btn" id="sfx" hidden>🔊 音效</button><button class="btn" id="theme">☀ 淺色</button></div>
 </header>
 <div class="bar" id="bar"></div>
 <main id="list"></main>
@@ -111,8 +118,47 @@ themeBtn.onclick = () => { const r = document.documentElement; r.dataset.theme =
   try { localStorage.setItem('deck-theme', r.dataset.theme); } catch (e) {} paintTheme(); };
 paintTheme();
 
+// 按鈕音效：用 Web Audio 即時合成，不用音檔（網站不放 mp3）；BUILDS 設 sfx=True 才開，可按「音效」關掉
+const SFX = false;
+let sfxOn = SFX;
+try { if (localStorage.getItem('mq-sfx') === 'off') sfxOn = false; } catch (e) {}
+let actx = null;
+function tone(freq, start, dur, type, vol) {
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + start;
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function sfx(kind) {
+  if (!sfxOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    if (kind === 'ok') { tone(660, 0, .16, 'sine', .22); tone(880, .1, .16, 'sine', .22); tone(1320, .2, .28, 'sine', .18); }
+    else if (kind === 'bad') { tone(220, 0, .18, 'triangle', .25); tone(165, .14, .28, 'triangle', .25); }
+    else if (kind === 'open') { tone(520, 0, .09, 'sine', .16); tone(780, .06, .12, 'sine', .14); }
+    else tone(700, 0, .06, 'sine', .12);
+  } catch (e) {}
+}
+const sfxBtn = $('#sfx');
+if (SFX) {
+  sfxBtn.hidden = false;
+  const paintSfx = () => { sfxBtn.textContent = sfxOn ? '🔊 音效' : '🔇 音效'; };
+  sfxBtn.onclick = () => { sfxOn = !sfxOn; try { localStorage.setItem('mq-sfx', sfxOn ? 'on' : 'off'); } catch (e) {} paintSfx(); sfx('tap'); };
+  paintSfx();
+  // 一般按鈕一律「嗒」一聲；選項、我答對了／錯了、看解析／答案在各自的處理函式裡發聲
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button, summary');
+    if (!b || b === sfxBtn || b.classList.contains('opt') || b.classList.contains('mark-ok') || b.classList.contains('mark-bad') || b.dataset.snd) return;
+    sfx(b.tagName === 'SUMMARY' || b.classList.contains('peek') ? 'open' : 'tap');
+  });
+}
+
 let filter = '全部';
+const NOTES = '📖 重點整理';
 const kinds = ['全部', ...new Set(DATA.flatMap(g => g.items.map(q => q.kind)))];
+if (DATA.some(g => g.notes)) kinds.push(NOTES);
 const bar = $('#bar');
 [...kinds, '只看錯題'].forEach(k => {
   const b = el('button', 'chip' + (k === filter ? ' on' : ''), k);
@@ -133,9 +179,14 @@ function updateProg() {
 function applyFilter() {
   let shown = 0;
   document.querySelectorAll('.group').forEach(g => {
+    if (g.classList.contains('notes')) {
+      const ok = filter === '全部' || filter === NOTES;
+      g.hidden = !ok; if (ok) shown++; return;
+    }
     let any = false;
     g.querySelectorAll('.q').forEach(q => {
       const ok = filter === '全部' || (filter === '只看錯題' ? st[q.dataset.id] === 'bad' : q.dataset.kind === filter);
+      // 重點整理篩選時，題目全部隱藏（q.dataset.kind 不會等於 NOTES）
       q.hidden = !ok; any = any || ok;
     });
     g.hidden = !any; if (any) shown++;
@@ -150,7 +201,8 @@ function reveal(qd, which) {
   if (box) { box.hidden = !box.hidden; if (!box.dataset.ts) { box.dataset.ts = 1; typeset(box); } }
 }
 
-function mark(qd, id, v) {
+function mark(qd, id, v, quiet) {
+  if (!quiet) sfx(v);
   st[id] = v; save(); updateProg();
   qd.querySelectorAll('.mark-ok,.mark-bad').forEach(b => b.style.fontWeight = '400');
   const b = qd.querySelector(v === 'ok' ? '.mark-ok' : '.mark-bad'); if (b) b.style.fontWeight = '900';
@@ -158,6 +210,15 @@ function mark(qd, id, v) {
 
 const list = $('#list');
 DATA.forEach((g, gi) => {
+  if (g.notes) {
+    const nd = el('section', 'group notes');
+    nd.appendChild(el('div', 'gh', `<h2>${g.title}</h2>`));
+    const body = el('div', 'notes-body', g.extra);
+    body.querySelectorAll('table').forEach(t => { const w = el('div', 'tw'); t.replaceWith(w); w.appendChild(t); });
+    nd.appendChild(body);
+    list.appendChild(nd);
+    return;
+  }
   const gd = el('section', 'group');
   const head = el('div', 'gh');
   head.appendChild(el('h2', '', g.title));
@@ -181,11 +242,11 @@ DATA.forEach((g, gi) => {
         o.onclick = () => {
           if (k === q.key) {
             o.classList.add('ok'); fb.className = 'fb ok'; fb.textContent = '答對了！';
-            if (!st[id]) mark(qd, id, 'ok');
+            sfx('ok'); if (!st[id]) mark(qd, id, 'ok', true);
             const a = qd.querySelector('.box.ans'); if (a.hidden) reveal(qd, 'ans');
           } else {
             o.classList.add('bad'); fb.className = 'fb bad'; fb.textContent = '再想想，或按「看解析」。';
-            mark(qd, id, 'bad');
+            sfx('bad'); mark(qd, id, 'bad', true);
           }
         };
         opts.appendChild(o);
@@ -194,8 +255,8 @@ DATA.forEach((g, gi) => {
     }
     qd.appendChild(fb);
     const btns = el('div', 'btns');
-    const bs = el('button', 'btn', '💡 看解析'); bs.onclick = () => reveal(qd, 'sol'); btns.appendChild(bs);
-    const ba = el('button', 'btn', '✅ 看答案'); ba.onclick = () => reveal(qd, 'ans'); btns.appendChild(ba);
+    const bs = el('button', 'btn peek', '💡 看解析'); bs.onclick = () => reveal(qd, 'sol'); btns.appendChild(bs);
+    const ba = el('button', 'btn peek', '✅ 看答案'); ba.onclick = () => reveal(qd, 'ans'); btns.appendChild(ba);
     if (!q.key) {
       const ok = el('button', 'btn mark-ok', '○ 我答對了'); ok.onclick = () => mark(qd, id, 'ok');
       const bad = el('button', 'btn mark-bad', '✗ 我答錯了'); bad.onclick = () => mark(qd, id, 'bad');
@@ -204,7 +265,7 @@ DATA.forEach((g, gi) => {
     qd.appendChild(btns);
     const sol = el('div', 'box sol', q.sol || '（這題沒有另外的解析）'); sol.hidden = true; qd.appendChild(sol);
     const ans = el('div', 'box ans', q.ans); ans.hidden = true; qd.appendChild(ans);
-    if (st[id]) mark(qd, id, st[id]);
+    if (st[id]) mark(qd, id, st[id], true);
     gd.appendChild(qd);
   });
   if (g.extra) {
