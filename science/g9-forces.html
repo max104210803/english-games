@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國中自然：各種力總整理</title>
+<!--
+  國中自然「各種力」總整理（國二下 力與壓力、浮力；國三上 力與運動、萬有引力、靜電力；國三下 磁力）
+  說明與例題全部自編，數字以 Python 驗算（2026-12-04）。單一檔案、無外部資源，手機可直接開。
+  單位：國二下用 gw、g/cm³（B ＝ V排 × D液、P ＝ h × d）；國三上 F ＝ ma 用牛頓 N、kg、m/s²。
+-->
+<script>try{const b=localStorage.getItem('forces-bg');if(b&&b!=='light')document.documentElement.dataset.bg=b}catch(e){}</script>
+<style>
+:root{--bg:#e9edf2;--panel:#f7f9fb;--ink:#1e293b;--muted:#64748b;--line:#d5dce6;--c:#2563eb;--card:#fff;--cardink:#1e293b;--nav:rgba(233,237,242,.95);--pink:#fdeef2;--pinkb:#f3c4d0;--mint:#eef7f2;--mintb:#bfe0d1}
+:root[data-bg=white]{--bg:#ffffff;--panel:#f8fafc;--line:#e2e8f0;--nav:rgba(255,255,255,.95)}
+:root[data-bg=mid]{--bg:#c3ccd7;--panel:#d9e0e8;--line:#b3becc;--card:#edf1f5;--muted:#4b5767;--nav:rgba(195,204,215,.95)}
+:root[data-bg=dark]{--bg:#161d29;--panel:#222c3b;--ink:#e6eaf0;--muted:#a7b1c0;--line:#3a4659;--card:#cfd6df;--nav:rgba(22,29,41,.95);--pink:#e9c9d2;--pinkb:#c98d9f;--mint:#c4ded1;--mintb:#8dbca5}
+:root[data-bg=dark] .panel .k,:root[data-bg=dark] section.f>.two>div>ul .k,:root[data-bg=dark] details.ex summary{filter:brightness(1.45)}
+.bgsw{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 5px 3px 11px;margin-top:4px}
+.bgsw button{border:1.5px solid transparent;border-radius:999px;padding:2px 10px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink);background:transparent;display:inline-flex;align-items:center;gap:5px}
+.bgsw button i{width:13px;height:13px;border-radius:50%;border:1.5px solid #94a3b8;display:inline-block}
+.bgsw button.on{border-color:#2563eb;background:var(--card);color:var(--cardink)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.panel{scroll-margin-top:56px}
+.ux{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:820px){.ux{grid-template-columns:1fr}}
+.card{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.card h3{margin:0 0 6px;font-size:17px}
+.conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}
+.conv input,.conv select{font:inherit;font-weight:800;border:2px solid #2563eb;border-radius:10px;padding:3px 8px;background:#fff;color:#1e293b}
+.conv input{width:110px}
+.cv3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center}
+.cv3 div{border-radius:10px;background:#eef2ff;padding:6px 4px;font-weight:900;color:#1e293b}
+.cv3 small{display:block;font-weight:700;color:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+header{max-width:1120px;margin:0 auto;padding:22px 18px 6px}
+h1{margin:0;font-size:28px}
+.sub{color:var(--muted);font-size:14.5px}
+nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{scrollbar-width:thin;max-width:1120px;margin:0 auto;padding:8px 18px;display:flex;gap:7px;overflow-x:auto}
+.chip{flex:none;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:800;color:#fff;text-decoration:none;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:8px 18px 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:18px}
+section.f{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:16px 18px;margin-top:22px;scroll-margin-top:56px}
+.fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fh h2{margin:0;font-size:23px}
+.badge{border-radius:8px;padding:1px 9px;font-size:13px;font-weight:900;color:#fff;background:var(--c)}
+.badge.gray{background:#64748b}
+.one{font-size:18px;font-weight:900;margin:8px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.fx{display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;font-weight:700;background:var(--card);color:var(--cardink);border:2px solid var(--c);border-radius:12px;padding:4px 14px;margin:4px 0}
+ul.pt{margin:6px 0;padding-left:20px}
+ul.pt li{margin:3px 0}
+.k{color:var(--c);font-weight:900}
+.trap{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb);border-radius:12px;padding:7px 12px;font-size:14.5px;margin-top:8px}
+.trap b{color:#e11d48}
+.vis{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:8px}
+.vis svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:6px 4px 2px;font-size:14px;font-weight:800;color:var(--muted)}
+.ctl input[type=range]{width:170px;accent-color:var(--c)}
+.ctl .v{color:var(--c);font-size:16px;min-width:30px;display:inline-block;text-align:center}
+.tg{border:1.5px solid var(--c);color:var(--c);background:var(--card);border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.tg.on,.tg:hover{background:var(--c);color:#fff}
+.read{text-align:center;font-size:15px;font-weight:800;padding:4px 6px 6px;min-height:2.2em}
+details.ex{margin-top:10px;background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+details.ex summary{cursor:pointer;font-weight:900;color:var(--c)}
+details.ex p{margin:6px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);color:var(--cardink);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.cmp th{background:#334155;color:#fff;white-space:nowrap}
+table.cmp td:first-child{font-weight:900;white-space:nowrap}
+.scroll{overflow-x:auto}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xo div{border-radius:12px;padding:7px 11px;font-size:14.5px}
+.bad{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb)}.good{background:var(--mint);color:var(--cardink);border:1.5px solid var(--mintb)}
+.bad:before{content:"✗ ";color:#e11d48;font-weight:900}.good:before{content:"✓ ";color:#059669;font-weight:900}
+@media(max-width:600px){.xo{grid-template-columns:1fr}.ctl input[type=range]{width:130px}}
+.quiz .q{font-size:18px;font-weight:900;margin:8px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid #94a3b8;background:var(--card);color:var(--cardink);border-radius:12px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.opts button.ok{border-color:#059669;background:#dcfce7;color:#1e293b}
+.opts button.no{border-color:#e11d48;background:#ffe4e6;color:#1e293b}
+.fb{margin-top:8px;font-size:15px;min-height:1.6em}
+.score{font-weight:900;color:#2563eb}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:28px}
+.fam text{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" style="font-size:14px;font-weight:800;color:#2563eb;text-decoration:none">← 回學習小站</a>
+  <div class="hrow"><h1>🧲 國中自然：各種力總整理</h1>
+  <div class="bgsw" id="bgsw">背景
+    <button data-bgv="white"><i style="background:#fff"></i>白</button>
+    <button data-bgv="light"><i style="background:#e9edf2"></i>淺灰</button>
+    <button data-bgv="mid"><i style="background:#c3ccd7"></i>中灰</button>
+    <button data-bgv="dark"><i style="background:#161d29"></i>深色</button>
+  </div></div>
+  <div class="sub">先看「力的家族」分清楚是哪一類 → 每種力記一句話＋一條公式 → 拖滑桿看 xy 圖怎麼變 → 最後玩「這是哪種力？」。</div>
+</header>
+<nav><div class="in" id="chips"></div></nav>
+<main>
+
+<!-- ============ 力的家族 ============ -->
+<div class="panel" id="family">
+  <h2 style="margin:0 0 4px;font-size:21px">🌳 力的家族：先分「要不要碰到」</h2>
+  <div style="font-size:14.5px;color:var(--muted)">力 ＝ 推或拉，會改變物體的<b>形狀</b>或<b>運動狀態</b>。點方塊可以跳到那一節。</div>
+  <div id="famSvg"></div>
+  <ul class="pt">
+    <li><span class="k">力的三要素</span>：大小、方向、作用點，畫成箭頭：箭頭長短＝大小、指向＝方向、起點＝作用點。</li>
+    <li><span class="k">單位</span>：國二常用 gw、kgw（1 kgw ＝ 1000 gw）；國三 F ＝ ma 用牛頓 N，<b>1 kgw ≈ 9.8 N</b>。</li>
+    <li><span class="k">合力</span>：同一直線上，同向相加、反向相減；合力為 0 時，靜止的保持靜止、運動的保持等速直線。</li>
+  </ul>
+</div>
+
+<!-- ============ 單位大整理 ============ -->
+<div class="panel" id="units">
+  <h2 style="margin:0 0 4px;font-size:21px">📏 單位大整理：先看「量的是什麼」，單位就不會亂</h2>
+  <div class="one">口訣：<span class="k">有 w 的是力，沒有 w 的是質量</span>；壓力多一個「÷ 面積」。</div>
+  <div class="scroll"><table class="cmp">
+    <tr><th>量</th><th>符號</th><th>國中常用單位</th><th>換算／怎麼來</th><th>別搞混</th></tr>
+    <tr><td>質量</td><td>m</td><td>g、kg</td><td>1 kg ＝ 1000 g</td><td>用<b>天平</b>量；到月球<b>不變</b>。g 是質量，不是力</td></tr>
+    <tr><td>力（重量、彈力、摩擦力、浮力…）</td><td>F、W、B</td><td>gw、kgw、N（牛頓）</td><td>1 kgw ＝ 1000 gw<br>1 kgw ≈ 9.8 N</td><td>用<b>彈簧秤</b>量。所有的力單位都一樣，不分哪一種力</td></tr>
+    <tr><td>壓力</td><td>P</td><td>gw/cm²、kgw/m²、N/m²（帕 Pa）</td><td>壓力 ＝ 力 ÷ 面積</td><td>多了「/面積」，和力不是同一個單位</td></tr>
+    <tr><td>密度</td><td>D</td><td>g/cm³</td><td>密度 ＝ 質量 ÷ 體積</td><td>水 1 g/cm³；鹽水比 1 大，酒精比 1 小</td></tr>
+    <tr><td>加速度</td><td>a</td><td>m/s²</td><td>每 1 秒速度增加多少 m/s</td><td>速度是 m/s，加速度多一個「/s」</td></tr>
+    <tr><td>功（第 3 章）</td><td>W</td><td>焦耳 J</td><td>1 J ＝ 1 N × 1 m</td><td><b>功不是力</b>：力還要乘移動距離</td></tr>
+    <tr><td>功率（第 3 章）</td><td>P</td><td>瓦特 W</td><td>1 W ＝ 1 J ÷ 1 s</td><td>單位「W」和重量的符號 W 長得一樣</td></tr>
+  </table></div>
+
+  <div class="ux">
+    <div class="card">
+      <h3>🔁 力的單位換算器</h3>
+      <div class="conv">輸入 <input type="number" id="uv" value="500" step="any"> <select id="uu"><option value="gw">gw</option><option value="kgw">kgw</option><option value="N">N</option></select></div>
+      <div class="cv3"><div id="cg">-<small>gw</small></div><div id="ck">-<small>kgw</small></div><div id="cn">-<small>N</small></div></div>
+      <div style="font-size:13.5px;margin-top:6px">換算規則：gw ÷ 1000 → kgw，kgw × 9.8 → N（反過來就 ÷ 9.8、× 1000）。</div>
+    </div>
+    <div class="card">
+      <h3>🔤 同一個字母，不同的東西</h3>
+      <ul class="pt" style="margin:0">
+        <li><b>W</b>：重量（力）／功（焦耳）／瓦特（功率的單位）→ 看後面接的單位分辨。</li>
+        <li><b>P</b>：壓力（gw/cm²）／功率（W）。</li>
+        <li><b>g</b>：公克（質量單位）／重力加速度 9.8 m/s²。</li>
+        <li><b>N</b>：牛頓，是力的單位；1 N 大約是拿起一顆小蘋果（約 100 g）的力。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>✨ 國二公式的捷徑：數字直接乘，g 變 gw</h3>
+      <ul class="pt" style="margin:0">
+        <li>浮力 B ＝ V排 × D液：250 cm³ × 1 g/cm³ ＝ 250 g → 浮力 <b>250 gw</b>。</li>
+        <li>壓力 P ＝ h × d：30 cm × 1.2 g/cm³ → <b>36 gw/cm²</b>。</li>
+        <li>重量：地球上 m kg 的物體重 <b>m kgw</b>（數字相同，單位多 w）。</li>
+      </ul>
+      <div style="font-size:13.5px;margin-top:4px">這招只在 gw、kgw 的世界成立；換成牛頓就要乘 9.8。</div>
+    </div>
+    <div class="card">
+      <h3>⚠️ F ＝ ma 代公式前，先統一成 N、kg、m/s²</h3>
+      <ul class="pt" style="margin:0">
+        <li>用 2 kgw 的力推 4 kg 的車 → 2 kgw ≈ 2 × 9.8 ＝ 19.6 N → a ＝ 19.6 ÷ 4 ＝ <b>4.9 m/s²</b>。</li>
+        <li>質量 500 g 要先寫成 <b>0.5 kg</b>：0.5 kg × 10 m/s² ＝ 5 N。</li>
+        <li>直接拿 2 ÷ 4 ＝ 0.5 是錯的：kgw 不能直接放進 F ＝ ma。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="trap"><b>坑：</b>題目說「重 500 g」其實是口語，指重量 500 gw；計算時看清楚要的是質量（g、kg）還是力（gw、kgw、N）。大氣壓 1 atm ＝ 76 cmHg ≈ 1033.6 gw/cm²，也是壓力單位，不是力。</div>
+</div>
+
+<!-- ============ 重力 ============ -->
+<section class="f" id="f1" style="--c:#2563eb">
+  <div class="fh"><span class="badge">超距力</span><h2>① 重力（重量）</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">地球吸住物體的力；方向一定「鉛直向下」。</div>
+      <div class="fx">重量 W ＝ m × g</div>
+      <ul class="pt">
+        <li><span class="k">質量</span>：物體本身有多少物質，到哪裡都<b>不變</b>（單位 kg、g）。</li>
+        <li><span class="k">重量</span>：受重力的大小，<b>換地方會變</b>（月球約地球的 1/6）。</li>
+        <li>地球上 1 kg 的物體重 1 kgw ≈ 9.8 N。</li>
+        <li>重力其實就是<b>萬有引力</b>（地球和物體互相吸引），見 ⑥。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>太空人到月球「質量」變小？ → 錯！質量不變，變小的是重量。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g1"></div>
+        <div class="ctl"><label>質量 <span class="v" id="g1v">60</span> kg <input type="range" id="g1s" min="0" max="100" step="5" value="60"></label></div>
+        <div class="read" id="g1r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>質量 60 kg 的人，在地球上重多少？到月球呢？</p>
+    <p>地球：60 kgw ≈ 60 × 9.8 ＝ 588 N。月球：60 × 1/6 ＝ 10 kgw。質量都還是 60 kg。</p>
+  </details>
+</section>
+
+<!-- ============ 彈力 ============ -->
+<section class="f" id="f2" style="--c:#059669">
+  <div class="fh"><span class="badge">接觸力</span><h2>② 彈力（虎克定律）</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">被拉長、壓縮的物體想恢復原狀，產生的力。</div>
+      <div class="fx">伸長量 ∝ 外力（在彈性限度內）</div>
+      <ul class="pt">
+        <li>xy 圖：橫軸外力、縱軸<b>伸長量</b> → 通過原點的直線。</li>
+        <li>直線<b>越陡</b> ＝ 同樣的力伸長越多 ＝ 彈簧越「軟」。</li>
+        <li>超過<span class="k">彈性限度</span>：不再成正比，放手也回不到原長。</li>
+        <li>彈簧秤就是利用彈力來量力的大小（例如量重量）。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>縱軸若是<b>全長</b>，直線<b>不會</b>通過原點，和縱軸的交點是原長。按右邊按鈕切換看看！</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g2"></div>
+        <div class="ctl"><label>外力 <span class="v" id="g2v">20</span> gw <input type="range" id="g2s" min="0" max="70" step="5" value="20"></label>
+          <button class="tg" id="g2t">縱軸改成全長</button></div>
+        <div class="read" id="g2r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>彈簧 A 原長 10 cm，掛 20 gw 時全長 14 cm。在彈性限度內掛 50 gw，全長是多少？</p>
+    <p>20 gw 伸長 4 cm → 每 1 gw 伸長 0.2 cm。50 gw 伸長 0.2 × 50 ＝ 10 cm，全長 10 ＋ 10 ＝ <b>20 cm</b>。</p>
+  </details>
+</section>
+
+<!-- ============ 摩擦力 ============ -->
+<section class="f" id="f3" style="--c:#d97706">
+  <div class="fh"><span class="badge">接觸力</span><h2>③ 摩擦力</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">兩個接觸面互相阻止「滑動」的力；方向和滑動（或想滑動）的方向相反。</div>
+      <div class="fx">推不動時：靜摩擦力 ＝ 推力</div>
+      <ul class="pt">
+        <li><span class="k">靜摩擦力</span>：還沒動時，推多少它就擋多少，會跟著推力變大。</li>
+        <li>擋到極限叫<span class="k">最大靜摩擦力</span>；超過就開始滑動。</li>
+        <li><span class="k">動摩擦力</span>：滑動後大小固定，通常<b>比最大靜摩擦力小</b>（所以「起步最難推」）。</li>
+        <li>和<b>接觸面的粗糙程度</b>、<b>物體壓在接觸面的力</b>（越重越大）有關；和<b>接觸面積大小無關</b>。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>走路時地面給腳的摩擦力是<b>向前</b>的（腳往後蹬，摩擦力阻止腳往後滑）。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g3"></div>
+        <div class="ctl"><label>推力 <span class="v" id="g3v">50</span> gw <input type="range" id="g3s" min="0" max="150" step="5" value="50"></label>
+          <label>物重 <span class="v" id="g3wv">200</span> gw <input type="range" id="g3w" min="100" max="300" step="100" value="200"></label></div>
+        <div class="read" id="g3r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>重 200 gw 的木塊，最大靜摩擦力 80 gw、動摩擦力 60 gw。用 50 gw 推和用 100 gw 推，摩擦力各是多少？</p>
+    <p>50 gw ＜ 80 gw，推不動 → 靜摩擦力 ＝ <b>50 gw</b>。100 gw ＞ 80 gw，滑動 → 動摩擦力 <b>60 gw</b>，合力 100 − 60 ＝ 40 gw 向前，木塊會加速。</p>
+  </details>
+</section>
+
+<!-- ============ 壓力 ============ -->
+<section class="f" id="f4" style="--c:#0891b2">
+  <div class="fh"><span class="badge gray">不是力，是「壓力」</span><h2>④ 壓力（固體、液體）</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">壓力 ＝ 每單位面積受到的力，用來比「壓得多集中」。</div>
+      <div class="fx">P ＝ F ÷ A　　液體：P ＝ h × d</div>
+      <ul class="pt">
+        <li>固體：同樣的力，<b>面積越小壓力越大</b>（針頭、刀刃），面積大壓力小（雪鞋、書包寬背帶）。</li>
+        <li>液體壓力只看<span class="k">深度 h</span> 和<span class="k">液體密度 d</span>，和容器形狀、水的總量無關。</li>
+        <li>同一深度，<b>各個方向</b>的壓力都一樣大。</li>
+        <li>xy 圖：壓力 vs 深度是通過原點的直線，密度越大越陡。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>壓力單位是 gw/cm²（力÷面積），不是 gw。深度從<b>液面往下</b>量，不是從杯底往上量。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g4"></div>
+        <div class="ctl"><label>深度 <span class="v" id="g4v">30</span> cm <input type="range" id="g4s" min="0" max="40" step="2" value="30"></label>
+          <button class="tg on" data-liq="1">水 1</button><button class="tg" data-liq="1.2">鹽水 1.2</button><button class="tg" data-liq="0.8">油 0.8</button></div>
+        <div class="read" id="g4r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>水深 30 cm 處的水壓是多少？換成密度 1.2 g/cm³ 的鹽水呢？</p>
+    <p>P ＝ h × d ＝ 30 × 1 ＝ <b>30 gw/cm²</b>；鹽水 30 × 1.2 ＝ <b>36 gw/cm²</b>。</p>
+  </details>
+</section>
+
+<!-- ============ 浮力 ============ -->
+<section class="f" id="f5" style="--c:#7c3aed">
+  <div class="fh"><span class="badge">接觸力</span><h2>⑤ 浮力</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">液體（或氣體）把物體往上托的力；來自「下面的壓力比上面大」。</div>
+      <div class="fx">B ＝ V排 × D液</div>
+      <ul class="pt">
+        <li><span class="k">阿基米德原理</span>：浮力 ＝ 物體排開液體的重量。</li>
+        <li>只看<b>沒入的體積</b>和<b>液體密度</b>；完全沒入後再往下沉，浮力<b>不變</b>。</li>
+        <li>沉體用彈簧秤算：<span class="k">B ＝ W空 − W水</span>（空氣中讀數 − 水中讀數）。</li>
+        <li>浮體（浮在水面）：浮力 ＝ 物重。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>鐵塊沉到更深，浮力不會變大！xy 圖在完全沒入後是<b>水平線</b>。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g5"></div>
+        <div class="ctl"><label>下降深度 <span class="v" id="g5v">4</span> cm <input type="range" id="g5s" min="0" max="15" step="0.5" value="4"></label></div>
+        <div class="read" id="g5r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>金屬塊在空氣中用彈簧秤量得 250 gw，完全沒入水中時讀數 150 gw。求浮力、體積和密度。</p>
+    <p>B ＝ 250 − 150 ＝ <b>100 gw</b>；V排 ＝ 100 ÷ 1 ＝ <b>100 cm³</b>（完全沒入，就是金屬塊體積）；密度 ＝ 250 ÷ 100 ＝ <b>2.5 g/cm³</b>。</p>
+  </details>
+</section>
+
+<!-- ============ 超距力 ============ -->
+<section class="f" id="f6" style="--c:#db2777">
+  <div class="fh"><span class="badge">超距力</span><h2>⑥ 萬有引力、靜電力、磁力</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">不用碰到也有作用；距離越遠越弱。</div>
+      <div class="fx">F ∝ (m₁ × m₂) ÷ r²　　F ∝ (q₁ × q₂) ÷ r²</div>
+      <ul class="pt">
+        <li><span class="k">萬有引力</span>：任何兩個有質量的物體都<b>只會相吸</b>；重力就是它。</li>
+        <li><span class="k">靜電力</span>：電荷之間，<b>同性相斥、異性相吸</b>。</li>
+        <li>兩者都是<b>距離平方反比</b>：距離 2 倍 → 力變 1/4；3 倍 → 1/9。xy 圖是一條往下彎的曲線。</li>
+        <li><span class="k">磁力</span>：磁極之間同極相斥、異極相吸；距離越近越強（國中不考公式）。</li>
+        <li><span class="k">向心力</span>不是新的力：月球繞地球的向心力由萬有引力提供。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>兩物互相吸引時，兩邊受到的力<b>一樣大</b>（作用力與反作用力），不是大的吸小的比較用力。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g6"></div>
+        <div class="ctl"><label>距離 <span class="v" id="g6v">2</span> 倍 <input type="range" id="g6s" min="1" max="4" step="0.5" value="2"></label>
+          <button class="tg on" data-k="grav">萬有引力</button><button class="tg" data-k="same">靜電：同性</button><button class="tg" data-k="opp">靜電：異性</button></div>
+        <div class="read" id="g6r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>兩帶電小球相距 r 時靜電力為 F。一球電量變 2 倍，距離也變 2 倍，靜電力變多少？</p>
+    <p>電量乘積 ×2，距離平方 ×4 → F × 2 ÷ 4 ＝ <b>F/2</b>。</p>
+  </details>
+</section>
+
+<!-- ============ F=ma ============ -->
+<section class="f" id="f7" style="--c:#e11d48">
+  <div class="fh"><span class="badge gray">把力串起來</span><h2>⑦ 合力與運動（F ＝ ma）</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">先把所有的力加成「合力」，合力決定加速度。</div>
+      <div class="fx">F合 ＝ m × a</div>
+      <ul class="pt">
+        <li>單位：N ＝ kg × m/s²。代公式前，gw、kgw 要先換成 N。</li>
+        <li><span class="k">v-t 圖的斜率 ＝ 加速度</span>：合力越大越陡；質量越大越平。</li>
+        <li>合力 ＝ 0 → 水平線：等速（或靜止），不是「停下來」。</li>
+        <li>合力和運動方向相反 → 往下斜：減速。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>先扣摩擦力再代公式！推力 10 N、摩擦力 4 N，合力是 6 N，不是 10 N。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g7"></div>
+        <div class="ctl"><label>合力 <span class="v" id="g7v">6</span> N <input type="range" id="g7s" min="-6" max="12" step="1" value="6"></label>
+          <label>質量 <span class="v" id="g7mv">2</span> kg <input type="range" id="g7m" min="1" max="4" step="1" value="2"></label></div>
+        <div class="read" id="g7r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>2 kg 的推車從靜止開始，受到 6 N 的合力。加速度多少？4 秒後速度多少？</p>
+    <p>a ＝ 6 ÷ 2 ＝ <b>3 m/s²</b>；v ＝ 0 ＋ 3 × 4 ＝ <b>12 m/s</b>。</p>
+  </details>
+</section>
+
+<!-- ============ 滑輪 × 電流 ============ -->
+<section class="f" id="pc" style="--c:#0f766e">
+  <div class="fh"><span class="badge">對照</span><h2>🔗 滑輪 × 電流：像在哪、不像在哪</h2></div>
+  <div class="two" style="grid-template-columns:1fr">
+    <div>
+      <div class="one">共同規則：分成好幾股時，<span class="k">各股加起來 ＝ 總量</span>。</div>
+      <div class="fx">滑輪：F ＝ W ÷ n　　並聯：I總 ＝ I₁ ＋ I₂ ＋ …</div>
+      <div style="font-weight:900;margin-top:6px">✅ 像的地方</div>
+      <ul class="pt">
+        <li>一條繩子，<b>拉力處處相同</b> ⇄ 一條路（串聯），<b>電流處處相同</b>。</li>
+        <li>動滑輪 n 段繩一起撐：每段 × n ＝ 物重 ⇄ 並聯 n 條支路：各支路電流相加 ＝ 總電流。</li>
+        <li>定滑輪只改方向、不省力 ⇄ 導線轉彎，電流大小不變。</li>
+      </ul>
+      <div style="font-weight:900">❌ 不像的地方</div>
+      <ul class="pt">
+        <li>繩子傳的是<span class="k">力</span>（kgw），不動也有拉力；電流是電荷在<span class="k">流</span>（A），斷路就是 0。</li>
+        <li>滑輪：<b>物重固定</b>，段數越多每段越輕（÷ n）。並聯：<b>電壓固定</b>，每條電流不變，接越多條總電流越大（× n）。</li>
+        <li>動滑輪每段一定平分；並聯支路<b>不一定平分</b>，電阻小的那條電流大。</li>
+        <li>滑輪省力就<b>費距離</b>（手要拉 n 倍長），功不會變少。</li>
+      </ul>
+      <div class="trap"><b>口訣：</b>繩一條力相同，路一條流相同；<b>滑輪越分越輕，並聯越接越多</b>。<br><b>坑：</b>數滑輪組只數「撐住動滑輪」的繩段（不計滑輪重與摩擦）。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g8"></div>
+        <div class="ctl"><button class="tg on" data-n="1">定滑輪（1 段）</button><button class="tg" data-n="2">動滑輪（2 段）</button><button class="tg" data-n="3">滑輪組（3 段）</button><button class="tg" data-n="4">滑輪組（4 段）</button></div>
+        <div class="read" id="g8r"></div></div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px">左圖是示意：只畫出撐住動滑輪的繩段，省略上方的定滑輪。右圖每顆燈泡 15 Ω。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 能量 ============ -->
+<section class="f" id="en" style="--c:#b45309">
+  <div class="fh"><span class="badge">第 3 章</span><h2>⚡ 動能、位能：每種力都有嗎？</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">能量不屬於某一種力：<span class="k">動能看「動」，位能看「位置／形變」</span>。</div>
+      <div class="fx">動能 ＝ ½ m v²　　重力位能 U ＝ m g h</div>
+      <ul class="pt">
+        <li><span class="k">動能</span>：只看質量和速度，不管是哪種力推動的。速度 2 倍 → 動能 <b>4 倍</b>。</li>
+        <li><span class="k">位能</span>：只有某些力有。像重力、彈力，把物體「抬高」或「壓緊」，能量會先存起來，放手再還回來。</li>
+        <li><span class="k">力學能</span> ＝ 動能 ＋ 位能。沒有摩擦、空氣阻力時守恆（xy 圖的總和是水平線）。</li>
+      </ul>
+      <div class="scroll"><table class="cmp">
+        <tr><th>力</th><th>有位能嗎？</th><th>國中怎麼考</th></tr>
+        <tr><td>重力（萬有引力）</td><td>✓ 重力位能 ＝ mgh</td><td>越高越多；單擺、溜滑梯、自由落下</td></tr>
+        <tr><td>彈力</td><td>✓ 彈性位能</td><td>形變越大越多；彈簧壓最短時最大、原長時是 0（國中不考公式）</td></tr>
+        <tr><td>靜電力</td><td>△ 有（電位能），高中才談</td><td>國中用「電壓像水位差」來想；電池把化學能變成電能</td></tr>
+        <tr><td>磁力</td><td>△ 高中才談</td><td>國中不考</td></tr>
+        <tr><td>摩擦力</td><td>✗ 沒有位能</td><td>把力學能變成<b>熱能</b>（作負功），變走就回不來</td></tr>
+        <tr><td>浮力、壓力</td><td>✗ 國中不談</td><td>—</td></tr>
+        <tr><td>合力（F＝ma）</td><td>不是新的力</td><td>合力對物體作功 → 物體的動能改變</td></tr>
+      </table></div>
+      <div class="trap"><b>坑：</b>有摩擦時「力學能」變少，但少掉的變成熱能，<b>總能量</b>仍守恆。單擺最低點動能最大、最高點動能 0。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g9"></div>
+        <div class="ctl"><label>下落 <span class="v" id="g9v">4</span> m <input type="range" id="g9s" min="0" max="10" step="1" value="4"></label>
+          <button class="tg on" data-air="0">不計阻力</button><button class="tg" data-air="1">有空氣阻力</button></div>
+        <div class="read" id="g9r"></div></div>
+      <details class="ex"><summary>例題（點開）</summary>
+        <p>1 kg 的球從 10 m 高自由落下（g ＝ 9.8 m/s²，不計阻力），落地時速度多少？</p>
+        <p>位能 ＝ 1 × 9.8 × 10 ＝ 98 J，全部變動能：½ × 1 × v² ＝ 98 → v² ＝ 196 → <b>v ＝ 14 m/s</b>。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 電壓是什麼 ============ -->
+<div class="panel" id="volt">
+  <h2 style="margin:0 0 4px;font-size:21px">🤔 為什麼電路有「電壓」，力學卻沒有？</h2>
+  <div class="one">電壓<span class="k">不是一種力</span>，是「高低差」：電荷從電位高的地方流到低的地方，就像水從高處流到低處。</div>
+  <div class="scroll"><table class="cmp">
+    <tr><th></th><th>推動的原因（一種「差」）</th><th>動起來的是什麼</th><th>擋住它的</th></tr>
+    <tr><td>水管</td><td>水位差、壓力差</td><td>水在流（水流）</td><td>水管又細又長</td></tr>
+    <tr><td>電路</td><td>電壓（電位差，V）</td><td>電荷在流（電流，A）</td><td>電阻（Ω）</td></tr>
+    <tr><td>滾球</td><td>高度差（重力位能差）</td><td>球往低處滾</td><td>摩擦力</td></tr>
+    <tr><td>推車（F＝ma）</td><td>合力（N）</td><td>速度改變（加速度）</td><td>質量越大越難改變</td></tr>
+  </table></div>
+  <div class="ux">
+    <div class="card">
+      <h3>① 力學其實也有「差」</h3>
+      高度差（位能差）讓球往下滾。電壓就是電的「高度差」，所以<b>電壓對應的是位能差，不是力</b>。電池像抽水機，把電荷「抬高」，電荷再從高處流下來推動燈泡。
+    </div>
+    <div class="card">
+      <h3>② 只有流體才講「壓力差」</h3>
+      液體、氣體會流動，從壓力大的地方流向壓力小的地方（風從高氣壓吹向低氣壓）；浮力也是上下的壓力差造成的。固體不會流，所以不講壓力差，直接看<b>合力</b>。
+    </div>
+    <div class="card">
+      <h3>③ 沒有「差」就不會動</h3>
+      水位一樣高，水不流；兩端電壓 0，沒有電流；球放在平地，不會自己滾；合力 0，速度不變。
+    </div>
+    <div class="card">
+      <h3>④ 電壓是原因，電流是結果</h3>
+      I ＝ V ÷ R：電壓越大、電阻越小，電流越大。電池提供的是<b>電壓</b>，不是固定的電流，所以並聯越多條，總電流越大，電壓不變（見上面「滑輪↔電流」）。
+    </div>
+  </div>
+  <h3 style="margin:18px 0 6px;font-size:19px">🏃 電流、水流也有速度和加速度嗎？</h3>
+  <div class="one">有！但要分清楚：<span class="k">電流（A）不是速度，是「流量」</span>＝每秒通過多少電量。</div>
+  <div class="scroll"><table class="cmp">
+    <tr><th></th><th>流量：每秒通過多少</th><th>速度：每一顆跑多快</th></tr>
+    <tr><td>水流</td><td>每秒幾公升</td><td>水往前流的速度（m/s）</td></tr>
+    <tr><td>電流</td><td>電流 I ＝ Q ÷ t（安培 ＝ 庫侖／秒）</td><td>電子在導線裡移動很慢，常常每秒不到 1 mm（國中不考）</td></tr>
+  </table></div>
+  <div class="ux">
+    <div class="card">
+      <h3>⑤ 電子那麼慢，為什麼開關一按燈就亮？</h3>
+      導線裡本來就<b>塞滿電子</b>，就像水管裡本來就裝滿水：這頭一推，出口馬上出水，不必等同一滴水從頭跑到尾。
+    </div>
+    <div class="card">
+      <h3>⑥ 有加速度嗎？</h3>
+      有，但只在一瞬間：開關按下（或水龍頭打開）時，電流（水流）很快從 0 增加到穩定值，之後就不變。就像推車在<b>推力 ＝ 摩擦力</b>時等速前進：電阻像摩擦力，電壓像推力，兩者平衡後電流穩定。國中只考穩定時的電流。
+    </div>
+  </div>
+  <div class="trap"><b>對照記：</b>速度（m/s）↔ 流速；電流（A）↔ 流量（每秒幾公升）。電流大，可能是電子跑快一點，也可能是導線比較粗、同時跑的電子比較多。</div>
+</div>
+
+<!-- ============ 總比較 ============ -->
+<div class="panel" id="cmp">
+  <h2 style="margin:0 0 8px;font-size:21px">📋 一張表比完</h2>
+  <div class="scroll"><table class="cmp">
+    <tr><th>力</th><th>種類</th><th>方向</th><th>公式／規則</th><th>跟什麼有關</th><th>xy 圖長相</th></tr>
+    <tr><td>重力</td><td>超距力</td><td>鉛直向下</td><td>W ＝ m × g</td><td>質量、在哪個星球</td><td>重量 vs 質量：過原點直線</td></tr>
+    <tr><td>彈力</td><td>接觸力</td><td>和形變方向相反</td><td>伸長量 ∝ 外力</td><td>彈簧本身、彈性限度</td><td>伸長量 vs 外力：過原點直線</td></tr>
+    <tr><td>摩擦力</td><td>接觸力</td><td>和滑動（趨勢）相反</td><td>靜：＝ 推力；動：固定</td><td>接觸面粗糙、壓得多重（與面積無關）</td><td>先斜線，滑動後掉到水平線</td></tr>
+    <tr><td>浮力</td><td>接觸力</td><td>向上</td><td>B ＝ V排 × D液</td><td>沒入體積、液體密度</td><td>先斜線，完全沒入後水平線</td></tr>
+    <tr><td>萬有引力</td><td>超距力</td><td>只會相吸</td><td>∝ m₁m₂ ÷ r²</td><td>質量、距離</td><td>力 vs 距離：往下彎的曲線</td></tr>
+    <tr><td>靜電力</td><td>超距力</td><td>同斥異吸</td><td>∝ q₁q₂ ÷ r²</td><td>電量、距離</td><td>力 vs 距離：往下彎的曲線</td></tr>
+    <tr><td>磁力</td><td>超距力</td><td>同極斥、異極吸</td><td>（國中不考公式）</td><td>磁性強弱、距離</td><td>—</td></tr>
+    <tr><td>壓力</td><td>（力÷面積）</td><td>垂直接觸面</td><td>P ＝ F ÷ A；P ＝ h × d</td><td>深度、密度（液體）</td><td>壓力 vs 深度：過原點直線</td></tr>
+  </table></div>
+</div>
+
+<div class="panel" id="mix">
+  <h2 style="margin:0 0 8px;font-size:21px">⚠️ 最容易混在一起的地方</h2>
+  <div class="xo">
+    <div class="bad">質量和重量一樣，只是單位不同</div><div class="good">質量到哪都不變；重量是受力，到月球變 1/6</div>
+    <div class="bad">推不動是因為推力小於摩擦力</div><div class="good">推不動時靜摩擦力<b>等於</b>推力，合力為 0</div>
+    <div class="bad">接觸面積越大，摩擦力越大</div><div class="good">摩擦力和接觸面積大小無關</div>
+    <div class="bad">浮力越深越大</div><div class="good">完全沒入後浮力不變；變大的是<b>液體壓力</b></div>
+    <div class="bad">壓力和力是同一件事</div><div class="good">壓力 ＝ 力 ÷ 面積，單位 gw/cm²</div>
+    <div class="bad">只有地球會吸物體，物體不會吸地球</div><div class="good">萬有引力互相吸引，兩邊受力一樣大</div>
+    <div class="bad">吸引就一定是靜電力</div><div class="good">萬有引力、磁力、異性電都會吸引；只有「相斥」能排除萬有引力</div>
+  </div>
+</div>
+
+<!-- ============ 小測驗 ============ -->
+<div class="panel quiz" id="quiz">
+  <h2 style="margin:0;font-size:21px">🎯 這是哪種力？</h2>
+  <div style="color:var(--muted);font-size:14px">看情境選答案，答完會告訴你為什麼。</div>
+  <div class="q" id="qq"></div>
+  <div class="opts" id="qo"></div>
+  <div class="fb" id="qf"></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="tg" id="qn">下一題 ›</button><span class="score" id="qs"></span></div>
+</div>
+
+<footer>說明、例題、測驗情境全部自編；數字經 Python 驗算。圖都是示意圖，不按比例。<br>對應：國二下〈力與壓力〉〈浮力〉、國三上〈力與運動〉〈萬有引力〉〈靜電〉、國三下〈磁力〉。</footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const INK = '#1e293b', GRY = '#94a3b8', MUT = '#64748b';
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 13}" font-weight="${o.fw || 800}" fill="${o.c || INK}"${o.a ? ` text-anchor="${o.a}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, c = INK, w = 2, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+const AR = (x1, y1, x2, y2, c, w = 3) => {
+  const Ln = Math.hypot(x2 - x1, y2 - y1); if (Ln < 2) return '';
+  const ux = (x2 - x1) / Ln, uy = (y2 - y1) / Ln, h = Math.min(10, Ln), bx = x2 - ux * h, by = y2 - uy * h;
+  return L(x1, y1, bx, by, c, w) + `<polygon points="${x2},${y2} ${bx - uy * 5.5},${by + ux * 5.5} ${bx + uy * 5.5},${by - ux * 5.5}" fill="${c}"/>`;
+};
+const DOT = (x, y, c, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+const svg = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`;
+const f1 = v => String(+(+v).toFixed(2));
+// xy 座標軸：回傳 X()、Y() 與軸線字串
+function axes(o) {
+  const { l, t, r, b, x0 = 0, x1, y0 = 0, y1, xs, ys, xl, yl } = o;
+  const X = v => l + (v - x0) / (x1 - x0) * (r - l), Y = v => b - (v - y0) / (y1 - y0) * (b - t);
+  let s = '';
+  xs.forEach(v => { s += L(X(v), t, X(v), b, '#eef2f7', 1) + T(X(v), b + 15, v, { fs: 11, c: MUT, a: 'middle', fw: 700 }); });
+  ys.forEach(v => { s += L(l, Y(v), r, Y(v), '#eef2f7', 1) + T(l - 6, Y(v) + 4, v, { fs: 11, c: MUT, a: 'end', fw: 700 }); });
+  s += AR(l, b, r + 12, b, INK, 1.8) + AR(l, b, l, t - 12, INK, 1.8);
+  s += T(r + 10, b + 30, xl, { fs: 12, c: MUT, a: 'end' }) + T(l + 6, t - 4, yl, { fs: 12, c: MUT });
+  return { X, Y, s };
+}
+function bindTg(sel, cb) {
+  const bs = [...document.querySelectorAll(sel)];
+  bs.forEach(b => b.onclick = () => { bs.forEach(x => x.classList.remove('on')); b.classList.add('on'); cb(b); });
+}
+
+// ---------- 導覽列與家族圖 ----------
+const SECS = [ ['family', '力的家族', '#334155'], ['units', '單位', '#0f766e'], ['f1', '① 重力', '#2563eb'], ['f2', '② 彈力', '#059669'], ['f3', '③ 摩擦力', '#d97706'], ['f4', '④ 壓力', '#0891b2'],
+  ['f5', '⑤ 浮力', '#7c3aed'], ['f6', '⑥ 超距力', '#db2777'], ['f7', '⑦ F＝ma', '#e11d48'], ['pc', '滑輪↔電流', '#0f766e'], ['en', '動能位能', '#b45309'], ['volt', '電壓是什麼', '#475569'], ['cmp', '比較表', '#334155'], ['mix', '易混淆', '#334155'], ['quiz', '小測驗', '#334155']];
+(function () {
+  const btns = [...document.querySelectorAll('#bgsw button')];
+  const set = (v, save) => {
+    if (v === 'light') delete document.documentElement.dataset.bg; else document.documentElement.dataset.bg = v;
+    btns.forEach(b => b.classList.toggle('on', b.dataset.bgv === v));
+    if (save) try { localStorage.setItem('forces-bg', v); } catch (e) {}
+  };
+  btns.forEach(b => b.onclick = () => set(b.dataset.bgv, true));
+  set(document.documentElement.dataset.bg || 'light', false);
+})();
+(function () {
+  const fmt = x => (Math.abs(x) >= 100 ? Math.round(x * 10) / 10 : Math.round(x * 1000) / 1000).toString();
+  const run = () => {
+    const v = parseFloat(document.getElementById('uv').value), u = document.getElementById('uu').value;
+    const box = { cg: '-', ck: '-', cn: '-' };
+    if (isFinite(v)) {
+      const gw = u === 'gw' ? v : u === 'kgw' ? v * 1000 : v / 9.8 * 1000;
+      box.cg = fmt(gw); box.ck = fmt(gw / 1000); box.cn = fmt(gw / 1000 * 9.8);
+    }
+    for (const id in box) document.getElementById(id).firstChild.nodeValue = box[id];
+  };
+  document.getElementById('uv').oninput = run; document.getElementById('uu').onchange = run; run();
+})();
+$('#chips').innerHTML = SECS.map(([id, n, c]) => `<a class="chip" href="#${id}" style="background:${c}">${n}</a>`).join('');
+(function () {
+  const node = (x, y, w, txt, c, go, sub) => `<g onclick="location.hash='${go}'" style="cursor:pointer"><rect x="${x - w / 2}" y="${y - 18}" width="${w}" height="${sub ? 44 : 36}" rx="12" fill="#fff" stroke="${c}" stroke-width="2.5"/>` +
+    T(x, y + 5, txt, { fs: 15, c, a: 'middle' }) + (sub ? T(x, y + 21, sub, { fs: 11, c: MUT, a: 'middle', fw: 700 }) : '') + `</g>`;
+  let s = `<rect x="330" y="10" width="200" height="40" rx="20" fill="#334155"/>` + T(430, 36, '力 ＝ 推或拉', { fs: 17, c: '#fff', a: 'middle' });
+  s += L(430, 50, 215, 86, GRY, 2) + L(430, 50, 645, 86, GRY, 2);
+  s += `<rect x="115" y="86" width="200" height="34" rx="17" fill="#0f766e"/>` + T(215, 109, '接觸力（要碰到）', { fs: 15, c: '#fff', a: 'middle' });
+  s += `<rect x="545" y="86" width="200" height="34" rx="17" fill="#be185d"/>` + T(645, 109, '超距力（不用碰到）', { fs: 15, c: '#fff', a: 'middle' });
+  [ [70, '彈力', '#059669', '#f2', '彈簧、橡皮筋'], [215, '摩擦力', '#d97706', '#f3', '阻止滑動'], [360, '浮力', '#7c3aed', '#f5', '液體往上托']].forEach(([x, n, c, g, sb]) => { s += L(215, 120, x, 152, GRY, 1.5) + node(x, 170, 124, n, c, g, sb); });
+  [ [500, '重力／萬有引力', '#2563eb', '#f1', '只會相吸'], [645, '靜電力', '#db2777', '#f6', '同斥異吸'], [790, '磁力', '#475569', '#f6', '同極斥']].forEach(([x, n, c, g, sb]) => { s += L(645, 120, x, 152, GRY, 1.5) + node(x, 170, x === 500 ? 150 : 120, n, c, g, sb); });
+  s += node(250, 248, 210, '壓力 P ＝ F ÷ A', '#0891b2', '#f4', '不是力：力÷面積') + node(610, 248, 250, '合力 → F ＝ ma', '#e11d48', '#f7', '把所有力加起來決定運動');
+  $('#famSvg').innerHTML = svg(860, 280, s);
+})();
+
+// ---------- ① 重力 ----------
+function d1() {
+  const m = +$('#g1s').value; $('#g1v').textContent = m;
+  const A = axes({ l: 60, t: 30, r: 420, b: 250, x1: 100, y1: 100, xs: [0, 20, 40, 60, 80, 100], ys: [0, 20, 40, 60, 80, 100], xl: '質量（kg）', yl: '重量（kgw）' });
+  let s = A.s;
+  s += L(A.X(0), A.Y(0), A.X(100), A.Y(100), '#2563eb', 3.5) + T(A.X(78), A.Y(88), '地球', { c: '#2563eb' });
+  s += L(A.X(0), A.Y(0), A.X(100), A.Y(100 / 6), '#94a3b8', 3.5) + T(A.X(82), A.Y(100 / 6) - 10, '月球（1/6）', { c: MUT });
+  s += L(A.X(m), A.Y(0), A.X(m), A.Y(m), '#2563eb', 1.5, '4 4');
+  s += DOT(A.X(m), A.Y(m), '#2563eb') + DOT(A.X(m), A.Y(m / 6), '#64748b');
+  s += T(A.X(m) + 8, A.Y(m) - 8, f1(m) + ' kgw', { c: '#2563eb' }) + T(A.X(m) + 8, A.Y(m / 6) - 8, f1(m / 6) + ' kgw', { c: MUT });
+  $('#g1').innerHTML = svg(460, 290, s);
+  $('#g1r').innerHTML = `質量 ${m} kg：地球重 <span class="k">${m} kgw ≈ ${f1(m * 9.8)} N</span>，月球重 <b>${f1(m / 6)} kgw</b>（質量不變）`;
+}
+$('#g1s').oninput = d1; d1();
+
+// ---------- ② 彈力 ----------
+let g2Full = false;
+const stretchA = F => F <= 50 ? 0.2 * F : 10 + 0.2 * (F - 50) + 0.01 * (F - 50) ** 2;   // A：0.2 cm/gw，彈性限度 50 gw
+const stretchB = F => 0.1 * F;                                                         // B：0.1 cm/gw（較硬）
+function d2() {
+  const F = +$('#g2s').value; $('#g2v').textContent = F;
+  $('#g2t').textContent = g2Full ? '縱軸改回伸長量' : '縱軸改成全長'; $('#g2t').classList.toggle('on', g2Full);
+  const L0 = 10, off = g2Full ? L0 : 0;
+  // 左：兩條彈簧
+  let s = L(10, 20, 170, 20, INK, 4);
+  const spring = (x, len, col, lab, F) => {
+    const top = 22, px = len * 7, n = 10; let d = `M ${x} ${top}`;
+    for (let i = 1; i <= n; i++) d += ` L ${x + (i % 2 ? 9 : -9)} ${top + 8 + (px + 52) * i / (n + 1)}`;
+    d += ` L ${x} ${top + 60 + px}`;
+    return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6"/>` +
+      `<rect x="${x - 17}" y="${top + 60 + px}" width="34" height="22" rx="4" fill="${col}" opacity=".85"/>` + T(x, top + 76 + px, F, { fs: 11, c: '#fff', a: 'middle' }) + T(x, 14, lab, { fs: 12, c: col, a: 'middle' });
+  };
+  s += spring(55, stretchA(F), F > 50 ? '#e11d48' : '#059669', '彈簧A', F) + spring(125, stretchB(F), '#0f766e', '彈簧B', F);
+  // 右：xy 圖
+  const yMax = g2Full ? 35 : 25;
+  const A = axes({ l: 225, t: 30, r: 440, b: 250, x1: 70, y1: yMax, xs: [0, 10, 20, 30, 40, 50, 60, 70], ys: g2Full ? [0, 10, 20, 30] : [0, 5, 10, 15, 20, 25], xl: '外力（gw）', yl: g2Full ? '全長（cm）' : '伸長量（cm）' });
+  s += A.s;
+  let pA = '', pA2 = '', pB = '';
+  for (let f = 0; f <= 70; f += 1) {
+    const yA = stretchA(f) + off;
+    if (f <= 50) pA += `${A.X(f).toFixed(1)},${A.Y(yA).toFixed(1)} `;
+    if (f >= 50 && yA <= yMax) pA2 += `${A.X(f).toFixed(1)},${A.Y(yA).toFixed(1)} `;
+    pB += `${A.X(f).toFixed(1)},${A.Y(stretchB(f) + off).toFixed(1)} `;
+  }
+  s += `<polyline points="${pA}" fill="none" stroke="#059669" stroke-width="3.2"/><polyline points="${pA2}" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>`;
+  s += `<polyline points="${pB}" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-dasharray="1 0"/>`;
+  s += T(A.X(30) - 4, A.Y(6 + off) - 12, 'A', { c: '#059669', fs: 14 }) + T(A.X(66), A.Y(6.6 + off) + 18, 'B', { c: '#0f766e', fs: 14 });
+  s += L(A.X(50), A.Y(0), A.X(50), A.Y(yMax), '#e11d48', 1, '3 4') + T(A.X(50) + 3, A.Y(yMax) + 12, '彈性限度', { fs: 10.5, c: '#e11d48' });
+  if (g2Full) s += DOT(A.X(0), A.Y(L0), '#f59e0b', 5) + T(A.X(0) + 8, A.Y(L0) + 16, '原長 10 cm', { fs: 11, c: '#b45309' });
+  const yA = stretchA(F) + off;
+  if (yA <= yMax) s += DOT(A.X(F), A.Y(yA), F > 50 ? '#e11d48' : '#059669');
+  s += DOT(A.X(F), A.Y(stretchB(F) + off), '#0f766e');
+  $('#g2').innerHTML = svg(460, 290, s);
+  $('#g2r').innerHTML = F > 50
+    ? `<span style="color:#e11d48">彈簧 A 超過彈性限度（50 gw）：不再成正比，放手也回不去！</span>`
+    : `${F} gw：A 伸長 <span class="k">${f1(stretchA(F))} cm</span>（全長 ${f1(10 + stretchA(F))}）、B 伸長 <b>${f1(stretchB(F))} cm</b>；A 比較陡 → A 比較軟`;
+}
+$('#g2s').oninput = d2; $('#g2t').onclick = () => { g2Full = !g2Full; d2(); }; d2();
+
+// ---------- ③ 摩擦力 ----------
+function d3() {
+  const P = +$('#g3s').value, W = +$('#g3w').value; $('#g3v').textContent = P; $('#g3wv').textContent = W;
+  const fs = 0.4 * W, fk = 0.3 * W, moving = P > fs, f = moving ? fk : P;
+  // 上：場景
+  let s = `<line x1="20" y1="108" x2="440" y2="108" stroke="#94a3b8" stroke-width="3"/>`;
+  s += `<line x1="20" y1="114" x2="440" y2="114" stroke="#cbd5e1" stroke-width="6" stroke-dasharray="10 10" class="${moving ? 'slide' : ''}"/>`;
+  const bh = 26 + W / 10;
+  s += `<rect x="185" y="${108 - bh}" width="90" height="${bh}" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/>` + T(230, 108 - bh / 2 + 5, `${W} gw`, { a: 'middle', c: '#92400e' });
+  if (P) s += AR(185 - 8 - P * 0.6, 108 - bh / 2, 183, 108 - bh / 2, '#2563eb', 4) + T(185 - 10 - P * 0.6, 108 - bh / 2 - 9, `推力 ${P}`, { fs: 12, c: '#2563eb' });
+  if (f) s += AR(277, 104, 277 + f * 0.6 + 8, 104, '#d97706', 4) + T(282 + f * 0.6, 96, `${moving ? '動' : '靜'}摩擦 ${f1(f)}`, { fs: 12, c: '#d97706' });
+  s += T(230, 26, moving ? '➡ 滑動中：摩擦力固定，剩下的合力讓它加速' : (P ? '推不動：靜摩擦力剛好等於推力' : '沒推：沒有摩擦力'), { a: 'middle', c: moving ? '#e11d48' : '#059669', fs: 13.5 });
+  // 下：xy 圖
+  const A = axes({ l: 60, t: 140, r: 420, b: 300, x1: 150, y1: 130, xs: [0, 30, 60, 90, 120, 150], ys: [0, 40, 80, 120], xl: '推力（gw）', yl: '摩擦力（gw）' });
+  s += A.s;
+  s += L(A.X(0), A.Y(0), A.X(fs), A.Y(fs), '#d97706', 3.2) + L(A.X(fs), A.Y(fs), A.X(fs), A.Y(fk), '#d97706', 1.5, '4 3') + L(A.X(fs), A.Y(fk), A.X(150), A.Y(fk), '#d97706', 3.2);
+  s += T(A.X(fs) - 6, A.Y(fs) - 8, `最大靜摩擦 ${f1(fs)}`, { fs: 11, c: '#b45309', a: 'end' }) + T(A.X(150), A.Y(fk) - 8, `動摩擦 ${f1(fk)}`, { fs: 11, c: '#b45309', a: 'end' });
+  s += T(A.X(fs / 2) + 4, A.Y(fs / 2) + 16, '靜摩擦 ＝ 推力', { fs: 10.5, c: MUT });
+  s += DOT(A.X(P), A.Y(f), moving ? '#e11d48' : '#059669');
+  $('#g3').innerHTML = svg(460, 330, s);
+  $('#g3r').innerHTML = moving
+    ? `推力 ${P} ＞ 最大靜摩擦 ${f1(fs)} → 滑動；摩擦力 <span class="k">${f1(fk)} gw</span>，合力 <b>${f1(P - fk)} gw</b> 向前`
+    : `推力 ${P} ≤ 最大靜摩擦 ${f1(fs)} → 不動；靜摩擦力 <span class="k">${P} gw</span>，合力 0`;
+}
+$('#g3s').oninput = d3; $('#g3w').oninput = d3; d3();
+
+// ---------- ④ 液體壓力 ----------
+let g4d = 1;
+function d4() {
+  const h = +$('#g4s').value; $('#g4v').textContent = h;
+  // 左：水槽
+  const fill = { 1: '#bfdbfe', 1.2: '#a5b4fc', 0.8: '#fde68a' }[g4d];
+  let s = `<rect x="20" y="40" width="150" height="214" fill="${fill}" opacity=".8"/>` + `<path d="M20 22 L20 256 L170 256 L170 22" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  s += T(95, 34, '液面', { fs: 11, c: MUT, a: 'middle' });
+  const py = 40 + h * 5, px = 95, a = 9 + h * 0.55;
+  s += L(182, 40, 182, py, '#0891b2', 2) + T(186, (40 + py) / 2 + 4, `h ＝ ${h}`, { fs: 11.5, c: '#0891b2' });
+  [ [0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([dx, dy]) => { s += AR(px + dx * (a + 14), py + dy * (a + 14), px + dx * 7, py + dy * 7, '#0e7490', 2.6); });
+  s += `<circle cx="${px}" cy="${py}" r="6" fill="#0e7490"/>`;
+  // 右：xy 圖
+  const A = axes({ l: 255, t: 30, r: 405, b: 250, x1: 40, y1: 50, xs: [0, 10, 20, 30, 40], ys: [0, 10, 20, 30, 40, 50], xl: '深度 h（cm）', yl: '壓力（gw/cm²）' });
+  s += A.s;
+  [ [1, '#2563eb', '水'], [1.2, '#4f46e5', '鹽水'], [0.8, '#d97706', '油']].forEach(([d, c, n]) => {
+    const on = d === g4d;
+    s += L(A.X(0), A.Y(0), A.X(40), A.Y(40 * d), c, on ? 3.5 : 1.6, on ? '' : '5 4') + T(A.X(40) + 3, A.Y(40 * d) + 4, n, { fs: 11, c });
+  });
+  s += DOT(A.X(h), A.Y(h * g4d), '#0891b2');
+  $('#g4').innerHTML = svg(460, 290, s);
+  $('#g4r').innerHTML = `P ＝ h × d ＝ ${h} × ${g4d} ＝ <span class="k">${f1(h * g4d)} gw/cm²</span>（同一深度，四個方向一樣大）`;
+}
+$('#g4s').oninput = d4; bindTg('[data-liq]', b => { g4d = +b.dataset.liq; d4(); }); d4();
+
+// ---------- ⑤ 浮力 ----------
+function d5() {
+  const h = +$('#g5s').value; $('#g5v').textContent = h;
+  const W = 2500, sub = Math.min(h, 10), B = 100 * sub, R = W - B;
+  // 左：彈簧秤＋金屬塊進水
+  const top = 112 + h * 6;   // 金屬塊上緣（下降 h cm）
+  let s = L(20, 16, 190, 16, INK, 4) + `<rect x="78" y="20" width="54" height="40" rx="8" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/>` +
+    T(105, 45, R, { fs: 14, a: 'middle', c: '#7c3aed' }) + T(105, 74, '秤讀數 gw', { fs: 10, a: 'middle', c: MUT, fw: 700 });
+  s += L(105, 60, 105, top, INK, 1.8);
+  s += `<rect x="22" y="172" width="166" height="110" fill="#bfdbfe" opacity=".8"/>` + `<path d="M22 150 L22 284 L188 284 L188 150" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+  s += `<rect x="75" y="${top}" width="60" height="60" fill="#94a3b8" stroke="${INK}" stroke-width="2"/>` + T(105, top + 35, '2500', { fs: 12, a: 'middle', c: '#fff' });
+  if (B) s += AR(105, top + 60 + 26 + B / 60, 105, top + 62, '#7c3aed', 3.5) + T(140, top + 74, `浮力 ${B}`, { fs: 11.5, c: '#7c3aed' });
+  // 右：xy 圖
+  const A = axes({ l: 260, t: 30, r: 440, b: 250, x1: 15, y1: 2500, xs: [0, 5, 10, 15], ys: [0, 500, 1000, 1500, 2000, 2500], xl: '下降深度（cm）', yl: 'gw' });
+  s += A.s;
+  s += L(A.X(0), A.Y(0), A.X(10), A.Y(1000), '#7c3aed', 3.2) + L(A.X(10), A.Y(1000), A.X(15), A.Y(1000), '#7c3aed', 3.2) + T(A.X(15), A.Y(1000) + 16, '浮力', { fs: 12, c: '#7c3aed', a: 'end' });
+  s += L(A.X(0), A.Y(2500), A.X(10), A.Y(1500), '#475569', 3.2) + L(A.X(10), A.Y(1500), A.X(15), A.Y(1500), '#475569', 3.2) + T(A.X(15), A.Y(1500) - 8, '秤讀數', { fs: 12, c: '#475569', a: 'end' });
+  s += L(A.X(10), A.Y(0), A.X(10), A.Y(2500), '#7c3aed', 1, '3 4') + T(A.X(10) + 3, A.Y(2500) + 12, '完全沒入', { fs: 10.5, c: '#7c3aed' });
+  s += DOT(A.X(h), A.Y(B), '#7c3aed') + DOT(A.X(h), A.Y(R), '#475569');
+  $('#g5').innerHTML = svg(460, 290, s);
+  $('#g5r').innerHTML = `沒入 ${f1(sub)} cm → V排 ＝ 100 × ${f1(sub)} ＝ ${B} cm³，浮力 <span class="k">${B} gw</span>，秤讀數 2500 − ${B} ＝ <b>${R} gw</b>` + (h > 10 ? '（再深也不變）' : '');
+}
+$('#g5s').oninput = d5; d5();
+
+// ---------- ⑥ 超距力 ----------
+let g6k = 'grav';
+function d6() {
+  const r = +$('#g6s').value; $('#g6v').textContent = f1(r);
+  const F = 1 / (r * r);
+  const C = { grav: '#2563eb', same: '#db2777', opp: '#db2777' }[g6k];
+  // 上：兩個物體
+  const cx = 230, gap = 38 * r, xL = cx - gap, xR = cx + gap, y = 52, al = 12 + 44 * F;
+  const ball = (x, k) => g6k === 'grav' ? `<circle cx="${x}" cy="${y}" r="17" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>` + T(x, y + 5, 'm', { a: 'middle', c: '#2563eb' })
+    : `<circle cx="${x}" cy="${y}" r="17" fill="${k === '+' ? '#fde2e7' : '#dbeafe'}" stroke="${k === '+' ? '#e11d48' : '#2563eb'}" stroke-width="2.5"/>` + T(x, y + 6, k === '+' ? '+' : '−', { fs: 18, a: 'middle', c: k === '+' ? '#e11d48' : '#2563eb' });
+  let s = ball(xL, '+') + ball(xR, g6k === 'opp' ? '-' : '+');
+  if (g6k === 'same') s += AR(xL - 20, y, xL - 20 - al, y, '#f59e0b', 3.5) + AR(xR + 20, y, xR + 20 + al, y, '#f59e0b', 3.5);
+  else { const ai = Math.min(al, gap - 26); s += AR(xL + 20, y, xL + 20 + ai, y, '#f59e0b', 3.5) + AR(xR - 20, y, xR - 20 - ai, y, '#f59e0b', 3.5); }
+  s += T(cx, 102, `距離 ${f1(r)} 倍　${g6k === 'same' ? '互相推開' : '互相吸引'}　兩邊受力一樣大`, { fs: 12.5, a: 'middle', c: MUT });
+  // 下：xy 圖
+  const A = axes({ l: 70, t: 126, r: 420, b: 300, x0: 0, x1: 4, y1: 1, xs: [1, 2, 3, 4], ys: [0, 0.25, 0.5, 1], xl: '距離（倍）', yl: '力（F₀ 的幾倍）' });
+  s += A.s;
+  let p = '';
+  for (let x = 1; x <= 4.0001; x += 0.05) p += `${A.X(x).toFixed(1)},${A.Y(1 / (x * x)).toFixed(1)} `;
+  s += `<polyline points="${p}" fill="none" stroke="${C}" stroke-width="3.2"/>`;
+  [ [2, '1/4'], [3, '1/9']].forEach(([x, t]) => { s += DOT(A.X(x), A.Y(1 / (x * x)), '#cbd5e1', 4) + T(A.X(x) + 6, A.Y(1 / (x * x)) - 8, t, { fs: 11, c: MUT }); });
+  s += L(A.X(r), A.Y(0), A.X(r), A.Y(F), C, 1.4, '4 4') + DOT(A.X(r), A.Y(F), C);
+  $('#g6').innerHTML = svg(460, 330, s);
+  const frac = { 1: '1', 1.5: '4/9', 2: '1/4', 2.5: '4/25', 3: '1/9', 3.5: '4/49', 4: '1/16' }[r];
+  $('#g6r').innerHTML = `力 ＝ 1 ÷ ${f1(r)}² ＝ <span class="k">${frac} F₀</span>（${g6k === 'grav' ? '萬有引力只會相吸' : g6k === 'same' ? '同性電互相排斥' : '異性電互相吸引'}）`;
+}
+$('#g6s').oninput = d6; bindTg('[data-k]', b => { g6k = b.dataset.k; d6(); }); d6();
+
+// ---------- ⑦ F=ma ----------
+function d7() {
+  const F = +$('#g7s').value, m = +$('#g7m').value, a = F / m, v0 = 6;
+  $('#g7v').textContent = F; $('#g7mv').textContent = m;
+  const A = axes({ l: 60, t: 30, r: 420, b: 250, x1: 4, y0: 0, y1: 30, xs: [0, 1, 2, 3, 4], ys: [0, 10, 20, 30], xl: '時間（s）', yl: '速度（m/s）' });
+  let s = A.s;
+  // 參考線：合力 0
+  s += L(A.X(0), A.Y(v0), A.X(4), A.Y(v0), '#94a3b8', 1.6, '5 4') + T(A.X(4), A.Y(v0) + 16, '合力 0：等速', { fs: 11, c: MUT, a: 'end' });
+  // 本次：v = v0 + a t（v 碰到 0 就停在 0）
+  let p = '', tStop = null;
+  for (let t = 0; t <= 4.0001; t += 0.05) {
+    let v = v0 + a * t; if (v < 0) { v = 0; if (tStop === null) tStop = t; }
+    if (v > 30) break;
+    p += `${A.X(t).toFixed(1)},${A.Y(v).toFixed(1)} `;
+  }
+  const C = F > 0 ? '#e11d48' : F < 0 ? '#2563eb' : '#475569';
+  s += `<polyline points="${p}" fill="none" stroke="${C}" stroke-width="3.5"/>`;
+  // 斜率三角形（t=1→2）
+  const v1 = v0 + a, v2 = v0 + 2 * a;
+  if (F !== 0 && v2 >= 0 && v2 <= 30) s += L(A.X(1), A.Y(v1), A.X(2), A.Y(v1), MUT, 1.4) + L(A.X(2), A.Y(v1), A.X(2), A.Y(v2), MUT, 1.4) +
+    T(A.X(2) + 5, (A.Y(v1) + A.Y(v2)) / 2 + 4, `每秒 ${a > 0 ? '+' : ''}${f1(a)}`, { fs: 11, c: MUT });
+  s += T(A.X(0) + 6, A.Y(v0) - 8, '起點 6 m/s', { fs: 11, c: MUT });
+  // 推車
+  s += `<rect x="300" y="40" width="70" height="34" rx="6" fill="#fecdd3" stroke="${INK}" stroke-width="2"/>` + T(335, 62, `${m} kg`, { fs: 12, a: 'middle' }) +
+    `<circle cx="314" cy="78" r="6" fill="${INK}"/><circle cx="356" cy="78" r="6" fill="${INK}"/>`;
+  if (F > 0) s += AR(372, 57, 372 + 6 + F * 4, 57, '#e11d48', 3.5);
+  if (F < 0) s += AR(298, 57, 298 + F * 4 - 6, 57, '#2563eb', 3.5);
+  $('#g7').innerHTML = svg(460, 290, s);
+  $('#g7r').innerHTML = F === 0 ? `合力 0 → a ＝ 0，v-t 圖是<span class="k">水平線</span>：等速前進（不是停下來）`
+    : `a ＝ F ÷ m ＝ ${F} ÷ ${m} ＝ <span class="k">${f1(a)} m/s²</span>${F > 0 ? '：加速，斜率越大越陡' : '：合力向後 → 減速' + (tStop !== null ? `，約 ${f1(v0 / -a)} 秒停下` : '')}`;
+}
+$('#g7s').oninput = d7; $('#g7m').oninput = d7; d7();
+
+// ---------- 滑輪 × 電流 ----------
+let g8n = 1;
+function d8() {
+  const n = g8n, W = 120, per = W / n, BL = '#2563eb', RD = '#e11d48';
+  let s = T(185, 20, '滑輪：物重 120 kgw 固定', { a: 'middle', fs: 14 }) + T(575, 20, '並聯電路：電池電壓固定', { a: 'middle', fs: 14 });
+  s += L(380, 30, 380, 300, '#cbd5e1', 1.5, '5 4');
+  const tag = (x, y, t, c) => `<rect x="${x - 21}" y="${y - 14}" width="42" height="19" rx="6" fill="#fff" stroke="${c}" stroke-width="1.5"/>` + T(x, y, t, { fs: 12, a: 'middle', c });
+  if (n === 1) {
+    s += L(110, 48, 260, 48, INK, 4) + L(185, 48, 185, 80, INK, 3);
+    s += `<circle cx="185" cy="80" r="20" fill="#e2e8f0" stroke="${INK}" stroke-width="2.5"/>`;
+    s += L(165, 80, 165, 205, '#92400e', 3) + L(205, 80, 205, 190, '#92400e', 3) + AR(205, 190, 205, 240, RD, 3.5);
+    s += `<rect x="125" y="205" width="80" height="50" rx="6" fill="#94a3b8" stroke="${INK}" stroke-width="2"/>` + T(165, 236, '120 kgw', { fs: 12, a: 'middle', c: '#fff' });
+    s += tag(165, 150, '120', BL) + tag(205, 150, '120', BL) + T(218, 236, 'F', { c: RD, fs: 15 }) + T(250, 100, '定滑輪', { fs: 12, c: MUT });
+  } else {
+    const xs = [...Array(n)].map((_, i) => 185 - (n - 1) * 24 + i * 48);
+    s += L(xs[0] - 30, 48, xs[n - 2] + 24, 48, INK, 4);
+    xs.forEach((x, i) => {
+      if (i < n - 1) s += L(x, 48, x, 180, '#92400e', 3);
+      else s += L(x, 92, x, 180, '#92400e', 3) + AR(x, 92, x, 56, RD, 3.5) + T(x + 12, 72, 'F', { c: RD, fs: 15 });
+      s += tag(x, 140, String(per), BL);
+    });
+    s += `<rect x="${xs[0] - 16}" y="180" width="${xs[n - 1] - xs[0] + 32}" height="22" rx="8" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/>` + T(185, 196, '動滑輪', { fs: 12, a: 'middle' });
+    s += L(185, 202, 185, 212, INK, 2);
+    s += `<rect x="145" y="212" width="80" height="46" rx="6" fill="#94a3b8" stroke="${INK}" stroke-width="2"/>` + T(185, 240, '120 kgw', { fs: 12, a: 'middle', c: '#fff' });
+  }
+  s += T(185, 288, `每段 ${per} kgw × ${n} 段 ＝ 120 kgw`, { a: 'middle', fs: 13, c: BL });
+  // 電路
+  const bx = 425, top = 62, bot = 262, xs2 = [...Array(n)].map((_, i) => 505 + i * 62), xr = xs2[n - 1];
+  s += L(bx, top, xr, top) + L(bx, bot, xr, bot) + L(bx, top, bx, 150) + L(bx, 166, bx, bot);
+  s += L(bx - 17, 150, bx + 17, 150, INK, 3) + L(bx - 9, 166, bx + 9, 166, INK, 6) + T(bx - 22, 148, '+', { fs: 14, a: 'end' }) + T(bx - 40, 185, '6 V', { fs: 12, c: MUT });
+  xs2.forEach(x => {
+    s += L(x, top, x, 145) + L(x, 181, x, bot);
+    s += `<circle cx="${x}" cy="163" r="17" fill="#fde68a" stroke="${INK}" stroke-width="2"/>` + L(x - 8, 155, x + 8, 171, '#b45309', 1.5) + L(x + 8, 155, x - 8, 171, '#b45309', 1.5);
+    s += AR(x, 90, x, 128, BL, 2.5) + tag(x + 1, 222, '0.4', BL);
+  });
+  s += AR(bx + 8, top - 1, 495, top - 1, RD, 3) + T(bx + 10, top - 12, `I總 ＝ ${f1(0.4 * n)} A`, { fs: 13, c: RD });
+  s += T(575, 288, n === 1 ? '只有一條路（串聯）：處處 0.4 A' : `每條 0.4 A × ${n} 條 ＝ ${f1(0.4 * n)} A`, { a: 'middle', fs: 13, c: BL });
+  $('#g8').innerHTML = svg(760, 300, s);
+  $('#g8r').innerHTML = (n === 1
+    ? `定滑輪：<span class="k">F ＝ 120 kgw</span>，只改方向不省力。`
+    : `${n} 段繩撐住 → <span class="k">F ＝ 120 ÷ ${n} ＝ ${per} kgw</span>；物體升 1 m，手要拉 ${n} m（功 ${per} × ${n} ＝ 120 不變）。`)
+    + `<br>電路：${n} 條燈泡並聯，每條 0.4 A → <span class="k">總電流 ${f1(0.4 * n)} A</span>（越接越大）。`;
+}
+bindTg('[data-n]', b => { g8n = +b.dataset.n; d8(); }); d8();
+
+// ---------- 動能、位能 ----------
+let g9air = 0;
+function d9() {
+  const d = +$('#g9s').value, loss = g9air ? 1.8 : 0, U0 = 98;
+  $('#g9v').textContent = d;
+  const A = axes({ l: 110, t: 30, r: 430, b: 250, x1: 10, y1: 120, xs: [0, 2, 4, 6, 8, 10], ys: [0, 20, 40, 60, 80, 100, 120], xl: '下落距離（m）', yl: '能量（J）' });
+  let s = A.s;
+  // 左側小塔：球的位置
+  s += L(45, 30, 45, 250, GRY, 1.5, '4 4') + L(22, 252, 70, 252, INK, 3) + T(45, 22, '10 m', { fs: 11, a: 'middle', c: MUT });
+  s += `<circle cx="45" cy="${30 + d / 10 * 210}" r="11" fill="#f59e0b" stroke="${INK}" stroke-width="2"/>`;
+  const U = x => U0 - 9.8 * x, K = x => (9.8 - loss) * x, H = x => loss * x;
+  const line = (f, c, w, dash) => L(A.X(0), A.Y(f(0)), A.X(10), A.Y(f(10)), c, w, dash);
+  s += line(U, '#2563eb', 3) + line(K, '#e11d48', 3) + line(x => U(x) + K(x), '#334155', 2.5, '7 5');
+  if (g9air) s += line(H, '#d97706', 2.5);
+  s += T(A.X(10) + 4, A.Y(U(10)) - 6, '位能', { fs: 12, c: '#2563eb' }) + T(A.X(10) - 4, A.Y(K(10)) - 8, '動能', { fs: 12, c: '#e11d48', a: 'end' });
+  s += T(A.X(0) + 6, A.Y(98) - 8, g9air ? '力學能（往下掉）' : '力學能 ＝ 位能＋動能（水平線）', { fs: 12, c: '#334155' });
+  if (g9air) s += T(A.X(10) - 4, A.Y(H(10)) - 6, '熱能', { fs: 12, c: '#d97706', a: 'end' });
+  s += L(A.X(d), A.Y(0), A.X(d), A.Y(120), '#94a3b8', 1.5, '4 4') + DOT(A.X(d), A.Y(U(d)), '#2563eb') + DOT(A.X(d), A.Y(K(d)), '#e11d48');
+  $('#g9').innerHTML = svg(460, 285, s);
+  const k = K(d), v = Math.sqrt(2 * k);
+  $('#g9r').innerHTML = `1 kg 球從 10 m 落下 ${d} m：位能 <b>${f1(U(d))} J</b>、動能 <span class="k">${f1(k)} J</span>`
+    + (g9air ? `、熱能 ${f1(H(d))} J` : '') + `，速度約 ${f1(v)} m/s`;
+}
+$('#g9s').oninput = d9;
+bindTg('[data-air]', b => { g9air = +b.dataset.air; d9(); }); d9();
+
+// ---------- 小測驗 ----------
+const OPTS = ['重力', '彈力', '摩擦力', '浮力', '靜電力', '磁力', '萬有引力', '壓力'];
+const QS = [
+  ['用力推書桌卻推不動，是哪個力剛好抵消了你的推力？', '摩擦力', '推不動時，靜摩擦力的大小等於推力，方向相反，合力為 0。'],
+  ['在游泳池裡抱起朋友，覺得他變輕了。', '浮力', '水把人往上托，浮力 ＝ 排開水的重量，抱起來需要的力變小。'],
+  ['用塑膠墊板摩擦頭髮後，靠近碎紙屑，紙屑被吸起來。', '靜電力', '摩擦起電後，帶電體會吸引不帶電的輕小物體。'],
+  ['熟透的芒果從樹上掉下來。', '重力', '地球吸引芒果，方向鉛直向下。'],
+  ['彈簧秤可以用來量物體有多重，靠的是哪一種力？', '彈力', '在彈性限度內，彈簧伸長量和外力成正比，刻度才能等距。'],
+  ['冰箱貼不用膠水就能貼在冰箱門上。', '磁力', '冰箱貼裡有磁鐵，吸住鐵製的門。'],
+  ['月球一直繞著地球轉，提供向心力的是什麼？', '萬有引力', '向心力不是新的力；這裡是地球和月球之間的萬有引力。'],
+  ['走路時腳往後蹬，地面推人往前的力是？', '摩擦力', '腳想往後滑，摩擦力阻止它，所以摩擦力方向向前。'],
+  ['潛水越潛越深，耳朵越來越痛，主要和什麼有關？', '壓力', '液體壓力 P ＝ h × d，越深壓力越大（浮力完全沒入後並不會變大）。'],
+  ['把乒乓球壓進水裡再放手，它會往上衝出水面。', '浮力', '乒乓球密度比水小，浮力大於重量，合力向上。'],
+  ['拉長的橡皮筋一放手，紙團被彈出去。', '彈力', '橡皮筋被拉長後想恢復原狀，產生彈力把紙團推出。'],
+  ['兩顆氣球都和毛衣摩擦後，用線吊著靠近，結果互相推開。', '靜電力', '帶同種電互相排斥；萬有引力只會相吸，所以一定是靜電力。']
+];
+let order = [], qi = -1, ok = 0, tot = 0, answered = false;
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+function nextQ() {
+  if (!order.length) order = shuffle(QS.map((_, i) => i));
+  qi = order.pop(); answered = false;
+  const [q, ans] = QS[qi];
+  const opts = shuffle([ans, ...shuffle(OPTS.filter(o => o !== ans)).slice(0, 3)]);
+  $('#qq').textContent = q;
+  $('#qo').innerHTML = opts.map(o => `<button>${o}</button>`).join('');
+  $('#qf').textContent = '';
+}
+$('#qo').onclick = e => {
+  const b = e.target.closest('button'); if (!b || answered) return;
+  answered = true; tot++;
+  const [, ans, why] = QS[qi];
+  [...$('#qo').children].forEach(x => { if (x.textContent === ans) x.classList.add('ok'); });
+  if (b.textContent === ans) { ok++; $('#qf').innerHTML = '✓ 答對！' + why; }
+  else { b.classList.add('no'); $('#qf').innerHTML = `✗ 答案是「${ans}」。` + why; }
+  $('#qs').textContent = `答對 ${ok} / ${tot}`;
+};
+$('#qn').onclick = nextQ; nextQ();
+</script>
+<style>
+@keyframes slideFloor { to { stroke-dashoffset: 20; } }
+.slide { animation: slideFloor .35s linear infinite; }
+</style>
+</body>
+</html>
