@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寫作圖解站：我家的客廳</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--panel:#ece6d8;--ink:#23201b;--muted:#6d665a;--line:#d9cfbc;--accent:#2f6f5e;--accent-soft:#dcefe7;--gold:#a56a12;--gold-soft:#f6e7c8;--blue:#2c6aa0;--blue-soft:#dfecf7;--bad:#b23a2e;--bad-soft:#f9e1dd;--vio:#6b46a3;--vio-soft:#ebe2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#171a1d;--card:#22272b;--panel:#2a3035;--ink:#ece8df;--muted:#a8a294;--line:#454c53;--accent:#6fc5ab;--accent-soft:#1f3a33;--gold:#e0b060;--gold-soft:#382d16;--blue:#7fbdf0;--blue-soft:#193247;--bad:#ef9488;--bad-soft:#442825;--vio:#c9a3f0;--vio-soft:#33264a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+a.back{color:var(--muted);text-decoration:none;font-size:15px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px;margin-top:12px}
+h1{font-size:28px;line-height:1.3;margin:8px 0 4px}
+.lead{color:var(--muted);margin:0 0 16px;line-height:1.7}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:0;background:var(--card);border:1.5px solid var(--line);color:var(--muted);border-radius:12px;padding:8px 2px;font:inherit;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer;position:relative}
+.tab span{font-size:22px;line-height:1.3}
+.tab[aria-selected=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tab.done::after{content:"✓";position:absolute;top:2px;right:6px;color:var(--accent);font-size:13px}
+h2{font-size:21px;margin:0 0 2px}
+.how{color:var(--muted);margin:0 0 12px;font-size:15.5px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.pic{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto;font-family:inherit}
+.hot{cursor:pointer}
+.key{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:12px;line-height:1.7}
+.key b{color:var(--gold)}
+.btn{border:0;border-radius:12px;background:var(--accent);color:var(--card);font:inherit;font-weight:800;padding:9px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:4px 12px;font-size:14px;border-radius:20px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:2px 12px;font:inherit;font-size:15px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+textarea,input.txt{display:block;width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;line-height:1.7}
+textarea{min-height:64px;resize:vertical}
+textarea:focus,input.txt:focus{outline:none;border-color:var(--accent)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;margin:6px 0;font:inherit;line-height:1.7;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--accent);background:var(--accent-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin:6px 0 0;font-size:15.5px;line-height:1.7}
+.fb.ok{color:var(--accent)}.fb.no{color:var(--bad)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 10px;border-radius:6px;margin-right:6px}
+.t-a{background:var(--gold-soft);color:var(--gold)}.t-b{background:var(--blue-soft);color:var(--blue)}.t-c{background:var(--vio-soft);color:var(--vio)}.t-d{background:var(--accent-soft);color:var(--accent)}
+.para{margin:0 0 10px;line-height:1.9}
+.w{background:var(--gold-soft);color:var(--gold);border:0;border-radius:4px;padding:0 3px;font:inherit;font-weight:700;cursor:pointer}
+.mean{background:var(--gold-soft);border-radius:10px;padding:6px 12px;margin:0 0 10px;font-size:15.5px}
+.q{font-weight:700;margin:0 0 2px}
+.line{padding:6px 0;border-bottom:1px dashed var(--line);line-height:1.7}
+.line:last-child{border-bottom:0}
+.muted{color:var(--muted);font-size:15px}
+.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.out{background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;white-space:pre-wrap;line-height:1.9;margin-top:10px}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:3px 0}
+.check .y{color:var(--accent);font-weight:700}.check .n{color:var(--muted)}
+details.demo{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:8px 14px;margin-bottom:12px}details.demo summary{cursor:pointer;font-weight:800;color:var(--blue)}.ex{white-space:pre-line;padding:6px 0;border-bottom:1px dashed var(--line);line-height:1.7}.ex:last-child{border-bottom:0}.ex b.g{color:var(--accent)}.ex b.b{color:var(--bad)}.ex small{display:block;color:var(--muted);font-size:14.5px}.exlist{margin:2px 0 6px;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.7}.step{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.7}.step:last-child{border-bottom:0}.step b{flex:none;width:4.6em;color:var(--muted);font-size:14px;padding-top:2px}.step.on b{color:var(--gold)}.step span{flex:1}.step em{font-style:normal;background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 2px}.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}.next{margin-top:16px;text-align:right}
+footer{color:var(--muted);font-size:14px;margin-top:24px;line-height:1.7}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#tok{transition:transform .5s ease}
+@media (max-width:600px){.tabs{grid-template-columns:repeat(4,1fr)}h1{font-size:24px}.poses{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">← 回學習小站</a><br>
+<span class="badge">國文・寫作・寫景的記敘文</span>
+<h1>寫作圖解站：我家的客廳</h1>
+<p class="lead">先看圖、動手點一點，再寫句子。七站走完，就有一篇自己的短文。</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="view"></div>
+<footer>文章、題目與圖都是自編的。單元安排參考《寫作小行家　中年級 2》單元二的學習步驟。寫的內容只存在這台裝置。</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="writing-station-livingroom-v2";
+var S={route:[],move:"",sense:{},pose:{},link:"",open:"",end:"",done:{}};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv)for(var k0 in sv)S[k0]=sv[k0]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function sfx(ok){if(window.SFX)SFX.judge(ok)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var view=document.getElementById("view"),tabsEl=document.getElementById("tabs");
+
+/* ---------- SVG 小工具 ---------- */
+var INK="var(--ink)",ACC="var(--accent)",BAD="var(--bad)",GOLD="var(--gold)",MUT="var(--muted)",CARD="var(--card)",BLUE="var(--blue)";
+function P(d,c,w,f){return '<path d="'+d+'" stroke="'+(c||INK)+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round" stroke-linejoin="round" fill="'+(f||"none")+'"/>'}
+function C(x,y,r,f,c,w){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(f||"none")+'" stroke="'+(c||INK)+'" stroke-width="'+(w||2.5)+'"/>'}
+function R(x,y,w,h,f,c,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx==null?4:rx)+'" fill="'+(f||"none")+'" stroke="'+(c||INK)+'" stroke-width="2"/>'}
+function T(x,y,t,sz,c,an){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||12)+'" fill="'+(c||INK)+'" text-anchor="'+(an||"middle")+'" font-weight="700">'+t+'</text>'}
+function G(tr,s,extra){return '<g transform="'+tr+'"'+(extra||"")+'>'+s+'</g>'}
+function svg(w,h,s,vb){return '<svg viewBox="'+(vb||("0 0 "+w+" "+h))+'" xmlns="http://www.w3.org/2000/svg" role="img">'+s+'</svg>'}
+/* 火柴人：(x,y) 是髖部；四肢各是一串相對座標（可以有手肘、膝蓋）；rot 繞髖部旋轉 */
+function fig(x,y,o){
+  o=o||{};var s="",f=o.f||"smile";
+  function limb(ox,oy,p){var d="M"+ox+" "+oy;for(var i=0;i<p.length;i+=2)d+="L"+(ox+p[i])+" "+(oy+p[i+1]);return P(d)}
+  s+=P("M"+x+" "+y+"L"+x+" "+(y-21));
+  s+=limb(x,y-17,o.la||[-9,8,-11,17]);s+=limb(x,y-17,o.ra||[9,8,11,17]);
+  s+=limb(x,y,o.ll||[-5,11,-7,22]);s+=limb(x,y,o.rl||[5,11,7,22]);
+  if(o.tail)s+=P("M"+(x+7)+" "+(y-34)+"q10 2 8 14",INK,2.5);
+  var hy=y-29;s+=C(x,hy,8,CARD);
+  if(f==="sleep")s+=P("M"+(x-5)+" "+(hy-1)+"h3M"+(x+2)+" "+(hy-1)+"h3",INK,1.5);
+  else s+=C(x-3,hy-2,1.1,INK,INK,1)+C(x+3,hy-2,1.1,INK,INK,1);
+  if(f==="smile")s+=P("M"+(x-3.5)+" "+(hy+2)+"q3.5 3.5 7 0",INK,1.5);
+  else if(f==="frown")s+=P("M"+(x-3.5)+" "+(hy+4.5)+"q3.5-3.5 7 0",INK,1.5);
+  else if(f==="o")s+=C(x,hy+3,1.8,"none",INK,1.3);
+  else if(f==="sleep")s+=P("M"+(x-2)+" "+(hy+3)+"h4",INK,1.5);
+  var tr="";if(o.rot)tr+="rotate("+o.rot+" "+x+" "+y+")";
+  if(o.k)tr+=" translate("+x+" "+y+") scale("+o.k+") translate("+(-x)+" "+(-y)+")";
+  return tr?G(tr,s):s;
+}
+function sofa(x,w){return R(x,94,w,28,"var(--gold-soft)",INK,8)+R(x,118,w,20,"var(--gold-soft)",INK,6)+R(x-8,108,14,32,"var(--gold-soft)",INK,6)+R(x+w-6,108,14,32,"var(--gold-soft)",INK,6)+P("M"+(x+4)+" 140v8M"+(x+w-4)+" 140v8",INK,3)}
+function floor(w){return P("M0 150H"+w,MUT,2)}
+function teapot(x,y){return P("M"+(x-9)+" "+y+"q9-14 18 0v6h-18Z",INK,2,CARD)+P("M"+(x+9)+" "+(y+1)+"l7-5",INK,2)+P("M"+(x-9)+" "+(y+1)+"q-7 2 0 6",INK,2)}
+function table(x){return R(x-28,128,56,6,"var(--panel)",INK,2)+P("M"+(x-22)+" 134v16M"+(x+22)+" 134v16",INK,2.5)}
+
+/* ---------- 第 0 站：讀一篇 ---------- */
+var ESSAY=[
+ {tag:"開頭",cls:"t-a",note:"一句話說出對客廳的感覺",t:"我家的客廳不大，卻是全家人最愛待的地方。每天放學回家，我第一件事就是往客廳跑。"},
+ {tag:"擺設",cls:"t-b",note:"照走進去的順序寫",t:"一進門，右手邊是一張米色的長沙發，坐墊已經被我們坐得微微{凹陷}。正中央擺著一張矮矮的木頭茶几，上面永遠有一壺爸爸泡的茶。左手邊的電視櫃旁，立著一座塞滿故事書的書櫃。再往裡走，是一整面落地窗，陽光把木地板照得金黃。"},
+ {tag:"活動",cls:"t-c",note:"有人在動，也有聲音和味道",t:"晚飯後的客廳最熱鬧。爸爸提起茶壺慢慢倒茶，空氣裡飄著淡淡的茶香；弟弟在地毯上翻跟斗，{逗}得媽媽哈哈大笑；我{窩}在沙發角落，抱著軟綿綿的抱枕看書。時鐘滴答滴答地走，誰也{捨不得}先回房間。"},
+ {tag:"結尾",cls:"t-d",note:"回到開頭說過的話",t:"我家的客廳雖然不大，裝的卻是一家人滿滿的笑聲。這就是我最喜歡的地方。"}
+];
+var WORDS={"凹陷":"往下陷進去，變得比旁邊低。","逗":"故意做有趣的事，讓人笑出來。","窩":"縮著身體，待在一個舒服的小地方。","捨不得":"心裡不願意離開，或不願意放手。"};
+var QUIZ=[
+ {q:"「擺設」那一段，是照什麼順序介紹的？",o:["照走進去看到的位置：右邊、中間、左邊、最裡面","照東西的價錢，從貴到便宜","照買回家的時間，從舊到新"],e:"照位置一樣一樣寫，讀的人就像跟著走進客廳。"},
+ {q:"哪一句是「動」的描寫？",o:["弟弟在地毯上翻跟斗","右手邊是一張米色的長沙發","正中央擺著一張矮矮的木頭茶几"],e:"有人在做動作，畫面就活起來。另外兩句寫的是不會動的擺設。"},
+ {q:"「空氣裡飄著淡淡的茶香」用的是哪一種感覺？",o:["鼻子聞到的","耳朵聽到的","手摸到的"],e:"「香」是聞到的。只寫眼睛看到的，文章會少一點味道。"},
+ {q:"最後一段和哪一段說的是同一件事？",o:["第一段：客廳不大，卻是最喜歡的地方","第二段：沙發、茶几和書櫃","第三段：晚飯後大家做的事"],e:"結尾回到開頭說過的話，文章就有頭有尾。"}
+];
+function stRead(){
+  view.appendChild(el("h2","","第 1 站　先讀一篇"));
+  view.appendChild(el("p","how","這是一篇示範短文。點黃色的字可以看意思；每一段前面的色塊，是這一段負責的工作。"));
+  var c=el("div","card");
+  ESSAY.forEach(function(p){
+    var d=el("p","para");d.appendChild(el("span","tag "+p.cls,p.tag));
+    var mean=el("div","mean");mean.hidden=true;
+    p.t.split(/(\{[^}]+\})/).forEach(function(seg){
+      if(seg.charAt(0)==="{"){var w=seg.slice(1,-1),b=el("button","w",w);b.type="button";
+        b.onclick=function(){mean.hidden=false;mean.textContent=w+"："+WORDS[w]};d.appendChild(b)}
+      else d.appendChild(document.createTextNode(seg));
+    });
+    d.appendChild(el("span","muted","　← "+p.note));
+    c.appendChild(d);c.appendChild(mean);
+  });
+  view.appendChild(c);
+  demo("這篇短文用了哪些方法",[
+   [null,"順序：一進門 → 右手邊 → 正中央 → 左手邊 → 再往裡走。","第二段照位置寫，後面第 2 站會練。"],
+   [null,"靜和動：第二段寫擺設（靜），第三段寫大家在做事（動）。","第 3 站會練。"],
+   [null,"感覺：金黃的陽光（看）、茶香（聞）、軟綿綿的抱枕（摸）、滴答滴答（聽）。","第 4 站會練。"],
+   [null,"動作：提起茶壺、翻跟斗、窩在沙發角落。","不說「很開心」，用動作讓人看見。第 5 站會練。"],
+   [null,"頭尾：開頭和結尾都說「客廳不大，卻是最喜歡的地方」。","第 6 站會練。"]]);
+  view.appendChild(el("h2","","讀完想一想"));
+  var right=0;
+  QUIZ.forEach(function(it,qi){
+    var box=el("div","card");box.appendChild(el("p","q",(qi+1)+". "+it.q));
+    var fb=el("p","fb");fb.hidden=true;var doneQ=false;
+    shuffle(it.o).forEach(function(o){
+      var b=el("button","opt",o);b.type="button";
+      b.onclick=function(){if(doneQ)return;var ok=o===it.o[0];sfx(ok);b.classList.add(ok?"ok":"no");fb.hidden=false;
+        if(ok){doneQ=true;fb.className="fb ok";fb.textContent="答對了。"+it.e;right++;if(right===QUIZ.length)finish(0)}
+        else{fb.className="fb no";fb.textContent="再想一下，回去看那一段。"}};
+      box.appendChild(b)});
+    box.appendChild(fb);view.appendChild(box);
+  });
+  nextBtn(1);
+}
+
+/* ---------- 第 1 站：走進客廳 ---------- */
+var ITEMS=[
+ {id:"sofa",name:"沙發",pos:"右手邊",txt:"一張米色的長沙發",c:[268,135],stand:[232,135]},
+ {id:"table",name:"茶几",pos:"正中央",txt:"一張矮矮的木頭茶几",c:[160,123],stand:[160,158]},
+ {id:"tv",name:"電視櫃",pos:"左手邊",txt:"一座深色的電視櫃",c:[45,135],stand:[82,135]},
+ {id:"book",name:"書櫃",pos:"左邊的牆角",txt:"一座塞滿故事書的書櫃",c:[62,44],stand:[70,78]},
+ {id:"win",name:"落地窗",pos:"正前方",txt:"一整面亮亮的落地窗",c:[165,24],stand:[165,60]},
+ {id:"plant",name:"盆栽",pos:"窗邊的角落",txt:"一盆高高的綠色盆栽",c:[270,48],stand:[240,70]}
+];
+var DOOR=[160,205];
+function item(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i]}
+function routeLines(r){
+  var conn=["一進門，","接著，","再來，","然後，","再往裡看，"];
+  return r.map(function(id,i){var it=item(id),h=i===0?conn[0]:(i===r.length-1&&r.length>2?"最後，":conn[Math.min(i,4)]);return h+it.pos+"是"+it.txt+"。"});
+}
+function mono(a){var up=true,dn=true;for(var i=1;i<a.length;i++){if(a[i]<a[i-1])up=false;if(a[i]>a[i-1])dn=false}return up||dn}
+function smooth(r){
+  if(r.length<3)return true;
+  var ang=r.map(function(id){var c=item(id).c;return Math.atan2(DOOR[1]-c[1],c[0]-DOOR[0])});
+  var dis=r.map(function(id){var c=item(id).c;return Math.round(Math.hypot(c[0]-DOOR[0],c[1]-DOOR[1])/25)});
+  return mono(ang)||mono(dis);
+}
+function planSvg(){
+  var s=R(20,20,280,200,CARD,INK,2);
+  s+=P("M140 220h40",CARD,5)+P("M140 220q0-22 22-22",MUT,1.5)+T(160,236,"門",12,MUT);
+  function box(it,shape){var on=S.route.indexOf(it.id),n=on>=0;
+    return '<g class="hot" data-id="'+it.id+'">'+shape(n?"var(--accent-soft)":"var(--panel)",n?ACC:INK)+T(it.c[0],it.c[1]+4,it.name,12,n?ACC:INK)+(n?C(it.c[0]+18,it.c[1]-14,8,ACC,ACC,1)+T(it.c[0]+18,it.c[1]-10,on+1,11,CARD):"")+'</g>'}
+  s+=box(ITEMS[0],function(f,c){return R(246,88,44,94,f,c,8)});
+  s+=box(ITEMS[1],function(f,c){return R(132,104,56,38,f,c,6)});
+  s+=box(ITEMS[2],function(f,c){return R(26,92,38,86,f,c,4)});
+  s+=box(ITEMS[3],function(f,c){return R(28,30,68,28,f,c,4)});
+  s+=box(ITEMS[4],function(f,c){return R(118,14,94,20,f,c,3)});
+  s+=box(ITEMS[5],function(f,c){return C(270,48,20,f,c,2)});
+  var pts=[DOOR].concat(S.route.map(function(id){return item(id).stand}));
+  if(pts.length>1)s+='<path d="M'+pts.map(function(p){return p[0]+" "+p[1]}).join("L")+'" stroke="'+GOLD+'" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>';
+  var last=pts[pts.length-1];
+  s+='<g id="tok" transform="translate('+last[0]+' '+last[1]+')">'+fig(0,0,{k:0.75})+'</g>';
+  return svg(320,244,s);
+}
+function stWalk(){
+  view.appendChild(el("h2","","第 2 站　走進客廳"));
+  view.appendChild(el("p","how","小人站在門口。照你想介紹的順序，點家具，小人會走過去，下面會寫出句子。"));
+  demo("看範例：順序亂和順序順",[
+   [0,"客廳有沙發，窗戶很大，還有茶几，門旁邊有書櫃，電視在另一邊。","東一樣、西一樣，讀的人不知道東西在哪裡。"],
+   [1,"一進門，右手邊是沙發。沙發前面是茶几。再往裡走，是一整面落地窗。","每一句都接著上一句的位置，像跟著走進去。"],
+   [1,"客廳最裡面是落地窗，窗前擺著茶几，茶几旁邊是沙發，沙發後面就是大門。","從遠寫到近也可以，重點是方向不要變。"],
+   [null,"帶路的詞：一進門、右手邊、左手邊、正中央、旁邊、前面、對面、靠牆的地方、角落、再往裡走、最後。","每換一樣東西，就用一個帶路的詞。"]]);
+  var pic=el("div","pic"),out=el("div","card"),fb=el("p","fb"),row=el("div","row");
+  function draw(){
+    pic.innerHTML=planSvg();
+    [].forEach.call(pic.querySelectorAll(".hot"),function(g){g.onclick=function(){var id=g.getAttribute("data-id"),i=S.route.indexOf(id);
+      if(i>=0)S.route.splice(i,1);else S.route.push(id);save();draw()}});
+    out.innerHTML="";
+    if(!S.route.length)out.appendChild(el("p","muted","還沒有路線。先點一樣家具。"));
+    routeLines(S.route).forEach(function(t){out.appendChild(el("div","line",t))});
+    fb.textContent="";fb.className="fb";
+    if(S.route.length>=4){var ok=smooth(S.route);fb.className="fb "+(ok?"ok":"no");
+      fb.textContent=ok?"路線很順。讀的人就像跟著你在客廳走了一圈。":"路線跳來跳去，讀的人會頭暈。試試下面兩種走法，或自己重排。";
+      if(ok)finish(1)}
+    else if(S.route.length)fb.textContent="至少介紹四樣東西。";
+  }
+  view.appendChild(pic);view.appendChild(out);view.appendChild(fb);
+  [ ["從右走到左",["sofa","plant","win","book","tv"]],["從近走到遠",["table","sofa","tv","plant","win"]]].forEach(function(p){
+    var b=el("button","btn ghost small",p[0]);b.type="button";b.onclick=function(){S.route=p[1].slice();save();draw()};row.appendChild(b)});
+  var cl=el("button","btn ghost small","重來");cl.type="button";cl.onclick=function(){S.route=[];save();draw()};row.appendChild(cl);
+  view.appendChild(row);
+  key("寫擺設的方法","選一種順序走到底：從右到左、從左到右，或從近到遠。用「一進門、右手邊、正中央、最後」這些詞帶路。");
+  draw();nextBtn(2);
+}
+
+/* ---------- 第 2 站：靜和動 ---------- */
+var CARDS=[
+ {t:"茶几上擺著一只白色的茶壺。",m:false},{t:"弟弟在地毯上翻跟斗。",m:true},
+ {t:"牆上掛著一張全家福照片。",m:false},{t:"爸爸提起茶壺，慢慢地倒茶。",m:true},
+ {t:"窗簾是淡淡的綠色。",m:false},{t:"妹妹趴在沙發上，一頁一頁翻著漫畫。",m:true}
+];
+function roomSvg(people){
+  var s=floor(320);
+  s+=R(214,26,84,70,"var(--blue-soft)",INK,2)+P("M256 26v70M214 60h84",INK,1.5)+P("M206 22q10 40 0 78M306 22q-10 40 0 78",ACC,3);
+  s+=R(112,40,40,30,CARD,INK,2)+C(124,56,4,"none",INK,1.5)+C(134,54,5,"none",INK,1.5)+C(143,57,3.5,"none",INK,1.5);
+  s+=sofa(24,96)+table(168);
+  s+='<ellipse cx="258" cy="152" rx="46" ry="6" fill="var(--vio-soft)" stroke="'+INK+'" stroke-width="1.5"/>';
+  if(people){
+    s+=fig(78,112,{rot:-90,la:[-10,-4,-16,-12],ra:[-10,4,-18,6],ll:[-3,11,-3,22],rl:[3,11,3,22]})+R(36,96,14,10,CARD,INK,1);
+    s+=fig(200,128,{la:[-10,2,-20,-2],ra:[-8,8,-16,6]})+G("rotate(-28 180 118)",teapot(180,118))+P("M170 126q-3 3-2 6",BLUE,1.5)+R(160,122,8,6,CARD,INK,1);
+    s+=fig(258,112,{rot:180,la:[-10,-8,-14,-18],ra:[10,-8,14,-18],ll:[-10,8,-16,18],rl:[10,8,16,18],f:"o"})+P("M286 96q8 8 4 20M230 96q-8 8-4 20",MUT,1.5);
+  }else s+=teapot(168,121);
+  return svg(320,166,s,"10 12 300 150");
+}
+function stMove(){
+  view.appendChild(el("h2","","第 3 站　靜和動"));
+  view.appendChild(el("p","how","同一個客廳，沒有人的時候是「靜」，有人在活動就是「動」。先切換看看，再把句子分類。"));
+  demo("看範例：只有靜，和靜加上動",[
+   [0,"客廳有沙發、茶几和電視。","只有東西，像一張照片，沒有人。"],
+   [1,"沙發上，妹妹抱著抱枕打瞌睡；茶几旁，爸爸正在剝橘子。","先說地方（靜），再說誰在那裡做什麼（動）。"],
+   [1,"電視開著，卻沒有人在看。弟弟趴在地上，專心地排他的積木。","東西和人寫在一起，畫面就有故事。"],
+   [null,"動的句子怎麼寫：誰＋在哪裡＋做什麼。","例：媽媽（誰）坐在窗邊（在哪裡）摺衣服（做什麼）。"]]);
+  var pic=el("div","pic"),row=el("div","row"),on=false;
+  function draw(){pic.innerHTML=roomSvg(on);b1.className="btn small"+(on?" ghost":"");b2.className="btn small"+(on?"":" ghost")}
+  var b1=el("button","","沒有人（靜）"),b2=el("button","","有人（動）");b1.type=b2.type="button";
+  b1.onclick=function(){on=false;draw()};b2.onclick=function(){on=true;draw()};row.appendChild(b1);row.appendChild(b2);
+  view.appendChild(pic);view.appendChild(row);
+  var box=el("div","card"),list=shuffle(CARDS),i=0;view.appendChild(box);
+  function ask(){
+    box.innerHTML="";
+    if(i>=list.length){box.appendChild(el("p","fb ok","六句都分好了。只寫靜的東西，像一張照片；加上動的句子，就像一段影片。"));
+      box.appendChild(el("p","q","換你寫：替這個客廳加一句「動」的句子。"));
+      var ta=el("textarea");ta.value=S.move;ta.placeholder="例：媽媽一邊摺衣服，一邊跟著電視哼歌。";
+      ta.oninput=function(){S.move=ta.value;save();if(ta.value.trim().length>=6)finish(2)};box.appendChild(ta);return}
+    var it=list[i];box.appendChild(el("p","muted","第 "+(i+1)+"／"+list.length+" 句"));box.appendChild(el("p","q",it.t));
+    var r=el("div","row"),fb=el("p","fb");
+    [ ["靜：東西的樣子",false],["動：有人在做事",true]].forEach(function(p){var b=el("button","btn ghost",p[0]);b.type="button";
+      b.onclick=function(){var ok=p[1]===it.m;sfx(ok);if(ok){on=it.m;draw();i++;ask()}else{fb.className="fb no";fb.textContent=it.m?"這句裡有人在做動作，再看一次。":"這句只說東西的樣子，沒有人在動。"}};r.appendChild(b)});
+    box.appendChild(r);box.appendChild(fb);
+  }
+  draw();ask();
+  key("靜和動要輪流出現","先用一兩句寫擺設（靜），再寫一句有人在做事（動）。");
+  nextBtn(3);
+}
+
+/* ---------- 第 3 站：五感 ---------- */
+var SENSES=[
+ {id:"eye",name:"眼睛",q:"你看到什麼顏色、形狀或光？",ex:"陽光把木地板照成金黃色。",more:["牆上的時鐘圓圓的，像一塊大餅乾。","晚上只開一盞小燈，客廳變成暖暖的橘色。"],tip:"寫顏色、形狀，或是亮和暗。",p:[138,52],lab:[52,34]},
+ {id:"ear",name:"耳朵",q:"你聽到什麼聲音？",ex:"電風扇嗡嗡地轉，時鐘滴答滴答。",more:["廚房傳來鍋鏟鏘鏘鏘的聲音。","下雨天，雨滴打在窗戶上，答答答地響。"],tip:"用模仿聲音的詞：嗡嗡、滴答、鏘鏘。",p:[196,62],lab:[266,40]},
+ {id:"nose",name:"鼻子",q:"你聞到什麼味道？",ex:"廚房飄來滷肉的香味。",more:["剛曬好的抱枕，有太陽的味道。","爸爸泡的茶，聞起來淡淡的、香香的。"],tip:"說出味道是從哪裡來的。",p:[160,68],lab:[52,88]},
+ {id:"hand",name:"手",q:"摸起來是什麼感覺？",ex:"抱枕軟軟的，像一朵雲。",more:["夏天的木地板涼涼的，躺上去好舒服。","舊沙發的表面有一點粗粗的。"],tip:"可以用的詞：軟、硬、涼、暖、粗、滑。",p:[226,150],lab:[272,128]},
+ {id:"heart",name:"心",q:"待在這裡，心情怎麼樣？",ex:"一坐下來，整個人都放鬆了。",more:["全家都在的時候，心裡覺得很踏實。","一個人在客廳等媽媽回家，覺得時間過得好慢。"],tip:"心情要有原因：因為什麼事，才有這種感覺。",p:[160,128],lab:[52,150]}
+];
+function senseSvg(cur){
+  var s=C(160,60,36,CARD,INK,3)+P("M196 50q12 12 0 24",INK,3)+C(146,54,3,INK,INK,1)+C(174,54,3,INK,INK,1)+P("M160 60v10h-5",INK,2.5)+P("M148 80q12 9 24 0",INK,2.5);
+  s+=P("M160 96V180M160 112L100 146M160 112L222 148M160 180L130 222M160 180L190 222",INK,3.5)+C(226,150,7,CARD,INK,3);
+  s+=P("M160 136C146 126 150 114 160 119C170 114 174 126 160 136Z",BAD,1.5,"var(--bad-soft)");
+  SENSES.forEach(function(x){var f=!!(S.sense[x.id]||"").trim(),on=cur===x.id,col=on?GOLD:(f?ACC:MUT);
+    s+='<g class="hot" data-id="'+x.id+'">'+P("M"+x.p[0]+" "+x.p[1]+"L"+x.lab[0]+" "+x.lab[1],col,1.5)+C(x.p[0],x.p[1],5,col,col,1)
+      +R(x.lab[0]-34,x.lab[1]-15,68,30,on?"var(--gold-soft)":(f?"var(--accent-soft)":CARD),col,15)+T(x.lab[0],x.lab[1]+5,(f?"✓ ":"")+x.name,13,col)+'</g>'});
+  return svg(320,232,s);
+}
+function stSense(){
+  view.appendChild(el("h2","","第 4 站　五種感覺"));
+  view.appendChild(el("p","how","想像你坐在自己家的客廳。點小人身上的一個地方，回答問題，寫一句話。至少寫三種。"));
+  demo("看範例：只用眼睛，和加上別的感覺",[
+   [0,"客廳有一張沙發，沙發是咖啡色的，上面有抱枕。","三句都是眼睛看到的。"],
+   [1,"咖啡色的沙發上放著抱枕，一抱起來軟軟的，還聞得到剛曬過的太陽味。","看（咖啡色）、摸（軟軟的）、聞（太陽味），同一樣東西寫了三種感覺。"]]);
+  var pic=el("div","pic"),box=el("div","card"),cur="eye";
+  function draw(){
+    pic.innerHTML=senseSvg(cur);
+    [].forEach.call(pic.querySelectorAll(".hot"),function(g){g.onclick=function(){cur=g.getAttribute("data-id");draw()}});
+    var x=SENSES.filter(function(q){return q.id===cur})[0];box.innerHTML="";
+    box.appendChild(el("p","q",x.name+"："+x.q));box.appendChild(el("p","muted","寫法："+x.tip));var ul=el("ul","exlist");[x.ex].concat(x.more).forEach(function(t){ul.appendChild(el("li","","例："+t))});box.appendChild(ul);
+    var ta=el("textarea");ta.value=S.sense[cur]||"";ta.placeholder="寫你家客廳的，一句就好";
+    ta.oninput=function(){S.sense[cur]=ta.value;save();count()};
+    ta.onblur=function(){pic.innerHTML=senseSvg(cur);[].forEach.call(pic.querySelectorAll(".hot"),function(g){g.onclick=function(){cur=g.getAttribute("data-id");draw()}})};
+    box.appendChild(ta);var cnt=el("p","fb");box.appendChild(cnt);
+    function count(){var n=senseCount();cnt.className="fb"+(n>=3?" ok":"");cnt.textContent="已經寫了 "+n+" 種感覺"+(n>=3?"，夠了，想多寫也可以。":"。");if(n>=3)finish(3)}
+    count();
+  }
+  view.appendChild(pic);view.appendChild(box);
+  key("不要只用眼睛","聲音、味道、摸起來的感覺，會讓讀的人覺得自己也在那裡。");
+  draw();nextBtn(4);
+}
+function senseCount(){var n=0;for(var k in S.sense)if((S.sense[k]||"").trim())n++;return n}
+
+/* ---------- 第 4 站：看姿勢寫句子 ---------- */
+var POSES=[
+ {id:"tired",more:"哥哥拖著腳步走進來，肩膀垮垮的，一坐下就閉上眼睛。",why:"丟書包、癱在沙發、沒脫鞋，三個動作都在說同一件事。",vb:"30 52 236 108",name:"累",who:"哥哥",o:["哥哥一進門就把書包一丟，整個人癱在沙發上，連鞋子都沒脫。","哥哥今天很累很累。","哥哥覺得非常疲倦。"],
+  v:["癱","倒","陷進","一動也不動"],
+  d:function(){return floor(320)+sofa(96,150)+fig(190,112,{rot:-90,f:"sleep",la:[-12,0,-26,2],ra:[2,8,8,12],ll:[-2,12,-3,24],rl:[3,12,2,24]})+R(40,130,26,20,"var(--blue-soft)",INK,5)+P("M46 130q7-10 14 0",INK,2)+T(150,74,"Z z z",13,MUT)}},
+ {id:"happy",more:"妹妹抱著考卷衝進客廳，一路跳到媽媽面前，笑得眼睛都瞇起來了。",why:"舉手、又叫又跳、馬尾甩來甩去，動作又大又快。",vb:"84 34 222 126",name:"開心",who:"妹妹",o:["妹妹舉高雙手，在地毯上又叫又跳，馬尾跟著甩來甩去。","妹妹很開心。","妹妹的心情非常好。"],
+  v:["跳","蹦","甩","轉圈圈"],
+  d:function(){return floor(320)+'<ellipse cx="160" cy="152" rx="60" ry="6" fill="var(--vio-soft)" stroke="'+INK+'" stroke-width="1.5"/>'+fig(160,108,{tail:1,la:[-10,-10,-17,-24],ra:[10,-10,17,-24],ll:[-8,9,-15,17],rl:[8,9,15,17]})+P("M146 138v8M160 140v8M174 138v8",MUT,2)+P("M118 60v12M112 66h12M204 52v12M198 58h12",GOLD,2.5)+R(232,86,60,40,CARD,INK,3)+T(262,111,"100 分",13,BAD)}},
+ {id:"focus",more:"弟弟張著嘴巴，媽媽叫了他三次，他都沒有聽見。",why:"往前傾、盯著、忘了吃，身體和眼睛都停在同一個地方。",vb:"24 52 244 108",name:"專心",who:"弟弟",o:["弟弟身體往前傾，眼睛眨也不眨地盯著螢幕，手裡的餅乾都忘了吃。","弟弟很專心地看電視。","弟弟看得十分認真。"],
+  v:["盯","往前傾","屏住呼吸","握緊"],
+  d:function(){return floor(320)+R(34,66,84,56,"var(--blue-soft)",INK,4)+P("M76 122v14M52 136h48",INK,3)+P("M60 104l14-18 12 12 10-8",BLUE,2)+R(196,134,60,16,"var(--gold-soft)",INK,6)+fig(226,132,{rot:-22,f:"o",la:[-10,4,-18,0],ra:[-8,8,-14,6],ll:[-13,-12,-29,3],rl:[-10,-12,-26,5]})+C(196,112,4,GOLD,INK,1.5)+P("M136 92h34M136 100h28",MUT,1.5)}},
+ {id:"sad",more:"小安低著頭，一句話也不說，手指一直摳著抱枕的角。",why:"縮、抱、埋，身體越變越小，不想讓別人看見。",vb:"80 52 190 104",name:"難過",who:"小安",o:["小安縮在沙發角落，抱著膝蓋，把臉埋進抱枕裡。","小安很難過。","小安的心情很不好。"],
+  v:["縮","抱著","埋進","垂下"],
+  d:function(){return floor(320)+sofa(96,150)+fig(214,116,{rot:-14,f:"frown",la:[-8,6,-15,-2],ra:[-5,9,-13,1],ll:[-12,-11,-17,1],rl:[-9,-12,-14,1]})+R(118,100,30,18,"var(--vio-soft)",INK,7)+P("M232 70q-3 6 0 8q3-2 0-8Z",BLUE,1.2,BLUE)}}
+];
+function stPose(){
+  view.appendChild(el("h2","","第 5 站　看姿勢寫句子"));
+  view.appendChild(el("p","how","不說「很累」「很開心」，改寫他的動作。先選出看得見畫面的句子，再自己寫一句。"));
+  demo("看範例：說出來，和演出來",[
+   [0,"爸爸很生氣。","直接說出心情，讀的人看不到畫面。"],
+   [1,"爸爸把報紙往桌上一放，皺著眉頭，一句話也不說。","沒有「生氣」兩個字，可是誰都看得出來。"],
+   [null,"方法：想他的手、腳、頭、眼睛各在做什麼，一個部位寫一個動作。","寫兩三個動作就夠了。"]]);
+  var tabs=el("div","poses"),pic=el("div","pic"),box=el("div","card"),cur=0;
+  function draw(){
+    var p=POSES[cur];tabs.innerHTML="";
+    POSES.forEach(function(q,i){var b=el("button","btn small"+(i===cur?"":" ghost"),((S.pose[q.id]||"").trim().length>=6?"✓ ":"")+q.name);b.type="button";b.onclick=function(){cur=i;draw()};tabs.appendChild(b)});
+    pic.innerHTML=svg(320,166,p.d(),p.vb);box.innerHTML="";
+    box.appendChild(el("p","q","哪一句沒有說「"+p.name+"」，卻讓人看得出來？"));
+    var fb=el("p","fb"),write=el("div");write.hidden=!(S.pose[p.id]!=null);
+    var ex2=el("div","ex");ex2.appendChild(el("small","","拆開看："+p.why));ex2.appendChild(el("small","","再看一句：「"+p.more+"」"));write.appendChild(ex2);
+    shuffle(p.o).forEach(function(o){var b=el("button","opt",o);b.type="button";
+      b.onclick=function(){var ok=o===p.o[0];sfx(ok);b.classList.add(ok?"ok":"no");
+        if(ok){fb.className="fb ok";fb.textContent="對。這一句寫的是動作，讀的人自己就看得出"+p.who+p.name+"。";write.hidden=false;if(S.pose[p.id]==null){S.pose[p.id]="";save()}}
+        else{fb.className="fb no";fb.textContent="這句直接把「"+p.name+"」說出來了，沒有畫面。"}};box.appendChild(b)});
+    box.appendChild(fb);
+    write.appendChild(el("p","q","換你寫：看著圖，用動作寫一句。可以點下面的詞。"));
+    var ch=el("div","chips"),ta=el("textarea");ta.value=S.pose[p.id]||"";ta.placeholder=p.who+"……";
+    p.v.forEach(function(v){var c=el("button","chip",v);c.type="button";c.onclick=function(){ta.value+=v;ta.oninput();ta.focus()};ch.appendChild(c)});
+    ta.oninput=function(){S.pose[p.id]=ta.value;save();if(poseCount()>=2)finish(4)};
+    write.appendChild(ch);write.appendChild(ta);box.appendChild(write);
+  }
+  view.appendChild(tabs);view.appendChild(pic);view.appendChild(box);
+  key("讓人看見，不要只告訴他","心情用「動作」寫出來。四種姿勢至少寫兩種。");
+  draw();nextBtn(5);
+}
+function poseCount(){var n=0;for(var k in S.pose)if((S.pose[k]||"").trim().length>=6)n++;return n}
+
+
+/* ---------- 第 6 站：詞語聯想 ---------- */
+var LINKS=[
+ {name:"沙發",base:"沙發軟軟的",
+  like:["一朵雲","剛出爐的麵包","媽媽的懷抱"],
+  act:["張開雙手等我回家","靜靜地陪全家人看電視","把我整個人輕輕接住"],
+  mem:["每次考完試，我都想一頭栽進去","爺爺總是坐在最右邊的位置打瞌睡","下雨天，我和妹妹最愛擠在上面聽故事"]},
+ {name:"陽光",base:"陽光從窗戶照進來",
+  like:["一條金色的毯子","灑了一地的蜂蜜","一隻暖暖的大手"],
+  act:["悄悄爬上沙發","在地板上慢慢散步","輕輕摸著每個人的頭"],
+  mem:["星期天早上，我最喜歡躺在那一塊亮亮的地方","奶奶說，有陽光的客廳才有人氣","貓咪總是比我先占到那個位置"]},
+ {name:"時鐘",base:"牆上的時鐘滴答滴答",
+  like:["客廳的心跳","一位不會累的老人","一個愛數數的小孩"],
+  act:["看著我們一家人吃飯、聊天","提醒我該去寫功課了","陪晚歸的爸爸守著一盞燈"],
+  mem:["等媽媽下班的時候，我常常抬頭看它","它是爸媽結婚那一年買的","停電那一晚，只剩它的聲音還在"]},
+ {name:"茶香",base:"爸爸泡的茶香香的",
+  like:["一條看不見的絲帶","一首很輕很輕的歌","冬天裡的一件薄外套"],
+  act:["飄過茶几，鑽進每個人的鼻子","把全家人都叫到客廳來","在空氣裡慢慢散步"],
+  mem:["聞到這個味道，我就知道爸爸下班了","客人來的時候，這個味道最濃","長大以後，我一定還記得這個味道"]}
+];
+var BR=[{k:"like",q:"像什麼？",tip:"想它的形狀、顏色，或給人的感覺，像哪一樣東西。",c:"var(--gold)",f:"var(--gold-soft)",p:[62,52]},
+ {k:"act",q:"會做什麼？",tip:"把它當成一個人：它會走路、會等人、會說話嗎？",c:"var(--blue)",f:"var(--blue-soft)",p:[258,52]},
+ {k:"mem",q:"想到誰？什麼事？",tip:"看到它，你會想起哪個人、哪一天、哪件事？",c:"var(--vio)",f:"var(--vio-soft)",p:[160,168]}];
+function stLink(){
+  view.appendChild(el("h2","","第 6 站　詞語聯想"));
+  view.appendChild(el("p","how","想不出漂亮的句子時，對著一樣東西問三個問題，句子就會一階一階變長、變好。"));
+  demo("看範例：一句話怎麼變漂亮",[
+   [null,"第 1 階　抱枕很軟。","只說了東西和樣子。"],
+   [null,"第 2 階　抱枕很軟，像一團棉花糖。","問「像什麼？」，加上比喻。"],
+   [null,"第 3 階　抱枕很軟，像一團棉花糖，乖乖地躺在沙發上等我。","問「會做什麼？」，把它當成人。"],
+   [null,"第 4 階　抱枕很軟，像一團棉花糖，乖乖地躺在沙發上等我。難過的時候，我總是抱著它。","問「想到誰、什麼事？」，加上自己的事，句子才有感情。"]]);
+  var chips=el("div","chips"),pic=el("div","pic"),pick=el("div","card"),lad=el("div","card"),mine=el("div","card");
+  var ti=0,cur="like",ch={};
+  function webSvg(){
+    var t=LINKS[ti],s="";
+    BR.forEach(function(b){var on=cur===b.k,done=ch[b.k]!=null;
+      s+=P("M160 104L"+b.p[0]+" "+b.p[1],b.c,on?3:1.5);
+      s+='<g class="hot" data-k="'+b.k+'"><rect x="'+(b.p[0]-58)+'" y="'+(b.p[1]-19)+'" width="116" height="38" rx="19" fill="'+(on||done?b.f:CARD)+'" stroke="'+b.c+'" stroke-width="'+(on?3:2)+'"/>'+T(b.p[0],b.p[1]+5,(done?"✓ ":"")+b.q,13,b.c)+'</g>'});
+    s+=C(160,104,30,"var(--accent-soft)",ACC,3)+T(160,110,t.name,16,ACC);
+    s+=fig(40,186,{k:0.9,la:[-8,8,-4,16],ra:[6,-4,2,-14],f:"o"})+C(56,146,2.5,CARD,MUT,1.5)+C(64,136,4,CARD,MUT,1.5);
+    return svg(320,212,s);
+  }
+  function sentence(n){var t=LINKS[ti],x=t.base;
+    if(n>=2&&ch.like!=null)x+="，<em>像"+t.like[ch.like]+"</em>";
+    if(n>=3&&ch.act!=null)x+="，<em>"+t.act[ch.act]+"</em>";
+    x+="。";if(n>=4&&ch.mem!=null)x+="<em>"+t.mem[ch.mem]+"</em>。";return x}
+  function draw(){
+    var t=LINKS[ti];chips.innerHTML="";
+    LINKS.forEach(function(x,i){var b=el("button","chip"+(i===ti?" on":""),x.name);b.type="button";b.onclick=function(){ti=i;ch={};cur="like";draw()};chips.appendChild(b)});
+    pic.innerHTML=webSvg();
+    [].forEach.call(pic.querySelectorAll(".hot"),function(g){g.onclick=function(){cur=g.getAttribute("data-k");draw()}});
+    var b=BR.filter(function(x){return x.k===cur})[0];pick.innerHTML="";
+    pick.appendChild(el("p","q",t.name+"："+b.q));pick.appendChild(el("p","muted",b.tip+"選一個你喜歡的。"));
+    t[cur].forEach(function(o,i){var bt=el("button","opt"+(ch[cur]===i?" ok":""),(cur==="like"?"像":"")+o);bt.type="button";
+      bt.onclick=function(){ch[cur]=i;var nx=BR.filter(function(x){return ch[x.k]==null})[0];if(nx)cur=nx.k;draw()};pick.appendChild(bt)});
+    lad.innerHTML="";lad.appendChild(el("p","q","句子階梯"));
+    var n=1+(ch.like!=null)+(ch.like!=null&&ch.act!=null)+(ch.like!=null&&ch.act!=null&&ch.mem!=null);
+    [ ["第 1 階",1,true],["像什麼",2,ch.like!=null],["會做什麼",3,ch.like!=null&&ch.act!=null],["想到的事",4,ch.like!=null&&ch.act!=null&&ch.mem!=null]].forEach(function(r){
+      var d=el("div","step"+(r[2]?" on":""));d.appendChild(el("b","",r[0]));var sp=el("span");
+      if(r[2])sp.innerHTML=sentence(r[1]);else{sp.className="muted";sp.textContent="（選了上面的答案就會出現）"}d.appendChild(sp);lad.appendChild(d)});
+    if(n===4){var use=el("button","btn small","把這一句放到下面");use.type="button";
+      use.onclick=function(){var tmp=el("div");tmp.innerHTML=sentence(4);ta.value=tmp.textContent;ta.oninput()};var r=el("div","row");r.appendChild(use);lad.appendChild(r)}
+  }
+  mine.appendChild(el("p","q","換你寫：選客廳裡的一樣東西，問自己三個問題，寫成一兩句。"));
+  mine.appendChild(el("p","muted","可以先用上面接好的句子，再改成你家的樣子。也可以寫別的東西：電風扇、窗簾、地毯、全家福照片。"));
+  var ta=el("textarea");ta.value=S.link;ta.placeholder="（東西）＋像什麼＋會做什麼。看到它，我想到……";
+  ta.oninput=function(){S.link=ta.value;save();if(ta.value.trim().length>=12)finish(5)};mine.appendChild(ta);
+  view.appendChild(chips);view.appendChild(pic);view.appendChild(pick);view.appendChild(lad);view.appendChild(mine);
+  key("三個問題","像什麼？會做什麼？想到誰、什麼事？一樣東西只要答出兩個，句子就不一樣了。");
+  draw();nextBtn(6);
+}
+
+/* ---------- 第 7 站：蓋房子 ---------- */
+var PARTS=[
+ {k:"open",t:"我家的客廳不大，卻是全家人最愛待的地方。"},
+ {k:"mid",t:"一進門，右手邊是長沙發，正中央是木頭茶几。"},
+ {k:"mid",t:"晚飯後，爸爸倒茶，弟弟在地毯上翻跟斗。"},
+ {k:"mid",t:"空氣裡有茶香，抱枕摸起來軟綿綿的。"},
+ {k:"end",t:"客廳雖然不大，裝的卻是一家人滿滿的笑聲。"}
+];
+var SLOTS=["open","mid","mid","mid","end"];
+function stHouse(){
+  view.appendChild(el("h2","","第 7 站　蓋房子"));
+  view.appendChild(el("p","how","一篇文章像一棟房子：屋頂是開頭，柱子是中間，地板是結尾。先點一張句子卡，再點房子上的位置。"));
+  demo("看範例：開頭和結尾要說同一件事",[
+   [1,"開頭：我家的客廳很吵，卻是我最喜歡的地方。\n結尾：少了這些吵吵鬧鬧的聲音，客廳就不像我家的客廳了。","開頭說「吵」，結尾也回到「吵」，換一種說法再說一次。"],
+   [0,"開頭：我家的客廳很吵，卻是我最喜歡的地方。\n結尾：這就是我家的客廳，謝謝大家。","結尾沒有回到開頭的感覺，文章像突然停住。"],
+   [null,"中間三段各管一件事：一段寫擺設，一段寫大家在做什麼，一段寫聲音、味道和心情。","一段只寫一個重點，不要混在一起。"]]);
+  var order=shuffle([0,1,2,3,4]),put=[null,null,null,null,null],sel=null,pic=el("div","pic"),cards=el("div"),fb=el("p","fb"),checked=false;
+  function houseSvg(){
+    var s="",L="ABCDE";
+    function slot(i,shape,tx,ty,label){var v=put[i],good=checked&&v!=null&&PARTS[v].k===SLOTS[i],bad=checked&&!good;
+      var f=bad?"var(--bad-soft)":(v!=null?"var(--accent-soft)":CARD),c=bad?BAD:(v!=null?ACC:INK);
+      return '<g class="hot" data-i="'+i+'">'+shape(f,c)+T(tx,ty,v!=null?L.charAt(order.indexOf(v)):"？",20,c)+(checked?T(tx,ty+18,label,11,c):"")+'</g>'}
+    s+=slot(0,function(f,c){return P("M30 86L160 14L290 86Z",c,2.5,f)},160,66,"開頭");
+    [0,1,2].forEach(function(j){s+=slot(1+j,function(f,c){return R(52+j*78,92,60,84,f,c,4)},82+j*78,132,"中間")});
+    s+=slot(4,function(f,c){return R(30,182,260,40,f,c,4)},160,204,"結尾");
+    return svg(320,236,s);
+  }
+  function draw(){
+    pic.innerHTML=houseSvg();
+    [].forEach.call(pic.querySelectorAll(".hot"),function(g){g.onclick=function(){var i=+g.getAttribute("data-i");
+      if(sel==null){if(put[i]!=null){put[i]=null;checked=false;draw()}return}
+      var old=put.indexOf(sel);if(old>=0)put[old]=null;put[i]=sel;sel=null;checked=false;draw()}});
+    cards.innerHTML="";
+    order.forEach(function(pi,n){var used=put.indexOf(pi)>=0,b=el("button","opt"+(sel===pi?" ok":""),"ABCDE".charAt(n)+"　"+PARTS[pi].t+(used?"　（已放）":""));b.type="button";
+      b.onclick=function(){sel=sel===pi?null:pi;draw()};cards.appendChild(b)});
+    chk.disabled=put.indexOf(null)>=0;
+  }
+  var chk=el("button","btn","檢查房子");chk.type="button";
+  chk.onclick=function(){checked=true;var ok=put.every(function(v,i){return PARTS[v].k===SLOTS[i]});sfx(ok);
+    fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"房子蓋好了。開頭和結尾說同一件事，中間三段各寫一個重點：擺設、活動、感覺。":"紅色的位置放錯了。想一想：哪一句最像第一句話？哪一句在做總結？";
+    draw();if(ok){finish(6);essay.hidden=false}};
+  view.appendChild(pic);view.appendChild(cards);var r=el("div","row");r.appendChild(chk);view.appendChild(r);view.appendChild(fb);
+  var essay=el("div");essay.hidden=!S.done[6];view.appendChild(essay);
+  buildEssay(essay);draw();
+}
+function buildEssay(root){
+  root.appendChild(el("h2","","我的短文"));
+  root.appendChild(el("p","how","中間三段已經用你前面寫的句子接好了。再補上開頭和結尾，就完成了。"));
+  var c=el("div","card");
+  c.appendChild(el("p","q","開頭：用一句話說出你對客廳的感覺。"));
+  var ch=el("div","chips"),a=el("textarea");a.value=S.open;a.placeholder="我家的客廳……";
+  ["我家的客廳不大，卻……","一走進我家客廳，就覺得……","全家人最常待的地方，就是……"].forEach(function(t){var b=el("button","chip",t);b.type="button";b.onclick=function(){a.value=t.replace("……","");a.oninput();a.focus()};ch.appendChild(b)});
+  a.oninput=function(){S.open=a.value;save()};c.appendChild(ch);c.appendChild(a);
+  c.appendChild(el("p","q","結尾：回到開頭說過的話，再說一次你的感覺。"));
+  var z=el("textarea");z.value=S.end;z.placeholder="這就是……";z.oninput=function(){S.end=z.value;save()};c.appendChild(z);
+  root.appendChild(c);
+  var row=el("div","row"),go=el("button","btn","接成短文"),cp=el("button","btn ghost","複製");go.type=cp.type="button";row.appendChild(go);row.appendChild(cp);root.appendChild(row);
+  var out=el("div","out");out.hidden=true;root.appendChild(out);
+  var ck=el("div","card");ck.hidden=true;root.appendChild(ck);
+  function text(){
+    var ps=[],p2=routeLines(S.route).join(""),p3=[S.move].concat(POSES.map(function(p){return S.pose[p.id]||""})).map(fix).join(""),p4=SENSES.map(function(x){return fix(S.sense[x.id]||"")}).join("")+fix(S.link);
+    [fix(S.open),p2,p3,p4,fix(S.end)].forEach(function(p){if(p)ps.push("　　"+p)});return ps.join("\n");
+  }
+  go.onclick=function(){var t=text();out.hidden=false;out.textContent="我家的客廳\n\n"+(t||"（前面幾站還沒有寫句子）");
+    ck.hidden=false;ck.innerHTML="";ck.appendChild(el("p","q","自己檢查（共 "+t.replace(/\s/g,"").length+" 字）"));
+    var ul=el("ul","check");
+    [ [S.route.length>=4&&smooth(S.route),"擺設照一個順序介紹"],[!!S.move.trim()||poseCount()>0,"至少一句有人在做事（動）"],[senseCount()>=3,"用到三種以上的感覺"],[S.link.trim().length>=12,"有一句用了聯想（像什麼、會做什麼、想到誰）"],[!!S.open.trim()&&!!S.end.trim(),"有開頭，也有結尾"]].forEach(function(x){
+      ul.appendChild(el("li",x[0]?"y":"n",(x[0]?"✓ ":"○ ")+x[1]))});
+    ck.appendChild(ul);ck.appendChild(el("p","muted","最後請自己讀一遍：結尾有沒有回到開頭說的話？句子順不順？再請爸媽或老師看。"))};
+  cp.onclick=function(){var t="我家的客廳\n\n"+text();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent="已複製"});};
+}
+function fix(t){t=(t||"").trim();if(!t)return "";return /[。！？」]$/.test(t)?t:t+"。"}
+
+/* ---------- 共用 ---------- */
+/* 範例區塊：rows 每筆 [好壞(1/0/null), 句子, 說明] */
+function demo(title,rows,open){var d=el("details","demo");if(open!==false)d.open=true;d.appendChild(el("summary","",title));
+  rows.forEach(function(r){var x=el("div","ex");if(r[0]!=null)x.appendChild(el("b",r[0]?"g":"b",r[0]?"○ 好　":"✕ 不好　"));
+    x.appendChild(document.createTextNode(r[1]));if(r[2])x.appendChild(el("small","",r[2]));d.appendChild(x)});view.appendChild(d);return d}
+function key(h,t){var d=el("div","key"),x=el("div");x.appendChild(el("b","",h));x.appendChild(document.createTextNode("："+t));d.appendChild(x);view.appendChild(d)}
+function nextBtn(i){var d=el("div","next"),b=el("button","btn","下一站 →");b.type="button";b.onclick=function(){go(i);window.scrollTo(0,0)};d.appendChild(b);view.appendChild(d)}
+function finish(i){if(!S.done[i]){S.done[i]=1;save();if(window.SFX&&SFX.win&&i===6)SFX.win()}var t=tabsEl.children[i];if(t)t.classList.add("done")}
+var TABS=[ ["📖","讀一篇",stRead],["🚪","走進客廳",stWalk],["🎬","靜和動",stMove],["👃","五種感覺",stSense],["🕺","看姿勢",stPose],["💭","詞語聯想",stLink],["🏠","蓋房子",stHouse]];
+function go(i){view.innerHTML="";[].forEach.call(tabsEl.children,function(t,n){t.setAttribute("aria-selected",n===i?"true":"false")});TABS[i][2]()}
+TABS.forEach(function(t,i){var b=el("button","tab"+(S.done[i]?" done":""));b.type="button";b.setAttribute("role","tab");b.appendChild(el("span","",t[0]));b.appendChild(document.createTextNode(t[1]));b.onclick=function(){go(i)};tabsEl.appendChild(b)});
+go(0);
+})();
+</script>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime(v || 0.07, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+</body>
+</html>
