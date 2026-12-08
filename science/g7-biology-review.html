@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國一上生物 互動複習</title>
+<!-- 本頁由程式產生，勿直接修改。題目皆為自編。 -->
+<script>try{var b=localStorage.getItem("nat11-bg");if(b&&b!=="grey")document.documentElement.dataset.bg=b}catch(e){}</script>
+<style>
+:root{--bg:#dfe3e8;--panel:#eceff2;--card:#f6f7f9;--ink:#222b36;--sub:#566270;--line:#c3cad3;--acc:#1f6f8b;--accink:#fff;--ok:#2a7a3b;--okbg:#dcefe0;--ng:#b83227;--ngbg:#f7dfdb;--tip:#fbf0cf;--tipl:#dcc37a}
+:root[data-bg=white]{--bg:#fff;--panel:#f5f7f9;--card:#fff}
+:root[data-bg=dark]{--bg:#1a2029;--panel:#242c37;--card:#2d3643;--ink:#e7ebf0;--sub:#aab5c2;--line:#465263;--acc:#6db8d3;--accink:#10202a;--ok:#8fd19e;--okbg:#24402c;--ng:#f1a198;--ngbg:#4a2b29;--tip:#40391f;--tipl:#7a6a34}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header,main{max-width:1080px;margin:0 auto;padding:0 18px}header{padding-top:16px}
+.hrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}h1{font-size:1.45rem;margin:0}
+.bgsw{font-size:.85rem;color:var(--sub);display:flex;gap:4px;align-items:center}.bgsw button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:2px 10px}.bgsw .on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:10px}nav>div{max-width:1080px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;overflow-x:auto}
+nav>div{scrollbar-width:thin}nav button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 9px;font-size:.89rem;font-weight:700}nav button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}nav button:disabled{opacity:.5;font-weight:400;cursor:default}
+main{padding-bottom:90px}h2{font-size:1.35rem;margin:18px 0 8px}h3{font-size:1.08rem;margin:0 0 6px}.sec{margin:22px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.steps button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 4px;font-weight:800}.steps .on{border-color:var(--acc);box-shadow:inset 0 -4px 0 var(--acc);background:var(--card)}.steps small{font-weight:400;color:var(--sub)}
+.one{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:12px 18px;font-size:1.15rem;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.card p{margin:0}.card ul{margin:0;padding-left:1.2em}.card:last-child:nth-child(odd){grid-column:1/-1}.tip{background:var(--tip);border-color:var(--tipl)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95em}th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}th{background:var(--bg)}td{background:var(--card)}td:first-child{white-space:nowrap}
+.qsvg{display:block;width:100%;max-width:460px;margin:10px auto}.back{color:var(--acc);font-size:.9rem}
+.stem table{width:auto;max-width:100%;margin:8px 0}.stem td{min-width:3.4em}.stem td:first-child{white-space:normal}
+.traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.trap.seen{border:2px solid var(--ng)}.trap p{margin:0}.x{color:var(--ng)}.x:before{content:"✗ "}.v:before{content:"✓ ";color:var(--ok);font-weight:800}
+em{font-style:normal;font-size:.78rem;font-weight:700;background:var(--ng);color:var(--card);border-radius:6px;padding:1px 8px;margin-left:8px}.trap em{margin:0 0 4px;display:inline-block}
+.next{display:block;margin:20px auto 0;background:var(--acc);color:var(--accink);border:0;border-radius:12px;padding:10px 26px;font-weight:800}
+.sim,.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.ms{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 12px;font-size:.93rem}.mbtn i{display:inline-block;width:1.1em;height:1.1em;line-height:1.1em;border:1.5px solid var(--sub);border-radius:5px;margin-right:6px;vertical-align:-2px;font-style:normal;text-align:center;font-size:.85em}.mbtn.done i{background:var(--ok);border-color:var(--ok);color:var(--card)}.mbtn.done i:before{content:"✓"}.mbtn.on{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);font-weight:700}
+.say{background:var(--card);border-left:5px solid var(--acc);border-radius:0 10px 10px 0;padding:8px 14px;margin:10px 0;min-height:3.2em}.say.good{border-color:var(--ok);background:var(--okbg)}.say.bad{border-color:var(--ng);background:var(--ngbg)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:0 auto}figure{margin:0;text-align:center}figcaption{font-weight:800;font-size:.95rem}.duo svg{width:100%;max-height:340px;display:block}.cap{margin:4px 0 0;font-size:.95rem;min-height:1.75em}.mid{text-align:center}
+.stat{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin:8px 0}.stat span{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:2px 12px;font-size:.95rem}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}.ctl{display:grid;gap:10px}.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.95rem}.row{display:flex;align-items:center;gap:8px}.row>b{flex:0 0 4.4em}.row>.seg,.apx{flex:1}.apx{display:flex;align-items:center;gap:6px}.mv{display:flex;gap:14px;align-items:center}.mv b{display:block;margin-bottom:8px}
+.seg{display:flex;gap:6px;margin:3px 0}.seg button,.pad button,.crawl,.again{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:5px 10px;min-height:40px}.seg button{flex:1}.seg .on{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:800}
+.pad{display:grid;grid-template:". u ." 44px "l . r" 44px ". d ." 44px/50px 50px 50px;gap:4px;flex:none}.pad button{padding:0}.crawl{width:100%;font-size:.9rem}.ap{flex:1;min-width:0;height:36px}
+.osl{display:flex;gap:10px;align-items:center;font-weight:800;max-width:720px;margin:6px auto 0}.osl input{flex:1;height:34px}.lg{display:inline-block;width:20px;height:7px;border-radius:3px;margin-right:5px;vertical-align:3px}.lg.dot{width:9px;height:9px;border-radius:50%;background:#7d5a9b;vertical-align:1px}
+.sim .say{position:sticky;top:54px;z-index:3;box-shadow:0 3px 8px rgba(0,0,0,.12)}input[type=range]{accent-color:var(--acc)}.sim h3{margin-bottom:8px}.duo.wide{max-width:860px;gap:16px}.duo.wide figure .grp{margin-top:6px;text-align:left}.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 1 40%;padding:5px 3px}.row>b.nar{flex:0 0 1.6em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.acts button{border:1.5px solid var(--acc);background:var(--card);border-radius:10px;padding:6px 16px;min-height:42px;font-weight:700}.acts .go,.acts .chk{background:var(--acc);color:var(--accink)}.acts .again{border-color:var(--line);font-weight:400}button:disabled{opacity:.45;cursor:default}.note{color:var(--sub);font-size:.88rem}.logline{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 12px;margin-top:10px}
+.rec{margin-top:8px}.tb{width:100%;max-height:300px;display:block}.sw{display:inline-block;width:1em;height:1em;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+.kc{max-width:640px;margin:0 auto}.kc input{flex:1;min-width:0;height:36px}.kv{flex:0 0 7.2em;text-align:right}.kbar,.bar{display:flex;height:22px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}.kbar{max-width:640px;margin:8px auto}.kbar i,.bar i{display:block;height:100%}.bar{flex:1}.bars{display:grid;gap:6px;margin-top:10px}.bars .row>b{flex-basis:3.4em}.pc{flex:0 0 3em;text-align:right}
+.tgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin-top:4px}.tgl button{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:4px;line-height:1.35}.tgl small{display:block;color:var(--sub)}.tgl .on{background:var(--okbg);border-color:var(--ok)}.tgl .on b:after{content:" ✓";color:var(--ok)}
+[data-p]{cursor:pointer}.hit{filter:drop-shadow(0 0 5px #1c9c3c) brightness(1.15)}.miss{filter:drop-shadow(0 0 5px #d22) brightness(.9)}
+.seq{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:8px 0 12px}.seq span{min-width:2.4em;text-align:center;border:1.5px dashed var(--line);border-radius:9px;padding:3px 10px;color:var(--sub)}.seq .in{border:1.5px solid var(--ok);background:var(--okbg);color:var(--ink);font-weight:700}.seq i{font-style:normal;color:var(--sub)}.bk button:disabled{opacity:.55}
+.qsvg{display:block;width:100%;max-width:520px;margin:12px auto 4px}
+.flow{animation:fl .7s linear infinite}@keyframes fl{to{stroke-dashoffset:-11}}
+.gitem{font-size:1.2rem;font-weight:800;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}.bk{display:flex;flex-wrap:wrap;gap:8px}.bk button{flex:1 1 130px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:9px;font-weight:700}.bk .ok{background:var(--okbg);border-color:var(--ok)}.bk .ng{background:var(--ngbg);border-color:var(--ng)}.gx{min-height:2em;margin:8px 0 0}.gn{float:right;color:var(--sub);font-size:.9rem}.gx button{border:0;background:var(--acc);color:var(--accink);border-radius:9px;padding:4px 16px;margin-left:8px;font-weight:700}
+.filt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.filt button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 14px}.filt .on{background:var(--acc);color:var(--accink);border-color:var(--acc)}.score{margin-left:auto;color:var(--sub);font-size:.95rem}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px}.src{margin:0;color:var(--sub);font-size:.9rem;font-weight:700}.q img{display:block;max-width:100%;margin:10px auto;border-radius:8px;background:#fff;cursor:zoom-in}#zoom{position:fixed;inset:0;z-index:9999;background:rgba(15,20,27,.88);overflow:auto;display:flex;cursor:zoom-out;padding:12px}#zoom img{margin:auto;flex:none;border-radius:8px;background:#fff}
+.opts{display:grid;gap:8px;margin-top:10px}.opts button{display:flex;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px}.opts b{color:var(--acc)}.opts.pic{grid-template-columns:repeat(4,1fr)}.opts.pic button{justify-content:center}
+.q.done .opts button{cursor:default}.opts .ok{background:var(--okbg);border-color:var(--ok)}.opts .ng{background:var(--ngbg);border-color:var(--ng)}
+.sol{display:none;border-left:5px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0;margin-top:10px;padding:8px 14px}.q.done .sol{display:block}.sol ul{margin:0;padding-left:1.2em}.res{margin:0;font-weight:800}
+.empty{text-align:center;background:var(--okbg);border-radius:12px;padding:16px}.links{margin-top:24px;font-size:.92rem;color:var(--sub)}.links a{color:var(--acc)}
+footer{font-size:.85rem;color:var(--sub);text-align:center;padding:0 18px 70px}footer button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:2px 10px}
+@media(max-width:760px){body{font-size:17px}header,main{padding-left:12px;padding-right:12px}.cards,.traps{grid-template-columns:minmax(0,1fr)}.bench{grid-template-columns:minmax(0,1fr)}.mv{justify-content:center}.sim,.game{padding:12px 10px}.duo{gap:6px}.duo.wide{grid-template-columns:minmax(0,1fr)}.duo.wide.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair .grp{padding:6px}.pair .row{flex-wrap:wrap;gap:0}.pair .row>b{flex:1 0 100%;font-size:.88rem}.pair .seg{gap:4px}.pair .seg button{padding:4px 0;font-size:.84rem}.duo .cap{font-size:.88rem}figcaption{font-size:.85rem}.q{padding:12px}td,th{padding:4px 6px}.steps button{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+</style></head><body>
+<header><a class="back" href="../index.html">← 回學習小站</a><div class="hrow"><h1>國一上生物 互動複習</h1><div class="bgsw">背景 <button type="button" data-v="white">白</button><button type="button" data-v="grey">灰</button><button type="button" data-v="dark">深色</button></div></div></header>
+<nav aria-label="主題"><div><button type="button" data-t="01-01">🧭 科學方法</button><button type="button" data-t="01-02">🔬 顯微鏡</button><button type="button" data-t="01-03">🧫 細胞</button><button type="button" data-t="01-04">💧 滲透與擴散</button><button type="button" data-t="01-05">🧱 組成層次</button><button type="button" data-t="02-01">🍚 養分檢驗</button><button type="button" data-t="02-02">🔑 酵素</button><button type="button" data-t="02-03">🌿 光合作用</button><button type="button" data-t="02-04">🍽️ 消化</button></div></nav>
+<main><div class="topic" id="t01-01" hidden>
+<h2>🧭 科學方法</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one">公平的實驗，兩組<b>只能有一個條件不同</b>。這樣才知道結果的差別是誰造成的。</p><div class="cards"><section class="card"><h3>三種變因</h3><div class="tw"><table><tr><th>變因</th><th>意思</th><th>例：水溫影響糖溶化的快慢嗎</th></tr><tr><td><b>操縱</b></td><td>我<b>故意改</b>的</td><td>水溫</td></tr><tr><td><b>應變</b></td><td>我<b>要測</b>的結果</td><td>糖完全溶化的時間</td></tr><tr><td><b>控制</b></td><td>其他<b>都要一樣</b>的</td><td>水量、糖的量、攪拌方式</td></tr></table></div></section><section class="card"><h3>看懂實驗設計</h3><ul><li>題目問「A 對 B 的影響」：A 是操縱變因，B 是應變變因。</li><li><b>實驗組</b>接受要探討的處理，<b>對照組</b>是比較的基準。</li><li><b>重複實驗</b>取平均，可以減少誤差，提高可信度。</li><li>結論不能超出實驗做過的範圍。</li></ul></section><section class="card"><h3>器材選哪一個</h3><div class="tw"><table><tr><th>要做的事</th><th>器材</th></tr><tr><td>量液體體積</td><td>量筒（不可在裡面混合或加熱）</td></tr><tr><td>秤重量、質量</td><td>天平</td></tr><tr><td>取少量液體</td><td>滴管</td></tr><tr><td>取粉末</td><td>刮勺</td></tr></table></div></section><section class="card"><h3>加熱的安全</h3><ul><li>酒精燈的酒精裝 <b>1/2～2/3</b> 滿，用燈蓋蓋熄，不可用嘴吹。</li><li><b>陶瓷纖維網</b>讓容器受熱均勻。</li><li>試管加熱要傾斜，管口不可對著人。</li><li>酒精起火，用<b>溼抹布</b>蓋住。</li></ul></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">一次改兩個條件，也能比較</p><p class="v">兩個條件都不同，就分不出是誰造成的。</p></div><div class="trap"><p class="x">操縱變因和應變變因弄反</p><p class="v">「我改的」是操縱，「我測的」是應變。</p></div><div class="trap"><p class="x">假設就是結論</p><p class="v">假設是實驗前的推測，結論要有實驗結果支持。</p></div><div class="trap"><p class="x">學說永遠不會錯</p><p class="v">出現新的證據，學說也會被修正或放棄。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="fair"></section><section class="game" data-g="01-01-0"></section><section class="game" data-g="01-01-1"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-m1" data-a="B"><p class="src">第 1 題</p><div class="stem">小安想知道「洗碗精的用量」會不會影響「泡泡維持的時間」。這個實驗的操縱變因是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>泡泡維持的時間</span></button><button type="button" data-k="B"><b>B</b><span>洗碗精的用量</span></button><button type="button" data-k="C"><b>C</b><span>水的體積</span></button><button type="button" data-k="D"><b>D</b><span>搖晃的次數</span></button></div><div class="sol"><p class="res"></p><ul><li>操縱變因是<b>故意改變</b>的條件，也就是洗碗精的用量。</li><li>泡泡維持的時間是要測量的結果，屬於應變變因。</li><li>水的體積、搖晃次數兩組要一樣，屬於控制變因。</li></ul></div></article><article class="q" id="w-m2" data-a="A"><p class="src">第 2 題</p><div class="stem">小樂想知道「水溫」會不會影響方糖溶化的快慢，準備了四杯水，各放入一顆相同的方糖。應該比較哪兩杯？<div class="tw"><table><tr><th>杯子</th><th>水溫</th><th>水量</th><th>攪拌</th></tr><tr><td>甲</td><td>20°C</td><td>200 mL</td><td>不攪拌</td></tr><tr><td>乙</td><td>60°C</td><td>200 mL</td><td>不攪拌</td></tr><tr><td>丙</td><td>60°C</td><td>100 mL</td><td>不攪拌</td></tr><tr><td>丁</td><td>20°C</td><td>100 mL</td><td>攪拌</td></tr></table></div></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>甲和乙</span></button><button type="button" data-k="B"><b>B</b><span>甲和丙</span></button><button type="button" data-k="C"><b>C</b><span>乙和丙</span></button><button type="button" data-k="D"><b>D</b><span>丙和丁</span></button></div><div class="sol"><p class="res"></p><ul><li>甲、乙<b>只有水溫不同</b>，水量和攪拌都一樣。</li><li>甲、丙的水溫和水量都不同；丙、丁的水溫和攪拌都不同，分不出是誰造成的。</li><li>乙、丙水溫一樣，比較的是水量。</li></ul></div></article><article class="q" id="w-m3" data-a="D"><p class="src">第 3 題</p><div class="stem">要量取 50 毫升的水，並秤出 3 公克的糖，最適合用哪兩種器材？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>滴管和鑷子</span></button><button type="button" data-k="B"><b>B</b><span>燒杯和滴管</span></button><button type="button" data-k="C"><b>C</b><span>燒杯和刮勺</span></button><button type="button" data-k="D"><b>D</b><span>量筒和天平</span></button></div><div class="sol"><p class="res"></p><ul><li>量液體體積用<b>量筒</b>，秤質量用<b>天平</b>。</li><li>燒杯的刻度只能估計，不適合準確量取。</li></ul></div></article><article class="q" id="w-m4" data-a="C"><p class="src">第 4 題</p><div class="stem">小光讓 3 株綠豆苗聽音樂、3 株不聽。兩週後，平均高度是 12.1 公分和 12.0 公分。想讓結果更可信，接下來最適合怎麼做？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>只拿長得最高的一株來比較</span></button><button type="button" data-k="B"><b>B</b><span>直接宣布音樂能讓豆苗長高</span></button><button type="button" data-k="C"><b>C</b><span>增加每組的株數，並且重複實驗</span></button><button type="button" data-k="D"><b>D</b><span>讓沒聽音樂的那組少澆一點水</span></button></div><div class="sol"><p class="res"></p><ul><li>兩組只差 0.1 公分，可能只是誤差。</li><li><b>增加數量、重複實驗</b>可以減少誤差。</li><li>少澆水會多一個不同的條件，比較就不公平了。</li></ul></div></article><article class="q" id="w-m5" data-a="B"><p class="src">第 5 題</p><div class="stem">關於實驗室的加熱操作，下列何者正確？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>酒精燈的酒精要裝到全滿</span></button><button type="button" data-k="B"><b>B</b><span>要熄滅酒精燈時，用燈蓋蓋熄</span></button><button type="button" data-k="C"><b>C</b><span>加熱試管時，管口對著自己才看得清楚</span></button><button type="button" data-k="D"><b>D</b><span>燒杯直接放在火焰上，不必用陶瓷纖維網</span></button></div><div class="sol"><p class="res"></p><ul><li>酒精燈用<b>燈蓋蓋熄</b>，不可以用嘴吹。</li><li>酒精裝 1/2～2/3 滿；試管口不可對著人；燒杯下面要放陶瓷纖維網，受熱才均勻。</li></ul></div></article></div>
+</div><div class="topic" id="t01-02" hidden>
+<h2>🔬 顯微鏡</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one">先看題目是<b>哪一種顯微鏡</b>：複式看到的<b>上下顛倒、左右相反</b>，解剖看到的和實物<b>同方向</b>。</p><div class="cards"><section class="card"><h3>兩種顯微鏡</h3><div class="tw"><table><tr><th></th><th>複式顯微鏡</th><th>解剖顯微鏡</th></tr><tr><td>看什麼</td><td>薄、能透光的玻片，例如細胞</td><td>不透光、較大的實物，例如花、昆蟲</td></tr><tr><td>影像</td><td>平面</td><td>立體</td></tr><tr><td><b>方向</b></td><td><b>上下顛倒、左右相反</b></td><td><b>和實物相同</b></td></tr><tr><td>調焦</td><td>粗調節輪＋細調節輪</td><td>一個調節輪＋眼焦調整器</td></tr></table></div></section><section class="card"><h3>倍率變高，視野怎麼變</h3><div class="tw"><table><tr><th></th><th>影像</th><th>看到的細胞</th><th>亮度</th></tr><tr><td>低倍</td><td>小</td><td>多</td><td>亮</td></tr><tr><td>高倍</td><td>大</td><td>少</td><td>暗</td></tr></table></div></section><section class="card"><h3>鏡頭和倍率</h3><ul><li>放大倍率 ＝ 目鏡倍率 × 物鏡倍率。目鏡 10×、物鏡 40×，就是 400 倍。</li><li><b>物鏡</b>越長，倍率越<b>大</b>。</li><li><b>目鏡</b>越長，倍率越<b>小</b>，和物鏡相反。</li></ul></section><section class="card"><h3>複式顯微鏡的操作順序</h3><ul><li>先用<b>低倍</b>找到目標，粗調節輪找影像、細調節輪調清楚。</li><li>把目標移到<b>正中央</b>，再轉旋轉盤換高倍。</li><li>高倍時<b>只轉細調節輪</b>；太暗就調大光圈。</li></ul></section><section class="card tip"><h3>🧠 記法：在哪裡，往哪裡移</h3><p><b>複式</b>：目標在視野右上，玻片就往右上移，目標會回到中央。<br><b>解剖</b>不能用這句：目標在右上，樣本要往<b>左下</b>移。</p></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">看到「顯微鏡」就把方向寫成相反</p><p class="v">解剖顯微鏡的影像和實物同方向。先圈出題目的「複式」或「解剖」。</p></div><div class="trap"><p class="x">高倍看到細胞重疊，就換回低倍</p><p class="v">換低倍只是變小，還是重疊。要<b>移動玻片</b>，再用細調節輪調清楚。</p></div><div class="trap"><p class="x">換物鏡後，移動方向也跟著改變</p><p class="v">同一台複式顯微鏡不管幾倍，影像都是顛倒的，看到的移動方向不變。</p></div><div class="trap"><p class="x">目鏡、物鏡都是越長倍率越大</p><p class="v">只有物鏡是這樣。目鏡越長，倍率越小。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="scope"></section><section class="game" data-g="01-02-0"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-s1" data-a="D"><p class="src">第 1 題</p><div class="stem">用<b>複式</b>顯微鏡觀察時，一隻水蚤出現在視野的<b>左下方</b>。想把牠移到正中央，玻片應該往哪裡移？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>右上方</span></button><button type="button" data-k="B"><b>B</b><span>右下方</span></button><button type="button" data-k="C"><b>C</b><span>左上方</span></button><button type="button" data-k="D"><b>D</b><span>左下方</span></button></div><div class="sol"><p class="res"></p><ul><li>複式顯微鏡：影像在哪裡，玻片就往<b>哪裡</b>移。</li><li>玻片往左下移，影像會往右上移，剛好回到中央。</li></ul></div></article><article class="q" id="w-s2" data-a="B"><p class="src">第 2 題</p><div class="stem">在透明片上寫一個小小的「p」，放到<b>複式</b>顯微鏡下觀察，看到的影像最像哪一個字母？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>b</span></button><button type="button" data-k="B"><b>B</b><span>d</span></button><button type="button" data-k="C"><b>C</b><span>p</span></button><button type="button" data-k="D"><b>D</b><span>q</span></button></div><div class="sol"><p class="res"></p><ul><li>複式的影像<b>上下顛倒、左右相反</b>，等於把字轉半圈。</li><li>p 轉半圈會變成 <b>d</b>。</li></ul></div></article><article class="q" id="w-s3" data-a="C"><p class="src">第 3 題</p><div class="stem">一臺複式顯微鏡的目鏡是 10×。物鏡由 4× 換成 40×，放大倍率會變成多少倍？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>14 倍</span></button><button type="button" data-k="B"><b>B</b><span>50 倍</span></button><button type="button" data-k="C"><b>C</b><span>400 倍</span></button><button type="button" data-k="D"><b>D</b><span>1600 倍</span></button></div><div class="sol"><p class="res"></p><ul><li>放大倍率 ＝ 目鏡 <b>×</b> 物鏡，不是相加。</li><li>原本是 10 × 4 ＝ 40 倍，換物鏡後是 10 × 40 ＝ 400 倍。</li></ul></div></article><article class="q" id="w-s4" data-a="A"><p class="src">第 4 題</p><div class="stem">小芸從低倍換成高倍物鏡後，影像很清楚，但是視野太暗。她應該怎麼做？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>把光圈調大</span></button><button type="button" data-k="B"><b>B</b><span>轉動粗調節輪</span></button><button type="button" data-k="C"><b>C</b><span>把玻片往旁邊移</span></button><button type="button" data-k="D"><b>D</b><span>換成更高倍的物鏡</span></button></div><div class="sol"><p class="res"></p><ul><li>太暗要增加進光量，所以<b>調大光圈</b>。</li><li>影像已經清楚，不用調焦；倍率再提高會更暗。</li></ul></div></article><article class="q" id="w-s5" data-a="D"><p class="src">第 5 題</p><div class="stem">下列哪一種觀察最適合使用<b>解剖</b>顯微鏡？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>水蘊草細胞裡的葉綠體</span></button><button type="button" data-k="B"><b>B</b><span>口腔皮膜細胞的細胞核</span></button><button type="button" data-k="C"><b>C</b><span>洋蔥表皮細胞的排列</span></button><button type="button" data-k="D"><b>D</b><span>螞蟻的觸角和腳</span></button></div><div class="sol"><p class="res"></p><ul><li>解剖顯微鏡適合看<b>較大、不透光</b>的立體實物，例如螞蟻。</li><li>細胞和細胞裡的構造很小，要用複式顯微鏡。</li></ul></div></article></div>
+</div><div class="topic" id="t01-03" hidden>
+<h2>🧫 細胞</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one">動物、植物細胞都有<b>細胞膜、細胞質、細胞核、粒線體</b>。植物細胞另外有<b>細胞壁</b>，綠色的細胞才有<b>葉綠體</b>。</p><div class="cards"><section class="card"><h3>細胞的構造</h3><div class="tw"><table><tr><th>構造</th><th>功能</th><th>動物</th><th>植物</th></tr><tr><td>細胞膜</td><td>管制物質進出</td><td>✓</td><td>✓</td></tr><tr><td>細胞核</td><td>控制中心，含 DNA</td><td>✓</td><td>✓</td></tr><tr><td><b>粒線體</b></td><td>把養分轉換成能量</td><td>✓</td><td>✓</td></tr><tr><td>液泡</td><td>儲存水分、養分、廢物</td><td>小</td><td>通常很大</td></tr><tr><td><b>細胞壁</b></td><td>保護與支持</td><td>✗</td><td>✓</td></tr><tr><td><b>葉綠體</b></td><td>光合作用</td><td>✗</td><td>綠色細胞才有</td></tr></table></div></section><section class="card"><h3>形態和功能</h3><div class="tw"><table><tr><th>細胞</th><th>樣子</th><th>功能</th></tr><tr><td>表皮細胞</td><td>扁平、排列緊密</td><td>保護</td></tr><tr><td><b>保衛</b>細胞</td><td>半月形、成對，有葉綠體</td><td>控制氣孔開閉</td></tr><tr><td>神經細胞</td><td>有許多突起</td><td>傳遞訊息</td></tr><tr><td>紅血球</td><td>雙凹圓盤狀</td><td>運送氧氣</td></tr><tr><td>肌肉細胞</td><td>細長</td><td>收縮</td></tr></table></div></section><section class="card"><h3>四種生命現象</h3><ul><li><b>代謝</b>：體內物質的分解與合成。</li><li><b>生長與發育</b>：變大、趨於成熟。</li><li><b>感應與運動</b>：對刺激產生反應。</li><li><b>繁殖</b>：產生後代。</li><li>石筍會變大，但沒有代謝和繁殖，所以不是生物。</li></ul></section><section class="card tip"><h3>🧠 記法：誰研究什麼</h3><p><b>虎克</b>看軟木塞，發現細胞，看到的是死細胞留下的細胞壁。<br>許<b>來</b>登的「來」裡有「木」，研究植物；許<b>旺</b>研究動物。<br>兩人的研究成為<b>細胞學說</b>：細胞是生物體構造與功能的基本單位。</p></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">沒有葉綠體，就不是植物細胞</p><p class="v">根和表皮的細胞也沒有葉綠體。要看有沒有<b>細胞壁</b>。</p></div><div class="trap"><p class="x">植物有葉綠體，所以不需要粒線體</p><p class="v">植物細胞也要靠粒線體取得能量。</p></div><div class="trap"><p class="x">管制物質進出的是細胞壁</p><p class="v">是<b>細胞膜</b>。細胞壁負責保護和支持。</p></div><div class="trap"><p class="x">寫成「保護細胞」</p><p class="v">控制氣孔的是<b>保衛</b>細胞。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="cell"></section><section class="game" data-g="01-03-0"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-c1" data-a="B"><p class="src">第 1 題</p><div class="stem">阿哲觀察三種細胞，把看到的構造記在表中。下列推論何者最合理？<div class="tw"><table><tr><th>細胞</th><th>細胞核</th><th>細胞壁</th><th>葉綠體</th></tr><tr><td>甲</td><td>有</td><td>有</td><td>有</td></tr><tr><td>乙</td><td>有</td><td>有</td><td>沒有</td></tr><tr><td>丙</td><td>有</td><td>沒有</td><td>沒有</td></tr></table></div></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>乙一定是動物細胞</span></button><button type="button" data-k="B"><b>B</b><span>丙可能是人的口腔皮膜細胞</span></button><button type="button" data-k="C"><b>C</b><span>甲可能是人的肌肉細胞</span></button><button type="button" data-k="D"><b>D</b><span>乙不可能是植物的細胞</span></button></div><div class="sol"><p class="res"></p><ul><li>丙沒有細胞壁，可能是<b>動物細胞</b>。</li><li>乙有細胞壁，可能是植物的根或表皮細胞，這些細胞沒有葉綠體。</li><li>甲有細胞壁和葉綠體，不會是人的細胞。</li></ul></div></article><article class="q" id="w-c2" data-a="C"><p class="src">第 2 題</p><div class="stem">把細胞想成一座工廠，「大門的警衛，決定哪些東西能進出」最像哪一個構造？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>細胞核</span></button><button type="button" data-k="B"><b>B</b><span>液泡</span></button><button type="button" data-k="C"><b>C</b><span>細胞膜</span></button><button type="button" data-k="D"><b>D</b><span>粒線體</span></button></div><div class="sol"><p class="res"></p><ul><li><b>細胞膜</b>管制物質進出。</li><li>細胞核像總經理室，液泡像倉庫，粒線體像發電機。</li></ul></div></article><article class="q" id="w-c3" data-a="D"><p class="src">第 3 題</p><div class="stem">心臟整天不停跳動，需要很多能量。推測心臟的肌肉細胞裡，哪一種構造的數量特別多？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>葉綠體</span></button><button type="button" data-k="B"><b>B</b><span>細胞壁</span></button><button type="button" data-k="C"><b>C</b><span>細胞核</span></button><button type="button" data-k="D"><b>D</b><span>粒線體</span></button></div><div class="sol"><p class="res"></p><ul><li><b>粒線體</b>把養分轉換成能量，需要能量多的細胞，粒線體也多。</li><li>動物細胞沒有葉綠體和細胞壁。</li></ul></div></article><article class="q" id="w-c4" data-a="A"><p class="src">第 4 題</p><div class="stem">馬鈴薯長在土裡，切開是白色的。和綠葉的葉肉細胞相比，馬鈴薯裡的白色細胞最可能缺少什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>葉綠體</span></button><button type="button" data-k="B"><b>B</b><span>細胞膜</span></button><button type="button" data-k="C"><b>C</b><span>細胞核</span></button><button type="button" data-k="D"><b>D</b><span>粒線體</span></button></div><div class="sol"><p class="res"></p><ul><li>綠色來自<b>葉綠體</b>，白色的部分沒有葉綠體。</li><li>它仍是活的植物細胞，有細胞膜、細胞核和粒線體。</li></ul></div></article><article class="q" id="w-c5" data-a="C"><p class="src">第 5 題</p><div class="stem">下列哪一個例子屬於「感應與運動」？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>小狗一年後變成大狗</span></button><button type="button" data-k="B"><b>B</b><span>酵母菌的數量越來越多</span></button><button type="button" data-k="C"><b>C</b><span>窗邊的幼苗朝著光彎曲</span></button><button type="button" data-k="D"><b>D</b><span>身體把養分轉換成能量</span></button></div><div class="sol"><p class="res"></p><ul><li>幼苗對<b>光的刺激</b>產生反應，屬於感應與運動。</li><li>小狗長大是生長與發育，酵母菌變多是繁殖，轉換能量是代謝。</li></ul></div></article></div>
+</div><div class="topic" id="t01-04" hidden>
+<h2>💧 滲透與擴散</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one"><b>滲透</b>是<b>水</b>通過<b>細胞膜</b>的擴散。外面比較鹹，水就往外跑；外面是清水，水就往裡跑。</p><div class="cards"><section class="card"><h3>擴散和滲透</h3><div class="tw"><table><tr><th></th><th>移動的是</th><th>例子</th></tr><tr><td><b>擴散</b></td><td>任何物質，從濃度高移到濃度低</td><td>墨水在清水中散開、氧氣進入細胞</td></tr><tr><td><b>滲透</b></td><td>只有<b>水</b>，而且要通過<b>細胞膜</b></td><td>鹽醃小黃瓜出水、海帶芽泡水變大</td></tr></table></div></section><section class="card"><h3>怎麼通過細胞膜</h3><div class="tw"><table><tr><th>通過方式</th><th>物質</th></tr><tr><td>直接通過</td><td>氧氣、二氧化碳、水</td></tr><tr><td>靠細胞膜上的<b>特殊蛋白質</b></td><td>葡萄糖、胺基酸、礦物質、水</td></tr><tr><td>太大，無法直接通過</td><td>澱粉、蛋白質、脂質</td></tr></table></div></section><section class="card"><h3>細胞放進不同的溶液</h3><div class="tw"><table><tr><th>外面的溶液</th><th>水的進出</th><th>動物細胞</th><th>植物細胞</th></tr><tr><td>清水</td><td>進 ＞ 出</td><td>膨脹，可能<b>破裂</b></td><td>膨脹，但<b>不破裂</b></td></tr><tr><td>生理食鹽水</td><td>進 ＝ 出</td><td>不變</td><td>不變</td></tr><tr><td>濃食鹽水</td><td>進 ＜ 出</td><td>萎縮</td><td>細胞膜以內萎縮，細胞壁大致還在原位</td></tr></table></div></section><section class="card tip"><h3>🧠 兩種「濃度」不要搞混</h3><p>題目說的「濃度」通常是<b>鹽、糖</b>的濃度。水會往鹽、糖濃度<b>高</b>的一邊移動。<br>換成「<b>含水比例</b>」來想，水是從含水比例<b>高</b>移到<b>低</b>。兩句話說的是同一件事。</p></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">氧氣、二氧化碳進出細胞叫「滲透」</p><p class="v">移動的不是水，要寫<b>擴散</b>。</p></div><div class="trap"><p class="x">在生理食鹽水裡，水就不動了</p><p class="v">水仍然進進出出，只是兩個方向的量<b>相等</b>。</p></div><div class="trap"><p class="x">植物細胞泡在清水裡也會破裂</p><p class="v">有<b>細胞壁</b>撐住，所以不會破。</p></div><div class="trap"><p class="x">鹽醃蔬菜變小，是因為鹽跑進細胞</p><p class="v">主要原因是細胞裡的<b>水跑出來</b>。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="osmosis"></section><section class="game" data-g="01-04-0"></section><section class="game" data-g="01-04-1"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-o1" data-a="C"><p class="src">第 1 題</p><div class="stem">萎軟的生菜葉泡在清水裡一陣子，又變得挺直。主要原因是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>細胞裡的水移到細胞外</span></button><button type="button" data-k="B"><b>B</b><span>清水裡的養分進入細胞</span></button><button type="button" data-k="C"><b>C</b><span>水從細胞外進入細胞內</span></button><button type="button" data-k="D"><b>D</b><span>細胞壁溶在水裡</span></button></div><div class="sol"><p class="res"></p><ul><li>清水的含水比例比細胞高，<b>水進入細胞</b>，細胞膨脹，葉子就變挺。</li></ul></div></article><article class="q" id="w-o2" data-a="A"><p class="src">第 2 題</p><div class="stem">把相同的紅血球放進三種濃度不同的食鹽水，一段時間後量它們的體積（放入前當作 100）。三種食鹽水的濃度由大到小是哪一個？<div class="tw"><table><tr><th>食鹽水</th><th>甲</th><th>乙</th><th>丙</th></tr><tr><td>紅血球體積</td><td>100</td><td>70</td><td>125</td></tr></table></div></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>乙＞甲＞丙</span></button><button type="button" data-k="B"><b>B</b><span>丙＞甲＞乙</span></button><button type="button" data-k="C"><b>C</b><span>甲＞乙＞丙</span></button><button type="button" data-k="D"><b>D</b><span>乙＞丙＞甲</span></button></div><div class="sol"><p class="res"></p><ul><li>乙的體積變小，細胞失水，外面的濃度比細胞<b>高</b>。</li><li>甲不變，濃度和細胞相當。</li><li>丙的體積變大，細胞吸水，外面的濃度比細胞<b>低</b>。</li></ul></div></article><article class="q" id="w-o3" data-a="B"><p class="src">第 3 題</p><div class="stem">下列哪一個現象屬於<b>滲透作用</b>？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>打開香水，整個房間都聞得到</span></button><button type="button" data-k="B"><b>B</b><span>根部的細胞吸收土壤中的水</span></button><button type="button" data-k="C"><b>C</b><span>糖在水裡慢慢散開</span></button><button type="button" data-k="D"><b>D</b><span>氧氣由血液進入細胞</span></button></div><div class="sol"><p class="res"></p><ul><li>滲透作用是<b>水</b>通過<b>細胞膜</b>的擴散。</li><li>其他三個移動的都不是水，屬於擴散作用。</li></ul></div></article><article class="q" id="w-o4" data-a="D"><p class="src">第 4 題</p><div class="stem">把植物細胞放進很濃的糖水，過一段時間後，最可能看到什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>細胞吸水後破裂</span></button><button type="button" data-k="B"><b>B</b><span>細胞壁溶解消失</span></button><button type="button" data-k="C"><b>C</b><span>細胞完全沒有變化</span></button><button type="button" data-k="D"><b>D</b><span>細胞膜往內縮，和細胞壁之間出現空隙</span></button></div><div class="sol"><p class="res"></p><ul><li>外面很濃，細胞<b>失水</b>，細胞膜以內縮小。</li><li>細胞壁比較硬，大致留在原位，所以中間出現空隙。</li></ul></div></article><article class="q" id="w-o5" data-a="A"><p class="src">第 5 題</p><div class="stem">澱粉要先分解成葡萄糖，才能被細胞吸收。主要原因是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>澱粉太大，無法通過細胞膜</span></button><button type="button" data-k="B"><b>B</b><span>澱粉裡沒有能量</span></button><button type="button" data-k="C"><b>C</b><span>細胞不需要使用糖</span></button><button type="button" data-k="D"><b>D</b><span>細胞膜只讓水通過</span></button></div><div class="sol"><p class="res"></p><ul><li>澱粉是<b>大分子</b>，無法通過細胞膜。</li><li>葡萄糖比較小，可以經由細胞膜上的特殊蛋白質進入細胞。</li></ul></div></article></div>
+</div><div class="topic" id="t01-05" hidden>
+<h2>🧱 組成層次</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one">細胞 → 組織 → 器官 → <b>器官系統</b> → 個體。<b>植物沒有器官系統</b>這一層。</p><div class="cards"><section class="card"><h3>每一層是什麼</h3><div class="tw"><table><tr><th>層次</th><th>意思</th><th>植物</th><th>動物</th></tr><tr><td>細胞</td><td>最基本的單位</td><td>保衛細胞</td><td>紅血球</td></tr><tr><td><b>組織</b></td><td>相似的細胞聚在一起</td><td>表皮、輸導組織</td><td>皮膜、肌肉、<b>血液</b></td></tr><tr><td><b>器官</b></td><td>幾種組織合作</td><td>根莖葉、花果實種子</td><td>胃、心臟</td></tr><tr><td>器官系統</td><td>幾個器官合作</td><td><b>沒有</b></td><td>消化、循環系統</td></tr><tr><td>個體</td><td>一個完整的生物</td><td>一棵榕樹</td><td>一隻獼猴</td></tr></table></div></section><section class="card"><h3>三種單細胞生物</h3><div class="tw"><table><tr><th>生物</th><th>運動構造</th><th>葉綠體</th><th>細胞壁</th></tr><tr><td>草履蟲</td><td>纖毛</td><td>✗</td><td>✗</td></tr><tr><td>眼蟲</td><td>鞭毛</td><td>✓</td><td>✗</td></tr><tr><td>單胞藻</td><td>鞭毛</td><td>✓</td><td>✓</td></tr></table></div></section><section class="card"><h3>容易考的例子</h3><ul><li><b>未受精的雞蛋</b>：細胞層次。</li><li><b>血液</b>：組織。</li><li><b>一顆果實、一顆種子、一片葉</b>：器官。</li><li><b>草履蟲</b>：只有一個細胞，所以是細胞，也是個體。</li><li><b>病毒</b>：沒有細胞，五個層次都沒有。</li></ul></section><section class="card tip"><h3>🧠 分不清組織和器官時</h3><p>問自己：裡面的細胞是不是<b>同一類</b>？<br>同一類聚在一起是<b>組織</b>；好幾種組織合作做一件事是<b>器官</b>。</p></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">植物也有器官系統</p><p class="v">植物的器官直接組成個體。</p></div><div class="trap"><p class="x">一顆蘋果、一顆綠豆是個體</p><p class="v">果實和種子都是<b>器官</b>。</p></div><div class="trap"><p class="x">單細胞生物也有組織</p><p class="v">它只有一個細胞，沒有組織和器官。</p></div><div class="trap"><p class="x">有葉綠體就有細胞壁</p><p class="v">眼蟲有葉綠體，但沒有細胞壁。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="game" data-g="01-05-0"></section><section class="game" data-g="01-05-1"></section><section class="game" data-g="01-05-2"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-l1" data-a="C"><p class="src">第 1 題</p><div class="stem">一顆番茄和下列何者屬於同一個組成層次？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>血液</span></button><button type="button" data-k="B"><b>B</b><span>紅血球</span></button><button type="button" data-k="C"><b>C</b><span>心臟</span></button><button type="button" data-k="D"><b>D</b><span>消化系統</span></button></div><div class="sol"><p class="res"></p><ul><li>番茄是果實，屬於<b>器官</b>，心臟也是器官。</li><li>血液是組織，紅血球是細胞，消化系統是器官系統。</li></ul></div></article><article class="q" id="w-l2" data-a="B"><p class="src">第 2 題</p><div class="stem">芒果樹的組成層次，由小到大依序為何？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>細胞 → 器官 → 組織 → 個體</span></button><button type="button" data-k="B"><b>B</b><span>細胞 → 組織 → 器官 → 個體</span></button><button type="button" data-k="C"><b>C</b><span>組織 → 細胞 → 器官 → 個體</span></button><button type="button" data-k="D"><b>D</b><span>細胞 → 組織 → 器官 → 器官系統 → 個體</span></button></div><div class="sol"><p class="res"></p><ul><li>植物<b>沒有器官系統</b>，器官直接組成個體。</li></ul></div></article><article class="q" id="w-l3" data-a="D"><p class="src">第 3 題</p><div class="stem">小晴在池水中看到一種單細胞生物：有葉綠體，會用鞭毛游動，但是沒有細胞壁。牠最可能是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>草履蟲</span></button><button type="button" data-k="B"><b>B</b><span>單胞藻</span></button><button type="button" data-k="C"><b>C</b><span>水蘊草</span></button><button type="button" data-k="D"><b>D</b><span>眼蟲</span></button></div><div class="sol"><p class="res"></p><ul><li>有葉綠體、沒有細胞壁的是<b>眼蟲</b>。</li><li>單胞藻有細胞壁；草履蟲用纖毛，沒有葉綠體；水蘊草是多細胞植物。</li></ul></div></article><article class="q" id="w-l4" data-a="A"><p class="src">第 4 題</p><div class="stem">關於草履蟲，下列敘述何者正確？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>一個細胞就能表現各種生命現象</span></button><button type="button" data-k="B"><b>B</b><span>身體由許多種組織構成</span></button><button type="button" data-k="C"><b>C</b><span>牠有消化系統</span></button><button type="button" data-k="D"><b>D</b><span>牠的纖毛是一種器官</span></button></div><div class="sol"><p class="res"></p><ul><li>草履蟲是單細胞生物，<b>一個細胞就是一個個體</b>。</li><li>牠沒有組織、器官和器官系統。</li></ul></div></article><article class="q" id="w-l5" data-a="B"><p class="src">第 5 題</p><div class="stem">胃的內側有皮膜，中間有肌肉，還有血液流過，一起完成消化的工作。這個例子說明了什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>一個細胞可以組成一個系統</span></button><button type="button" data-k="B"><b>B</b><span>幾種組織可以組成一個器官</span></button><button type="button" data-k="C"><b>C</b><span>幾個器官可以組成一個組織</span></button><button type="button" data-k="D"><b>D</b><span>胃是一個完整的個體</span></button></div><div class="sol"><p class="res"></p><ul><li>皮膜、肌肉、血液都是<b>組織</b>，合起來組成<b>器官</b>：胃。</li></ul></div></article></div>
+</div><div class="topic" id="t02-01" hidden>
+<h2>🍚 養分檢驗</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one"><b>碘液</b>測澱粉：黃褐 → 藍黑。<b>本氏液</b>測葡萄糖：淡藍 → 綠、黃、橙、紅，而且<b>要加熱</b>。</p><div class="cards"><section class="card"><h3>兩種試劑</h3><div class="tw"><table><tr><th></th><th>碘液</th><th>本氏液</th></tr><tr><td>測什麼</td><td><b>澱粉</b></td><td><b>葡萄糖</b></td></tr><tr><td>原本的顏色</td><td><b>黃褐色</b></td><td><b>淡藍色</b></td></tr><tr><td>有反應時</td><td>藍黑色或紫紅色</td><td>綠 → 黃 → 橙 → 紅（糖越多越紅）</td></tr><tr><td>要加熱嗎</td><td>不用</td><td>要，隔水加熱</td></tr></table></div></section><section class="card"><h3>六大養分</h3><div class="tw"><table><tr><th>養分</th><th>每公克熱量</th><th>功能</th></tr><tr><td>醣類</td><td>4 大卡</td><td>主要的能量來源</td></tr><tr><td>蛋白質</td><td>4 大卡</td><td>構成身體，也是酵素的主要成分</td></tr><tr><td><b>脂質</b></td><td><b>9 大卡</b></td><td>構成細胞膜，皮下脂肪可保溫</td></tr><tr><td>水</td><td>0</td><td>溶解並運送物質</td></tr><tr><td>礦物質</td><td>0</td><td>鐵和造血有關，鈣構成骨骼牙齒</td></tr><tr><td>維生素</td><td>0</td><td>缺 A：夜盲症；缺 C：壞血病</td></tr></table></div></section><section class="card"><h3>算熱量</h3><ul><li>食物熱量（大卡）＝ 醣類 × 4 ＋ 蛋白質 × 4 ＋ 脂質 × 9。</li><li>水吸收的熱量（<b>卡</b>）＝ 水的公克數 × 上升的溫度。</li><li>1 大卡 ＝ 1000 卡。</li><li>看包裝時，先看是「每 100 公克」還是「整包」。</li></ul></section><section class="card tip"><h3>🧠 看到「藍」先停一下</h3><p><b>淡藍色</b>是本氏液<b>還沒反應</b>的顏色。加熱後仍是淡藍，表示沒有測到葡萄糖。<br><b>藍黑色</b>是碘液<b>已經反應</b>的顏色，表示有澱粉。</p></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">碘液由淡藍色變紅色</p><p class="v">那是本氏液。碘液由<b>黃褐色變藍黑色</b>。</p></div><div class="trap"><p class="x">本氏液加下去沒變色，就是沒有糖</p><p class="v">要先<b>隔水加熱</b>，才能下結論。</p></div><div class="trap"><p class="x">脂質每公克也是 4 大卡</p><p class="v">脂質是 <b>9 大卡</b>。</p></div><div class="trap"><p class="x">維生素、礦物質可以提供能量</p><p class="v">它們沒有熱量，但身體一樣需要。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="reagent"></section><section class="sim" data-sim="kcal"></section><section class="game" data-g="02-01-0"></section><section class="game" data-g="02-01-1"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-n1" data-a="D"><p class="src">第 1 題</p><div class="stem">檢驗四種食物的汁液，結果如表。哪一種同時含有澱粉和葡萄糖？<div class="tw"><table><tr><th>食物</th><th>碘液</th><th>本氏液（加熱後）</th></tr><tr><td>甲</td><td>藍黑色</td><td>淡藍色</td></tr><tr><td>乙</td><td>黃褐色</td><td>橙色</td></tr><tr><td>丙</td><td>黃褐色</td><td>淡藍色</td></tr><tr><td>丁</td><td>藍黑色</td><td>黃色</td></tr></table></div></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>甲</span></button><button type="button" data-k="B"><b>B</b><span>乙</span></button><button type="button" data-k="C"><b>C</b><span>丙</span></button><button type="button" data-k="D"><b>D</b><span>丁</span></button></div><div class="sol"><p class="res"></p><ul><li>碘液變<b>藍黑色</b>：有澱粉，是甲、丁。</li><li>本氏液加熱後<b>不是淡藍色</b>：有葡萄糖，是乙、丁。</li><li>兩個都有的是丁。</li></ul></div></article><article class="q" id="w-n2" data-a="B"><p class="src">第 2 題</p><div class="stem">一包餅乾含有醣類 20 公克、蛋白質 3 公克、脂質 8 公克。這包餅乾約有多少熱量？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>124 大卡</span></button><button type="button" data-k="B"><b>B</b><span>164 大卡</span></button><button type="button" data-k="C"><b>C</b><span>219 大卡</span></button><button type="button" data-k="D"><b>D</b><span>279 大卡</span></button></div><div class="sol"><p class="res"></p><ul><li>醣類 20 × 4 ＝ 80，蛋白質 3 × 4 ＝ 12，脂質 8 × <b>9</b> ＝ 72。</li><li>80 ＋ 12 ＋ 72 ＝ 164 大卡。</li></ul></div></article><article class="q" id="w-n3" data-a="A"><p class="src">第 3 題</p><div class="stem">小凱把本氏液加進果汁，看到淡藍色，就說「果汁沒有葡萄糖」。他漏掉了哪一個步驟？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>隔水加熱後再看顏色</span></button><button type="button" data-k="B"><b>B</b><span>再多加一些清水</span></button><button type="button" data-k="C"><b>C</b><span>改滴碘液來測葡萄糖</span></button><button type="button" data-k="D"><b>D</b><span>放進冰箱冷藏</span></button></div><div class="sol"><p class="res"></p><ul><li>本氏液要<b>隔水加熱</b>才會變色，還沒加熱不能下結論。</li><li>碘液測的是澱粉，不是葡萄糖。</li></ul></div></article><article class="q" id="w-n4" data-a="C"><p class="src">第 4 題</p><div class="stem">有個人長期不吃蔬菜和水果，牙齦常常出血，醫生說是壞血病。他最可能缺少哪一種養分？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>維生素 A</span></button><button type="button" data-k="B"><b>B</b><span>脂質</span></button><button type="button" data-k="C"><b>C</b><span>維生素 C</span></button><button type="button" data-k="D"><b>D</b><span>鐵</span></button></div><div class="sol"><p class="res"></p><ul><li>壞血病和缺乏<b>維生素 C</b> 有關。</li><li>缺維生素 A 可能造成夜盲症，缺鐵可能造成貧血。</li></ul></div></article><article class="q" id="w-n5" data-a="B"><p class="src">第 5 題</p><div class="stem">一包洋芋片重 50 公克，標示寫著「每 100 公克含熱量 520 大卡」。吃完整包，會攝取多少熱量？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>52 大卡</span></button><button type="button" data-k="B"><b>B</b><span>260 大卡</span></button><button type="button" data-k="C"><b>C</b><span>520 大卡</span></button><button type="button" data-k="D"><b>D</b><span>1040 大卡</span></button></div><div class="sol"><p class="res"></p><ul><li>標示是<b>每 100 公克</b>，整包只有 50 公克，是一半。</li><li>520 ÷ 2 ＝ 260 大卡。</li></ul></div></article></div>
+</div><div class="topic" id="t02-02" hidden>
+<h2>🔑 酵素</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one">酵素的主要成分是<b>蛋白質</b>。低溫只是<b>變慢</b>，高溫會<b>破壞</b>，被破壞就不會恢復。</p><div class="cards"><section class="card"><h3>酵素的特性</h3><div class="tw"><table><tr><th>特性</th><th>說明</th></tr><tr><td>主要成分</td><td>大部分是<b>蛋白質</b>，不管它分解什麼</td></tr><tr><td>專一性</td><td>一種酵素只作用在特定的<b>受質</b>，像鑰匙配鎖</td></tr><tr><td>可重複使用</td><td>反應前後酵素本身不變</td></tr><tr><td>受溫度影響</td><td>人體酵素約 37°C 活性最大</td></tr><tr><td>受酸鹼影響</td><td>胃的酵素適合酸性，唾液接近中性，小腸適合鹼性</td></tr></table></div></section><section class="card"><h3>低溫和高溫不一樣</h3><div class="tw"><table><tr><th></th><th>酵素怎麼了</th><th>回到適當溫度</th></tr><tr><td>低溫</td><td>活性<b>降低</b></td><td>可以恢復</td></tr><tr><td>高溫</td><td>被<b>破壞</b></td><td>不能恢復</td></tr></table></div></section><section class="card"><h3>兩種試劑一起看（澱粉＋澱粉酶）</h3><div class="tw"><table><tr><th>碘液</th><th>本氏液</th><th>判斷</th></tr><tr><td>藍黑</td><td>淡藍</td><td>酵素<b>沒有作用</b></td></tr><tr><td>藍黑</td><td>變色</td><td>有作用，<b>還沒分解完</b></td></tr><tr><td>黃褐</td><td>變色</td><td>已經<b>分解完</b></td></tr></table></div></section><section class="card"><h3>唾液實驗的兩次加熱</h3><ul><li><b>35～40°C 溫水浴</b>：接近體溫，讓酵素活性最大。</li><li><b>加本氏液後用沸水</b>：本氏液要加熱才會變色。</li><li>代謝包括<b>分解</b>（大變小）和<b>合成</b>（小變大），兩種都需要酵素。</li></ul></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">澱粉酶的成分是澱粉</p><p class="v">名稱說的是它<b>作用的對象</b>。成分都是蛋白質。</p></div><div class="trap"><p class="x">碘液變藍黑，就是酵素失效</p><p class="v">可能只是還沒分解完，要<b>兩種試劑一起看</b>。</p></div><div class="trap"><p class="x">酵素在胃裡被破壞，到小腸會恢復</p><p class="v">被破壞就沒有活性了。</p></div><div class="trap"><p class="x">溫度越高，反應越快</p><p class="v">超過適當溫度，活性會快速下降。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="enzyme"></section><section class="game" data-g="02-02-0"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-e1" data-a="C"><p class="src">第 1 題</p><div class="stem">某種洗衣精含有能分解蛋白質的酵素，說明書寫著「請用 40°C 以下的水」。有人改用剛煮沸的水，酵素的去汙效果反而變差。最可能的原因是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>熱水讓酵素變成澱粉</span></button><button type="button" data-k="B"><b>B</b><span>酵素在高溫時作用太快</span></button><button type="button" data-k="C"><b>C</b><span>高溫破壞了酵素</span></button><button type="button" data-k="D"><b>D</b><span>酵素只能在冰水裡作用</span></button></div><div class="sol"><p class="res"></p><ul><li>酵素的主要成分是蛋白質，<b>高溫會破壞</b>它。</li><li>被破壞後就不能分解汙漬裡的蛋白質。</li></ul></div></article><article class="q" id="w-e2" data-a="A"><p class="src">第 2 題</p><div class="stem">有一種洗衣精只含有<b>蛋白酶</b>。其中的酵素對哪一種汙漬最有效？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>蛋液</span></button><button type="button" data-k="B"><b>B</b><span>米漿</span></button><button type="button" data-k="C"><b>C</b><span>沙拉油</span></button><button type="button" data-k="D"><b>D</b><span>泥土</span></button></div><div class="sol"><p class="res"></p><ul><li>酵素有<b>專一性</b>，蛋白酶只分解蛋白質，蛋液含有很多蛋白質。</li><li>米漿主要是澱粉，沙拉油是脂質，泥土不是蛋白質。</li></ul></div></article><article class="q" id="w-e3" data-a="B"><p class="src">第 3 題</p><div class="stem">甲、乙、丙三支試管都裝有澱粉液和唾液，先放在不同溫度 10 分鐘，再各取一些用碘液檢驗，結果如表。接著把三支都移到 37°C，等足夠的時間後再檢驗一次。甲和丙最可能是什麼結果？<div class="tw"><table><tr><th>試管</th><th>甲</th><th>乙</th><th>丙</th></tr><tr><td>溫度</td><td>5°C</td><td>37°C</td><td>90°C</td></tr><tr><td>碘液</td><td>藍黑色</td><td>黃褐色</td><td>藍黑色</td></tr></table></div></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>甲、丙都是藍黑色</span></button><button type="button" data-k="B"><b>B</b><span>甲是黃褐色，丙是藍黑色</span></button><button type="button" data-k="C"><b>C</b><span>甲是藍黑色，丙是黃褐色</span></button><button type="button" data-k="D"><b>D</b><span>甲、丙都是黃褐色</span></button></div><div class="sol"><p class="res"></p><ul><li>甲只是低溫讓酵素<b>變慢</b>，回到 37°C 又能分解澱粉，所以變成黃褐色。</li><li>丙的酵素被高溫<b>破壞</b>，不會恢復，澱粉還在，仍是藍黑色。</li></ul></div></article><article class="q" id="w-e4" data-a="D"><p class="src">第 4 題</p><div class="stem">關於酵素，下列敘述何者正確？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>作用一次就會用完</span></button><button type="button" data-k="B"><b>B</b><span>一種酵素能分解所有養分</span></button><button type="button" data-k="C"><b>C</b><span>只能幫助分解，不能幫助合成</span></button><button type="button" data-k="D"><b>D</b><span>主要成分是蛋白質</span></button></div><div class="sol"><p class="res"></p><ul><li>酵素的主要成分是<b>蛋白質</b>。</li><li>它可以重複使用，有專一性，分解和合成都需要酵素。</li></ul></div></article><article class="q" id="w-e5" data-a="B"><p class="src">第 5 題</p><div class="stem">圖中是人體兩種消化酵素在不同酸鹼值下的活性。甲最可能在哪一個器官裡作用？<svg class="qsvg" viewBox="0 0 390 244" role="img" aria-label="兩種酵素的活性和酸鹼值的關係圖，甲在 pH 2 最大，乙在 pH 8 最大"><g font-size="18" fill="currentColor"><path d="M44 30V190H380" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="44" y="212" text-anchor="middle">0</text><path d="M44 190v-5" stroke="currentColor"/><text x="98" y="212" text-anchor="middle">2</text><path d="M98 190v-5" stroke="currentColor"/><text x="152" y="212" text-anchor="middle">4</text><path d="M152 190v-5" stroke="currentColor"/><text x="206" y="212" text-anchor="middle">6</text><path d="M206 190v-5" stroke="currentColor"/><text x="260" y="212" text-anchor="middle">8</text><path d="M260 190v-5" stroke="currentColor"/><text x="314" y="212" text-anchor="middle">10</text><path d="M314 190v-5" stroke="currentColor"/><text x="368" y="212" text-anchor="middle">12</text><path d="M368 190v-5" stroke="currentColor"/><text x="206" y="238" text-anchor="middle">酸鹼值（pH）</text><text x="4" y="22">活性</text><text x="98" y="40" text-anchor="middle" font-weight="800">甲</text><text x="260" y="40" text-anchor="middle" font-weight="800">乙</text></g><path d="M44 185L49 180L55 173L60 162L66 147L71 129L76 108L82 86L87 67L93 55L98 50L103 55L109 67L114 86L120 108L125 129L130 147L136 162L141 173L147 180L152 185L157 187L163 189L168 189L174 190L179 190L184 190L190 190L195 190L201 190L206 190L211 190L217 190L222 190L228 190L233 190L238 190L244 190L249 190L255 190L260 190L265 190L271 190L276 190L282 190L287 190L292 190L298 190L303 190L309 190L314 190L319 190L325 190L330 190L336 190L341 190L346 190L352 190L357 190L363 190L368 190" fill="none" stroke="#d35400" stroke-width="3.5"/><path d="M44 190L49 190L55 190L60 190L66 190L71 190L76 190L82 190L87 190L93 190L98 190L103 190L109 190L114 190L120 190L125 190L130 190L136 190L141 190L147 190L152 190L157 190L163 190L168 189L174 189L179 187L184 186L190 183L195 179L201 174L206 166L211 157L217 145L222 131L228 116L233 100L238 85L244 71L249 60L255 52L260 50L265 52L271 60L276 71L282 85L287 100L292 116L298 131L303 145L309 157L314 166L319 174L325 179L330 183L336 186L341 187L346 189L352 189L357 190L363 190L368 190" fill="none" stroke="#2e86c1" stroke-width="3.5" stroke-dasharray="9 5"/></svg></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>口腔</span></button><button type="button" data-k="B"><b>B</b><span>胃</span></button><button type="button" data-k="C"><b>C</b><span>小腸</span></button><button type="button" data-k="D"><b>D</b><span>大腸</span></button></div><div class="sol"><p class="res"></p><ul><li>甲在 pH 2 活性最大，適合<b>強酸</b>的環境，也就是胃。</li><li>乙在 pH 8 活性最大，適合小腸的弱鹼性環境。</li></ul></div></article></div>
+</div><div class="topic" id="t02-03" hidden>
+<h2>🌿 光合作用</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one"><b>水 ＋ 二氧化碳 →（光、葉綠體）→ 葡萄糖 ＋ 氧氣 ＋ 水</b>。實驗用<b>碘液</b>測葉片有沒有<b>澱粉</b>。</p><div class="cards"><section class="card"><h3>葉片的構造</h3><div class="tw"><table><tr><th>構造</th><th>功能</th><th>葉綠體</th></tr><tr><td><b>角質層</b></td><td><b>防止水分散失</b></td><td>✗</td></tr><tr><td>表皮細胞</td><td>保護，光線能穿透</td><td>✗</td></tr><tr><td><b>保衛細胞</b></td><td>控制氣孔開閉</td><td>✓</td></tr><tr><td><b>葉肉細胞</b></td><td>光合作用的主要場所</td><td>✓</td></tr><tr><td>葉脈</td><td>運送水分和養分</td><td>✗</td></tr></table></div></section><section class="card"><h3>實驗步驟和目的</h3><div class="tw"><table><tr><th>步驟</th><th>為什麼</th></tr><tr><td>先放暗處</td><td>用掉原有的澱粉</td></tr><tr><td>熱水</td><td><b>軟化</b>葉片</td></tr><tr><td>酒精隔水加熱</td><td><b>溶出葉綠素</b>；酒精易燃，不可直接加熱</td></tr><tr><td>熱水漂洗</td><td>洗去酒精</td></tr><tr><td>碘液</td><td>測<b>澱粉</b>：有是藍黑，沒有是黃褐</td></tr></table></div></section><section class="card"><h3>比較哪兩片葉子</h3><div class="tw"><table><tr><th>兩片只差</th><th>證明光合作用需要</th></tr><tr><td>有沒有包鋁箔</td><td>光</td></tr><tr><td>綠色或白色部分</td><td>葉綠體</td></tr><tr><td>有沒有塗凡士林</td><td>二氧化碳（氣孔被封住）</td></tr></table></div></section><section class="card"><h3>原料和產物</h3><ul><li><b>水</b>由根吸收，也是產物之一。</li><li><b>二氧化碳</b>由氣孔進入。</li><li><b>葡萄糖</b>可以轉變成澱粉儲存。</li><li><b>氧氣</b>供自己使用，多的由氣孔排出。</li><li><b>呼吸作用整天都在進行</b>，光合作用要有光。</li></ul></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">防止水分散失的是表皮</p><p class="v">是表皮外面的<b>角質層</b>。表皮細胞負責保護。</p></div><div class="trap"><p class="x">表皮細胞也有葉綠體</p><p class="v">葉片中只有<b>葉肉細胞</b>和<b>保衛細胞</b>有。</p></div><div class="trap"><p class="x">植物晚上才行呼吸作用</p><p class="v">白天、晚上都有呼吸作用。</p></div><div class="trap"><p class="x">植物的養分從土壤吸收</p><p class="v">根吸收水和礦物質，葡萄糖由光合作用製造。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="leaf"></section><section class="game" data-g="02-03-0"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-p1" data-a="C"><p class="src">第 1 題</p><div class="stem">有一種植物的葉子，邊緣是白色，中間是綠色。照光後去除葉綠素，再滴碘液，只有原本綠色的部分變成藍黑色。這說明光合作用需要什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>光</span></button><button type="button" data-k="B"><b>B</b><span>水</span></button><button type="button" data-k="C"><b>C</b><span>葉綠體</span></button><button type="button" data-k="D"><b>D</b><span>二氧化碳</span></button></div><div class="sol"><p class="res"></p><ul><li>同一片葉子的光、水、二氧化碳都差不多，差別在有沒有<b>葉綠體</b>。</li></ul></div></article><article class="q" id="w-p2" data-a="A"><p class="src">第 2 題</p><div class="stem">用酒精溶出葉綠素時，為什麼要隔水加熱？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>酒精易燃，直接加熱容易起火</span></button><button type="button" data-k="B"><b>B</b><span>酒精加熱後不會沸騰</span></button><button type="button" data-k="C"><b>C</b><span>隔水加熱能讓葉片變得更綠</span></button><button type="button" data-k="D"><b>D</b><span>這樣澱粉才會溶到水裡</span></button></div><div class="sol"><p class="res"></p><ul><li>酒精<b>易燃</b>，隔水加熱比較安全。</li><li>葉綠素會溶到酒精裡，所以葉片的顏色會變淡。</li></ul></div></article><article class="q" id="w-p3" data-a="D"><p class="src">第 3 題</p><div class="stem">小宇把水草放在水中，只改變燈和水草的距離，計算水草每分鐘冒出的氣泡數。下列說明何者最合理？<div class="tw"><table><tr><th>燈的距離</th><th>10 公分</th><th>20 公分</th><th>40 公分</th></tr><tr><td>每分鐘氣泡數</td><td>32</td><td>15</td><td>4</td></tr></table></div></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>氣泡裡主要是光合作用用掉的二氧化碳</span></button><button type="button" data-k="B"><b>B</b><span>燈越遠，光合作用越快</span></button><button type="button" data-k="C"><b>C</b><span>光合作用和光沒有關係</span></button><button type="button" data-k="D"><b>D</b><span>燈越近，水草產生的氧氣越多</span></button></div><div class="sol"><p class="res"></p><ul><li>光合作用會產生<b>氧氣</b>，氣泡越多，表示光合作用越快。</li><li>燈越近，光越強，氣泡也越多。</li></ul></div></article><article class="q" id="w-p4" data-a="B"><p class="src">第 4 題</p><div class="stem">晚上關燈後，房間裡完全沒有光。這時盆栽的葉子會進行哪一種作用？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>只有光合作用</span></button><button type="button" data-k="B"><b>B</b><span>只有呼吸作用</span></button><button type="button" data-k="C"><b>C</b><span>兩種作用都有</span></button><button type="button" data-k="D"><b>D</b><span>兩種作用都沒有</span></button></div><div class="sol"><p class="res"></p><ul><li>光合作用需要光，所以停止。</li><li><b>呼吸作用</b>不需要光，白天和晚上都在進行。</li></ul></div></article><article class="q" id="w-p5" data-a="A"><p class="src">第 5 題</p><div class="stem">葉片的表皮外面有一層像蠟的構造，能減少水分散失。它是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>角質層</span></button><button type="button" data-k="B"><b>B</b><span>葉脈</span></button><button type="button" data-k="C"><b>C</b><span>葉肉細胞</span></button><button type="button" data-k="D"><b>D</b><span>氣孔</span></button></div><div class="sol"><p class="res"></p><ul><li><b>角質層</b>在表皮外面，能防止水分散失。</li><li>葉脈負責運送，葉肉細胞行光合作用，氣孔是氣體進出的地方。</li></ul></div></article></div>
+</div><div class="topic" id="t02-04" hidden>
+<h2>🍽️ 消化</h2>
+<div class="steps" role="tablist"><button type="button" data-s="1">① 看懂</button><button type="button" data-s="2">② 動手</button><button type="button" data-s="3">③ 練習 <small></small></button></div>
+<div class="step" data-s="1"><p class="one">澱粉從<b>口腔</b>、蛋白質從<b>胃</b>、脂質從<b>小腸</b>開始分解。<b>胰液</b>對三種都有作用。</p><div class="cards"><section class="card"><h3>五種消化液</h3><div class="tw"><table><tr><th>消化液</th><th>誰分泌</th><th>在哪裡作用</th><th>分解什麼</th></tr><tr><td>唾液</td><td>唾腺</td><td>口腔</td><td>澱粉</td></tr><tr><td>胃液</td><td>胃腺</td><td>胃</td><td>蛋白質</td></tr><tr><td><b>膽汁</b></td><td><b>肝臟</b>（膽囊只儲存）</td><td>小腸</td><td>沒有酵素，把脂質<b>乳化</b></td></tr><tr><td><b>胰液</b></td><td>胰臟</td><td>小腸</td><td><b>三種都能</b></td></tr><tr><td>腸液</td><td>腸腺</td><td>小腸</td><td>澱粉、蛋白質</td></tr></table></div></section><section class="card"><h3>最後分解成什麼</h3><div class="tw"><table><tr><th>大分子</th><th>小分子</th></tr><tr><td>澱粉</td><td>葡萄糖</td></tr><tr><td>蛋白質</td><td>胺基酸</td></tr><tr><td>脂質</td><td>脂肪酸＋甘油</td></tr></table></div></section><section class="card"><h3>消化道和消化腺</h3><ul><li><b>消化道</b>（食物會經過）：口腔 → 咽 → 食道 → 胃 → 小腸 → 大腸 → 肛門。</li><li><b>消化腺</b>（分泌消化液）：唾腺、胃腺、<b>肝臟</b>、胰臟、腸腺。</li><li>食物<b>不會經過</b>肝臟和胰臟，它們的消化液由導管送到小腸。</li></ul></section><section class="card"><h3>小腸和大腸</h3><ul><li><b>小腸</b>：消化和吸收的主要場所，<b>絨毛</b>增加吸收面積。</li><li>大部分的水也在小腸吸收。</li><li><b>大腸</b>：只吸收<b>剩餘</b>的水分，形成糞便。</li></ul></section></div><h3 class="sec">⚠️ 容易錯的地方</h3><div class="traps"><div class="trap"><p class="x">消化腺填「膽汁」</p><p class="v">膽汁是消化<b>液</b>，分泌它的消化腺是<b>肝臟</b>。</p></div><div class="trap"><p class="x">和水分最有關的一定是大腸</p><p class="v">吸收最多水的是<b>小腸</b>。先看清楚圖上有沒有畫大腸。</p></div><div class="trap"><p class="x">膽汁由膽囊分泌</p><p class="v"><b>肝臟</b>製造，膽囊只負責儲存。</p></div><div class="trap"><p class="x">膽汁能分解脂質</p><p class="v">膽汁沒有酵素，只把脂質乳化成小油滴。</p></div></div><button type="button" class="next" data-s="2">看完了，動手試試 →</button></div>
+<div class="step" data-s="2"><section class="sim" data-sim="digest"></section><section class="game" data-g="02-04-0"></section><section class="game" data-g="02-04-1"></section><button type="button" class="next" data-s="3">去做題目 →</button></div>
+<div class="step" data-s="3"><div class="filt"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="todo">還沒寫</button><button type="button" data-f="wrong">錯題再練</button><span class="score"></span></div>
+<p class="empty" hidden></p><article class="q" id="w-d1" data-a="B"><p class="src">第 1 題</p><div class="stem">白飯在嘴裡多嚼一陣子，會覺得有點甜。主要原因是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>胃液把蛋白質分解了</span></button><button type="button" data-k="B"><b>B</b><span>唾液把澱粉分解成較小的糖</span></button><button type="button" data-k="C"><b>C</b><span>膽汁把脂質乳化了</span></button><button type="button" data-k="D"><b>D</b><span>牙齒把澱粉變成蛋白質</span></button></div><div class="sol"><p class="res"></p><ul><li>唾液裡的酵素能把<b>澱粉</b>分解成較小的糖，所以有甜味。</li></ul></div></article><article class="q" id="w-d2" data-a="C"><p class="src">第 2 題</p><div class="stem">有人因為生病切除了<b>膽囊</b>。關於他的膽汁，下列敘述何者正確？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>完全不會再有膽汁</span></button><button type="button" data-k="B"><b>B</b><span>改由胃製造膽汁</span></button><button type="button" data-k="C"><b>C</b><span>肝臟仍會製造膽汁，只是不能先存起來</span></button><button type="button" data-k="D"><b>D</b><span>膽汁會改成分解蛋白質</span></button></div><div class="sol"><p class="res"></p><ul><li>膽汁由<b>肝臟</b>製造，膽囊只負責儲存。</li><li>沒有膽囊，膽汁仍會送到小腸。</li></ul></div></article><article class="q" id="w-d3" data-a="A"><p class="src">第 3 題</p><div class="stem">表中是三種消化液的特性。甲、乙、丙依序是什麼？<div class="tw"><table><tr><th>消化液</th><th>特性</th></tr><tr><td>甲</td><td>只能分解蛋白質</td></tr><tr><td>乙</td><td>澱粉、蛋白質、脂質都能分解</td></tr><tr><td>丙</td><td>沒有酵素，但能把脂質變成小油滴</td></tr></table></div></div><div class="opts"><button type="button" data-k="A"><b>A</b><span>胃液、胰液、膽汁</span></button><button type="button" data-k="B"><b>B</b><span>唾液、胰液、膽汁</span></button><button type="button" data-k="C"><b>C</b><span>胃液、膽汁、胰液</span></button><button type="button" data-k="D"><b>D</b><span>腸液、胃液、膽汁</span></button></div><div class="sol"><p class="res"></p><ul><li>只分解蛋白質的是<b>胃液</b>。</li><li>三種都能分解的是<b>胰液</b>。</li><li>沒有酵素、能乳化脂質的是<b>膽汁</b>。</li></ul></div></article><article class="q" id="w-d4" data-a="D"><p class="src">第 4 題</p><div class="stem">吃下一口麵包，食物<b>不會</b>經過下列哪一個器官？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>食道</span></button><button type="button" data-k="B"><b>B</b><span>胃</span></button><button type="button" data-k="C"><b>C</b><span>大腸</span></button><button type="button" data-k="D"><b>D</b><span>肝臟</span></button></div><div class="sol"><p class="res"></p><ul><li><b>肝臟</b>是消化腺，製造膽汁送到小腸，食物不會經過。</li><li>食道、胃、大腸都是消化道。</li></ul></div></article><article class="q" id="w-d5" data-a="B"><p class="src">第 5 題</p><div class="stem">小腸的內壁有很多細小的絨毛。這對人體最主要的好處是什麼？</div><div class="opts"><button type="button" data-k="A"><b>A</b><span>可以製造膽汁</span></button><button type="button" data-k="B"><b>B</b><span>增加吸收養分的面積</span></button><button type="button" data-k="C"><b>C</b><span>阻止水分被吸收</span></button><button type="button" data-k="D"><b>D</b><span>把大塊食物磨碎</span></button></div><div class="sol"><p class="res"></p><ul><li>絨毛讓內壁的<b>面積變大</b>，養分吸收得更快。</li><li>膽汁由肝臟製造；大部分的水也在小腸吸收。</li></ul></div></article></div>
+</div></main>
+<footer>作答紀錄只存在這台裝置的瀏覽器。<button type="button" id="reset">清除紀錄</button></footer>
+<div id="zoom" hidden></div>
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime(v || 0.07, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+
+</script>
+<script>
+var GAMES={"01-01-0": {"type": "order", "title": "科學方法的順序", "intro": "依照先後順序點。", "items": ["觀察", "提出問題", "文獻探討", "提出假設", "設計實驗", "結果與討論", "結論"], "note": "結果不支持假設時，回頭修改假設，再做實驗。"}, "01-01-1": {"title": "是哪一種變因？", "intro": "實驗：想知道<b>光照時間<\/b>會不會影響<b>豆苗的高度<\/b>。", "buckets": ["操縱變因", "應變變因", "控制變因"], "items": [["每天照光的時間", 0, "這是要探討的條件，由實驗者改變。"], ["豆苗長了幾公分", 1, "這是要測量的結果。"], ["每天澆的水量", 2, "和探討的問題無關，兩組要一樣。"], ["豆子的種類", 2, "兩組要用同一種豆子。"], ["種植的溫度", 2, "溫度也會影響生長，所以要一樣。"]]}, "01-02-0": {"title": "遇到這種狀況，要調哪裡？", "intro": "讀狀況，點出要調整的地方。", "buckets": ["光圈", "細調節輪", "旋轉盤", "移動玻片"], "items": [["換到高倍後，視野變得太暗", 0, "光圈調節進光量。反光鏡或光源也能調亮度。"], ["高倍下，影像有點模糊", 1, "高倍只能轉細調節輪。"], ["想從低倍物鏡換成高倍物鏡", 2, "換物鏡是轉旋轉盤，不是轉調節輪。"], ["目標在視野的左邊，想移到中央", 3, "複式的目標在左邊，玻片就往左移。"], ["高倍下，紅血球都疊在一起", 3, "換一個沒有重疊的位置看，所以要移動玻片。"]]}, "01-03-0": {"title": "是哪一種生命現象？", "intro": "讀例子，點出它屬於哪一種。", "buckets": ["代謝", "生長與發育", "感應與運動", "繁殖"], "items": [["含羞草被碰到，葉子合起來", 2, "對觸碰這個刺激產生反應。"], ["竹筍長成竹子", 1, "體積變大，也趨於成熟。"], ["母雞下蛋，孵出小雞", 3, "產生後代。"], ["把吃下的飯分解成葡萄糖", 0, "體內物質的分解，屬於代謝。"], ["植物製造葡萄糖", 0, "體內物質的合成，也屬於代謝。"], ["手碰到熱鍋，馬上縮回", 2, "對熱的刺激產生反應。"]]}, "01-04-0": {"title": "最準確的名稱：擴散還是滲透？", "intro": "先問兩件事：移動的是不是水？有沒有通過細胞膜？", "buckets": ["擴散", "滲透"], "items": [["氧氣從血液進入細胞", 0, "移動的是氧氣，不是水，所以是擴散。"], ["土壤中的水進入根部的細胞", 1, "是水，也通過細胞膜，所以是滲透。"], ["墨水滴進清水，慢慢散開", 0, "沒有通過細胞膜，所以是擴散。"], ["小黃瓜加鹽後出水", 1, "細胞裡的水通過細胞膜往外移動。"], ["二氧化碳從細胞裡跑出來", 0, "氣體進出細胞是擴散。"], ["紅血球放進清水後膨脹", 1, "水通過細胞膜進入細胞。"]]}, "01-04-1": {"title": "誰能通過細胞膜？", "intro": "點出它通過細胞膜的方式。", "buckets": ["直接通過", "靠特殊蛋白質", "太大過不去"], "items": [["氧氣", 0, "氧氣可以直接通過。"], ["葡萄糖", 1, "葡萄糖要靠特殊蛋白質。"], ["澱粉", 2, "澱粉是大分子，要先分解成葡萄糖。"], ["礦物質", 1, "礦物質要靠特殊蛋白質。"], ["二氧化碳", 0, "二氧化碳可以直接通過。"], ["蛋白質", 2, "蛋白質是大分子，要先分解成胺基酸。"], ["胺基酸", 1, "胺基酸要靠特殊蛋白質。"], ["水", [0, 1], "水兩種方式都可以：直接通過，或靠特殊蛋白質。"]]}, "01-05-0": {"type": "order", "title": "由小到大：從原子到個體", "intro": "以動物為例，從最小的開始點。", "items": ["原子", "分子", "細胞", "組織", "器官", "器官系統", "個體"], "note": "植物少了「器官系統」這一層。"}, "01-05-1": {"title": "它屬於哪一個層次？", "intro": "點出最適合的層次。", "buckets": ["細胞", "組織", "器官", "器官系統", "個體"], "items": [["一片葉子", 2, "由表皮、葉肉、輸導等組織組成。"], ["血液", 1, "血球和血漿組成，屬於組織。"], ["紅血球", 0, "一個紅血球就是一個細胞。"], ["口腔皮膜", 1, "由相似的皮膜細胞聚在一起。"], ["一顆蘋果", 2, "果實是生殖器官。"], ["口腔、胃、小腸和肝臟等一起消化食物", 3, "幾個器官合作，是消化系統。"], ["一顆活的蛤蠣", 4, "是一個完整的動物。"], ["一隻草履蟲", [0, 4], "單細胞生物：是一個細胞，也是一個個體。"], ["心臟", 2, "由肌肉、神經等組織組成。"]]}, "01-05-2": {"title": "草履蟲、眼蟲、單胞藻", "intro": "讀描述，點出是哪一種生物。", "buckets": ["草履蟲", "眼蟲", "單胞藻"], "items": [["用纖毛運動", 0, "三種裡只有草履蟲用纖毛。"], ["有葉綠體，但沒有細胞壁", 1, "眼蟲有葉綠體，沒有細胞壁。"], ["有葉綠體，也有細胞壁", 2, "單胞藻兩種都有。"], ["有感光的眼點，沒有細胞壁", 1, "眼蟲的名字就和眼點有關。"], ["沒有葉綠體", 0, "草履蟲不能自己製造養分。"]]}, "02-01-0": {"type": "order", "title": "本氏液的顏色：糖由少到多", "intro": "加熱後，從沒有測到葡萄糖開始點。", "items": ["淡藍", "綠", "黃", "橙", "紅"], "note": "越偏紅，葡萄糖越多。"}, "02-01-1": {"title": "能不能提供能量？", "intro": "點出它屬於哪一類。", "buckets": ["能提供能量", "不能提供能量"], "items": [["澱粉", 0, "澱粉是醣類，每公克 4 大卡。"], ["鈉", 1, "鈉是礦物質。"], ["奶油的脂質", 0, "每公克 9 大卡，最多。"], ["維生素 C", 1, "維生素沒有熱量，缺了會得壞血病。"], ["雞胸肉的蛋白質", 0, "每公克 4 大卡。"], ["水", 1, "水沒有熱量。"], ["鐵", 1, "鐵是礦物質，和造血有關。"]]}, "02-02-0": {"title": "酵素：對還是錯？", "intro": "判斷這句話對不對。", "buckets": ["對", "錯"], "items": [["脂肪酶的主要成分是脂肪", 1, "成分是蛋白質，脂肪是它作用的對象。"], ["酵素用過一次就沒了", 1, "反應前後不變，可以重複使用。"], ["冰過的唾液回溫後還能分解澱粉", 0, "低溫只是讓活性降低。"], ["煮過的唾液放涼後還能分解澱粉", 1, "高溫已經破壞酵素。"], ["蛋白酶不能分解澱粉", 0, "酵素有專一性。"], ["合成作用也需要酵素", 0, "分解和合成都需要酵素。"]]}, "02-03-0": {"title": "這是誰的工作？", "intro": "讀描述，點出葉片的構造。", "buckets": ["角質層", "表皮細胞", "保衛細胞", "葉肉細胞", "葉脈"], "items": [["防止水分散失", 0, "角質層在表皮外面。"], ["控制氣孔開閉", 2, "保衛細胞成對，呈半月形。"], ["光合作用的主要場所", 3, "葉肉細胞有很多葉綠體。"], ["運送水分和養分", 4, "葉脈是輸導組織。"], ["排列緊密、沒有葉綠體，負責保護", 1, "表皮細胞透明，光線能穿透。"], ["半月形，而且有葉綠體", 2, "表皮上只有保衛細胞有葉綠體。"]]}, "02-04-0": {"type": "order", "title": "食物走哪一條路？", "intro": "從吃進去開始，依序點出食物經過的地方。", "items": ["口腔", "咽", "食道", "胃", "小腸", "大腸", "肛門"], "note": "肝臟和胰臟不在這條路上，食物不會經過。"}, "02-04-1": {"title": "消化道還是消化腺？", "intro": "食物會經過的是消化道；分泌消化液的是消化腺。", "buckets": ["消化道", "消化腺", "消化液"], "items": [["肝臟", 1, "分泌膽汁，食物不會經過。"], ["膽汁", 2, "由肝臟分泌的消化液。"], ["胰臟", 1, "分泌胰液，食物不會經過。"], ["食道", 0, "以蠕動把食物往下送。"], ["胰液", 2, "由胰臟分泌，三種養分都能分解。"], ["大腸", 0, "吸收剩餘的水分。"], ["唾腺", 1, "分泌唾液。"]]}},FIRST="01-01";
+
+var KEY="nat11-bio-site-v1",prog={q:{},m:{},g:{}};
+try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");["q","m","g"].forEach(function(k){if(o[k])prog[k]=o[k]})}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* 國一上生物互動複習頁的操作圖。由 build_nat11_bio.py 內嵌進頁面。
+ * SIMS[名稱](root)：在 root 裡建立一個操作圖。任務完成呼叫 missionDone(代號)，會打勾並存進度。
+ * 座標：x 向右、y 向下；複式顯微鏡的影像＝實際位置 × (−1)，解剖＝ × (＋1)。
+ */
+var SIMS = {};
+function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function dirName(x, y) { return (x > 0 ? "右" : x < 0 ? "左" : "") + (y < 0 ? "上" : y > 0 ? "下" : ""); }
+function missionsHTML(list) {
+  return '<div class="ms"><b>任務</b>' + list.map(function (m, i) {
+    return '<button type="button" class="mbtn" data-m="' + m.id + '"><i></i>' + (i + 1) + "　" + m.t + "</button>";
+  }).join("") + '<button type="button" class="mbtn free on" data-m="">自由操作</button></div><div class="say" aria-live="polite"></div>';
+}
+function paintMissions(root) {
+  root.querySelectorAll(".mbtn[data-m]").forEach(function (b) { b.classList.toggle("done", !!(b.dataset.m && prog.m[b.dataset.m])); });
+}
+function missionDone(root, id) {
+  if (!prog.m[id]) { prog.m[id] = 1; save(); }
+  paintMissions(root); if (window.SFX) SFX.ok();
+}
+
+/* ───────────── 顯微鏡 ───────────── */
+SIMS.scope = function (root) {
+  var MS = [
+    { id: "scope1", t: "複式：小蟲移到中央", say: "小蟲在視野的<b>右上</b>。用方向鍵移動玻片，把牠帶到正中央。先想：玻片要往哪裡移？" },
+    { id: "scope2", t: "解剖：幼蟲移到中央", say: "換成<b>解剖</b>顯微鏡，幼蟲一樣在視野的右上。這次樣本要往哪裡移？" },
+    { id: "scope3", t: "低倍換高倍", say: "把小蟲放大到 <b>400 倍</b>，而且要在中央、清楚、亮度剛好。記得先移到中央再換物鏡。" },
+    { id: "scope4", t: "避開重疊的紅血球", say: "現在是 400 倍，影像模糊，中間的紅血球又重疊。留在高倍，找一個<b>清楚又沒有重疊</b>的地方。" }
+  ];
+  root.innerHTML = missionsHTML(MS) +
+    '<div class="bench"><div><div class="duo"><figure><figcaption>載物臺上的實際位置</figcaption><svg class="st" viewBox="-130 -130 260 260" role="img" aria-label="載物臺示意圖"></svg><p class="cap a1"></p></figure>' +
+    '<figure><figcaption>從目鏡看到的</figcaption><svg class="vw" viewBox="-130 -130 260 260" role="img" aria-label="目鏡視野"></svg><p class="cap a2"></p></figure></div>' +
+    '<div class="stat"></div></div>' +
+    '<div class="ctl"><div class="grp mv"><div class="pad">' +
+    '<button type="button" data-d="0,-1" style="grid-area:u" aria-label="往上移">▲</button><button type="button" data-d="-1,0" style="grid-area:l" aria-label="往左移">◀</button>' +
+    '<button type="button" data-d="1,0" style="grid-area:r" aria-label="往右移">▶</button><button type="button" data-d="0,1" style="grid-area:d" aria-label="往下移">▼</button></div>' +
+    '<div><b class="mvname">移動玻片</b><button type="button" class="crawl">讓小蟲往右上爬</button></div></div>' +
+    '<div class="grp"><div class="row"><b>顯微鏡</b><div class="seg" data-k="type"><button type="button" data-v="c">複式</button><button type="button" data-v="d">解剖</button></div></div>' +
+    '<div class="row conly"><b>目鏡</b><div class="seg" data-k="ey"><button type="button" data-v="10">10×</button><button type="button" data-v="15">15×</button></div></div>' +
+    '<div class="row"><b>物鏡</b><div class="seg" data-k="ob"></div></div></div>' +
+    '<div class="grp"><div class="row conly"><b>粗調節輪</b><div class="seg"><button type="button" data-f="5">轉上</button><button type="button" data-f="-5">轉下</button></div></div>' +
+    '<div class="row"><b class="fname">細調節輪</b><div class="seg"><button type="button" data-f="1">轉上</button><button type="button" data-f="-1">轉下</button></div></div>' +
+    '<label class="row conly"><b>光圈</b><span class="apx">小 <input type="range" class="ap" min="1" max="6" step="1" aria-label="光圈大小"> 大</span></label></div></div></div>';
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $(".st"), vw = $(".vw"), say = $(".say"), uid = "sc" + Math.floor(Math.random() * 1e6);
+  var S, cur = null, first = false, finished = false;
+
+  // 細胞：每單位面積約 1 個，固定亂數
+  var r1 = rng(20261208), cells = [], x, y;
+  for (x = -18; x <= 18; x++) for (y = -18; y <= 18; y++) cells.push({ x: x + (r1() - .5) * .5, y: y + (r1() - .5) * .5, a: r1() * 180 });
+  // 紅血球：互不重疊的格點＋幾組故意重疊的
+  var r2 = rng(77), rbc = [], clus = [{ x: 0, y: 0 }, { x: 4.2, y: -3.4 }, { x: -5, y: 2.2 }, { x: 3.2, y: 6 }, { x: -3.6, y: -5.4 }];
+  for (x = -20; x <= 20; x++) for (y = -20; y <= 20; y++) {
+    var c = { x: x * .8 + (r2() - .5) * .14, y: y * .8 + (r2() - .5) * .14 };
+    if (clus.every(function (k) { return Math.hypot(k.x - c.x, k.y - c.y) > .88; })) rbc.push(c);
+  }
+  clus.forEach(function (k) { rbc.push({ x: k.x - .16, y: k.y - .1 }, { x: k.x + .16, y: k.y + .12 }); });
+
+  function fresh(o) {
+    var d = { type: "c", spec: "cell", ey: 10, ob: 10, o: { x: 0, y: 0 }, t: { x: -.9, y: .7 }, f: 0, ap: 3, last: null };
+    for (var k in o) d[k] = o[k]; return d;
+  }
+  function mag() { return S.type === "c" ? S.ey * S.ob : 10 * S.ob; }
+  function R() { return S.type === "c" ? 400 / mag() : 40 / mag(); }       // 視野半徑（玻片單位）
+  function sgn() { return S.type === "c" ? -1 : 1; }
+  function light() { if (S.type === "d") return 1; var b = { 40: 1.2, 60: 1.1, 100: 1, 150: .9, 400: .62, 600: .57 }[mag()]; return b * (.55 + .15 * S.ap); }
+  function lightName() { var L = light(); return L < .8 ? "太暗" : L > 1.25 ? "太亮" : "剛好"; }
+  function off() { return Math.hypot(S.t.x + S.o.x, S.t.y + S.o.y) / R(); } // 目標離中央多遠（以視野半徑為 1）
+  function overlapIn() { return clus.some(function (k) { return Math.hypot(k.x + S.o.x, k.y + S.o.y) < R() * 1 + .38; }); }
+
+  function bug(px, py, s, flip, dis) { // 頭朝右上的小蟲；flip＝影像顛倒
+    var body = dis
+      ? '<g fill="#6aa84f" stroke="#38611f" stroke-width=".05"><circle cx="-.8" r=".36"/><circle cx="-.35" cy="-.06" r=".38"/><circle cx=".12" r=".38"/></g><circle cx=".62" cy="-.04" r=".42" fill="#c0392b" stroke="#6e1f16" stroke-width=".05"/><path d="M.8 -.38 1 -.8M.95 -.25 1.35 -.5" stroke="#6e1f16" stroke-width=".08"/>'
+      : '<path d="M1 0C.8 .5 -.5 .55 -1.1 .1 -1.2 0 -1.1 -.15 -.9 -.2 -.3 -.55 .75 -.5 1 0Z" fill="#f0a23c" stroke="#8a5208" stroke-width=".07"/><circle cx=".62" cy="-.08" r=".15" fill="#7a1f1f"/><path d="M-1.1 0-1.6 .25" stroke="#8a5208" stroke-width=".09"/>';
+    return '<g transform="translate(' + px.toFixed(1) + " " + py.toFixed(1) + ") rotate(" + (flip ? 135 : -45) + ") scale(" + s.toFixed(2) + ')">' + body + "</g>";
+  }
+  function arrow(dx, dy, col) {
+    var n = Math.hypot(dx, dy); if (!n) return ""; dx /= n; dy /= n;
+    var a = Math.atan2(dy, dx) * 180 / Math.PI;
+    return '<g transform="translate(' + (-dx * 22) + " " + (92 - dy * 14) + ") rotate(" + a.toFixed(0) + ')"><path d="M0 -4H26V-11L44 0 26 11V4H0Z" fill="' + col + '" stroke="#fff" stroke-width="2"/></g>';
+  }
+  function draw() {
+    var r = R(), g = sgn(), k = 118 / r, ks = 62 / r, h = "", n = 0, dis = S.type === "d", bs = dis ? .34 : .42;
+    // 視野
+    var list = dis ? [] : S.spec === "rbc" ? rbc : cells;
+    list.forEach(function (c) {
+      var ax = c.x + S.o.x, ay = c.y + S.o.y, d = Math.hypot(ax, ay); if (d > r + .4) return; if (d <= r) n++;
+      var px = (ax * g * k).toFixed(1), py = (ay * g * k).toFixed(1);
+      if (S.spec === "rbc") h += '<circle cx="' + px + '" cy="' + py + '" r="' + (.3 * k).toFixed(1) + '" fill="#e58a8a" fill-opacity=".72" stroke="#a33" stroke-width="1"/>' + (k > 20 ? '<circle cx="' + px + '" cy="' + py + '" r="' + (.13 * k).toFixed(1) + '" fill="#f7cfcf" fill-opacity=".8"/>' : "");
+      else h += '<g transform="translate(' + px + " " + py + ") rotate(" + c.a.toFixed(0) + ')"><ellipse rx="' + (.34 * k).toFixed(1) + '" ry="' + (.26 * k).toFixed(1) + '" fill="#bfe0c8" stroke="#4d8a5f" stroke-width="' + (k > 20 ? 1.4 : .7) + '"/>' + (k > 18 ? '<circle r="' + (.08 * k).toFixed(1) + '" fill="#2f6b86"/>' : "") + "</g>";
+    });
+    if (dis) h += '<path d="M-420 40C-300 90 -200 80 -140 60C-60 -10 60 100 140 10C220 -40 320 40 420 20V420H-420Z" fill="#cfe3b4" transform="translate(' + (S.o.x * k * .9).toFixed(1) + " " + (S.o.y * k * .9).toFixed(1) + ')"/>';
+    if (S.spec !== "rbc") h += bug((S.t.x + S.o.x) * g * k, (S.t.y + S.o.y) * g * k, Math.max(bs * k, 8), g < 0, dis);
+    var L = light(), dark = Math.max(0, Math.min(.85, (1 - L) * 1.25)), white = Math.max(0, Math.min(.6, (L - 1.25) * 1.2));
+    vw.innerHTML = '<defs><clipPath id="' + uid + 'c"><circle r="118"/></clipPath><filter id="' + uid + 'b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="' + Math.min(9, Math.abs(S.f) * 1.7) + '"/></filter></defs>' +
+      '<circle r="128" fill="#1d232b"/><g clip-path="url(#' + uid + 'c)"><circle r="118" fill="#f6f4e6"/><g' + (S.f ? ' filter="url(#' + uid + 'b)"' : "") + ">" + h + '</g><circle r="118" fill="#000" opacity="' + dark.toFixed(2) + '"/><circle r="118" fill="#fff" opacity="' + white.toFixed(2) + '"/>' +
+      '<path d="M-7 0H7M0 -7V7" stroke="#c0392b" stroke-width="1.4" opacity=".8"/></g>' + (S.last ? arrow(S.last.x * g, S.last.y * g, "#d35400") : "");
+    // 載物臺
+    var sx = 30 * Math.tanh(S.o.x / r / 2), sy = 22 * Math.tanh(S.o.y / r / 2), s = '<rect x="-128" y="-128" width="256" height="256" rx="12" fill="#8b95a1"/>';
+    s += dis ? '<circle cx="' + sx + '" cy="' + sy + '" r="98" fill="#dfe8d0" stroke="#fff" stroke-width="2"/>' : '<rect x="' + (sx - 92) + '" y="' + (sy - 84) + '" width="184" height="168" rx="5" fill="#e8f2f7" stroke="#fff" stroke-width="2"/>';
+    s += '<circle r="62" fill="#fffbe0" opacity=".75" stroke="#5b6470" stroke-width="2" stroke-dasharray="5 4"/>';
+    function inBox(px, py) { return [Math.max(-112, Math.min(112, px)), Math.max(-112, Math.min(112, py))]; }
+    if (S.spec === "rbc") clus.forEach(function (c) {
+      var px = (c.x + S.o.x) * ks, py = (c.y + S.o.y) * ks; if (Math.abs(px) > 118 || Math.abs(py) > 118) return;
+      s += '<g fill="#e58a8a" fill-opacity=".8" stroke="#a33"><circle cx="' + (px - .16 * ks) + '" cy="' + (py - .1 * ks) + '" r="' + .3 * ks + '"/><circle cx="' + (px + .16 * ks) + '" cy="' + (py + .12 * ks) + '" r="' + .3 * ks + '"/></g>';
+    }); else { var q = inBox((S.t.x + S.o.x) * ks, (S.t.y + S.o.y) * ks); s += bug(q[0], q[1], Math.max(bs * ks, 9), false, dis); }
+    s += '<path d="M-7 0H7M0 -7V7" stroke="#c0392b" stroke-width="1.4" opacity=".8"/>' + (S.last ? arrow(S.last.x, S.last.y, "#2471a3") : "");
+    st.innerHTML = s;
+    var w = dis ? "樣本" : "玻片";
+    $(".a1").innerHTML = S.last ? (S.last.who === "bug" ? "小蟲" : w) + "往<b>" + dirName(S.last.x, S.last.y) + "</b>" : "虛線圈是看得到的範圍";
+    $(".a2").innerHTML = S.last ? "影像往<b>" + dirName(S.last.x * g, S.last.y * g) + "</b>" : (dis ? "和實物同方向" : "上下顛倒、左右相反");
+    $(".stat").innerHTML = "<span>倍率 <b>" + (dis ? "10 × " + S.ob : S.ey + " × " + S.ob) + " ＝ " + mag() + " 倍</b></span>" +
+      (dis ? "" : "<span>" + (S.spec === "rbc" ? "紅血球" : "細胞") + " <b>約 " + n + " 個</b></span><span>亮度 <b>" + lightName() + "</b></span>") + "<span>影像 <b>" + (S.f ? "模糊" : "清楚") + "</b></span>";
+    // 控制項
+    root.querySelectorAll(".conly").forEach(function (e) { e.style.display = dis ? "none" : ""; });
+    $(".mvname").textContent = "移動" + w; $(".fname").textContent = dis ? "調節輪" : "細調節輪";
+    $(".ap").value = S.ap; $(".crawl").style.display = S.spec === "rbc" ? "none" : "";
+    var obs = dis ? [2, 4] : [4, 10, 40], box = $('[data-k="ob"]');
+    if (box.dataset.t !== S.type) { box.dataset.t = S.type; box.innerHTML = obs.map(function (v) { return '<button type="button" data-v="' + v + '">' + v + "×</button>"; }).join(""); }
+    root.querySelectorAll(".seg[data-k]").forEach(function (g) { g.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", String(S[g.dataset.k]) === b.dataset.v); }); });
+  }
+  function talk(h, c) { say.innerHTML = h; say.className = "say" + (c ? " " + c : ""); }
+  function start(id) {
+    cur = id || null; first = true; finished = false;
+    if (id === "scope2") S = fresh({ type: "d", ob: 2, t: { x: 1.2, y: -1.2 } });
+    else if (id === "scope1") S = fresh({ t: { x: -2.4, y: 2.4 } });
+    else if (id === "scope3") S = fresh({ t: { x: -2.4, y: 0 } });
+    else if (id === "scope4") S = fresh({ spec: "rbc", ob: 40, f: 2, ap: 5 });
+    else S = fresh({});
+    root.querySelectorAll(".mbtn").forEach(function (b) { b.classList.toggle("on", b.dataset.m === (id || "")); });
+    var m = MS.filter(function (m) { return m.id === id; })[0];
+    talk(m ? m.say : "隨意操作看看。左圖是實際的樣子，右圖是你看到的。換顯微鏡比較一下方向。"); draw();
+  }
+  function check() {
+    if (!cur || finished) return;
+    var ok = false, msg = "";
+    if (cur === "scope1" && S.type === "c" && off() < .16) { ok = true; msg = "到中央了！影像在<b>右上</b>，玻片就往<b>右上</b>移。複式顯微鏡：在哪裡，往哪裡移。"; }
+    if (cur === "scope2" && S.type === "d" && off() < .16) { ok = true; msg = "到中央了！解剖顯微鏡同方向，影像在<b>右上</b>，樣本要往<b>左下</b>移。"; }
+    if (cur === "scope3" && S.type === "c" && mag() === 400 && off() < .5 && !S.f && lightName() === "剛好") { ok = true; msg = "完成！順序是：低倍移到中央 → 換高倍 → 細調節輪調清楚 → 調大光圈。"; }
+    if (cur === "scope4" && S.ob === 40 && !S.f && !overlapIn()) { ok = true; msg = "找到了！重疊就<b>移動玻片</b>，模糊就轉<b>細調節輪</b>，不用換物鏡。"; }
+    if (ok) { finished = true; talk("✅ " + msg, "good"); missionDone(root, cur); }
+  }
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.m !== undefined) return start(b.dataset.m);
+    if (b.dataset.d) {
+      var d = b.dataset.d.split(",").map(Number), step = .3 * R(), lim = 12, nx = S.o.x + d[0] * step, ny = S.o.y + d[1] * step;
+      if (Math.abs(nx) > lim || Math.abs(ny) > lim) { talk("已經到玻片邊緣了，往另一邊移。"); return; }
+      S.o.x = nx; S.o.y = ny; S.last = { x: d[0], y: d[1], who: "slide" };
+      if (first && !finished && (cur === "scope1" || cur === "scope2")) {
+        first = false; var good = cur === "scope1" ? (d[0] > 0 || d[1] < 0) : (d[0] < 0 || d[1] > 0);
+        talk(good ? "方向對了，繼續移到中央。" : "小蟲離中央更遠了。比較兩張圖下面的箭頭，再換一個方向。", good ? "" : "bad");
+      }
+    } else if (b.classList.contains("crawl")) {
+      S.t.x += .3 * R(); S.t.y -= .3 * R(); S.last = { x: 1, y: -1, who: "bug" };
+      if (!cur) talk(S.type === "c" ? "小蟲實際往右上爬，<b>複式</b>看到的是往<b>左下</b>。" : "小蟲實際往右上爬，<b>解剖</b>看到的也是往<b>右上</b>。");
+    } else if (b.dataset.f) {
+      var f = +b.dataset.f;
+      if (Math.abs(f) > 1 && S.type === "c" && S.ob === 40) { talk("⚠️ 高倍時不能轉粗調節輪，物鏡可能撞到玻片。請用<b>細調節輪</b>。", "bad"); if (window.SFX) SFX.no(); return; }
+      S.f = Math.max(-12, Math.min(12, S.f + f));
+    } else if (b.parentNode.dataset.k) {
+      var k = b.parentNode.dataset.k, v = k === "type" ? b.dataset.v : +b.dataset.v; if (S[k] === v) return;
+      if (k === "type") {
+        if (cur) { talk("這個任務指定用" + (S.type === "c" ? "複式" : "解剖") + "顯微鏡。想比較兩種，請按「自由操作」。"); return; }
+        S = v === "d" ? fresh({ type: "d", ob: 2, t: { x: .6, y: -.5 } }) : fresh({});
+        talk(v === "d" ? "<b>解剖</b>：左右兩圖方向相同。" : "<b>複式</b>：右圖和左圖上下顛倒、左右相反。");
+      } else {
+        var was = mag(); S[k] = v; S.last = null;
+        if (k === "ob") S.f = v > 4 || S.type === "d" ? 2 : 1;
+        if (cur === "scope4" && v !== 40) talk("換成低倍只是變小，中間那一對<b>還是重疊</b>。換回 40×，改用移動玻片。", "bad");
+        else if (cur === "scope4" && k === "ob") talk("回到高倍了。現在<b>移動玻片</b>，避開重疊的地方，再用細調節輪調清楚。");
+        else if (!finished && S.spec !== "rbc" && mag() > was && off() > 1.1) talk("小蟲跑出視野了！高倍看到的範圍小，要<b>先移到中央</b>再換高倍。", "bad");
+        else if (!cur) talk("倍率" + (mag() > was ? "變大：影像變大、細胞變少、視野變暗。" : "變小：影像變小、細胞變多、視野變亮。"));
+      }
+    } else return;
+    draw(); check();
+  });
+  $(".ap").addEventListener("input", function () { S.ap = +this.value; draw(); check(); });
+  root._test = { get S() { return S; }, off: off, n: function () { return $(".stat").textContent; } };
+  start(""); paintMissions(root);
+};
+
+/* ───────────── 滲透 ───────────── */
+SIMS.osmosis = function (root) {
+  var MS = [
+    { id: "osm1", t: "讓紅血球破裂", say: "要把紅血球放進什麼溶液，它才會破？先猜，再拉滑桿。" },
+    { id: "osm2", t: "讓植物細胞的膜離開壁", say: "讓植物細胞的<b>細胞膜</b>和<b>細胞壁</b>分開。要失水還是吸水？" },
+    { id: "osm3", t: "讓水的進出一樣多", say: "找到水<b>進 ＝ 出</b>的位置。看看這時水有沒有停下來。" }
+  ];
+  root.innerHTML = missionsHTML(MS) +
+    '<div class="osl"><span>清水</span><input type="range" min="0" max="100" value="50" aria-label="外面溶液的食鹽濃度"><span>濃食鹽水</span></div><p class="cap mid">外面：<b class="soln"></b></p>' +
+    '<div class="duo"><figure><figcaption>動物細胞（紅血球）</figcaption><svg class="an" viewBox="-130 -120 260 240" role="img" aria-label="紅血球的變化"></svg><p class="cap c1"></p></figure>' +
+    '<figure><figcaption>植物細胞</figcaption><svg class="pl" viewBox="-130 -120 260 240" role="img" aria-label="植物細胞的變化"></svg><p class="cap c2"></p></figure></div>' +
+    '<div class="stat"></div><p class="cap mid"><span class="lg" style="background:#2e86c1"></span>水往細胞裡　<span class="lg" style="background:#d35400"></span>水往細胞外　<span class="lg dot"></span>食鹽等溶質　<button type="button" class="again">換新的細胞</button></p>';
+  var $ = function (s) { return root.querySelector(s); }, say = $(".say"), sl = $("input"), cur = null, fin = false, s = 1, burst = false, raf = 0, rel = false, last = 0;
+  // 溶質點：滑桿在中間時，細胞內外的密度相近（每 100×100 約 7～8 點），所以「濃度相當」看得出來
+  var r = rng(5), dots = [], i;
+  for (i = 0; i < 100; i++) dots.push([(i % 10) * 25 - 113 + r() * 12 - 6, Math.floor(i / 10) * 23 - 104 + r() * 12 - 6, r()]);
+  dots.sort(function (a, b) { return a[2] - b[2]; });
+  function spiral(n) { var o = []; for (var j = 0; j < n; j++) { var q = Math.sqrt((j + .5) / n) * .86, t = j * 2.4; o.push([Math.cos(t) * q, Math.sin(t) * q]); } return o; }
+  var insA = spiral(8), insP = [[-.85, -.75], [-.4, -.8], [.1, -.75], [.5, -.85], [-.8, .05], [-.35, -.1], [.1, .15], [.45, -.2], [.85, .1], [-.85, .75], [-.35, .75], [.2, .8], [.75, .75]];
+  function A() { var a = (sl.value - 50) / 50; return Math.abs(a) < .1 ? 0 : a; } // <0 外面較稀，>0 外面較濃
+  function goal() { var a = A(); return a > 0 ? 1 - .34 * a : 1 - .3 * a; }
+  function arr(x, y, ang, w, col) { // 箭頭從 (x,y) 沿 ang 方向，粗細代表水量
+    return '<g transform="translate(' + x + " " + y + ") rotate(" + ang + ')"><path d="M0 0H24" stroke="' + col + '" stroke-width="' + w.toFixed(1) + '" stroke-dasharray="7 4" class="flow"/><path d="M22 ' + -(w * .9 + 3) + "L" + (30 + w * .7) + " 0 22 " + (w * .9 + 3) + 'Z" fill="' + col + '"/></g>';
+  }
+  function bg() {
+    var n = Math.round(sl.value * .92), h = '<rect x="-130" y="-120" width="260" height="240" rx="14" fill="#d6eaf5"/>';
+    for (var j = 0; j < n; j++) h += '<circle cx="' + dots[j][0].toFixed(0) + '" cy="' + dots[j][1].toFixed(0) + '" r="3" fill="#7d5a9b"/>'; return h;
+  }
+  function blob(rx, ry, wave, sq) { // wave：皺縮程度；sq：越大越方
+    var p = []; for (var j = 0; j <= 72; j++) {
+      var t = j / 72 * 2 * Math.PI, c = Math.cos(t), q = Math.sin(t), k = sq ? 1 / Math.pow(Math.pow(Math.abs(c), sq) + Math.pow(Math.abs(q), sq), 1 / sq) : 1;
+      k *= 1 - wave * (.5 + .5 * Math.cos(9 * t)); p.push((c * k * rx).toFixed(1) + " " + (q * k * ry).toFixed(1));
+    } return "M" + p.join("L") + "Z";
+  }
+  function inner(ins, fx, fy) { return ins.map(function (d) { return '<circle cx="' + (d[0] * fx).toFixed(1) + '" cy="' + (d[1] * fy).toFixed(1) + '" r="3" fill="#7d5a9b"/>'; }).join(""); }
+  function draw() {
+    var a = A(), wi = 5 - 3.4 * a, wo = 5 + 3.4 * a, h = bg(), IN = "#2e86c1", OUT = "#d35400", shrink = Math.max(0, 1 - s);
+    if (burst) {
+      h += '<g fill="#e58a8a" stroke="#a33" stroke-width="2"><path d="M-62 -20C-70 -50 -40 -66 -22 -58L-34 -34Z"/><path d="M18 -60C48 -62 66 -36 62 -12L40 -22Z"/><path d="M-56 18C-50 48 -24 62 -6 60L-16 34Z"/><path d="M22 52C46 46 60 30 62 14L38 18Z"/></g><text y="6" text-anchor="middle" font-size="20" font-weight="800" fill="#a33">破裂</text>';
+    } else {
+      var R0 = 58 * s;
+      h += '<path d="' + blob(R0, R0, shrink * .55, 0) + '" fill="#e58a8a" stroke="#a33" stroke-width="3"/><circle r="' + (R0 * .42).toFixed(1) + '" fill="#f2b5b5"/>' + inner(insA, R0 * .85, R0 * .85);
+      var e = R0 + 4; h += arr(-e - 34, -16, 0, wi, IN) + arr(-e + 2, 16, 180, wo, OUT) + arr(e + 34, 16, 180, wi, IN) + arr(e - 2, -16, 0, wo, OUT);
+    }
+    $(".an").innerHTML = h;
+    // 植物：細胞壁固定，吸水時只微微外凸
+    var bul = Math.max(0, s - 1) * 22, W = 78, H = 66, f = Math.min(1, s), mx = (W - 5) * f + (s > 1 ? bul * .4 : 0), my = (H - 5) * f + (s > 1 ? bul * .4 : 0);
+    var wall = "M" + -W + " " + -H + "Q0 " + (-H - bul) + " " + W + " " + -H + "Q" + (W + bul) + " 0 " + W + " " + H + "Q0 " + (H + bul) + " " + -W + " " + H + "Q" + (-W - bul) + " 0 " + -W + " " + -H + "Z";
+    h = bg() + '<path d="' + wall + '" fill="none" stroke="#4f7f3a" stroke-width="9" stroke-linejoin="round"/><path d="' + blob(mx, my, shrink * .4, 9) + '" fill="#cfe8b9" stroke="#e08e0b" stroke-width="3"/>' +
+      '<ellipse cx="' + (-mx * .1) + '" rx="' + (mx * .6 * (1 - shrink * .5)).toFixed(1) + '" ry="' + (my * .55 * (1 - shrink * .5)).toFixed(1) + '" fill="#a9d3ea" stroke="#5b9dc0"/><circle cx="' + (mx * .7).toFixed(1) + '" cy="' + (-my * .55).toFixed(1) + '" r="8" fill="#8e5ea2"/>' + inner(insP, mx * .85, my * .85);
+    h += arr(-118, -16, 0, wi, IN) + arr(-82, 16, 180, wo, OUT) + arr(118, 16, 180, wi, IN) + arr(82, -16, 0, wo, OUT);
+    h += '<text x="0" y="-92" text-anchor="middle" font-size="14" font-weight="700" fill="#3c662b" stroke="#d6eaf5" stroke-width="6" paint-order="stroke">綠框＝細胞壁</text><text x="0" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#9a5f00" stroke="#d6eaf5" stroke-width="6" paint-order="stroke">橘線＝細胞膜</text>';
+    $(".pl").innerHTML = h;
+    $(".soln").textContent = a === 0 ? "生理食鹽水（和細胞濃度相當）" : a < 0 ? (a < -.7 ? "清水" : "比細胞稀的食鹽水") : (a > .6 ? "濃食鹽水" : "比細胞濃的食鹽水");
+    $(".c1").innerHTML = burst ? "沒有細胞壁，<b>脹破了</b>" : a === 0 ? (s === 1 ? "大小不變" : "慢慢恢復") : a < 0 ? "吸水<b>膨脹</b>" : "失水<b>萎縮</b>";
+    $(".c2").innerHTML = a === 0 ? (s === 1 ? "大小不變" : "慢慢恢復") : a < 0 ? "膨脹，但細胞壁撐住，<b>不破裂</b>" : "細胞膜以內<b>萎縮</b>，細胞壁還在原位";
+    $(".stat").innerHTML = "<span>水的進出 <b>" + (a === 0 ? "進 ＝ 出" : a < 0 ? "進 ＞ 出" : "進 ＜ 出") + "</b></span><span>食鹽等溶質的濃度 <b>外面 " + (a === 0 ? "＝" : a < 0 ? "＜" : "＞") + " 細胞</b></span><span>含水比例 <b>外面 " + (a === 0 ? "＝" : a < 0 ? "＞" : "＜") + " 細胞</b></span>";
+  }
+  function talk(h, c) { say.innerHTML = h; say.className = "say" + (c ? " " + c : ""); }
+  function check() {
+    if (!cur || fin) return; var a = A(), m = "";
+    if (cur === "osm1" && burst) m = "破了！清水裡<b>進水多於出水</b>，紅血球沒有細胞壁，就脹破。旁邊的植物細胞有細胞壁，所以沒破。";
+    if (cur === "osm2" && a > .4 && s < .88) m = "分開了！濃食鹽水讓細胞<b>失水</b>，細胞膜往內縮，細胞壁還在原位。";
+    if (cur === "osm3" && a === 0 && rel && s === 1) m = "對！箭頭還在動，表示水<b>仍然進進出出</b>，只是兩邊一樣多。";
+    if (m) { fin = true; talk("✅ " + m, "good"); missionDone(root, cur); }
+  }
+  function tick(now) {
+    var g = goal(), dt = last ? Math.min(400, now - last) : 16; last = now; s += (g - s) * (1 - Math.exp(-dt / 260)); // 依時間前進，和更新率無關
+    if (Math.abs(g - s) < .004) s = g;
+    if (!burst && A() < -.7 && s > 1.2) burst = true;
+    draw(); check();
+    raf = s !== g ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
+  }
+  function go() { if (!raf) raf = requestAnimationFrame(tick); }
+  function start(id) {
+    cur = id || null; fin = false; rel = false; burst = false; sl.value = id === "osm3" ? 85 : 50; s = id === "osm3" ? goal() : 1;
+    root.querySelectorAll(".mbtn").forEach(function (b) { b.classList.toggle("on", b.dataset.m === (id || "")); });
+    var m = MS.filter(function (m) { return m.id === id; })[0];
+    talk(m ? m.say : "拉滑桿改變外面的食鹽濃度，比較兩種細胞。箭頭越粗，代表移動的水越多。"); draw();
+  }
+  sl.addEventListener("input", function () { rel = false; go(); });
+  sl.addEventListener("change", function () { rel = true; go(); });
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.m !== undefined) start(b.dataset.m);
+    else if (b.classList.contains("again")) { burst = false; s = 1; sl.value = 50; draw(); }
+  });
+  start(""); paintMissions(root);
+};
+
+/* ───────────── 以下各操作圖共用 ───────────── */
+function segRow(k, label, opts) { // 一列單選按鈕；狀態寫在 S[k]
+  return '<div class="row"><b>' + label + '</b><div class="seg" data-k="' + k + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+}
+function paintSeg(box, S) {
+  box.querySelectorAll(".seg[data-k]").forEach(function (g) { g.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", String(S[g.dataset.k]) === b.dataset.v); }); });
+}
+function Missions(root, MS, free, onStart) { // 任務列；onStart(id) 重設操作圖
+  var say = root.querySelector(".say"), me = { cur: null, fin: false };
+  me.talk = function (h, c) { say.innerHTML = h; say.className = "say" + (c ? " " + c : ""); };
+  me.done = function (h) { if (me.fin) return; me.fin = true; me.talk("✅ " + h, "good"); missionDone(root, me.cur); };
+  me.start = function (id) {
+    me.cur = id || null; me.fin = false;
+    root.querySelectorAll(".mbtn").forEach(function (b) { b.classList.toggle("on", b.dataset.m === (id || "")); });
+    var m = MS.filter(function (m) { return m.id === id; })[0];
+    me.talk(m ? m.say : free); onStart(me.cur);
+  };
+  root.addEventListener("click", function (e) { var b = e.target.closest(".mbtn"); if (b) me.start(b.dataset.m); });
+  paintMissions(root);
+  return me;
+}
+
+/* ───────────── 科學方法：公平的比較 ───────────── */
+SIMS.fair = function (root) {
+  var F = { w: ["水分", { dry: "不噴水", wet: "噴水" }], t: ["溫度", { cold: "冷藏", warm: "室溫" }], d: ["放置時間", { 2: "2 天", 5: "5 天" }] }, KS = ["w", "t", "d"];
+  var MS = [
+    { id: "fair1", t: "水分會影響發霉嗎？", say: "想知道<b>水分</b>會不會影響麵包發霉。幫兩片麵包選好條件，再按「看結果」。" },
+    { id: "fair2", t: "溫度會影響發霉嗎？", say: "這次要探討<b>溫度</b>。哪些條件要改？哪些要一樣？" }
+  ];
+  function ctl(i) { return '<div class="grp" data-i="' + i + '">' + KS.map(function (k) { return segRow(k, F[k][0], Object.keys(F[k][1]).map(function (v) { return [v, F[k][1][v]]; })); }).join("") + "</div>"; }
+  root.innerHTML = missionsHTML(MS) + '<div class="duo wide pair">' + ["甲", "乙"].map(function (n, i) {
+    return "<figure><figcaption>麵包" + n + '</figcaption><svg viewBox="0 0 260 150" role="img" aria-label="麵包' + n + '"></svg><p class="cap"></p>' + ctl(i) + "</figure>";
+  }).join("") + '</div><div class="acts"><button type="button" class="go">看結果</button></div><p class="cap mid note">發霉的程度是示意，不是實測數據。</p>';
+  var P, shown, svgs = root.querySelectorAll("svg"), caps = root.querySelectorAll("figure .cap"), r = rng(31), sp = [], i;
+  for (i = 0; i < 14; i++) sp.push([62 + (i % 5) * 33 + r() * 14, 42 + Math.floor(i / 5) * 32 + r() * 12, 7 + r() * 6]);
+  sp.sort(function (a, b) { return a[2] - b[2]; });
+  function mold(p) { return Math.round(({ wetwarm: 14, drywarm: 3, wetcold: 2, drycold: 0 })[p.w + p.t] * (p.d === "2" ? .34 : 1)); }
+  function draw() {
+    P.forEach(function (p, i) {
+      var n = shown ? mold(p) : 0, h = '<rect width="260" height="150" rx="12" fill="' + (p.t === "cold" ? "#cfe3f0" : "#efe6d3") + '"/>' +
+        '<path d="M45 48C35 20 75 14 95 20 120 12 145 12 165 20 190 14 226 20 215 48L212 130Q211 137 204 137H56Q49 137 48 130Z" fill="#f4dcae" stroke="#b9803a" stroke-width="7"/>';
+      for (var j = 0; j < n; j++) h += '<g fill="#5f8a5a"><circle cx="' + sp[j][0].toFixed(0) + '" cy="' + sp[j][1].toFixed(0) + '" r="' + sp[j][2].toFixed(1) + '" opacity=".85"/><circle cx="' + (sp[j][0] + 5).toFixed(0) + '" cy="' + (sp[j][1] + 4).toFixed(0) + '" r="' + (sp[j][2] * .6).toFixed(1) + '" fill="#86a97f"/></g>';
+      if (p.w === "wet") [[70, 60], [120, 110], [185, 70], [150, 45], [90, 120], [195, 118]].forEach(function (q) { h += '<path d="M' + q[0] + " " + q[1] + 'q-5 8 0 11q5 -3 0 -11" fill="#4a9cc9"/>'; });
+      svgs[i].innerHTML = h;
+      caps[i].innerHTML = shown ? "霉斑 <b>" + n + "</b> 處" : "還沒開始";
+    });
+    root.querySelectorAll(".grp").forEach(function (g) { paintSeg(g, P[+g.dataset.i]); });
+  }
+  var M = Missions(root, MS, "自己選條件，看看怎樣的比較才公平。", function () { P = [{ w: "dry", t: "cold", d: "2" }, { w: "wet", t: "warm", d: "5" }]; shown = false; draw(); });
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("go")) {
+      shown = true; draw();
+      var df = KS.filter(function (k) { return P[0][k] !== P[1][k]; }), names = df.map(function (k) { return F[k][0]; }).join("、"), need = { fair1: "w", fair2: "t" }[M.cur];
+      if (!df.length) return M.talk("兩片的條件完全一樣，沒有東西可以比較。", "bad");
+      if (df.length > 1) return M.talk("有 <b>" + df.length + " 個條件</b>不同：" + names + "。結果雖然不一樣，卻分不出是誰造成的。", "bad");
+      if (mold(P[0]) === mold(P[1])) return M.talk("設計公平，只有" + names + "不同。可是兩片的結果一樣，換一下其他條件再試。");
+      var msg = "只有<b>" + names + "</b>不同，所以差別來自" + names + "。操縱變因是" + names + "，應變變因是發霉程度，其他兩個是控制變因。";
+      if (need && df[0] !== need) return M.talk("比較是公平的，但這個設計探討的是<b>" + names + "</b>，不是題目要的" + F[need][0] + "。", "bad");
+      if (M.cur) M.done(msg); else M.talk("✅ " + msg, "good");
+    } else if (b.parentNode.dataset.k) { P[+b.closest(".grp").dataset.i][b.parentNode.dataset.k] = b.dataset.v; shown = false; draw(); }
+  });
+  M.start("");
+};
+
+/* ───────────── 細胞：點構造 ───────────── */
+SIMS.cell = function (root) {
+  var I = {
+    wall: ["細胞壁", "主要成分是纖維素，負責保護和支持。動物細胞沒有。"], mem: ["細胞膜", "分隔細胞內外，管制物質進出。"],
+    cyt: ["細胞質", "許多化學反應進行的地方。"], nuc: ["細胞核", "含有遺傳物質 DNA，是生命活動的控制中心。"],
+    mit: ["粒線體", "把養分轉換成能量。動物、植物細胞都有。"], vac: ["液泡", "儲存水分、養分和廢物。植物的通常很大。"], chl: ["葉綠體", "行光合作用。只有植物的綠色細胞才有。"]
+  };
+  var ASK = [["mit", "把養分轉換成<b>能量</b>的構造"], ["mem", "<b>管制物質進出</b>的構造"], ["nuc", "生命活動的<b>控制中心</b>"], ["wall", "負責<b>保護和支持</b>的構造"], ["chl", "行<b>光合作用</b>的構造"], ["vac", "<b>儲存</b>水分、養分和廢物的構造"]];
+  var MS = [{ id: "cell1", t: "依功能找構造（6 題）", say: "" }, { id: "cell2", t: "植物有、動物沒有", say: "在圖上點出這個<b>植物細胞有、動物細胞沒有</b>的構造，一共兩種。" }];
+  function mit(x, y, a) { return '<g data-p="mit" transform="translate(' + x + " " + y + ") rotate(" + a + ')"><ellipse rx="17" ry="9" fill="#e8925a" stroke="#9c4a17" stroke-width="2"/><path d="M-12 0q3 -6 6 0t6 0t6 0t5 0" fill="none" stroke="#9c4a17" stroke-width="1.8"/></g>'; }
+  function chl(x, y, a) { return '<g data-p="chl" transform="translate(' + x + " " + y + ") rotate(" + a + ')"><ellipse rx="16" ry="10" fill="#4f9e45" stroke="#28611f" stroke-width="2"/><path d="M-8 -5V5M-2 -7V7M4 -7V7M10 -4V4" stroke="#28611f" stroke-width="1.8"/></g>'; }
+  function nuc(x, y) { return '<g data-p="nuc"><circle cx="' + x + '" cy="' + y + '" r="23" fill="#9b7fc0" stroke="#5a3f82" stroke-width="2"/><circle cx="' + (x + 4) + '" cy="' + (y - 3) + '" r="8" fill="#5a3f82"/></g>'; }
+  var blob = "M130 22C185 14 238 52 240 108 244 160 196 200 138 200 78 204 24 168 22 112 18 60 74 26 130 22Z", box = 'x="30" y="30" width="200" height="160" rx="14"';
+  root.innerHTML = missionsHTML(MS) + '<div class="duo wide cells"><figure><figcaption>動物細胞</figcaption><svg viewBox="0 0 260 220" role="img" aria-label="動物細胞">' +
+    '<path data-p="cyt" d="' + blob + '" fill="#f9e3cf"/><path class="vis" d="' + blob + '" fill="none" stroke="#d98a1c" stroke-width="5"/><path data-p="mem" d="' + blob + '" fill="none" stroke="transparent" stroke-width="18"/>' +
+    nuc(134, 106) + mit(72, 82, -30) + mit(190, 72, 40) + mit(178, 160, -15) + '<circle data-p="vac" cx="84" cy="150" r="12" fill="#bfe0f0" stroke="#5b9dc0" stroke-width="2"/><circle data-p="vac" cx="124" cy="168" r="9" fill="#bfe0f0" stroke="#5b9dc0" stroke-width="2"/></svg></figure>' +
+    '<figure><figcaption>植物細胞（綠色部分）</figcaption><svg viewBox="0 0 260 220" role="img" aria-label="植物細胞"><rect data-p="wall" x="12" y="12" width="236" height="196" rx="18" fill="#7fae62" stroke="#3f6b28" stroke-width="2"/>' +
+    '<rect data-p="cyt" ' + box + ' fill="#e6f2d3"/><rect class="vis" ' + box + ' fill="none" stroke="#d98a1c" stroke-width="5"/><rect data-p="mem" ' + box + ' fill="none" stroke="transparent" stroke-width="13"/>' +
+    '<path data-p="vac" d="M108 72C150 58 196 66 198 108 200 146 164 158 124 154 92 152 84 138 84 112 84 90 92 78 108 72Z" fill="#bfe0f0" stroke="#5b9dc0" stroke-width="2"/>' + nuc(64, 152) + chl(62, 62, -35) + chl(120, 51, 5) + chl(210, 72, 80) + chl(150, 172, 0) + mit(58, 106, 80) + mit(202, 164, -30) + "</svg></figure></div>" +
+    '<p class="cap mid note">點圖上的任何構造，就會出現名稱和功能。大小和形狀是示意。</p>';
+  var k = 0, got = {}, lock = 0;
+  function mark(p, c) { root.querySelectorAll('[data-p="' + p + '"]').forEach(function (e) { e.classList.add(c); }); setTimeout(function () { root.querySelectorAll("." + c).forEach(function (e) { e.classList.remove(c); }); }, 900); }
+  function ask(pre) { M.talk((pre || "") + "第 " + (k + 1) + "／6 題：點出" + ASK[k][1] + "。"); }
+  var M = Missions(root, MS, "點圖上的構造，看看它叫什麼、做什麼。", function (id) { k = 0; got = {}; if (id === "cell1") ask(); });
+  root.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-p]"); if (!t || M.fin && M.cur) { if (t) M.talk("<b>" + I[t.dataset.p][0] + "</b>：" + I[t.dataset.p][1]); return; }
+    var p = t.dataset.p, inf = "<b>" + I[p][0] + "</b>：" + I[p][1];
+    if (!M.cur) { mark(p, "hit"); M.talk(inf); return; }
+    if (M.cur === "cell1") {
+      if (p !== ASK[k][0]) { mark(p, "miss"); if (window.SFX) SFX.no(); M.talk("你點的是" + inf + "<br>要找的是" + ASK[k][1] + "。", "bad"); return; }
+      mark(p, "hit"); k++; if (k === 6) return M.done("六個構造都找到了。最容易混的是：<b>細胞膜</b>管制進出，<b>細胞壁</b>保護支持。");
+      if (window.SFX) SFX.ok(); ask("✅ " + I[p][0] + "。");
+    } else {
+      if (p !== "wall" && p !== "chl") { mark(p, "miss"); if (window.SFX) SFX.no(); M.talk("<b>" + I[p][0] + "</b>兩種細胞都有，再找找看。", "bad"); return; }
+      mark(p, "hit"); got[p] = 1;
+      if (got.wall && got.chl) M.done("<b>細胞壁</b>和<b>葉綠體</b>。要判斷是不是植物細胞，看細胞壁最可靠，因為根和表皮的細胞沒有葉綠體。");
+      else { if (window.SFX) SFX.ok(); M.talk("✅ 找到" + I[p][0] + "，還有一種。"); }
+    }
+  });
+  M.start("");
+};
+
+/* ───────────── 養分的檢驗 ───────────── */
+SIMS.reagent = function (root) {
+  var N = { w: "水", s: "澱粉液", g: "葡萄糖液", m: "澱粉＋葡萄糖" }, MS = [{ id: "tst1", t: "三杯沒有標籤的液體", say: "甲、乙、丙是<b>水、澱粉液、葡萄糖液</b>，但標籤掉了。用試劑檢驗，再填出答案。" }];
+  root.innerHTML = "<h3>🧪 用碘液和本氏液檢驗</h3>" + missionsHTML(MS) + '<div class="bench"><div><svg class="tb" viewBox="0 0 360 200" role="img" aria-label="試管"></svg><div class="tw"><table class="rec"></table></div></div>' +
+    '<div class="ctl"><div class="grp"><div class="smp"></div>' + segRow("r", "試劑", [["i", "碘液"], ["b", "本氏液"]]) + '</div><div class="acts"><button type="button" class="go">加入試劑</button><button type="button" class="heat">隔水加熱</button></div><div class="grp ans"></div></div></div>';
+  var $ = function (s) { return root.querySelector(s); }, S, cup, st, rec, ans;
+  function what() { return M.cur ? cup[S.c] : S.c; }
+  function has(x) { var q = what(); return q === x || q === "m"; }
+  function labels() { return M.cur ? { 甲: "甲", 乙: "乙", 丙: "丙" } : N; }
+  function draw() {
+    var c = "#eef3f6", t = "還沒加試劑", hot = st === "bh";
+    if (st === "i") { c = has("s") ? "#20264a" : "#c08a35"; t = has("s") ? "藍黑色" : "黃褐色"; }
+    if (st === "b") { c = "#9bd3ec"; t = "淡藍色"; }
+    if (hot) { c = has("g") ? "#d4692b" : "#9bd3ec"; t = has("g") ? "橙色" : "淡藍色"; }
+    var h = '<rect width="360" height="200" rx="14" fill="#dfe7ec"/>';
+    if (hot) h += '<path d="M112 84H248V176Q248 186 238 186H122Q112 186 112 176Z" fill="#b9dcec" stroke="#6b7c88" stroke-width="4"/><path d="M130 70q6 -10 0 -20M228 70q6 -10 0 -20" stroke="#8fa3af" stroke-width="3" fill="none"/>';
+    h += '<path d="M160 22V150a20 20 0 0 0 40 0V22" fill="#fff" fill-opacity=".75" stroke="#55636e" stroke-width="4"/><path d="M163 ' + (hot ? 104 : 80) + "V150a17 17 0 0 0 34 0V" + (hot ? 104 : 80) + 'Z" fill="' + c + '"/><path d="M152 22H208" stroke="#55636e" stroke-width="5"/>';
+    h += '<text x="' + (hot ? 256 : 228) + '" y="' + (hot ? 60 : 100) + '" font-size="19" font-weight="800" fill="#222b36">' + t + '</text><text x="20" y="40" font-size="17" font-weight="700" fill="#222b36">' + labels()[S.c] + "</text>" + (hot ? '<text x="20" y="180" font-size="14" fill="#44525e">隔水加熱</text>' : "");
+    $(".tb").innerHTML = h;
+    var L = labels();
+    $(".rec").innerHTML = "<tr><th>液體</th><th>碘液</th><th>本氏液（加熱後）</th></tr>" + Object.keys(L).map(function (k) { var r = rec[k] || {}; return "<tr><td>" + L[k] + "</td><td>" + (r.i || "—") + "</td><td>" + (r.b || "—") + "</td></tr>"; }).join("");
+    $(".heat").disabled = st !== "b"; paintSeg(root, S);
+    root.querySelectorAll(".ans .seg").forEach(function (g) { g.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", ans[g.dataset.q] === b.dataset.v); }); });
+  }
+  var M = Missions(root, MS, "選一種液體和試劑，看看顏色怎麼變。<b>水</b>是對照組，用來確認試劑本來的顏色。", function (id) {
+    var p = shuffle(["w", "s", "g"]); cup = { 甲: p[0], 乙: p[1], 丙: p[2] }; st = ""; rec = {}; ans = {};
+    S = { c: id ? "甲" : "w", r: "i" };
+    var L = id ? { 甲: "甲", 乙: "乙", 丙: "丙" } : N;
+    $(".smp").innerHTML = '<div class="row"><b>液體</b><div class="seg' + (id ? "" : " wrap") + '" data-k="c">' + Object.keys(L).map(function (k) { return '<button type="button" data-v="' + k + '">' + L[k] + "</button>"; }).join("") + "</div></div>";
+    $(".ans").style.display = id ? "" : "none";
+    $(".ans").innerHTML = "<b>你的答案</b>" + ["甲", "乙", "丙"].map(function (c) { return '<div class="row"><b class="nar">' + c + '</b><div class="seg" data-q="' + c + '"><button type="button" data-v="w">水</button><button type="button" data-v="s">澱粉</button><button type="button" data-v="g">葡萄糖</button></div></div>'; }).join("") + '<div class="acts"><button type="button" class="chk">對答案</button></div>';
+    draw();
+  });
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.classList.contains("mbtn")) return; var c = b.classList, q = b.parentNode.dataset;
+    if (q.k) { S[q.k] = b.dataset.v; st = ""; }
+    else if (q.q) ans[q.q] = b.dataset.v;
+    else if (c.contains("go")) {
+      st = S.r; rec[S.c] = rec[S.c] || {};
+      if (st === "i") { rec[S.c].i = has("s") ? "藍黑色" : "黃褐色"; if (!M.fin) M.talk(has("s") ? "碘液由黃褐色變成<b>藍黑色</b>：有澱粉。" : "碘液還是原本的<b>黃褐色</b>：沒有測到澱粉。"); }
+      else if (!M.fin) M.talk("現在是本氏液原本的<b>淡藍色</b>。還不能下結論，本氏液要<b>隔水加熱</b>才會變色。");
+    } else if (c.contains("heat")) {
+      st = "bh"; rec[S.c] = rec[S.c] || {}; rec[S.c].b = has("g") ? "橙色" : "淡藍色";
+      if (!M.fin) M.talk(has("g") ? "加熱後變色了：有葡萄糖。糖越多，顏色越偏紅。" : "加熱後仍是<b>淡藍色</b>：沒有測到葡萄糖。");
+    } else if (c.contains("chk")) {
+      var bad = ["甲", "乙", "丙"].filter(function (k) { return ans[k] !== cup[k]; });
+      if (Object.keys(ans).length < 3) M.talk("三杯都選好，再對答案。");
+      else if (bad.length) { M.talk("還有 " + bad.length + " 杯不對。看一下紀錄表，缺哪個檢驗就補做。", "bad"); if (window.SFX) SFX.no(); }
+      else M.done("全部正確！碘液找出<b>澱粉</b>，本氏液加熱後找出<b>葡萄糖</b>，兩種都不變色的是水。");
+    } else return;
+    draw();
+  });
+  M.start("");
+};
+
+/* ───────────── 熱量滑桿 ───────────── */
+SIMS.kcal = function (root) {
+  var MS = [{ id: "kc1", t: "剛好 100 大卡", say: "調整三種養分，做出<b>剛好 100 大卡</b>的點心。" }, { id: "kc2", t: "10 公克內做出 90 大卡", say: "三種加起來<b>不超過 10 公克</b>，熱量卻要有 <b>90 大卡</b>。要選哪一種？" }];
+  var N = [["醣類", 4, "#d9a441"], ["蛋白質", 4, "#c8695a"], ["脂質", 9, "#8d7bb8"]];
+  root.innerHTML = "<h3>🔥 算熱量</h3>" + missionsHTML(MS) + '<div class="kc">' + N.map(function (n, i) { return '<label class="row"><b>' + n[0] + '</b><input type="range" min="0" max="30" value="5" data-i="' + i + '" aria-label="' + n[0] + '公克數"><span class="kv"></span></label>'; }).join("") + '</div><div class="kbar"></div><div class="stat"></div>';
+  var inp = root.querySelectorAll("input"), kv = root.querySelectorAll(".kv");
+  function draw(chk) {
+    var g = [].map.call(inp, function (x) { return +x.value; }), c = g.map(function (v, i) { return v * N[i][1]; }), sum = c[0] + c[1] + c[2], tg = g[0] + g[1] + g[2];
+    kv.forEach(function (s, i) { s.innerHTML = g[i] + " × " + N[i][1] + " ＝ <b>" + c[i] + "</b>"; });
+    root.querySelector(".kbar").innerHTML = c.map(function (v, i) { return '<i style="width:' + (v / 510 * 100).toFixed(1) + "%;background:" + N[i][2] + '"></i>'; }).join("");
+    root.querySelector(".stat").innerHTML = "<span>共 <b>" + tg + " 公克</b></span><span>熱量 <b>" + sum + " 大卡</b></span>";
+    if (!chk) return;
+    if (M.cur === "kc1" && sum === 100) M.done("剛好 100 大卡：" + c.join(" ＋ ") + " ＝ 100。");
+    if (M.cur === "kc2" && sum >= 90 && tg <= 10) M.done("10 公克脂質就有 90 大卡。脂質每公克 <b>9 大卡</b>，是醣類和蛋白質的兩倍多。");
+  }
+  var M = Missions(root, MS, "拉滑桿改變公克數。水、礦物質、維生素沒有熱量，所以不在這裡。", function () { inp.forEach(function (x) { x.value = 5; }); draw(); });
+  root.addEventListener("input", function () { draw(); }); root.addEventListener("change", function () { draw(true); });
+  M.start("");
+};
+
+/* ───────────── 酵素與溫度 ───────────── */
+SIMS.enzyme = function (root) {
+  var MS = [
+    { id: "enz1", t: "哪個溫度最快？", say: "至少試三種溫度：低溫、接近體溫、高溫。每次都用新的試管，按「反應 5 分鐘」記錄快慢。" },
+    { id: "enz2", t: "冰過的酵素還能用嗎？", say: "先把溫度調到 <b>10°C 以下</b>，反應 5 分鐘。再調回 <b>35～40°C</b>，看酵素會不會恢復。" },
+    { id: "enz3", t: "煮過的酵素還能用嗎？", say: "先把溫度調到 <b>80°C 以上</b>，反應 5 分鐘。再調回 <b>35～40°C</b>，看酵素會不會恢復。" },
+    { id: "enz4", t: "讓兩種試劑都變色", say: "讓取樣檢驗時，<b>碘液和本氏液都變色</b>。想想看：這時試管裡同時有什麼？" }
+  ];
+  root.innerHTML = missionsHTML(MS) + '<div class="duo wide"><figure><figcaption>試管裡：澱粉液＋唾液的酵素</figcaption><svg class="tb" viewBox="0 0 280 230" role="img" aria-label="水浴中的試管"></svg></figure><figure><figcaption>測過的溫度和反應快慢</figcaption><svg class="gr" viewBox="0 0 280 230" role="img" aria-label="溫度和酵素活性的關係圖"></svg></figure></div>' +
+    '<div class="osl"><span>0°C</span><input type="range" min="0" max="100" value="25" aria-label="水浴溫度"><span>100°C</span></div><div class="stat"></div>' +
+    '<div class="acts"><button type="button" class="go">反應 5 分鐘</button><button type="button" class="chk">取樣檢驗</button><button type="button" class="again">換新試管</button></div><p class="cap mid note">快慢是示意。每種酵素適合的溫度不一定相同，這裡以人體的唾液酵素為例。</p>';
+  var $ = function (s) { return root.querySelector(s); }, sl = $("input"), s, ok, dots = [], tst, cold, boil, curve = false;
+  function act(T) { return Math.exp(-Math.pow((T - 37) / (T < 37 ? 16 : 9), 2)); }
+  function isOpt() { return +sl.value >= 35 && +sl.value <= 40; }
+  function fresh() { s = 1; ok = 1; tst = ""; cold = boil = false; }
+  function draw() {
+    var T = +sl.value, f = T / 100, h = '<rect width="280" height="230" rx="14" fill="#e3e9ed"/><path d="M50 62H230V206Q230 218 218 218H62Q50 218 50 206Z" fill="rgb(' + Math.round(150 + 90 * f) + "," + Math.round(205 - 60 * f) + "," + Math.round(235 - 105 * f) + ')" stroke="#6b7c88" stroke-width="4"/>';
+    h += '<path d="M92 20V160a48 44 0 0 0 96 0V20" fill="#fff" fill-opacity=".88" stroke="#55636e" stroke-width="4"/>';
+    var n = Math.ceil(s * 6 - .001), i, P = [[104, 72], [142, 84], [104, 104], [142, 120], [106, 140], [140, 160]], g = Math.round((1 - s) * 24);
+    for (i = 0; i < n; i++) { for (var j = 0; j < 4; j++) h += '<circle cx="' + (P[i][0] + j * 10) + '" cy="' + (P[i][1] + (j % 2) * 4) + '" r="5" fill="#c9a24a" stroke="#7d5f17"/>'; }
+    for (i = 0; i < g; i++) h += '<circle cx="' + (104 + (i * 37) % 74) + '" cy="' + (70 + (i * 53) % 110) + '" r="4" fill="#f0d27a" stroke="#7d5f17"/>';
+    [[122, 60], [164, 102], [124, 124], [160, 182]].forEach(function (p) {
+      h += ok > .5 ? '<path transform="translate(' + p[0] + " " + p[1] + ')" d="M0 0L9 -6A11 11 0 1 0 9 6Z" fill="#3b7fb5" stroke="#1d4c73" stroke-width="1.5"/>' : '<path transform="translate(' + p[0] + " " + p[1] + ')" d="M-10 2q4 -9 8 -2t7 -3t5 7t-9 3t-11 -5" fill="#9aa3aa" stroke="#5c656c" stroke-width="1.5"/>';
+    });
+    h += '<text x="240" y="30" text-anchor="end" font-size="20" font-weight="800" fill="#222b36">' + T + '°C</text><g font-size="14" font-weight="700" fill="#222b36"><text x="12" y="28">' + (ok > .5 ? '藍色：</text><text x="12" y="47">酵素' : '灰色：</text><text x="12" y="47">破壞的酵素') + "</text></g>";
+    $(".tb").innerHTML = h;
+    function X(t) { return 44 + t * 2.15; } function Y(a) { return 186 - a * 146; }
+    h = '<rect width="280" height="230" rx="14" fill="#f4f6f8"/><path d="M44 24V186H268" fill="none" stroke="#44525e" stroke-width="2.5"/>';
+    [0, 20, 40, 60, 80, 100].forEach(function (t) { h += '<text x="' + X(t) + '" y="203" text-anchor="middle" font-size="13" fill="#44525e">' + t + "</text>"; });
+    h += '<text x="156" y="222" text-anchor="middle" font-size="13" fill="#44525e">溫度（°C）</text><text x="20" y="44" font-size="13" fill="#44525e">快</text><text x="20" y="184" font-size="13" fill="#44525e">慢</text>';
+    if (curve) { var d = ""; for (i = 0; i <= 100; i += 2) d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(act(i)).toFixed(1); h += '<path d="' + d + '" fill="none" stroke="#1f6f8b" stroke-width="3"/>'; }
+    h += '<path d="M' + X(T) + " 186V30" + '" stroke="#b83227" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    dots.forEach(function (t) { h += '<circle cx="' + X(t).toFixed(1) + '" cy="' + Y(act(t)).toFixed(1) + '" r="6" fill="#d35400" stroke="#fff" stroke-width="1.5"/>'; });
+    if (!dots.length) h += '<text x="156" y="110" text-anchor="middle" font-size="15" fill="#77838e">還沒有紀錄</text>';
+    $(".gr").innerHTML = h;
+    $(".stat").innerHTML = "<span>酵素 <b>" + (ok > .5 ? "完好" : "已被破壞") + "</b></span><span>澱粉剩 <b>" + Math.round(s * 100) + "%</b></span>" + tst;
+  }
+  function sw(c) { return '<i class="sw" style="background:' + c + '"></i>'; }
+  var M = Missions(root, MS, "調溫度，按「反應 5 分鐘」，再取樣檢驗。", function () { fresh(); dots = []; curve = false; sl.value = 25; draw(); });
+  sl.addEventListener("input", function () { tst = ""; draw(); });
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.classList.contains("mbtn")) return; var c = b.classList, T = +sl.value;
+    if (c.contains("again")) { fresh(); M.talk(M.fin ? "換好新試管了。" : "換了新的澱粉液和新的酵素。"); }
+    else if (c.contains("chk")) {
+      var A = s > .05, g = 1 - s, B = g < .05 ? 0 : g < .3 ? 1 : g < .6 ? 2 : g < .9 ? 3 : 4, C = [["#9bd3ec", "淡藍色"], ["#6aa84f", "綠色"], ["#e2c13a", "黃色"], ["#e08a2e", "橙色"], ["#c0392b", "紅色"]][B];
+      tst = "<span>碘液 " + sw(A ? "#20264a" : "#c08a35") + "<b>" + (A ? "藍黑色" : "黃褐色") + "</b></span><span>本氏液 " + sw(C[0]) + "<b>" + C[1] + "</b></span>";
+      var m = A && B ? "澱粉還在，也有糖：酵素<b>有作用，但還沒分解完</b>。" : A ? "澱粉還在，沒有測到糖：酵素<b>幾乎沒有作用</b>。" : "澱粉沒了，有很多糖：已經<b>分解完</b>。";
+      if (M.cur === "enz4" && A && B) M.done(m + "所以只看碘液變藍黑，不能說酵素失效。"); else if (!M.fin) M.talk(m);
+    } else if (c.contains("go")) {
+      if (M.cur === "enz1" && !M.fin) fresh();
+      if (s <= .001) { M.talk("澱粉已經分解完了，換一支新試管再試。"); return; }
+      var was = ok, a = act(T) * ok, d; if (ok === 1 && dots.indexOf(T) < 0) dots.push(T);
+      s = Math.max(0, s - .4 * a); if (s < .02) s = 0; if (T >= 60) ok = 0; else if (T >= 50) ok *= .6; tst = "";
+      d = a > .75 ? "分解得<b>很快</b>" : a > .3 ? "分解得<b>普通快</b>" : a > .03 ? "分解得<b>很慢</b>" : "<b>幾乎沒有</b>分解";
+      if (!M.fin) {
+        M.talk(T + "°C：" + d + "。" + (was > .5 && ok <= .5 ? "溫度太高，酵素被破壞了。" : ""));
+        if (M.cur === "enz1" && dots.some(function (t) { return t <= 25; }) && dots.some(function (t) { return t >= 35 && t <= 40; }) && dots.some(function (t) { return t >= 50; })) { curve = true; M.done("接近<b>體溫 37°C</b> 最快。溫度太低會變慢，太高會讓酵素被破壞，所以不是越熱越好。"); }
+        if (T <= 10) cold = true; if (T >= 80) boil = true;
+        if (M.cur === "enz2" && cold && isOpt()) { if (ok === 1) M.done("恢復了！低溫只是讓酵素<b>變慢</b>，回到適當溫度還能作用。"); else M.talk("這支的酵素被高溫破壞過，換新試管重來。", "bad"); }
+        if (M.cur === "enz3" && boil && isOpt()) M.done("沒有恢復。高溫會<b>破壞</b>酵素，放涼也不能再作用。");
+      }
+    } else return;
+    draw();
+  });
+  fresh(); M.start("");
+};
+
+/* ───────────── 光合作用的葉片實驗 ───────────── */
+SIMS.leaf = function (root) {
+  var F = { l: ["光", { 1: "照光", 0: "包鋁箔" }], c: ["葉綠體", { 1: "綠色葉", 0: "白色葉" }], v: ["凡士林", { 1: "不塗", 0: "兩面塗滿" }] }, KS = ["l", "c", "v"];
+  var MS = [
+    { id: "leaf1", t: "證明需要光", say: "設計兩片葉子，證明光合作用需要<b>光</b>。選好條件，再依正確順序按下面的步驟。" },
+    { id: "leaf2", t: "證明需要葉綠體", say: "設計兩片葉子，證明光合作用需要<b>葉綠體</b>。" },
+    { id: "leaf3", t: "證明需要二氧化碳", say: "塗凡士林會封住氣孔，二氧化碳進不去。設計兩片葉子，證明光合作用需要<b>二氧化碳</b>。" }
+  ];
+  var ST = [["iod", "滴碘液"], ["alc", "酒精隔水加熱"], ["light", "移到陽光下三天"], ["ben", "滴本氏液"], ["rinse", "用熱水漂洗"], ["dark", "整株先放暗處"], ["fire", "酒精直接用火加熱"], ["hot", "放進熱水"]];
+  root.innerHTML = missionsHTML(MS) + '<div class="duo wide pair">' + ["甲", "乙"].map(function (n, i) {
+    return "<figure><figcaption>葉片" + n + '</figcaption><svg viewBox="0 0 260 130" role="img" aria-label="葉片' + n + '"></svg><p class="cap"></p><div class="grp" data-i="' + i + '">' + KS.map(function (k) { return segRow(k, F[k][0], [[1, F[k][1][1]], [0, F[k][1][0]]]); }).join("") + "</div></figure>";
+  }).join("") + '</div><p class="cap mid logline"></p><div class="acts st">' + ST.map(function (s) { return '<button type="button" data-s="' + s[0] + '">' + s[1] + "</button>"; }).join("") + '<button type="button" class="again">重新開始</button></div>';
+  var P, st, dark, log, svgs = root.querySelectorAll("figure svg"), caps = root.querySelectorAll("figure .cap");
+  function starch(p) { return !!(+p.c && ((+p.l && +p.v) || !dark)); }
+  function draw() {
+    P.forEach(function (p, i) {
+      var col = st === 5 ? (starch(p) ? "#262c50" : "#bd8c3c") : st >= 3 ? "#efe9cf" : +p.c ? (st === 2 ? "#6f9a4c" : "#4f9440") : "#f3f1e2", vein = st === 5 && starch(p) ? "#5d668f" : "#8a8f5c";
+      var h = '<rect width="260" height="130" rx="12" fill="' + (st === 0 && dark ? "#59636e" : "#dfe7ec") + '"/><path d="M8 68L40 66" stroke="#6d7a3c" stroke-width="5"/><path d="M36 66C70 12 170 6 244 62 176 124 76 120 36 66Z" fill="' + col + '" stroke="#5c6a35" stroke-width="2.5"/><path d="M40 66H236M84 66L112 34M84 66L112 98M128 66L158 30M128 66L158 102M170 66L196 42M170 66L196 90" stroke="' + vein + '" stroke-width="2" fill="none"/>';
+      if (st < 2 && !+p.v) h += '<path d="M36 66C70 12 170 6 244 62 176 124 76 120 36 66Z" fill="#fff6b8" fill-opacity=".45" stroke="#d8b93a" stroke-width="4" stroke-dasharray="7 5"/>';
+      if (st < 2 && !+p.l) h += '<path d="M30 66C64 4 174 -2 252 62 180 134 70 128 30 66Z" fill="#b9c1c8" stroke="#7b858e" stroke-width="2.5"/><path d="M70 40L110 88M120 24L170 100M180 34L210 80" stroke="#dfe4e8" stroke-width="4"/><text x="140" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="#3d4750">鋁箔</text>';
+      svgs[i].innerHTML = h;
+      caps[i].innerHTML = st === 5 ? (starch(p) ? "<b>藍黑色</b>：有澱粉" : "<b>黃褐色</b>：沒有澱粉") : st >= 3 ? "葉綠素溶出，顏色變淡" : st === 2 ? "葉片軟化了" : "";
+    });
+    root.querySelectorAll(".grp").forEach(function (g) { paintSeg(g, P[+g.dataset.i]); });
+    root.querySelector(".logline").innerHTML = log.length ? "已完成：" + log.join(" → ") : "還沒開始實驗";
+  }
+  function reset() { st = 0; dark = false; log = []; }
+  var M = Missions(root, MS, "選兩片葉子的條件，再依順序做實驗。順序錯了會有提示。", function () { P = [{ l: 1, c: 1, v: 1 }, { l: 1, c: 1, v: 1 }]; reset(); draw(); });
+  function no(h) { M.talk(h, "bad"); if (window.SFX) SFX.no(); }
+  function judge() {
+    var df = KS.filter(function (k) { return +P[0][k] !== +P[1][k]; }), nm = { l: "光", c: "葉綠體", v: "二氧化碳" }, need = { leaf1: "l", leaf2: "c", leaf3: "v" }[M.cur], a = starch(P[0]), b = starch(P[1]);
+    if (!df.length) return no("兩片葉子的條件一樣，沒有東西可以比較。按「重新開始」再設計一次。");
+    if (df.length > 1) return no("有 " + df.length + " 個條件不同（" + df.map(function (k) { return F[k][0]; }).join("、") + "），分不出是哪一個造成的。");
+    if (a && b) return no("兩片都是藍黑色！因為沒有<b>先放暗處</b>，葉子裡原本的澱粉還在，看不出差別。");
+    if (!a && !b) return no("兩片都沒有澱粉，因為它們還缺了<b>另一個條件</b>。其他條件都要適合光合作用。");
+    var msg = "只有<b>" + F[df[0]][0] + "</b>不同，一片有澱粉、一片沒有，證明光合作用需要<b>" + nm[df[0]] + "</b>。";
+    if (need && df[0] !== need) return no(msg + "但題目要證明的是" + nm[need] + "。");
+    if (M.cur) M.done(msg + (dark ? "先放暗處，測到的澱粉才是照光後新做的。" : "")); else M.talk("✅ " + msg, "good");
+  }
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.classList.contains("mbtn")) return; var s = b.dataset.s;
+    if (b.classList.contains("again")) { reset(); if (!M.fin) M.talk("重新開始。條件還留著，可以修改。"); draw(); return; }
+    if (b.parentNode.dataset.k) { P[+b.closest(".grp").dataset.i][b.parentNode.dataset.k] = +b.dataset.v; if (st || dark) { reset(); if (!M.fin) M.talk("條件改了，實驗要重新開始。"); } draw(); return; }
+    if (!s) return;
+    if (s === "fire") return no("⚠️ 酒精<b>易燃</b>，不可以直接用火加熱。要隔水加熱。");
+    if (st === 5) return M.fin ? 0 : M.talk("這次實驗做完了。按「重新開始」可以再做一次。");
+    if (s === "ben") return no("本氏液測的是葡萄糖。這個實驗要測<b>澱粉</b>，用碘液。");
+    var okay = { dark: st === 0 && !dark, light: st === 0, hot: st === 1, alc: st === 2, rinse: st === 3, iod: st === 4 }[s];
+    if (!okay) {
+      if (s === "dark") return no(dark && st === 0 ? "已經放過暗處了。" : "已經照過光了，現在放暗處太晚。");
+      if (s === "light") return no("已經照過光了，繼續下一步。");
+      if (st === 0) return no("葉子還沒有照光，現在還沒有新做的澱粉可以測。");
+      if (s === "iod" && st < 3) return no("葉片還有葉綠素，綠色會蓋住碘液的顏色。先把葉綠素溶出來。");
+      if (s === "iod") return no("葉片上還有酒精，先用熱水漂洗。");
+      if (s === "alc" && st === 1) return no("先放進<b>熱水</b>軟化葉片，葉綠素才容易溶出來。");
+      if (s === "rinse" && st < 3) return no("漂洗是為了洗掉酒精，現在還沒有用到酒精。");
+      return no("這一步已經做過了。");
+    }
+    log.push(b.textContent);
+    if (s === "dark") { dark = true; M.talk("葉子把原有的<b>澱粉用掉</b>了。"); }
+    else { st++; if (!M.fin) M.talk({ light: "條件適合的葉子會行光合作用，製造澱粉。", hot: "熱水<b>軟化</b>葉片的角質層。", alc: "酒精<b>溶出葉綠素</b>，葉片顏色變淡。", rinse: "洗去葉片上的酒精。", iod: "" }[s]); }
+    draw(); if (st === 5 && !M.fin) judge();
+  });
+  M.start("");
+};
+
+/* ───────────── 消化：開關消化液 ───────────── */
+SIMS.digest = function (root) {
+  var J = { sal: ["唾液", "唾腺"], gas: ["胃液", "胃腺"], bil: ["膽汁", "肝臟"], pan: ["胰液", "胰臟"], int: ["腸液", "腸腺"] }, KS = Object.keys(J);
+  var MS = [
+    { id: "dig1", t: "各從哪裡開始分解？", say: "五種消化液全開，按「下一站」走完全程。注意三種養分<b>各在哪一站</b>開始變少。" },
+    { id: "dig2", t: "只開一種消化液", say: "只開<b>一種</b>消化液，就讓澱粉、蛋白質、脂質<b>都能分解</b>。是哪一種？" },
+    { id: "dig3", t: "膽汁有什麼用？", say: "做兩次比較：一次只開<b>胰液</b>，一次開<b>胰液和膽汁</b>。看脂質剩多少。" }
+  ];
+  root.innerHTML = missionsHTML(MS) + '<div class="duo wide"><figure><svg class="bd" viewBox="0 0 300 340" role="img" aria-label="消化系統示意圖"></svg></figure><div><div class="grp"><b>消化液開關</b><div class="tgl">' +
+    KS.map(function (k) { return '<button type="button" data-j="' + k + '"><b>' + J[k][0] + "</b><small>" + J[k][1] + "</small></button>"; }).join("") + '</div></div><div class="bars"></div><div class="acts"><button type="button" class="go">下一站</button><button type="button" class="again">再吃一份</button></div><p class="cap mid note">百分比是示意，表示還沒分解的大分子剩多少。</p></div></div>';
+  var $ = function (s) { return root.querySelector(s); }, on, at, q, seen = {};
+  var SP = ["還沒吃", "口腔", "食道", "胃", "小腸", "大腸"], XY = [null, [150, 40], [154, 92], [192, 146], [152, 264], [224, 270]];
+  function reset() { at = 0; q = { s: 100, p: 100, f: 100 }; }
+  function only(a) { return KS.every(function (k) { return on[k] === (a.indexOf(k) >= 0); }); }
+  function org(n, d, f, w) { return '<path d="' + d + '" fill="' + f + '" stroke="' + (SP[at] === n ? "#b83227" : "#6b5348") + '" stroke-width="' + (SP[at] === n ? 5 : w || 2) + '" stroke-linejoin="round"/>'; }
+  function tx(x, y, t, a) { return '<text x="' + x + '" y="' + y + '" font-size="15" font-weight="700" fill="#222b36" text-anchor="' + (a || "start") + '">' + t + "</text>"; }
+  function draw() {
+    var h = '<rect width="300" height="340" rx="14" fill="#e6ebef"/>';
+    h += org("食道", "M145 58H159L170 122H156Z", "#eab9a6") + org("口腔", "M122 24Q150 8 178 24Q184 46 160 60H140Q118 48 122 24Z", "#f0c3b0");
+    h += '<path d="M84 318V228H224V314H168V334" fill="none" stroke="' + (at === 5 ? "#b83227" : "#8a5f4c") + '" stroke-width="' + (at === 5 ? 25 : 22) + '" stroke-linejoin="round"/><path d="M84 318V228H224V314H168V334" fill="none" stroke="#d9a58d" stroke-width="18" stroke-linejoin="round"/>';
+    var si = "M139 196Q138 206 128 212V240Q128 248 136 248H190Q200 248 200 256T190 264H118Q108 264 108 272T118 280H190Q200 280 200 288T190 296H92"; // 小腸：從胃的出口開始，繞到大腸起點
+    h += '<path d="' + si + '" fill="none" stroke="' + (at === 4 ? "#b83227" : "#6b5348") + '" stroke-width="' + (at === 4 ? 16 : 13.5) + '"/><path d="' + si + '" fill="none" stroke="#f6d8c8" stroke-width="10"/>';
+    h += org("胃", "M156 122Q170 116 178 124Q224 108 226 146Q226 184 176 178Q152 176 146 198H132Q134 164 164 160Q182 158 176 142Q170 138 156 136Z", "#e59c86");
+    h += org("肝", "M44 130Q60 104 112 110Q146 112 150 128Q132 148 100 152Q70 168 50 162Q38 150 44 130Z", on.bil ? "#a5574a" : "#b9b3b0") + '<path d="M112 158q-10 4 -8 16t12 8t8 -14t-12 -10" fill="' + (on.bil ? "#5f9a3f" : "#b9b3b0") + '" stroke="#3d5f2b" stroke-width="1.5"/>';
+    h += org("胰", "M150 196Q170 182 200 188Q226 184 236 194Q228 206 204 204Q176 212 152 206Z", on.pan ? "#ecc25e" : "#c4c1bb");
+    h += '<path d="M114 181L126 211M152 202L131 212" stroke="' + (at === 4 ? "#b83227" : "#55636e") + '" stroke-width="3" fill="none"/>';
+    h += tx(190, 40, "口腔") + tx(176, 92, "食道") + tx(232, 140, "胃") + tx(42, 100, "肝臟") + tx(96, 186, "膽囊", "end") + tx(242, 200, "胰臟") + tx(70, 276, "大腸", "end") + tx(244, 260, "小腸") + '<path d="M241 255L204 255" stroke="#222b36" stroke-width="1.5"/>';
+    if (at) h += '<circle cx="' + XY[at][0] + '" cy="' + XY[at][1] + '" r="10" fill="#f7d154" stroke="#7a4b00" stroke-width="3"/>';
+    $(".bd").innerHTML = h;
+    $(".bars").innerHTML = "<b>現在位置：" + SP[at] + "</b>" + [["s", "澱粉", "#d9a441"], ["p", "蛋白質", "#c8695a"], ["f", "脂質", "#8d7bb8"]].map(function (b) { return '<div class="row"><b>' + b[1] + '</b><span class="bar"><i style="width:' + q[b[0]] + "%;background:" + b[2] + '"></i></span><span class="pc">' + q[b[0]] + "%</span></div>"; }).join("");
+    root.querySelectorAll("[data-j]").forEach(function (b) { var o = on[b.dataset.j]; b.classList.toggle("on", o); b.setAttribute("aria-pressed", o); });
+    $(".go").disabled = at === 5;
+  }
+  var M = Missions(root, MS, "打開或關掉消化液，再讓食物一站一站往下走。", function (id) { on = {}; KS.forEach(function (k) { on[k] = id !== "dig2" && id !== "dig3" || (id === "dig3" && k === "pan"); }); seen = {}; reset(); draw(); });
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.classList.contains("mbtn")) return;
+    if (b.dataset.j) { on[b.dataset.j] = !on[b.dataset.j]; if (at) { reset(); if (!M.fin) M.talk("改了消化液，重新吃一份。"); } }
+    else if (b.classList.contains("again")) { reset(); if (!M.fin) M.talk("再吃一份，從口腔開始。"); }
+    else if (b.classList.contains("go")) {
+      at++; var m = "";
+      if (at === 1) { if (on.sal) { q.s = 65; m = "唾液開始分解<b>澱粉</b>。"; } else m = "沒有唾液，這裡沒有養分被分解。"; }
+      if (at === 2) m = "食道以<b>蠕動</b>把食物往下送，不分泌消化液。";
+      if (at === 3) { if (on.gas) { q.p = 60; m = "胃液開始分解<b>蛋白質</b>。"; } else m = "沒有胃液，蛋白質還沒有開始分解。"; }
+      if (at === 4) {
+        if (on.pan) { q.s = Math.round(q.s * .2); q.p = Math.round(q.p * .2); q.f = on.bil ? 5 : 45; }
+        if (on.int) { q.s = Math.round(q.s * .3); q.p = Math.round(q.p * .3); }
+        m = on.pan ? "胰液對<b>三種養分</b>都有作用。" + (on.bil ? "膽汁先把脂質乳化成小油滴，分解得更快。" : "沒有膽汁，脂質分解得比較慢。") : (on.int ? "腸液分解澱粉和蛋白質。" : "沒有能分解養分的酵素。") + (on.bil ? "膽汁只把脂質<b>乳化</b>，沒有酵素，所以脂質沒有被分解。" : "");
+        if (on.pan && only(["pan"])) seen.a = q.f; if (only(["pan", "bil"])) seen.b = q.f;
+      }
+      if (at === 5) m = "大腸吸收<b>剩餘的水分</b>，形成糞便。大部分的養分和水已經在小腸吸收。";
+      if (!M.fin) {
+        M.talk("<b>" + SP[at] + "</b>：" + m);
+        if (M.cur === "dig1" && at === 5) { if (only(KS)) M.done("澱粉從<b>口腔</b>開始，蛋白質從<b>胃</b>開始，脂質從<b>小腸</b>開始。"); else M.talk("這次沒有全開。五種都打開，再走一次。", "bad"); }
+        if (M.cur === "dig2" && at === 4) { var n = KS.filter(function (k) { return on[k]; }); if (n.length !== 1) M.talk("要剛好開一種，現在開了 " + n.length + " 種。", "bad"); else if (n[0] === "pan") M.done("就是<b>胰液</b>！它由胰臟分泌，在小腸作用，三種養分都能分解。"); else M.talk(J[n[0]][0] + "不行：" + [["s", "澱粉"], ["p", "蛋白質"], ["f", "脂質"]].filter(function (x) { return q[x[0]] === 100; }).map(function (x) { return x[1]; }).join("、") + "完全沒有分解。", "bad"); }
+        if (M.cur === "dig3" && at === 4) { if (seen.a && seen.b) M.done("只有胰液時脂質剩 " + seen.a + "%，加上膽汁只剩 " + seen.b + "%。膽汁<b>沒有酵素</b>，但能把脂質乳化成小油滴，幫助胰液分解。"); else M.talk("<b>小腸</b>：" + m + "記下脂質剩 " + q.f + "%。" + (seen.a ? "接著打開膽汁，再做一次。" : seen.b ? "接著關掉膽汁，再做一次。" : "請只開胰液，或開胰液和膽汁。")); }
+      }
+    } else return;
+    draw();
+  });
+  M.start("");
+};
+
+function show(code,step){
+  document.querySelectorAll(".topic").forEach(function(t){t.hidden=t.id!=="t"+code});
+  document.querySelectorAll("nav button[data-t]").forEach(function(b){var on=b.dataset.t===code,p=b.parentNode;b.classList.toggle("on",on);if(on)p.scrollLeft=b.offsetLeft-p.offsetLeft-(p.clientWidth-b.offsetWidth)/2});
+  var T=document.getElementById("t"+code);
+  T.querySelectorAll(".step").forEach(function(s){s.hidden=s.dataset.s!==String(step)});
+  T.querySelectorAll(".steps button").forEach(function(b){var on=b.dataset.s===String(step);b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+  if(step==2)T.querySelectorAll(".sim").forEach(function(s){if(!s.dataset.up){s.dataset.up=1;SIMS[s.dataset.sim](s)}});
+  try{history.replaceState(null,"","#"+code+"/"+step)}catch(e){}
+}
+document.querySelectorAll("nav button[data-t]").forEach(function(b){b.onclick=function(){show(b.dataset.t,1);scrollTo(0,0)}});
+document.querySelectorAll(".topic").forEach(function(T){
+  var code=T.id.slice(1);
+  T.querySelectorAll(".steps button,.next").forEach(function(b){b.onclick=function(){show(code,b.dataset.s);if(b.className==="next")T.scrollIntoView()}});
+  var qs=[].slice.call(T.querySelectorAll(".q")),mode="all";
+  // 紀錄 {p:第一次選的, ok:第一次對不對, fix:錯題再練後答對}
+  function paint(q,pick){
+    var bs=q.querySelectorAll(".opts button"),a=q.dataset.a;
+    q.classList.toggle("done",!!pick);
+    bs.forEach(function(b){b.classList.toggle("ok",!!pick&&b.dataset.k===a);b.classList.toggle("ng",!!pick&&b.dataset.k===pick&&pick!==a)});
+    if(pick){var r=q.querySelector(".res");r.textContent=pick===a?"✅ 答對了":"❌ 正確答案是 "+a;r.style.color=pick===a?"var(--ok)":"var(--ng)"}
+  }
+  function score(){
+    var d=0,ok=0,w=0;qs.forEach(function(q){var r=prog.q[q.id];if(r){d++;if(r.ok)ok++;else if(!r.fix)w++}});
+    T.querySelector(".score").textContent="已寫 "+d+"／"+qs.length+"，第一次就對 "+ok+"，待訂正 "+w;
+    T.querySelector(".steps small").textContent=d+"／"+qs.length;
+  }
+  function filter(m){
+    mode=m;var n=0;T.querySelectorAll(".filt button").forEach(function(b){b.classList.toggle("on",b.dataset.f===m)});
+    qs.forEach(function(q){var r=prog.q[q.id],s=m==="all"||(m==="todo"?!r:!!(r&&!r.ok&&!r.fix));q.hidden=!s;if(s)n++;paint(q,m==="wrong"?null:r&&(r.fix?q.dataset.a:r.p))});
+    var e=T.querySelector(".empty");e.hidden=n>0;e.textContent=m==="wrong"?"目前沒有要訂正的題目。":"這個主題的題目都寫完了。";score();
+  }
+  T.querySelectorAll(".filt button").forEach(function(b){b.onclick=function(){filter(b.dataset.f)}});
+  qs.forEach(function(q){q.querySelectorAll(".opts button").forEach(function(b){b.onclick=function(){
+    if(q.classList.contains("done"))return;
+    var ok=b.dataset.k===q.dataset.a;
+    if(mode==="wrong"){if(ok)prog.q[q.id].fix=1}else prog.q[q.id]={p:b.dataset.k,ok:ok};
+    save();paint(q,b.dataset.k);score();if(window.SFX)SFX.judge(ok);
+  }})});
+  T.querySelectorAll(".game").forEach(function(g){var G=GAMES[g.dataset.g];(G.type==="order"?order:game)(g,G,g.dataset.g)});
+  filter("all");
+});
+function game(box,G,id){
+  var list,i,first;
+  function head(){return '<span class="gn">'+(prog.g[id]?"✓ 曾全部一次答對":"")+'</span><h3>🎯 '+G.title+"</h3>"}
+  function start(){list=shuffle(G.items);i=0;first=0;ask()}
+  function ask(){
+    var it=list[i],ok=[].concat(it[1]),hit=false;
+    box.innerHTML=head()+'<p class="cap">'+G.intro+'　<b>'+(i+1)+"／"+list.length+'</b></p><div class="gitem">'+it[0]+'</div><div class="bk">'+G.buckets.map(function(b,k){return '<button type="button" data-k="'+k+'">'+b+"</button>"}).join("")+'</div><p class="gx" aria-live="polite"></p>';
+    var miss=false,x=box.querySelector(".gx");
+    box.querySelectorAll(".bk button").forEach(function(b){b.onclick=function(){
+      if(hit)return;var good=ok.indexOf(+b.dataset.k)>=0;if(window.SFX)SFX.judge(good);
+      if(!good){miss=true;b.classList.add("ng");x.textContent="再想想。";return}
+      hit=true;ok.forEach(function(k){box.querySelector('.bk [data-k="'+k+'"]').classList.add("ok")});if(!miss)first++;
+      x.innerHTML="✅ "+it[2]+'<button type="button">'+(i+1<list.length?"下一個":"看結果")+"</button>";
+      x.querySelector("button").onclick=function(){i++;i<list.length?ask():end()};
+    }});
+  }
+  function end(){
+    var all=first===list.length;if(all){prog.g[id]=1;save();if(window.SFX)SFX.win()}
+    box.innerHTML=head()+'<div class="gitem">'+(all?"🎉 全部一次答對！":"一次答對 "+first+"／"+list.length+" 個")+'</div><p class="gx"><button type="button">再玩一次</button></p>';
+    box.querySelector(".gx button").onclick=start;
+  }
+  start();
+}
+function order(box,G,id){ // 依正確順序點
+  function start(){
+    var k=0,miss=0,list=shuffle(G.items);if(list.join()===G.items.join())list.reverse();
+    box.innerHTML='<span class="gn">'+(prog.g[id]?"✓ 曾全部一次答對":"")+'</span><h3>🔢 '+G.title+'</h3><p class="cap">'+G.intro+'</p><div class="seq"></div><div class="bk">'+list.map(function(t){return '<button type="button">'+t+"</button>"}).join("")+'</div><p class="gx" aria-live="polite"></p>';
+    var seq=box.querySelector(".seq"),x=box.querySelector(".gx");
+    function paint(){seq.innerHTML=G.items.map(function(t,i){return '<span class="'+(i<k?"in":"")+'">'+(i<k?t:i+1)+"</span>"}).join("<i>→</i>")}
+    paint();
+    box.querySelectorAll(".bk button").forEach(function(b){b.onclick=function(){
+      var good=b.textContent===G.items[k];
+      if(!good){miss++;b.classList.add("ng");setTimeout(function(){b.classList.remove("ng")},700);x.textContent="第 "+(k+1)+" 個不是「"+b.textContent+"」，再想想。";if(window.SFX)SFX.judge(false);return}
+      k++;b.disabled=true;b.classList.add("ok");x.textContent="";paint();
+      if(k<G.items.length){if(window.SFX)SFX.judge(true);return}
+      if(!miss){prog.g[id]=1;save()}if(window.SFX)SFX.win();
+      x.innerHTML=(miss?"✅ 排好了，中間點錯 "+miss+" 次。":"🎉 一次就排對！")+G.note+'<button type="button">再玩一次</button>';x.querySelector("button").onclick=start;
+    }});
+  }
+  start();
+}
+document.querySelectorAll(".bgsw button").forEach(function(b){
+  function mark(){var v=document.documentElement.dataset.bg||"grey";document.querySelectorAll(".bgsw button").forEach(function(x){x.classList.toggle("on",x.dataset.v===v)})}
+  b.onclick=function(){if(b.dataset.v==="grey")delete document.documentElement.dataset.bg;else document.documentElement.dataset.bg=b.dataset.v;try{localStorage.setItem("nat11-bg",b.dataset.v)}catch(e){}mark()};mark();
+});
+var Z=document.getElementById("zoom");
+document.querySelectorAll(".q img").forEach(function(i){i.onclick=function(){Z.innerHTML="";var c=new Image();c.src=i.src;c.alt=i.alt;c.style.width=Math.round(Math.max(i.naturalWidth,Math.min(innerWidth*.93,700)))+"px";Z.appendChild(c);Z.hidden=false}});
+Z.onclick=function(){Z.hidden=true};addEventListener("keydown",function(e){if(e.key==="Escape")Z.hidden=true});
+document.getElementById("reset").onclick=function(){if(confirm("清除這一頁所有作答和任務紀錄？")){prog={q:{},m:{},g:{}};save();location.reload()}};
+(function(){var m=/^#(\d\d-\d\d)\/([123])$/.exec(location.hash),c=m&&document.getElementById("t"+m[1]);show(c?m[1]:FIRST,c?+m[2]:1)})();
+
+</script></body></html>
