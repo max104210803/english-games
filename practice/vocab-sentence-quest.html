@@ -44,7 +44,15 @@
     background: var(--panel); border-radius: 16px; padding: 22px 20px; margin-bottom: 16px;
     border: 1px solid var(--border);
   }
-  .sent { font-size: 1.15rem; line-height: 1.6; margin-bottom: 10px; }
+  .sent-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .sent { font-size: 1.15rem; line-height: 1.6; margin-bottom: 0; flex: 1; }
+  .spk-btn {
+    flex: 0 0 auto; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+    background: var(--panel2); border: 1px solid var(--border); color: var(--accent);
+  }
+  .spk-btn:hover { border-color: var(--accent); }
+  .spk-btn.speaking { background: rgba(95,176,255,0.25); }
   .blank { display: inline-block; min-width: 70px; border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: 700; text-align: center; }
   .blank.filled { color: var(--text); }
   .zh { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
@@ -70,7 +78,7 @@
 <div class="wrap">
   <a class="small" href="../index.html" style="color:var(--accent);text-decoration:none;font-size:13.5px;font-weight:600">← 回學習小站</a>
   <h1>國中單字 · 短句複習</h1>
-  <div class="sub">看例句，選出正確的單字（共 1719 字，例句皆為原創，非課本例句）</div>
+  <div class="sub">看例句，選出正確的單字（共 1719 字，例句皆為原創，非課本例句；可按 🔊 用裝置語音聽例句）</div>
 
   <div class="bar">
     <select id="levelSel">
@@ -94,7 +102,10 @@
     </div>
     <div class="progress"><div id="progressBar"></div></div>
     <div class="card">
-      <div class="sent" id="sentEn"></div>
+      <div class="sent-row">
+        <div class="sent" id="sentEn"></div>
+        <button type="button" id="speakBtn" class="spk-btn" title="朗讀例句">🔊</button>
+      </div>
       <div class="zh" id="sentZh"></div>
       <div class="choices" id="choices"></div>
       <div class="explain" id="explain"></div>
@@ -127,6 +138,41 @@ function updateWrongCount() {
   document.getElementById("wrongCount").textContent = loadWrong().length;
 }
 updateWrongCount();
+
+// 例句朗讀：用裝置內建語音（Web Speech API），不放音檔（Neuralreader mp3 不可上網站）
+const synth = window.speechSynthesis || null;
+let ttsVoice = null;
+function pickVoice() {
+  if (!synth) return;
+  try {
+    const vs = synth.getVoices();
+    ttsVoice = vs.find(v => /en[-_]US/i.test(v.lang) && /Google|Natural|Samantha|Aria|Jenny/i.test(v.name))
+      || vs.find(v => /en[-_]US/i.test(v.lang))
+      || vs.find(v => /^en/i.test(v.lang)) || null;
+  } catch (e) {}
+}
+const speakBtn = document.getElementById("speakBtn");
+if (synth) {
+  pickVoice();
+  synth.onvoiceschanged = pickVoice;
+} else if (speakBtn) {
+  speakBtn.disabled = true;
+  speakBtn.title = "此瀏覽器不支援語音朗讀，建議用 Chrome、Edge 或 Safari 開啟";
+}
+function speakSentence(text) {
+  if (!synth || !text) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  if (ttsVoice) u.voice = ttsVoice;
+  u.rate = 0.95;
+  if (speakBtn) speakBtn.classList.add("speaking");
+  u.onend = u.onerror = () => { if (speakBtn) speakBtn.classList.remove("speaking"); };
+  synth.speak(u);
+}
+if (speakBtn) {
+  speakBtn.onclick = () => { if (queue.length && queue[idx]) speakSentence(queue[idx].en); };
+}
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -181,6 +227,7 @@ function startQuiz(pool) {
 
 function renderQuestion() {
   answered = false;
+  if (synth) synth.cancel();
   const entry = queue[idx];
   document.getElementById("posInfo").textContent = `第 ${idx + 1} / ${queue.length} 題`;
   document.getElementById("scoreInfo").textContent = `答對 ${score}`;
@@ -265,6 +312,7 @@ document.getElementById("skipBtn").onclick = () => {
 };
 
 function finishQuiz() {
+  if (synth) synth.cancel();
   document.getElementById("quizArea").style.display = "none";
   document.getElementById("doneArea").style.display = "block";
   document.getElementById("finalScore").textContent = `${score} / ${queue.length}`;
