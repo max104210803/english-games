@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>克氏循環：拆開呼吸作用</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7faf6,#121614);--ink:light-dark(#1b2420,#e8eeea);--mut:light-dark(#56635c,#a2afa8);--card:light-dark(#ffffff,#1a201d);--line:light-dark(#c6d0ca,#3f4a44);--band:light-dark(#e8f0ea,#18201c);--ac:#1d8a62;--fuel:#e8962a;--oaa:#5b4fc7;--nadh:#2f7fc6;--co2:light-dark(#7a837e,#9aa39e);--gtp:#2e9d57;--lac:#d4553a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.15;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+svg text{font-family:inherit}
+.t{fill:var(--ink);font-size:13px;font-weight:500}.s{fill:var(--mut);font-size:11px}.w{fill:#fff;font-size:11px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 6px}
+header h1{font-size:clamp(28px,6vw,44px)}
+header p{color:var(--mut);margin:10px 0 0;max-width:62ch}
+</style>
+<header class="wrap">
+<a href="../index.html" style="font-size:14px;font-weight:800;color:inherit;text-decoration:none">← 回學習小站</a>
+<h1>克氏循環：拆開呼吸作用</h1>
+<p>課本說呼吸作用是：<b>葡萄糖＋氧 → 二氧化碳＋水＋能量</b>，地點在粒線體。這頁把它拆開看三件事：二氧化碳裡的碳從哪裡來？水是怎麼做出來的？能量又是在哪一步賺到的？點圖可以放大，雙指可以縮放。</p>
+<p class="links">用到的國中觀念：細胞與粒線體 · 呼吸作用 · 沒有氧氣時的發酵（乳酸、酒精）</p>
+</header>
+
+<style>
+section{padding:22px 0 30px}
+section+section{border-top:1px solid var(--line)}
+section h2{font-size:clamp(21px,4.4vw,28px);margin-bottom:8px}
+section>.wrap>p{margin:0 0 14px;max-width:66ch}
+.fig{background:var(--band);border-radius:18px;padding:12px}
+.box{cursor:zoom-in}
+.box svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.zoomb{margin-left:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.panel .k{font-size:13px;color:var(--mut)}
+.panel h3{margin:2px 0 6px;font-size:19px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:13px;padding:3px 10px;border-radius:12px;color:#fff}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tally div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.tally b{display:block;font-size:22px;color:var(--ink)}
+</style>
+
+<section id="k"><div class="wrap">
+<h2>克氏循環：燃料的碳拆成 CO₂，電子裝上貨車</h2>
+<p>葡萄糖進到粒線體以前，已經被拆成 2 個碳的小燃料（乙醯 CoA）。燃料接上粒線體裡的「轉盤」，繞一圈拆下兩個碳，變成 CO₂ 放出去；沿路把高能量的電子裝上「電子貨車」NADH 和 FADH₂，再送去最後一站換能量。轉盤上的分子名字不用背，看碳的數量怎麼變就好。</p>
+<div class="fig">
+<div class="box"><svg id="s1" viewBox="0 0 420 430" role="img" aria-label="克氏循環八個步驟的環狀動畫"></svg></div>
+<div class="ctl"><button id="p1">暫停</button><button id="b1">上一步</button><button id="n1">下一步</button><button class="zoomb">放大查看</button></div>
+</div>
+<div class="panel">
+<div class="k" id="k1"></div>
+<h3 id="h1"></h3>
+<div class="k" id="e1"></div>
+<div class="chips" id="c1"></div>
+<div id="d1"></div>
+</div>
+<div class="tally">
+<div>CO₂<b id="tc">0</b></div><div>NADH 電子貨車<b id="tn">0</b></div><div>FADH₂ 電子貨車<b id="tf">0</b></div><div>GTP 能量幣<b id="tg">0</b></div>
+</div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:800;background:var(--band)}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.big b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.bar{height:12px;border-radius:6px;margin-top:8px;background:var(--band);overflow:hidden}
+.bar i{display:block;height:100%}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+</style>
+
+<section id="a"><div class="wrap">
+<h2>有氧與無氧：同一顆葡萄糖，差了約 15 倍</h2>
+<p>葡萄糖先在細胞質被拆成兩個 3 碳的丙酮酸，這段叫糖解作用，不需要氧氣，先賺到 2 個 ATP（ATP 是細胞用的能量幣）。接下來看有沒有氧氣：有氧，就進粒線體跑克氏循環，電子貨車把電子送到最後一站交給氧，氧接了電子變成水，大部分的能量是在這裡賺到的；沒有氧，最後一站塞住，丙酮酸只好接走電子貨車上的電子，變成乳酸，空貨車才能回去繼續糖解。</p>
+<div class="fig">
+<div class="box"><svg id="s2" viewBox="0 0 420 380" role="img" aria-label="有氧與無氧代謝路徑對照動畫"></svg></div>
+<div class="ctl"><button id="o2" class="on">有氧氣</button><button id="no2">沒有氧氣</button><button id="p2">暫停</button><button class="zoomb">放大查看</button></div>
+<div style="margin-top:10px;font-size:15px" id="st2"></div>
+</div>
+<div class="big">
+<div>有氧：每顆葡萄糖<b style="color:var(--ac)">約 30–32 ATP</b><div class="bar"><i style="width:100%;background:var(--ac)"></i></div></div>
+<div>無氧：每顆葡萄糖<b style="color:var(--lac)">2 ATP</b><div class="bar"><i style="width:6.5%;background:var(--lac)"></i></div></div>
+</div>
+<table class="stack">
+<thead><tr><th>項目</th><th>有氧代謝</th><th>無氧代謝</th></tr></thead>
+<tbody>
+<tr><td>場所</td><td>細胞質＋粒線體</td><td>只有細胞質</td></tr>
+<tr><td>需要氧氣</td><td>需要，最後一站由氧接走電子</td><td>不需要</td></tr>
+<tr><td>產物</td><td>二氧化碳和水</td><td>乳酸</td></tr>
+<tr><td>能量（ATP）</td><td>約 30–32 個</td><td>2 個</td></tr>
+<tr><td>速度</td><td>慢，但很省</td><td>快，可以短時間大量供應</td></tr>
+<tr><td>例子</td><td>平常呼吸、走路、慢跑</td><td>短跑衝刺時的肌肉、人的紅血球（沒有粒線體）</td></tr>
+</tbody></table>
+<p class="note">酵母菌在沒有氧氣時走另一條路，做出<b>酒精和二氧化碳</b>，麵團發起來、釀酒都是靠它；這張圖畫的是人的肌肉和乳酸菌，做出的是乳酸。ATP 的數字是常用的估計值，比較舊的書常寫 36–38 個。</p>
+</div></section>
+
+<style>
+.quiz{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q h3{font-size:17px;margin:0 0 10px;line-height:1.5}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:left;border-radius:12px;min-height:44px;padding:8px 14px;line-height:1.45}
+.q .opts button.ok{border-color:#2e9d57;background:light-dark(#e7f6ec,#163322)}
+.q .opts button.no{border-color:#d4553a;background:light-dark(#fbe9e5,#3a1d17)}
+.q .why{margin:10px 0 0;color:var(--mut);font-size:15px}
+.score{color:var(--mut);margin:0 0 6px}
+header .links{font-size:14px;border-left:3px solid var(--ac);padding-left:10px}
+</style>
+<section id="qz"><div class="wrap">
+<h2>想一想</h2>
+<p class="score" id="score">點選答案，馬上看說明。</p>
+<div class="quiz" id="quiz"></div>
+</div></section>
+<script>
+{
+const QS=[
+ ["呼吸作用放出的二氧化碳，裡面的<b>碳</b>原本來自哪裡？",
+  ["吸進來的氧氣","葡萄糖（燃料）","喝進來的水","粒線體自己的身體"],1,
+  "氧氣裡沒有碳。葡萄糖的 6 個碳，一部分在丙酮酸變成燃料時拆掉，其餘的在克氏循環的轉盤上一個個拆下來，全部變成 CO₂ 放出去。"],
+ ["呼吸作用做出的<b>水</b>，是在哪裡做出來的？",
+  ["克氏循環每一步都會放出水","最後一站：氧接走電子貨車送來的電子，變成水","葡萄糖本身就是水","水是從血液直接搬進粒線體的"],1,
+  "克氏循環有一步反而要用掉一個水分子。真正做出水的是最後一站：氧接下電子，再和氫結合成水。"],
+ ["為什麼細胞一定要有氧氣，才能賺到大部分的能量？",
+  ["氧氣本身就是能量","氧氣會變成葡萄糖","最後一站要靠氧接走電子，電子貨車才能卸貨、繼續運轉","氧氣讓細胞變熱"],2,
+  "沒有氧，電子在最後一站卸不了貨，貨車全部塞住，克氏循環也跟著停下來，只剩糖解那 2 個 ATP。"],
+ ["同一顆葡萄糖，有氧和無氧得到的能量（ATP）差多少？",
+  ["一樣多","無氧比較多，因為比較快","有氧約 30 多個，無氧只有 2 個","有氧只有 2 個，無氧約 30 多個"],2,
+  "無氧只做到糖解，2 個 ATP；有氧繼續跑克氏循環和最後一站，約 30–32 個，差了大約 15 倍。無氧的好處是快，不是多。"],
+ ["短跑衝刺時肌肉來不及得到足夠的氧氣，肌肉細胞會做出什麼？",
+  ["酒精","乳酸","澱粉","氧氣"],1,
+  "人的肌肉缺氧時，丙酮酸接走電子變成乳酸。做出酒精和二氧化碳的是酵母菌，不是人的肌肉。"]
+];
+const box=document.getElementById('quiz'),sc=document.getElementById('score');
+let done=0,right=0;
+QS.forEach(([q,opts,ans,why],i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<h3>${i+1}. ${q}</h3><div class="opts"></div><p class="why" hidden></p>`;
+  const o=d.querySelector('.opts'),w=d.querySelector('.why');
+  opts.forEach((t,j)=>{const b=document.createElement('button');b.textContent='ABCD'[j]+'. '+t;
+    b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      if(j===ans){b.classList.add('ok');right++}else{b.classList.add('no');o.children[ans].classList.add('ok')}
+      w.innerHTML=(j===ans?'答對了！':'正解是 '+'ABCD'[ans]+'。')+why;w.hidden=false;
+      sc.textContent=done<QS.length?`已作答 ${done} 題，答對 ${right} 題`:`全部完成：${QS.length} 題答對 ${right} 題`;};
+    o.appendChild(b)});
+  box.appendChild(d);
+});
+}
+</script>
+
+<style>
+#ov{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;padding:10px}
+#ov[hidden]{display:none}
+#ov .top{display:flex;gap:8px;flex-wrap:wrap}
+#stage{flex:1;overflow:hidden;touch-action:none;display:grid;place-items:center;cursor:grab}
+#zw{width:min(100%,900px);transform-origin:50% 50%}
+#zw svg{display:block;width:100%;height:auto;max-height:76dvh}
+#ov .zoomb{display:none}
+#ov .hint{color:var(--mut);font-size:13px;margin:4px 0 0;text-align:center}
+</style>
+<div id="ov" hidden role="dialog" aria-label="放大查看">
+<div class="top"><button data-z="in">放大 +</button><button data-z="out">縮小 −</button><button data-z="re">還原</button><button data-z="x" style="margin-left:auto">關閉</button></div>
+<div id="stage"><div id="zw"></div></div>
+<div id="octl"></div>
+<p class="hint">雙指或滾輪縮放，單指拖動移動</p>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.8em;color:var(--mut);white-space:normal}.stack td:first-child{padding-inline-start:10px;font-weight:800}.stack td:first-child::before{display:none}}</style>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const mk=(p,tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL={'CO₂':'var(--co2)','NADH':'var(--nadh)','FADH₂':'var(--nadh)','GTP':'var(--gtp)','H₂O':'var(--co2)'};
+
+/* ===== Krebs ===== */
+const NODES=[['檸檬酸',6],['異檸檬酸',6],['α-酮戊二酸',5],['琥珀醯 CoA',4],['琥珀酸',4],['延胡索酸',4],['蘋果酸',4],['草醯乙酸',4]];
+const STEPS=[
+{f:7,e:'',o:[],d:'2 個碳的燃料（乙醯 CoA，來自葡萄糖）接上轉盤上的 4 碳分子，合成 6 碳分子。4 碳分子就像燃料的「入場券」，沒有它，燃料進不了轉盤。'},
+{f:0,e:'',o:[],d:'分子裡的原子換個位置，6 個碳都還在。先調整好，下一步才拆得動。'},
+{f:1,e:'',o:['CO₂','NADH'],d:'拆下第一個碳，變成 CO₂ 放出去；同時把一對高能量的電子裝上電子貨車 NADH。'},
+{f:2,e:'',o:['CO₂','NADH'],d:'再拆下第二個碳變成 CO₂，再裝滿一台 NADH。轉盤一圈吃進 2 個碳、放出 2 個 CO₂，數量剛好打平。'},
+{f:3,e:'',o:['GTP'],d:'直接做出 1 個 GTP。GTP 和 ATP 一樣是細胞用的「能量幣」，這是轉盤上唯一直接做出能量幣的一步。'},
+{f:4,e:'',o:['FADH₂'],d:'電子裝上另一種貨車 FADH₂。'},
+{f:5,e:'',o:['H₂O'],d:'加進一個水分子。注意：這一步的水是被用掉的，不是做出來的。呼吸作用的水是在最後一站做出來的（看下一張圖）。'},
+{f:6,e:'',o:['NADH'],d:'裝上第三台 NADH，分子變回 4 碳的「入場券」，可以接下一份燃料。轉盤轉完一圈。'}];
+const s1=$('s1'),CX=210,CY=225,R=140;
+const pt=(deg,r=R)=>[CX+r*Math.cos(deg*Math.PI/180),CY+r*Math.sin(deg*Math.PI/180)];
+const ang=i=>-90+45*i;
+mk(s1,'circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'var(--line)','stroke-width':2,'stroke-dasharray':'5 5'});
+const hl=mk(s1,'path',{fill:'none',stroke:'var(--ac)','stroke-width':6,'stroke-linecap':'round'});
+mk(s1,'text',{x:CX,y:CY-6,'text-anchor':'middle',class:'t'},'克氏循環');
+mk(s1,'text',{x:CX,y:CY+14,'text-anchor':'middle',class:'s'},'粒線體裡');
+const nodeEls=NODES.map(([n,c],i)=>{const [x,y]=pt(ang(i));const g=mk(s1,'g',{});
+ mk(g,'rect',{x:x-46,y:y-19,width:92,height:38,rx:10,fill:'var(--card)',stroke:'var(--line)','stroke-width':1.5});
+ mk(g,'text',{x,y:y-3,'text-anchor':'middle',class:'t'},n);mk(g,'text',{x,y:y+12,'text-anchor':'middle',class:'s'},c+' 個碳');return g});
+mk(s1,'rect',{x:14,y:14,width:96,height:38,rx:10,fill:'var(--fuel)'});
+mk(s1,'text',{x:62,y:30,'text-anchor':'middle',class:'w'},'乙醯 CoA');
+mk(s1,'text',{x:62,y:45,'text-anchor':'middle',class:'w'},'2 個碳（燃料）');
+const outs=mk(s1,'g',{});
+const fuelTok=mk(s1,'circle',{r:8,fill:'var(--fuel)',opacity:0});
+const tok=mk(s1,'g',{});const tokC=mk(tok,'circle',{r:13,fill:'var(--oaa)'});const tokT=mk(tok,'text',{'text-anchor':'middle','dominant-baseline':'central',class:'w'},'4');
+let si=0,su=0,run1=!reduce,turn=0,flying=[];
+function arc(a0,a1){const [x0,y0]=pt(a0),[x1,y1]=pt(a1);return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+function panel(){const s=STEPS[si],to=(s.f+1)%8;
+ $('k1').textContent=`步驟 ${si+1}／8`;
+ $('h1').textContent=si===0?'2 碳燃料 ＋ 4 碳入場券 → 6 碳':`${NODES[s.f][1]} 碳 → ${NODES[to][1]} 碳`;
+ $('e1').textContent=(si===0?'乙醯 CoA ＋ 草醯乙酸 → 檸檬酸':`${NODES[s.f][0]} → ${NODES[to][0]}`)+'（名字不用背）';
+ $('c1').innerHTML=s.o.length?s.o.map(o=>`<span class="chip" style="background:${COL[o]}">${o==='H₂O'?'吃進 H₂O':o}</span>`).join(''):'<span class="k">這一步沒有產出</span>';
+ $('d1').textContent=s.d;
+ nodeEls.forEach((g,i)=>g.firstChild.setAttribute('stroke',i===to?'var(--ac)':'var(--line)'));
+ const a0=ang(s.f);hl.setAttribute('d',arc(a0,a0+45));
+ const sum={c:0,n:0,f:0,g:0};STEPS.slice(0,si+1).forEach(x=>x.o.forEach(o=>{if(o==='CO₂')sum.c++;else if(o==='NADH')sum.n++;else if(o==='FADH₂')sum.f++;else if(o==='GTP')sum.g++}));
+ $('tc').textContent=sum.c;$('tn').textContent=sum.n;$('tf').textContent=sum.f;$('tg').textContent=sum.g;}
+function emit(){const s=STEPS[si];const mid=ang(s.f)+22.5;s.o.forEach((o,k)=>{const t=mk(outs,'text',{'text-anchor':'middle','font-size':13,'font-weight':800,fill:COL[o]},o==='H₂O'?'+H₂O':o);flying.push({e:t,a:mid+(k?8:-8)*(s.o.length>1),t:0,inward:o==='H₂O'})})}
+function go(d){si=(si+d+8)%8;su=0;panel()}
+let emitted=false;
+function draw1(dt){
+ if(run1){su+=dt;if(su>2.6){go(1);emitted=false}}
+ const s=STEPS[si],a0=ang(s.f),u=ease(Math.min(1,su/1.5)),a=a0+45*u,[x,y]=pt(a);
+ tok.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);
+ const to=(s.f+1)%8;tokT.textContent=u<0.5?NODES[s.f][1]:NODES[to][1];
+ if(si===0){const k=Math.min(1,su/0.8),sx=62,sy=52,[ex,ey]=pt(a0+20);fuelTok.setAttribute('cx',sx+(ex-sx)*ease(k));fuelTok.setAttribute('cy',sy+(ey-sy)*ease(k));fuelTok.setAttribute('opacity',su<0.9?1:0)}else fuelTok.setAttribute('opacity',0);
+ if(su>=0.9&&!emitted){emitted=true;emit()}
+ flying.forEach(f=>{f.t+=dt;const r=f.inward?R+50-50*Math.min(1,f.t/1.2):R+12+48*Math.min(1,f.t/1.2);const [fx,fy]=pt(f.a,r);f.e.setAttribute('x',fx.toFixed(1));f.e.setAttribute('y',fy.toFixed(1));f.e.setAttribute('opacity',Math.max(0,1-Math.max(0,f.t-1.2)/0.8));if(f.t>2)f.e.remove()});
+ flying=flying.filter(f=>f.t<=2);
+}
+$('p1').onclick=()=>{run1=!run1;$('p1').textContent=run1?'暫停':'播放'};
+$('n1').onclick=()=>{go(1);emitted=false};$('b1').onclick=()=>{go(-1);emitted=false};
+if(!run1)$('p1').textContent='播放';
+panel();
+
+/* ===== Aerobic vs anaerobic ===== */
+const s2=$('s2');
+s2.innerHTML=`
+<rect x="150" y="12" width="120" height="36" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="210" y="35" text-anchor="middle" class="t">葡萄糖（6 碳）</text>
+<line x1="210" y1="48" x2="210" y2="98" stroke="var(--mut)" stroke-width="1.5"/>
+<text x="200" y="66" text-anchor="end" class="s">糖解作用（細胞質）</text>
+<rect x="140" y="100" width="140" height="36" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="210" y="123" text-anchor="middle" class="t">2 個丙酮酸（3 碳）</text>
+<g id="lane1">
+<path d="M180 136 L180 160 L100 160 L100 212" fill="none" stroke="var(--lac)" stroke-width="2"/>
+<rect x="40" y="214" width="120" height="36" rx="10" fill="var(--card)" stroke="var(--lac)" stroke-width="1.5"/>
+<text x="100" y="237" text-anchor="middle" class="t">2 個乳酸</text>
+<path d="M40 244 L22 244 L22 88 L204 88" fill="none" stroke="var(--nadh)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="32" y="108" class="s">空貨車送回去，糖解才能繼續</text>
+<text x="100" y="272" text-anchor="middle" class="s">→ 進入血液，再由肝臟處理</text>
+</g>
+<g id="lane2">
+<rect x="232" y="150" width="176" height="222" rx="14" fill="none" stroke="var(--ac)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="242" y="168" class="s">粒線體</text>
+<path d="M280 118 L320 118 L320 184" fill="none" stroke="var(--ac)" stroke-width="2"/>
+<rect x="262" y="186" width="116" height="30" rx="10" fill="var(--card)" stroke="var(--ac)" stroke-width="1.5"/>
+<text x="320" y="206" text-anchor="middle" class="t">乙醯 CoA</text>
+<line x1="320" y1="216" x2="320" y2="232" stroke="var(--ac)" stroke-width="2"/>
+<circle cx="320" cy="262" r="30" fill="var(--card)" stroke="var(--ac)" stroke-width="1.5"/>
+<text x="320" y="266" text-anchor="middle" class="s">克氏循環</text>
+<line x1="320" y1="292" x2="320" y2="310" stroke="var(--ac)" stroke-width="2"/>
+<rect x="252" y="312" width="136" height="46" rx="10" fill="var(--card)" stroke="var(--ac)" stroke-width="1.5"/>
+<text x="320" y="331" text-anchor="middle" class="t">電子傳遞鏈</text>
+<text id="etc2" x="320" y="349" text-anchor="middle" class="s">O₂ 接走電子 → H₂O</text>
+</g>
+<g id="fx2"></g>
+<g id="tk2"></g>`;
+const fx2=$('fx2'),tk2=$('tk2');
+const g1=mk(tk2,'circle',{r:11,fill:'var(--fuel)'}),g1t=mk(tk2,'text',{'text-anchor':'middle','dominant-baseline':'central',class:'w'},'6');
+const pyr=[0,1].map(()=>({c:mk(tk2,'circle',{r:8,fill:'var(--fuel)'}),t:mk(tk2,'text',{'text-anchor':'middle','dominant-baseline':'central',class:'w'},'3')}));
+const nad=mk(tk2,'circle',{r:6,fill:'none',stroke:'var(--nadh)','stroke-width':2,opacity:0});
+let o2=true,t2=0,run2=!reduce,fl2=[],fired={};
+const put=(e,x,y,op=1)=>{e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',y.toFixed(1));e.setAttribute('opacity',op)};
+const putT=(e,x,y,op=1)=>{e.setAttribute('x',x.toFixed(1));e.setAttribute('y',y.toFixed(1));e.setAttribute('opacity',op)};
+const L=(a,b,u)=>a+(b-a)*u;
+function chip(txt,x,y,col){const e=mk(fx2,'text',{x,y,'font-size':12,'font-weight':800,fill:col},txt);fl2.push({e,t:0,y})}
+function setO2(v){o2=v;t2=0;fired={};$('o2').classList.toggle('on',v);$('no2').classList.toggle('on',!v);
+ $('lane2').setAttribute('opacity',v?1:0.3);$('lane1').setAttribute('opacity',v?0.35:1);
+ $('etc2').textContent=v?'O₂ 接走電子 → H₂O':'沒有 O₂ → 停擺';}
+function status(s){if($('st2').textContent!==s)$('st2').textContent=s}
+function draw2(dt){
+ if(run2)t2+=dt;
+ const T=o2?6:4.6,u=t2%T;if(u<dt*1.5&&t2>0.1)fired={};
+ const once=(k,fn)=>{if(!fired[k]){fired[k]=1;fn()}};
+ if(u<1){const k=ease(u);put(g1,210,L(30,110,k));putT(g1t,210,L(30,110,k));pyr.forEach(p=>{put(p.c,0,0,0);putT(p.t,0,0,0)});
+  if(u>0.55)once('gly',()=>{chip('+2 ATP',222,72,'var(--gtp)');chip('+2 NADH',222,90,'var(--nadh)')});status('糖解作用：葡萄糖拆成 2 個丙酮酸，賺 2 個 ATP、2 個 NADH。累計 ATP：2')}
+ else{put(g1,0,0,0);putT(g1t,0,0,0);
+  if(o2){
+   let x,y,op=1;
+   if(u<2.1){const k=ease((u-1)/1.1);x=L(210,320,k);y=k<0.5?L(118,118,k):L(118,201,(k-0.5)*2);if(u>1.7)once('pdh',()=>chip('CO₂ ＋ NADH',330,150,'var(--nadh)'));status('有氧：丙酮酸進入粒線體，先拆掉一個碳（CO₂），變成 2 碳的燃料乙醯 CoA。')}
+   else if(u<3.5){const k=(u-2.1)/1.4;x=320+30*Math.sin(k*2*Math.PI);y=262-30*Math.cos(k*2*Math.PI);if(u>2.8)once('kr',()=>chip('CO₂ NADH FADH₂ GTP',240,240,'var(--nadh)'));status('克氏循環：再拆掉剩下的碳，裝滿電子貨車，另外直接做出 GTP。累計 ATP：4')}
+   else if(u<4.4){const k=ease((u-3.5)/0.9);x=320;y=L(292,335,k);op=1-k*0.6;status('電子傳遞鏈：貨車卸下電子，電子一路往下掉，最後交給氧氣變成水。')}
+   else{x=320;y=335;op=0;once('etc',()=>chip('＋約 26–28 ATP',262,300,'var(--gtp)'));status('完成：一顆葡萄糖共約 30–32 個 ATP，碳全部變成 CO₂。')}
+   pyr.forEach((p,i)=>{put(p.c,x+(i?7:-7),y,op);putT(p.t,x+(i?7:-7),y,op)});put(nad,0,0,0);
+  }else{
+   if(u<2.2){const k=ease((u-1)/1.2);let x,y;if(k<0.3){x=180;y=L(118,160,k/0.3)}else if(k<0.65){x=L(180,100,(k-0.3)/0.35);y=160}else{x=100;y=L(160,232,(k-0.65)/0.35)}
+    pyr.forEach((p,i)=>{put(p.c,x+(i?7:-7),y);putT(p.t,x+(i?7:-7),y)});
+    if(u>1.9)once('ldh',()=>chip('NADH → NAD⁺',110,205,'var(--nadh)'));status('沒有氧氣：粒線體停擺，丙酮酸拿走 NADH 的電子，變成乳酸。')}
+   else{pyr.forEach((p,i)=>{p.c.setAttribute('fill','var(--lac)');put(p.c,100+(i?7:-7),232);putT(p.t,100+(i?7:-7),232)});
+    const k=Math.min(1,(u-2.2)/1.6);let x,y;const P=[[40,244],[22,244],[22,88],[204,88]];const seg=k*3,j=Math.min(2,Math.floor(seg)),f=seg-j;x=L(P[j][0],P[j+1][0],f);y=L(P[j][1],P[j+1][1],f);put(nad,x,y,k<1?1:0);
+    status('空貨車（NAD⁺）送回糖解，下一顆葡萄糖才能繼續拆。整趟只賺 2 個 ATP，乳酸進入血液。')}
+   if(u<2.2)pyr.forEach(p=>p.c.setAttribute('fill','var(--fuel)'));
+  }}
+ fl2.forEach(f=>{f.t+=dt;f.e.setAttribute('y',(f.y-14*f.t).toFixed(1));f.e.setAttribute('opacity',Math.max(0,1-f.t/1.8));if(f.t>1.8)f.e.remove()});
+ fl2=fl2.filter(f=>f.t<=1.8);
+}
+$('o2').onclick=()=>setO2(true);$('no2').onclick=()=>setO2(false);
+$('p2').onclick=()=>{run2=!run2;$('p2').textContent=run2?'暫停':'播放'};
+if(!run2)$('p2').textContent='播放';
+setO2(true);
+
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;draw1(run1?dt:0);draw2(dt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ===== zoom ===== */
+const ov=$('ov'),stage=$('stage'),zw=$('zw'),octl=$('octl');
+let cur=null,s=1,tx=0,ty=0;
+const apply=()=>{zw.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
+const clamp=v=>Math.min(6,Math.max(1,v));
+function open(fig){const box=fig.querySelector('.box'),ctl=fig.querySelector('.ctl');cur={fig,box,ctl,svg:box.querySelector('svg')};zw.appendChild(cur.svg);octl.appendChild(ctl);s=1;tx=0;ty=0;apply();ov.hidden=false;document.body.style.overflow='hidden'}
+function close(){if(!cur)return;cur.box.appendChild(cur.svg);cur.fig.insertBefore(cur.ctl,cur.fig.children[1]||null);cur=null;ov.hidden=true;document.body.style.overflow=''}
+document.querySelectorAll('.fig').forEach(f=>{f.querySelector('.box').addEventListener('click',()=>open(f));f.querySelector('.zoomb').addEventListener('click',()=>open(f))});
+ov.querySelector('.top').addEventListener('click',e=>{const z=e.target.dataset&&e.target.dataset.z;if(!z)return;if(z==='x')return close();if(z==='re'){s=1;tx=0;ty=0}else s=clamp(s*(z==='in'?1.4:1/1.4));if(s===1){tx=0;ty=0}apply()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const pts=new Map();let d0=0,s0=1;
+const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();s0=s}});
+stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(pts.size===1){tx+=dx;ty+=dy}else if(pts.size===2&&d0){s=clamp(s0*dist()/d0)}apply()});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();s=clamp(s*(e.deltaY<0?1.15:1/1.15));if(s===1){tx=0;ty=0}apply()},{passive:false});
+}
+</script>
+</body>
+</html>
