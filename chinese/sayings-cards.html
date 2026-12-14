@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中英名言佳句記憶卡</title>
+<script>try{var th0=localStorage.getItem("essay-lab-theme");if(th0)document.documentElement.setAttribute("data-theme",th0)}catch(e){}</script>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--panel:#ece6d8;--ink:#23201b;--muted:#6d665a;--line:#d9cfbc;--accent:#2f6f5e;--accent-soft:#dcefe7;--gold:#a56a12;--gold-soft:#f6e7c8;--blue:#2c6aa0;--blue-soft:#dfecf7;--bad:#b23a2e;--bad-soft:#f9e1dd;--vio:#6b46a3;--vio-soft:#ebe2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171a1d;--card:#22272b;--panel:#2a3035;--ink:#ece8df;--muted:#a8a294;--line:#454c53;--accent:#6fc5ab;--accent-soft:#1f3a33;--gold:#e0b060;--gold-soft:#382d16;--blue:#7fbdf0;--blue-soft:#193247;--bad:#ef9488;--bad-soft:#442825;--vio:#c9a3f0;--vio-soft:#33264a}}
+:root[data-theme=dark]{--bg:#171a1d;--card:#22272b;--panel:#2a3035;--ink:#ece8df;--muted:#a8a294;--line:#454c53;--accent:#6fc5ab;--accent-soft:#1f3a33;--gold:#e0b060;--gold-soft:#382d16;--blue:#7fbdf0;--blue-soft:#193247;--bad:#ef9488;--bad-soft:#442825;--vio:#c9a3f0;--vio-soft:#33264a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+a.back{color:var(--muted);text-decoration:none;font-size:15px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px;margin-top:12px}
+h1{font-size:28px;line-height:1.3;margin:8px 0 4px}
+.lead{color:var(--muted);margin:0 0 10px;line-height:1.7}
+.bar{height:10px;background:var(--panel);border-radius:10px;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:10px;transition:width .4s}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 16px}
+.tab{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1.5px solid var(--line);color:var(--muted);border-radius:12px;padding:8px 2px;font:inherit;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer}
+.tab span{font-size:22px;line-height:1.3}
+.tab[aria-selected=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+h2{font-size:21px;margin:0 0 2px}
+h3{font-size:17px;margin:16px 0 6px}
+.how{color:var(--muted);margin:0 0 12px;font-size:15.5px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.btn{border:0;border-radius:12px;background:var(--accent);color:var(--card);font:inherit;font-weight:800;padding:9px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:4px 12px;font-size:14px;border-radius:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:2px 12px;font:inherit;font-size:15px;cursor:pointer}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;margin:6px 0;font:inherit;line-height:1.6;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--gold);background:var(--gold-soft)}
+.opt.ok{border-color:var(--accent);background:var(--accent-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin:6px 0 0;font-size:15.5px;line-height:1.7}
+.fb.ok{color:var(--accent)}.fb.no{color:var(--bad)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 10px;border-radius:6px;margin-right:6px;background:var(--gold-soft);color:var(--gold)}
+.muted{color:var(--muted);font-size:15px}
+.q{font-weight:700;margin:0 0 2px}
+.spk{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:0 9px;font:inherit;font-size:14px;line-height:1.7;cursor:pointer;margin:0 6px;vertical-align:middle}
+.flip{text-align:center;padding:22px 16px}
+.flip .zh{font-size:25px;font-weight:800;line-height:1.5;margin:8px 0}
+.flip .en{font-size:20px;font-weight:700;line-height:1.5;margin:10px 0 2px;color:var(--blue)}
+.flip .back{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.dots{letter-spacing:2px;color:var(--accent);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two .opt{margin:0 0 6px;font-size:15.5px;padding:8px 10px}
+.blank{display:inline-block;min-width:3.5em;border-bottom:2.5px solid var(--gold);color:var(--gold);font-weight:800;text-align:center}
+.item{padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.7}
+.item:last-child{border-bottom:0}
+.item b{font-size:17.5px}
+.item .e{color:var(--blue);font-weight:700}
+footer{color:var(--muted);font-size:14px;margin-top:24px;line-height:1.7}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:600px){h1{font-size:24px}.flip .zh{font-size:22px}.flip .en{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="../index.html">← 回學習小站</a><button id="theme" class="btn ghost small" type="button"></button></div>
+<span class="badge">國文＋英語・名言佳句</span>
+<h1>中英名言佳句記憶卡</h1>
+<p class="lead">26 句常用的中文名言，各配一句意思相近的英文諺語。翻卡、配對、填空、想情境，四種方法幫你記住。</p>
+<div class="muted" id="prog"></div><div class="bar"><i id="bar"></i></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="view"></div>
+<footer>中文名言和英文諺語都是流傳已久的句子；白話意思、字面翻譯、情境題是自編的。兩種語言的句子是「意思相近」，不是互相翻譯。朗讀用的是這台裝置內建的語音。記住幾句的紀錄只存在這台裝置。</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="zh-en-sayings-v1",S={sc:{},star:{}};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv)for(var k0 in sv)S[k0]=sv[k0]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function sfx(ok){if(window.SFX)SFX.judge(ok)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var view=document.getElementById("view"),tabsEl=document.getElementById("tabs");
+(function(){var b=document.getElementById("theme"),R=document.documentElement;
+  function isDark(){var a=R.getAttribute("data-theme");return a?a==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)}
+  function label(){b.textContent=isDark()?"☀️ 淺色背景":"🌙 深色背景"}
+  b.onclick=function(){var t=isDark()?"light":"dark";R.setAttribute("data-theme",t);try{localStorage.setItem("essay-lab-theme",t)}catch(e){}label()};label()})();
+/* 朗讀：裝置內建語音，中文 zh-TW、英文 en-US */
+function say(t,lang){var sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return false;sy.cancel();
+  var u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=lang==="en-US"?0.85:0.9;
+  var pre=lang.slice(0,2).toLowerCase(),vs=sy.getVoices(),v=vs.filter(function(x){return (x.lang||"").replace("_","-").toLowerCase()===lang.toLowerCase()})[0]||vs.filter(function(x){return (x.lang||"").toLowerCase().indexOf(pre)===0})[0];
+  if(v)u.voice=v;sy.speak(u);return true}
+function spk(t,en){var b=el("button","spk",en?"🔈 EN":"🔈");b.type="button";b.setAttribute("aria-label",en?"朗讀英文":"朗讀中文");b.onclick=function(ev){ev.stopPropagation();if(!say(t,en?"en-US":"zh-TW"))b.textContent="🔇"};return b}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+
+var TH=["努力堅持","珍惜時間","學習","品格","與人相處","面對困難"];
+var D=[
+ {th:0,zh:"不積跬步，無以至千里。",src:"《荀子・勸學》",mean:"不一小步一小步的走，就到不了遠方。",en:"Rome wasn't built in a day.",lit:"羅馬不是一天蓋好的。",a:"不積跬步，",b:"無以至千里",ew:"built",use:"弟弟想一個晚上背完整本單字本，你想告訴他要慢慢累積。"},
+ {th:0,zh:"千里之行，始於足下。",src:"《老子》",mean:"再遠的路，也是從腳下的第一步開始。",en:"A journey of a thousand miles begins with a single step.",lit:"千里的旅程，從一小步開始。這句英文就是從《老子》翻譯過去的。",a:"千里之行，",b:"始於足下",ew:"step",use:"同學覺得目標太大、不敢開始，你想鼓勵他先踏出第一步。"},
+ {th:0,zh:"有志者事竟成。",src:"《後漢書》",mean:"有決心的人，事情最後一定做得成。",en:"Where there is a will, there is a way.",lit:"有決心的地方，就有路。",a:"有志者",b:"事竟成",ew:"will",use:"表姊下定決心學游泳，練了一整個暑假，終於學會了。"},
+ {th:0,zh:"熟能生巧。",src:"成語",mean:"做熟了，自然會找到巧妙的方法。",en:"Practice makes perfect.",lit:"練習造就完美。",a:"熟能",b:"生巧",ew:"Practice",use:"你第一次包水餃包得歪歪的，包到第三十個就又快又漂亮。"},
+ {th:0,zh:"滴水穿石。",src:"成語",mean:"水滴雖然小，一直滴也能把石頭滴穿。",en:"Constant dripping wears away a stone.",lit:"不停的滴水，能把石頭磨穿。",a:"滴水",b:"穿石",ew:"stone",use:"每天只練十分鐘書法，一年後字變得很漂亮。"},
+ {th:1,zh:"一寸光陰一寸金，寸金難買寸光陰。",src:"俗語",mean:"時間像黃金一樣寶貴，而且有錢也買不回來。",en:"Time is money.",lit:"時間就是金錢。",a:"一寸光陰一寸金，",b:"寸金難買寸光陰",ew:"money",use:"你發現自己看影片看掉了一整個下午。"},
+ {th:1,zh:"一日之計在於晨。",src:"俗語",mean:"一天的計畫，要在早上安排好。",en:"The early bird catches the worm.",lit:"早起的鳥兒有蟲吃。",a:"一日之計",b:"在於晨",ew:"bird",use:"你想說明早一點起床、早一點開始的好處。"},
+ {th:1,zh:"今日事，今日畢。",src:"俗語",mean:"今天該做的事，今天就做完。",en:"Never put off until tomorrow what you can do today.",lit:"今天能做的事，絕不要拖到明天。",a:"今日事，",b:"今日畢",ew:"tomorrow",use:"功課一直想「明天再寫」，結果越積越多。"},
+ {th:1,zh:"少壯不努力，老大徒傷悲。",src:"漢樂府〈長歌行〉",mean:"年輕時不努力，老了只能白白難過。",en:"Time and tide wait for no man.",lit:"時間和潮水不等人。",a:"少壯不努力，",b:"老大徒傷悲",ew:"wait",use:"你想提醒自己，要趁現在好好學習。"},
+ {th:2,zh:"開卷有益。",src:"成語",mean:"只要打開書來讀，就會有收穫。",en:"Knowledge is power.",lit:"知識就是力量。",a:"開卷",b:"有益",ew:"power",use:"你想說服同學每天讀一點課外書。"},
+ {th:2,zh:"活到老，學到老。",src:"俗語",mean:"學習沒有結束的一天。",en:"It is never too late to learn.",lit:"學習永遠不嫌晚。",a:"活到老，",b:"學到老",ew:"learn",use:"奶奶七十歲才開始學用平板電腦。"},
+ {th:2,zh:"溫故而知新。",src:"《論語・為政》",mean:"複習學過的東西，會有新的體會。",en:"Repetition is the mother of learning.",lit:"重複是學習之母。",a:"溫故而",b:"知新",ew:"mother",use:"考試前重讀筆記，發現以前沒注意到的重點。"},
+ {th:2,zh:"讀萬卷書，行萬里路。",src:"俗語",mean:"要多讀書，也要多出門看世界。",en:"Travel broadens the mind.",lit:"旅行使人眼界開闊。",a:"讀萬卷書，",b:"行萬里路",ew:"Travel",use:"校外教學時，親眼看到課本上讀過的古蹟。"},
+ {th:3,zh:"一言既出，駟馬難追。",src:"俗語",mean:"話說出口就收不回來，所以要守信用。",en:"A promise is a promise.",lit:"答應了就是答應了。",a:"一言既出，",b:"駟馬難追",ew:"promise",use:"你答應陪弟弟練球，同學卻約你出去玩。"},
+ {th:3,zh:"紙包不住火。",src:"俗語",mean:"事情再怎麼藏，總有一天會被發現。",en:"The truth will out.",lit:"真相終究會顯露出來。",a:"紙包",b:"不住火",ew:"truth",use:"有人打破東西，想瞞著不說。"},
+ {th:3,zh:"己所不欲，勿施於人。",src:"《論語・衛靈公》",mean:"自己不想要的，就不要加在別人身上。",en:"Treat others as you want to be treated.",lit:"你希望別人怎麼對你，就怎麼對別人。",a:"己所不欲，",b:"勿施於人",ew:"others",use:"你不喜歡被取綽號，所以也不替別人取綽號。"},
+ {th:3,zh:"坐而言不如起而行。",src:"俗語",mean:"光坐著說，不如站起來去做。",en:"Actions speak louder than words.",lit:"行動比說話更大聲。",a:"坐而言",b:"不如起而行",ew:"Actions",use:"有人一直說要整理房間，卻從來不動手。"},
+ {th:3,zh:"過而能改，善莫大焉。",src:"《左傳》",mean:"做錯了能改過來，是最好的事。",en:"It is never too late to mend.",lit:"改過永遠不嫌晚。",a:"過而能改，",b:"善莫大焉",ew:"mend",use:"同學向你道歉，而且真的不再犯同樣的錯。"},
+ {th:4,zh:"三個臭皮匠，勝過一個諸葛亮。",src:"俗語",mean:"幾個普通人一起想，比一個聰明人想得周到。",en:"Two heads are better than one.",lit:"兩個腦袋勝過一個。",a:"三個臭皮匠，",b:"勝過一個諸葛亮",ew:"heads",use:"一題數學你想不出來，和同學討論後就解開了。"},
+ {th:4,zh:"獨樂樂不如眾樂樂。",src:"俗語（典故出自《孟子》）",mean:"一個人開心，比不上大家一起開心。",en:"Sharing is caring.",lit:"分享就是關心。",a:"獨樂樂",b:"不如眾樂樂",ew:"caring",use:"你把帶來的餅乾分給同組的人。"},
+ {th:4,zh:"良言一句三冬暖，惡語傷人六月寒。",src:"俗語",mean:"好話讓人在冬天也覺得溫暖，難聽的話讓人在夏天也心寒。",en:"Kind words cost nothing.",lit:"說好話不用花錢。",a:"良言一句三冬暖，",b:"惡語傷人六月寒",ew:"Kind",use:"隊友失誤時，你想提醒大家說話要小心。"},
+ {th:4,zh:"患難見真情。",src:"俗語",mean:"遇到困難時，才看得出誰是真心的朋友。",en:"A friend in need is a friend indeed.",lit:"在你需要時出現的朋友，才是真朋友。",a:"患難",b:"見真情",ew:"friend",use:"你生病請假，好朋友每天幫你抄聯絡簿。"},
+ {th:4,zh:"眾人拾柴火焰高。",src:"俗語",mean:"大家一起撿柴，火就燒得旺。人多力量大。",en:"Many hands make light work.",lit:"手多了，工作就輕鬆。",a:"眾人拾柴",b:"火焰高",ew:"hands",use:"全班一起大掃除，半小時就把教室打掃乾淨。"},
+ {th:5,zh:"失敗為成功之母。",src:"俗語",mean:"失敗的經驗，會帶來後面的成功。",en:"If at first you don't succeed, try, try again.",lit:"第一次沒成功，就一試再試。",a:"失敗為",b:"成功之母",ew:"succeed",use:"直笛的高音吹不好，練了一個星期終於吹出來。"},
+ {th:5,zh:"塞翁失馬，焉知非福。",src:"典故出自《淮南子》",mean:"壞事也可能變成好事。",en:"Every cloud has a silver lining.",lit:"每一朵烏雲都鑲著銀邊。",a:"塞翁失馬，",b:"焉知非福",ew:"cloud",use:"比賽落選，卻因此多了時間練習，下一次拿到更好的成績。"},
+ {th:5,zh:"三思而後行。",src:"《論語・公冶長》",mean:"做事之前要多想幾次。",en:"Look before you leap.",lit:"跳之前先看一看。",a:"三思",b:"而後行",ew:"leap",use:"你很生氣，想馬上回嘴，但先停下來想了想。"}
+];
+D.forEach(function(d,i){d.id="s"+i});
+function score(d){return S.sc[d.id]||0}
+function known(d){return !!S.star[d.id]||score(d)>=3}
+function win(d){S.sc[d.id]=Math.min(3,score(d)+1);save();prog()}
+function dots(d){var n=known(d)?3:score(d);return "●●●".slice(0,n)+"○○○".slice(0,3-n)}
+function prog(){var n=D.filter(known).length;document.getElementById("prog").textContent="已經記住 "+n+" ／ "+D.length+" 句（答對三次，或自己按「我記住了」）";document.getElementById("bar").style.width=(n/D.length*100)+"%"}
+/* 出題順序：還沒記住的排前面 */
+function deck(n){var a=shuffle(D.filter(function(d){return !known(d)})).concat(shuffle(D.filter(known)));return shuffle(a.slice(0,n))}
+function head(t,how){view.appendChild(el("h2","",t));view.appendChild(el("p","how",how))}
+function fb(box,ok,t){var p=box.querySelector(".fb");if(!p){p=el("p","fb");box.appendChild(p)}p.className="fb "+(ok?"ok":"no");p.textContent=t}
+function pair(d){var x=el("div","item");x.appendChild(el("b","",d.zh));x.appendChild(spk(d.zh));x.appendChild(el("div","muted",d.src+"　意思："+d.mean));var e=el("div","e",d.en);e.appendChild(spk(d.en,true));x.appendChild(e);x.appendChild(el("div","muted","英文字面意思："+d.lit));return x}
+function again(label,i){var r=el("div","row"),b=el("button","btn",label);b.type="button";b.onclick=function(){go(i);window.scrollTo(0,0)};r.appendChild(b);view.appendChild(r)}
+
+/* ---------- 1 翻卡 ---------- */
+var F={th:-1,i:0,only:false,open:false};
+function stFlip(){
+  head("翻卡","先看中文，在心裡想一想意思和英文怎麼說，再翻面對答案。記住的就按「我記住了」。");
+  var ch=el("div","chips");[-1,0,1,2,3,4,5].forEach(function(t){var b=el("button","chip"+(F.th===t?" on":""),t<0?"全部":TH[t]);b.type="button";b.onclick=function(){F.th=t;F.i=0;F.open=false;go(0)};ch.appendChild(b)});
+  var o=el("button","chip"+(F.only?" on":""),"只看還沒記住的");o.type="button";o.onclick=function(){F.only=!F.only;F.i=0;F.open=false;go(0)};ch.appendChild(o);view.appendChild(ch);
+  var list=D.filter(function(d){return (F.th<0||d.th===F.th)&&(!F.only||!known(d))});
+  if(!list.length){view.appendChild(el("div","card","這一類都記住了。換一類，或關掉「只看還沒記住的」。"));return}
+  if(F.i>=list.length)F.i=0;var d=list[F.i],c=el("div","card flip");
+  c.appendChild(el("span","tag",TH[d.th]));c.appendChild(el("span","muted","第 "+(F.i+1)+" ／ "+list.length+" 張　"));c.appendChild(el("span","dots",dots(d)));
+  var z=el("div","zh",d.zh);z.appendChild(spk(d.zh));c.appendChild(z);
+  if(!F.open){var t=el("button","btn","翻面看意思和英文");t.type="button";t.onclick=function(){F.open=true;go(0)};c.appendChild(t)}
+  else{var bk=el("div","back");bk.appendChild(el("div","muted",d.src));bk.appendChild(el("div","","意思："+d.mean));var e=el("div","en",d.en);e.appendChild(spk(d.en,true));bk.appendChild(e);bk.appendChild(el("div","muted","英文字面意思："+d.lit));c.appendChild(bk)}
+  view.appendChild(c);
+  var r=el("div","row"),p=el("button","btn ghost","← 上一張"),n=el("button","btn ghost","下一張 →"),s=el("button","btn"+(S.star[d.id]?"":" ghost"),S.star[d.id]?"★ 我記住了":"☆ 我記住了");
+  p.type=n.type=s.type="button";p.onclick=function(){F.i=(F.i+list.length-1)%list.length;F.open=false;go(0)};n.onclick=function(){F.i=(F.i+1)%list.length;F.open=false;go(0)};
+  s.onclick=function(){if(S.star[d.id])delete S.star[d.id];else S.star[d.id]=1;save();prog();go(0)};
+  r.appendChild(p);r.appendChild(n);r.appendChild(s);view.appendChild(r);
+  view.appendChild(el("p","muted","記憶小方法：念出聲音、想一個自己遇過的情境、過幾天再翻一次，比一次看很多遍更記得住。"));
+}
+
+/* ---------- 2 配對 ---------- */
+function stMatch(){
+  head("配對","左邊是中文名言，右邊是意思相近的英文諺語。先點一句中文，再點它的英文。");
+  var ds=deck(4),box=el("div","card"),g=el("div","two"),L=el("div"),Rr=el("div"),selZ=null,left=ds.length,miss={};g.appendChild(L);g.appendChild(Rr);box.appendChild(g);view.appendChild(box);
+  shuffle(ds).forEach(function(d){var b=el("button","opt",d.zh);b.type="button";b.onclick=function(){[].forEach.call(L.children,function(x){x.classList.remove("sel")});b.classList.add("sel");selZ={d:d,b:b}};L.appendChild(b)});
+  shuffle(ds).forEach(function(d){var b=el("button","opt",d.en);b.type="button";b.appendChild(el("div","muted",d.lit));b.onclick=function(){
+    if(!selZ){fb(box,false,"先點左邊的一句中文。");return}
+    var ok=selZ.d===d;sfx(ok);
+    if(ok){b.className="opt ok";selZ.b.className="opt ok";b.disabled=selZ.b.disabled=true;if(!miss[d.id])win(d);fb(box,true,"對了。兩句都在說："+d.mean);say(d.en,"en-US");selZ=null;left--;
+      if(!left){fb(box,true,"四組都配好了。");again("再來一組",1)}}
+    else{miss[selZ.d.id]=1;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},600);fb(box,false,"這一句的字面意思是「"+d.lit+"」，和你選的中文不太一樣。")}};Rr.appendChild(b)});
+}
+
+/* ---------- 3 填空 ---------- */
+function near(d){return D.filter(function(x){return x!==d}).map(function(x){return {x:x,k:Math.abs(x.b.length-d.b.length)+Math.random()*0.9}}).sort(function(p,q){return p.k-q.k}).slice(0,2).map(function(o){return o.x.b})}
+function stCloze(){
+  head("填空","把空格補起來。中文題補下半句，英文題補一個字。八題一回合。");
+  var ds=deck(8),i=0,right=0,box=el("div","card");view.appendChild(box);
+  function ask(){box.innerHTML="";
+    if(i>=ds.length){box.appendChild(el("p","q","這一回合第一次就答對 "+right+" ／ "+ds.length+" 題。"));again("再來一回合",2);return}
+    var d=ds[i],en=i%2===1,tried=false,ans,opts,line=el("p","q");
+    box.appendChild(el("p","muted","第 "+(i+1)+" ／ "+ds.length+" 題　"+(en?"英文":"中文")));
+    if(en){ans=d.ew;var parts=d.en.split(d.ew);parts.forEach(function(t,n){if(n)line.appendChild(el("span","blank","？"));line.appendChild(document.createTextNode(t))});
+      opts=shuffle([ans].concat(shuffle(D.filter(function(x){return x!==d&&x.ew.toLowerCase()!==ans.toLowerCase()})).slice(0,2).map(function(x){return x.ew})));
+      box.appendChild(line);box.appendChild(el("p","muted","提示：意思接近「"+d.zh+"」；字面意思是「"+d.lit+"」"))}
+    else{ans=d.b;line.appendChild(document.createTextNode(d.a));line.appendChild(el("span","blank","？"));line.appendChild(document.createTextNode("。"));opts=shuffle([ans].concat(near(d)));
+      box.appendChild(line);box.appendChild(el("p","muted","提示：意思是「"+d.mean+"」"))}
+    opts.forEach(function(t){var b=el("button","opt",t);b.type="button";b.onclick=function(){var ok=t===ans;sfx(ok);b.className="opt "+(ok?"ok":"no");
+      if(ok){[].forEach.call(box.querySelectorAll(".opt"),function(o){o.disabled=true});if(!tried){right++;win(d)}fb(box,true,"對了。");box.appendChild(pair(d));say(en?d.en:d.zh,en?"en-US":"zh-TW");
+        var n=el("button","btn small",i===ds.length-1?"看結果":"下一題");n.type="button";n.onclick=function(){i++;ask()};box.appendChild(n)}
+      else{tried=true;fb(box,false,"再試一次，看看提示。")}};box.appendChild(b)})}
+  ask();
+}
+
+/* ---------- 4 用在哪裡 ---------- */
+function stUse(){
+  head("用在哪裡","名言要用對地方才有力。讀一讀情境，選出最適合的一句。六題一回合。");
+  var ds=deck(6),i=0,right=0,box=el("div","card");view.appendChild(box);
+  function ask(){box.innerHTML="";
+    if(i>=ds.length){box.appendChild(el("p","q","這一回合第一次就答對 "+right+" ／ "+ds.length+" 題。"));box.appendChild(el("p","muted","寫作文時，先寫出自己的想法，再挑一句最貼切的名言放進去，不要為了用名言而用。"));again("再來一回合",3);return}
+    var d=ds[i],tried=false;box.appendChild(el("p","muted","第 "+(i+1)+" ／ "+ds.length+" 題"));box.appendChild(el("p","q","情境："+d.use));box.appendChild(el("p","muted","這時候最適合用哪一句？"));
+    shuffle([d].concat(shuffle(D.filter(function(x){return x.th!==d.th})).slice(0,2))).forEach(function(x){var b=el("button","opt",x.zh);b.type="button";b.onclick=function(){var ok=x===d;sfx(ok);b.className="opt "+(ok?"ok":"no");
+      if(ok){[].forEach.call(box.querySelectorAll(".opt"),function(o){o.disabled=true});if(!tried){right++;win(d)}fb(box,true,"對了。英文可以說：");box.appendChild(pair(d));
+        var n=el("button","btn small",i===ds.length-1?"看結果":"下一題");n.type="button";n.onclick=function(){i++;ask()};box.appendChild(n)}
+      else{tried=true;fb(box,false,"這一句的意思是「"+x.mean+"」，和情境不合。")}};box.appendChild(b)})}
+  ask();
+}
+
+/* ---------- 5 總表 ---------- */
+function stList(){
+  head("總表","26 句依主題排好，可以整頁慢慢看、一句一句聽。圓點是記住的程度，三顆滿了就算記住。");
+  TH.forEach(function(t,n){view.appendChild(el("h3","",t));var c=el("div","card");D.filter(function(d){return d.th===n}).forEach(function(d){var x=pair(d);x.insertBefore(el("span","dots",dots(d)+" "),x.firstChild);c.appendChild(x)});view.appendChild(c)});
+  var r=el("div","row"),b=el("button","btn ghost small","把記住的紀錄清掉，重新開始");b.type="button";b.onclick=function(){if(b.getAttribute("data-sure")){S.sc={};S.star={};save();prog();go(4)}else{b.setAttribute("data-sure","1");b.textContent="再按一次就清掉"}};r.appendChild(b);view.appendChild(r);
+}
+
+var TABS=[{i:"📇",n:"翻卡",f:stFlip},{i:"🔗",n:"配對",f:stMatch},{i:"✏️",n:"填空",f:stCloze},{i:"🎯",n:"用在哪裡",f:stUse},{i:"📋",n:"總表",f:stList}];
+function go(i){if(window.speechSynthesis)speechSynthesis.cancel();view.innerHTML="";[].forEach.call(tabsEl.children,function(t,n){t.setAttribute("aria-selected",n===i?"true":"false")});TABS[i].f()}
+TABS.forEach(function(t,i){var b=el("button","tab");b.type="button";b.setAttribute("role","tab");b.appendChild(el("span","",t.i));b.appendChild(document.createTextNode(t.n));b.onclick=function(){go(i)};tabsEl.appendChild(b)});
+prog();go(0);
+})();
+</script>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime(v || 0.07, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+</body>
+</html>
