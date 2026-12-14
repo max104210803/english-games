@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從鈦到鈦白粉：電子在做什麼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#14161a);--ink:light-dark(#1d1f24,#eceef1);--mut:light-dark(#5d636c,#a3a9b2);--card:light-dark(#ffffff,#1c1f24);--line:light-dark(#c9ccd1,#4a4f58);--ti:light-dark(#dcdfe3,#4a5059);--tik:light-dark(#2c3036,#f0f2f4);--o:light-dark(#2f7fc6,#4a98dd);--nu:light-dark(#6b7280,#5c636e);--el:light-dark(#534AB7,#9a92f2);--band:light-dark(#eef1f4,#1b1e23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.15;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--el);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+svg text{font-family:inherit}
+.t{fill:var(--ink);font-size:14px;font-weight:500}.s{fill:var(--mut);font-size:12px}.w{fill:#fff;font-size:12px;font-weight:500}.k{fill:var(--tik);font-size:12px}.r{fill:var(--el);font-size:13px;font-weight:500}
+.ti{fill:var(--ti)}.o{fill:var(--o)}.nu{fill:var(--nu)}.el{fill:var(--el)}.eg{fill:var(--mut)}.ring{fill:none;stroke:var(--line);stroke-dasharray:4 4}.panel{fill:var(--card);stroke:var(--line);transition:stroke .4s}.bar{fill:var(--mut)}.ln{stroke:var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 8px}
+header h1{font-size:clamp(28px,6vw,44px)}
+header p{color:var(--mut);margin:10px 0 0;max-width:62ch}
+</style>
+<header class="wrap">
+<a href="../index.html" style="font-size:14px;font-weight:800;color:inherit;text-decoration:none">← 回學習小站</a>
+<h1>從鈦到鈦白粉：電子在做什麼</h1>
+<p>白色油漆、防曬乳裡常見的「鈦白粉」就是二氧化鈦。金屬鈦是銀灰色、會導電，變成二氧化鈦以後卻是白色、不導電。差別全在<b>電子</b>。三張會動的示意圖，每張都可以暫停、單步，也可以點圖片放大，用雙指縮放、拖動查看。</p>
+<p class="links">用到的國中觀念：原子由質子、中子、電子組成 · 離子（帶電的原子）· 物質和氧結合（氧化）· 光的顏色 · 電流</p>
+</header>
+
+<style>
+section{padding:22px 0 30px}
+section+section{border-top:1px solid var(--line)}
+section h2{font-size:clamp(21px,4.4vw,28px);margin-bottom:8px}
+section>.wrap>p{margin:0 0 14px;max-width:66ch}
+.fig{background:var(--band);border-radius:18px;padding:12px}
+.box{cursor:zoom-in}
+.box svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctl .now{color:var(--mut);font-size:14px;margin-left:4px}
+.zoomb{margin-left:auto}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sw div{border-radius:12px;padding:10px;font-size:14px;border:1px solid var(--line)}
+.sw b{display:block;height:34px;border-radius:8px;margin-bottom:6px;border:1px solid var(--line)}
+</style>
+
+<section id="a1"><div class="wrap">
+<h2>交出 4 個電子以後，它還是鈦</h2>
+<p>鈦原子把最外層的 4 個紫色電子交給氧，變成 Ti⁴⁺。原子核裡的 22 個質子一個都沒少，所以它還是鈦。改變的是最外層電子，而原子之間打交道靠的正是這幾顆電子。</p>
+<div class="fig">
+<div class="box"><svg id="s1" viewBox="0 0 550 300" role="img" aria-label="鈦原子把最外層4個電子交給兩個氧原子，變成鈦離子">
+<circle id="sh1" class="ring" cx="160" cy="140" r="80"/>
+<circle class="ring" cx="160" cy="140" r="52"/>
+<g id="in1"></g>
+<circle class="nu" cx="160" cy="140" r="28"/>
+<text class="w" x="160" y="140" text-anchor="middle" dominant-baseline="central">22 質子</text>
+<circle class="o" cx="420" cy="85" r="24"/><text id="o1" class="w" x="420" y="85" text-anchor="middle" dominant-baseline="central">O</text>
+<circle class="o" cx="420" cy="195" r="24"/><text id="o2" class="w" x="420" y="195" text-anchor="middle" dominant-baseline="central">O</text>
+<g id="out1"></g>
+<text id="l1" class="t" x="160" y="258" text-anchor="middle">鈦原子 Ti</text>
+<text id="l2" class="s" x="160" y="280" text-anchor="middle">電中性 · 22 質子 · 22 電子</text>
+<text class="t" x="420" y="258" text-anchor="middle">氧原子</text>
+<text id="l3" class="s" x="420" y="280" text-anchor="middle">還沒拿到電子</text>
+</svg></div>
+<div class="ctl"><button id="p1">暫停</button><button id="n1">下一步</button><span class="now" id="ph1">階段：鈦原子</span><button class="zoomb">放大查看</button></div>
+</div>
+</div></section>
+
+<section id="a2"><div class="wrap">
+<h2>電子能不能自由跑，決定它像不像金屬</h2>
+<p>左邊是金屬鈦：電子不屬於任何一個原子，在原子之間到處亂跑。接上電池，它們就會一起朝同一個方向流動，這就是電流。右邊是二氧化鈦：電子被氧牢牢抓住，就算接上電池也跑不動，所以不導電。</p>
+<div class="fig">
+<div class="box"><svg id="s2" viewBox="0 0 550 320" role="img" aria-label="金屬鈦中的自由電子與二氧化鈦中被氧鎖住的電子對比"></svg></div>
+<div class="ctl"><button id="p2">暫停</button><button id="b2">接上電池</button><button class="zoomb">放大查看</button></div>
+</div>
+</div></section>
+
+<section id="a3"><div class="wrap">
+<h2>顏色，就是電子挑掉了哪些光</h2>
+<p>電子只能待在固定的「台階」（能階）上，只有能量夠它跳上上一階的光才會被吸收。紅光能量最低，然後是綠、藍，紫外線最高。選一種光，看它在三種物質裡會被吸收，還是被彈回來。</p>
+<div class="fig">
+<div class="box"><svg id="s3" viewBox="0 0 550 284" role="img" aria-label="不同顏色的光照到三種物質時，電子是否躍遷"></svg></div>
+<div class="ctl" id="lights"><button id="p3">暫停</button><button id="au3" class="on">自動輪播</button><button class="zoomb">放大查看</button></div>
+</div>
+<div class="sw">
+<div><b style="background:#ffffff"></b>二氧化鈦：可見光全部彈回 → 白色</div>
+<div><b style="background:#8b3a1e"></b>鐵鏽：只剩紅光彈回 → 紅褐色</div>
+<div><b style="background:#b9bfc7"></b>金屬：吸收後又放出 → 銀亮</div>
+</div>
+<p class="note">二氧化鈦本身其實是無色的，跟冰一樣。做成極細的粉末後，光在顆粒之間來回散射，就像冰磨成雪會變白。台階的高度只是示意，沒有按比例畫。</p>
+</div></section>
+
+<style>
+.quiz{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q h3{font-size:17px;margin:0 0 10px;line-height:1.5}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:left;border-radius:12px;min-height:44px;padding:8px 14px;line-height:1.45}
+.q .opts button.ok{border-color:#2e9d57;background:light-dark(#e7f6ec,#163322)}
+.q .opts button.no{border-color:#d4553a;background:light-dark(#fbe9e5,#3a1d17)}
+.q .why{margin:10px 0 0;color:var(--mut);font-size:15px}
+.score{color:var(--mut);margin:0 0 6px}
+header .links{font-size:14px;border-left:3px solid var(--el);padding-left:10px}
+</style>
+<section id="a4"><div class="wrap">
+<h2>想一想</h2>
+<p class="score" id="score">點選答案，馬上看說明。</p>
+<div class="quiz" id="quiz"></div>
+</div></section>
+<script>
+{
+const QS=[
+ ["鈦原子把 4 個電子交給氧，變成 Ti⁴⁺。下面哪一個數字<b>沒有</b>改變？",
+  ["質子數（22 個）","電子數","帶的電荷","最外層的電子"],0,
+  "交出去的是最外層的電子，原子核裡的質子一個都沒少。質子數決定它是哪一種元素，所以它還是鈦。"],
+ ["Ti⁴⁺ 的「4+」表示什麼？",
+  ["多了 4 個質子","少了 4 個電子","多了 4 個電子","有 4 個原子核"],1,
+  "質子 22 個不變，電子從 22 個變成 18 個。正電比負電多 4，所以帶 4 個單位的正電。"],
+ ["金屬鈦能導電，二氧化鈦不能，主要差在哪裡？",
+  ["金屬鈦比較重","二氧化鈦裡沒有電子","金屬鈦裡有能自由移動的電子","二氧化鈦的顏色比較白"],2,
+  "二氧化鈦裡也有電子，只是被氧牢牢抓住、跑不動。金屬裡的電子能在原子之間自由移動，接上電池就一起流動，形成電流。"],
+ ["鐵鏽看起來是紅褐色，最主要的原因是？",
+  ["鐵鏽會自己發出紅光","紅光的能量不夠讓電子跳上台階，所以被彈回到眼睛","鐵鏽把紅光全部吸收","鐵鏽裡沒有電子"],1,
+  "能量夠高的綠光、藍光被電子吸收掉，能量最低的紅光不夠讓電子跳上台階，就被彈回來，我們看到的就是偏紅的顏色。"],
+ ["鐵生鏽和鈦變成二氧化鈦有什麼共同點？",
+  ["都是金屬原子把電子交給氧","都是氧把電子交給金屬","都會變得更容易導電","都會讓質子數變少"],0,
+  "兩個都是金屬和氧結合（氧化）。從電子來看，就是金屬原子把電子交給氧。原子還是同一種元素，只是最外層的電子換了主人。"]
+];
+const box=document.getElementById('quiz'),sc=document.getElementById('score');
+let done=0,right=0;
+QS.forEach(([q,opts,ans,why],i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<h3>${i+1}. ${q}</h3><div class="opts"></div><p class="why" hidden></p>`;
+  const o=d.querySelector('.opts'),w=d.querySelector('.why');
+  opts.forEach((t,j)=>{const b=document.createElement('button');b.textContent='ABCD'[j]+'. '+t;
+    b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      if(j===ans){b.classList.add('ok');right++}else{b.classList.add('no');o.children[ans].classList.add('ok')}
+      w.innerHTML=(j===ans?'答對了！':'正解是 '+'ABCD'[ans]+'。')+why;w.hidden=false;
+      sc.textContent=done<QS.length?`已作答 ${done} 題，答對 ${right} 題`:`全部完成：${QS.length} 題答對 ${right} 題`;};
+    o.appendChild(b)});
+  box.appendChild(d);
+});
+}
+</script>
+
+<style>
+#ov{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;padding:10px}
+#ov[hidden]{display:none}
+#ov .top{display:flex;gap:8px;flex-wrap:wrap}
+#stage{flex:1;overflow:hidden;touch-action:none;display:grid;place-items:center;cursor:grab}
+#zw{width:min(100%,1100px);transform-origin:50% 50%}
+#zw svg{display:block;width:100%;height:auto;max-height:78dvh}
+#ov .zoomb{display:none}
+#ov .hint{color:var(--mut);font-size:13px;margin:4px 0 0;text-align:center}
+</style>
+<div id="ov" hidden role="dialog" aria-label="放大查看">
+<div class="top"><button data-z="in">放大 +</button><button data-z="out">縮小 −</button><button data-z="re">還原</button><button data-z="x" style="margin-left:auto">關閉</button></div>
+<div id="stage"><div id="zw"></div></div>
+<div id="octl"></div>
+<p class="hint">雙指或滾輪縮放，單指拖動移動</p>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const mk=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const pos=(e,x,y)=>{e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',y.toFixed(1))};
+const txt=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 1 ---------- */
+const C1=[160,140],OC=[[420,85],[420,195]];
+const inner=[...Array(6)].map((_,i)=>({a:i*Math.PI/3,e:mk($('in1'),'circle',{r:3.5,class:'eg'})}));
+const outer=[...Array(4)].map((_,i)=>({a:i*Math.PI/2,b:i%2?Math.PI/2:-Math.PI/2,o:i<2?0:1,e:mk($('out1'),'circle',{r:5.5,class:'el'})}));
+const P1=[0,3,4.2,7.2,8.4],N1=['鈦原子','交出電子','鈦離子 Ti⁴⁺','還原（重播）'];
+let T1=0,t1=0,run1=!reduce;
+function draw1(){
+  let ph=0;for(let i=0;i<4;i++)if(t1>=P1[i])ph=i;
+  const u=ease((t1-P1[ph])/(P1[ph+1]-P1[ph]));
+  const k=[0,u,1,1-u][ph];
+  inner.forEach(d=>{const a=d.a-T1*0.6;pos(d.e,C1[0]+52*Math.cos(a),C1[1]+52*Math.sin(a))});
+  outer.forEach(d=>{
+    const a=d.a+T1*0.9,ox=C1[0]+80*Math.cos(a),oy=C1[1]+80*Math.sin(a);
+    const b=d.b+T1*0.7,c=OC[d.o],gx=c[0]+34*Math.cos(b),gy=c[1]+34*Math.sin(b);
+    pos(d.e,ox+(gx-ox)*k,oy+(gy-oy)*k);
+  });
+  $('sh1').style.opacity=1-k;
+  const ion=k>0.5;
+  txt($('l1'),ion?'鈦離子 Ti⁴⁺':'鈦原子 Ti');
+  txt($('l2'),ion?'帶 +4 電荷 · 22 質子 · 18 電子':'電中性 · 22 質子 · 22 電子');
+  txt($('l3'),ion?'每個氧拿到 2 個電子':'還沒拿到電子');
+  txt($('o1'),ion?'O²⁻':'O');txt($('o2'),ion?'O²⁻':'O');
+  txt($('ph1'),'階段：'+N1[ph]);
+}
+$('p1').onclick=()=>{run1=!run1;$('p1').textContent=run1?'暫停':'播放'};
+$('n1').onclick=()=>{let ph=0;for(let i=0;i<4;i++)if(t1>=P1[i])ph=i;t1=P1[(ph+1)%4];draw1()};
+if(!run1)$('p1').textContent='播放';
+
+/* ---------- 2 ---------- */
+const s2=$('s2');
+s2.innerHTML=`
+<text class="t" x="147" y="32" text-anchor="middle">金屬鈦 Ti</text>
+<text class="t" x="402" y="32" text-anchor="middle">二氧化鈦 TiO₂</text>
+<rect id="pl" class="panel" x="30" y="50" width="235" height="200" rx="12"/>
+<rect class="panel" x="285" y="50" width="235" height="200" rx="12"/>
+${[77,147,217].flatMap(x=>[90,150,210].map(y=>`<circle class="ti" cx="${x}" cy="${y}" r="18"/><text class="k" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">Ti</text>`)).join('')}
+<g class="ln" stroke-width="1"><line x1="382" y1="150" x2="362" y2="150"/><line x1="422" y1="150" x2="442" y2="150"/><line x1="402" y1="130" x2="402" y2="110"/><line x1="402" y1="170" x2="402" y2="190"/></g>
+<circle class="ti" cx="402" cy="150" r="20"/><text class="k" x="402" y="150" text-anchor="middle" dominant-baseline="central">Ti⁴⁺</text>
+${[[342,150],[462,150],[402,90],[402,210]].map(([x,y])=>`<circle class="o" cx="${x}" cy="${y}" r="20"/><text class="w" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">O²⁻</text>`).join('')}
+<g id="e2"></g>
+<text id="c2" class="t" x="147" y="278" text-anchor="middle">電子在鈦之間亂跑</text>
+<text class="t" x="402" y="278" text-anchor="middle">電子被氧牢牢抓住</text>
+<text id="d2" class="s" x="147" y="302" text-anchor="middle">沒接電池：亂跑，沒有方向</text>
+<text id="f2" class="s" x="402" y="302" text-anchor="middle">沒有能自由跑的電子</text>`;
+const g2=$('e2');
+const free=[61,120,180,239].flatMap((y,l)=>[0,1,2].map(j=>({x:55+j*75+l*18,y,f:Math.random()*6.3,e:mk(g2,'circle',{r:4.5,class:'el'})})));
+const lock=[[316,143],[316,157],[488,143],[488,157],[395,64],[409,64],[395,236],[409,236]].map(([x,y])=>({x,y,f:Math.random()*6.3,e:mk(g2,'circle',{r:4.5,class:'el'})}));
+let T2=0,run2=!reduce,bat=false;
+function draw2(dt){
+  free.forEach(d=>{
+    d.x+=((bat?60:0)+45*Math.sin(T2*2.3+d.f))*dt;
+    if(d.x>258)d.x=37;if(d.x<37)d.x=258;
+    pos(d.e,d.x,d.y+3*Math.sin(T2*3+d.f));
+  });
+  lock.forEach(d=>pos(d.e,d.x+2*Math.sin(T2*5+d.f),d.y+2*Math.cos(T2*4+d.f)));
+}
+$('p2').onclick=()=>{run2=!run2;$('p2').textContent=run2?'暫停':'播放'};
+$('b2').onclick=()=>{bat=!bat;const b=$('b2');b.classList.toggle('on',bat);b.textContent=bat?'拔掉電池':'接上電池';
+  $('pl').style.stroke=bat?'var(--el)':'';
+  txt($('c2'),bat?'電子一起往右流 → 有電流':'電子在鈦之間亂跑');
+  txt($('d2'),bat?'接上電池：所以金屬能導電':'沒接電池：亂跑，沒有方向');
+  txt($('f2'),bat?'接上電池也跑不動 → 不導電':'沒有能自由跑的電子')};
+if(!run2)$('p2').textContent='播放';
+
+/* ---------- 3 ---------- */
+const s3=$('s3');
+const COL=[{x:110,gap:3.0,up:80,name:'二氧化鈦',sub:'台階很高'},{x:275,gap:2.1,up:116,name:'鐵鏽',sub:'台階中等'},{x:440,gap:0,name:'金屬',sub:'台階連成一片'}];
+const LIGHT=[{n:'紅光',e:1.8,c:'#e5484d'},{n:'綠光',e:2.3,c:'#2fa56b'},{n:'藍光',e:2.8,c:'#3e63dd'},{n:'紫外線',e:3.4,c:'#9b51d6'}];
+s3.innerHTML=COL.map((c,i)=>`
+${c.gap?`<rect class="bar" x="${c.x-55}" y="${c.up}" width="110" height="8" rx="2"/>`:[...Array(10)].map((_,j)=>`<line class="ln" x1="${c.x-55}" x2="${c.x+55}" y1="${110+j*10}" y2="${110+j*10}"/>`).join('')}
+${c.gap?`<rect class="bar" x="${c.x-55}" y="200" width="110" height="8" rx="2"/>`:''}
+<circle class="el" cx="${c.x}" cy="193" r="4.5"/><circle class="el" cx="${c.x+30}" cy="193" r="4.5"/>
+<circle id="ae${i}" class="el" cx="${c.x-30}" cy="193" r="5.5"/>
+<circle id="ph${i}" cx="${c.x-30}" cy="20" r="7" opacity="0"/>
+<text class="t" x="${c.x}" y="230" text-anchor="middle">${c.name}</text>
+<text class="s" x="${c.x}" y="250" text-anchor="middle">${c.sub}</text>
+<text id="rs${i}" class="r" x="${c.x}" y="272" text-anchor="middle"></text>`).join('');
+const lc=$('lights'),zb=lc.querySelector('.zoomb');
+const lb=LIGHT.map((L,i)=>{const b=document.createElement('button');b.textContent=L.n;b.style.borderColor=L.c;b.onclick=()=>{li=i;t3=0;auto=false;$('au3').classList.remove('on');mark()};lc.insertBefore(b,zb);return b});
+let T3=0,t3=0,li=0,auto=true,run3=!reduce;
+function mark(){lb.forEach((b,i)=>b.classList.toggle('on',i===li))}
+mark();
+function draw3(){
+  const L=LIGHT[li],t=t3;
+  COL.forEach((c,i)=>{
+    const p=$('ph'+i),e=$('ae'+i),r=$('rs'+i);
+    const abs=!c.gap||L.e>=c.gap,x0=c.x-30,yUp=c.gap?c.up-4:Math.max(113,193-L.e*30);
+    p.setAttribute('fill',L.c);
+    let px=x0,py=20,po=0,ey=193,res='';
+    if(t<0.9){const u=ease(t/0.9);py=20+165*u;po=1}
+    else if(abs){
+      const up=ease((t-0.9)/0.4),dn=ease((t-1.7)/0.4);ey=193+(yUp-193)*(up-dn);
+      if(!c.gap&&t>=1.7&&t<2.4){const u=ease((t-1.7)/0.7);px=x0+60*u;py=193-173*u;po=1}
+      res=c.gap?'被吸收 → 變成熱':'吸收後又放出 → 反光';
+    }else{
+      if(t<1.6){const u=ease((t-0.9)/0.7);px=x0+60*u;py=185-165*u;po=1}
+      res='彈回來 → 看得到這個顏色';
+    }
+    pos(p,px,py);p.setAttribute('opacity',po);pos(e,x0,ey);txt(r,res);
+  });
+}
+$('p3').onclick=()=>{run3=!run3;$('p3').textContent=run3?'暫停':'播放'};
+$('au3').onclick=()=>{auto=!auto;$('au3').classList.toggle('on',auto);if(auto){t3=0}};
+if(!run3)$('p3').textContent='播放';
+
+/* ---------- loop ---------- */
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(run1){T1+=dt;t1=(t1+dt)%P1[4]}draw1();
+  if(run2)T2+=dt;draw2(run2?dt:0);
+  if(run3){T3+=dt;t3+=dt;if(auto&&t3>3.4){li=(li+1)%4;t3=0;mark()}}draw3();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- zoom ---------- */
+const ov=$('ov'),stage=$('stage'),zw=$('zw'),octl=$('octl');
+let cur=null,s=1,tx=0,ty=0;
+const apply=()=>{zw.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
+const clamp=v=>Math.min(6,Math.max(1,v));
+function open(fig){
+  const box=fig.querySelector('.box'),ctl=fig.querySelector('.ctl');
+  cur={fig,box,ctl,svg:box.querySelector('svg')};
+  zw.appendChild(cur.svg);octl.appendChild(ctl);
+  s=1;tx=0;ty=0;apply();ov.hidden=false;document.body.style.overflow='hidden';
+}
+function close(){
+  if(!cur)return;cur.box.appendChild(cur.svg);cur.fig.appendChild(cur.ctl);
+  cur=null;ov.hidden=true;document.body.style.overflow='';
+}
+document.querySelectorAll('.fig').forEach(f=>{
+  f.querySelector('.box').addEventListener('click',()=>open(f));
+  f.querySelector('.zoomb').addEventListener('click',()=>open(f));
+});
+ov.querySelector('.top').addEventListener('click',e=>{
+  const z=e.target.dataset&&e.target.dataset.z;if(!z)return;
+  if(z==='x')return close();
+  if(z==='re'){s=1;tx=0;ty=0}else s=clamp(s*(z==='in'?1.4:1/1.4));
+  if(s===1){tx=0;ty=0}apply();
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const pts=new Map();let d0=0,s0=1;
+const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();s0=s}});
+stage.addEventListener('pointermove',e=>{
+  const p=pts.get(e.pointerId);if(!p)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(pts.size===1){tx+=dx;ty+=dy}else if(pts.size===2&&d0){s=clamp(s0*dist()/d0)}
+  apply();
+});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();s=clamp(s*(e.deltaY<0?1.15:1/1.15));if(s===1){tx=0;ty=0}apply()},{passive:false});
+}
+</script>
+</body>
+</html>
