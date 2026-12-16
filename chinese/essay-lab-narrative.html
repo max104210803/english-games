@@ -373,10 +373,20 @@ function sayEn(t){var sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisU
   var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=0.85;var v=sy.getVoices().filter(function(x){return /^en[-_]US/i.test(x.lang)})[0];if(v)u.voice=v;sy.speak(u);return true}
 function enBtn(t,txt){var b=el("button","spk",txt||"🔈 EN");b.type="button";b.setAttribute("aria-label","朗讀英文");b.onclick=function(ev){ev.stopPropagation();if(!sayEn(t))b.textContent="🔇"};return b}
 var STORY=[
- [{en:"One Saturday morning, my mom was sick in bed.",zh:"某個星期六早上，媽媽生病躺在床上。"},{en:"I cracked an egg, but the shell fell into the bowl.",zh:"我把蛋敲開，蛋殼卻掉進碗裡。"},{en:"Finally, I took the egg to my mom, and she smiled.",zh:"最後，我把蛋端給媽媽，她笑了。"},{en:"I learned that cooking is not easy.",zh:"我學到，做菜並不簡單。"}],
- [{en:"On sports day, I was the third runner in the relay race.",zh:"運動會那天，我是接力賽的第三棒。"},{en:"Suddenly, I dropped the baton.",zh:"突然，我把接力棒掉在地上。"},{en:"In the end, our class came in fourth.",zh:"最後，我們班得到第四名。"},{en:"I learned that I should get up and keep running.",zh:"我學到，要站起來繼續跑。"}],
- [{en:"Last Sunday, I went to a big store with my mom.",zh:"上星期天，我和媽媽去一家大賣場。"},{en:"When I turned around, my mom was gone.",zh:"我回過頭的時候，媽媽不見了。"},{en:"After the announcement, my mom ran to me and hugged me.",zh:"廣播之後，媽媽跑過來抱住我。"},{en:"I learned that I should stay calm and think.",zh:"我學到，要冷靜下來想一想。"}]];
-var SLOT=[{n:"起因 Beginning",hint:"找有時間的句子，例如 One Saturday morning（某個星期六早上）、Last Sunday（上星期天）。"},{n:"經過 Middle",hint:"找出狀況的那一句，裡面常有 but（可是）、Suddenly（突然）、When（當……的時候）。"},{n:"結果 End",hint:"找有 Finally（最後）、In the end（最後）、After（在……之後）的句子。"},{n:"感想 Lesson",hint:"找 I learned that（我學到）開頭的句子。"}];
+ [{en:"One Saturday morning, my mom was sick in bed. The kitchen table was empty, so I decided to fry an egg for her. It was my first time cooking alone.",zh:"某個星期六早上，媽媽生病躺在床上。餐桌上空空的，所以我決定替她煎一顆蛋。這是我第一次自己一個人煮東西。"},
+  {en:"I hit the egg on the bowl, but the shell broke into small pieces and fell in. I picked them out one by one. When the egg slid into the hot pan, it made a loud sound, and I jumped back.",zh:"我把蛋往碗上一敲，蛋殼卻碎成小片掉進去。我把碎殼一片一片挑出來。蛋滑進熱鍋的時候，發出好大的聲音，我嚇得往後跳。"},
+  {en:"The yolk broke, and the edges were a little burnt. I took the egg to my mom anyway. She took a bite and said, “This is the best egg I have ever had.”",zh:"蛋黃破了，邊邊也有點焦。我還是把蛋端給媽媽。她咬了一口，說：「這是我吃過最好吃的蛋。」"},
+  {en:"I learned that the things my mom does every morning are not easy. Taking care of someone starts with being willing to try.",zh:"我學到，媽媽每天早上做的事並不簡單。照顧一個人，要從願意動手試試看開始。"}],
+ [{en:"On sports day, the playground was full of people cheering. I was the third runner on our class relay team, and my heart was beating like a drum.",zh:"運動會那天，操場上擠滿了加油的人。我是班上接力隊的第三棒，心跳得像打鼓一樣。"},
+  {en:"Our class was in the lead at first. But when I took the baton, my hand slipped, and it dropped on the ground. I picked it up quickly and ran as fast as I could.",zh:"一開始我們班領先。可是我接棒的時候手一滑，接力棒掉在地上。我趕快撿起來，用最快的速度往前跑。"},
+  {en:"In the end, our class came in fourth. I walked back with my head down. Then my classmate patted my shoulder and said, “You ran faster than anyone in that last part.”",zh:"最後，我們班得到第四名。我低著頭走回去。這時同學拍拍我的肩膀說：「最後那一段，你跑得比誰都快。」"},
+  {en:"We did not win a medal that day, but I learned something important. Falling down is not scary. What matters is getting up and running again.",zh:"那天我們沒有拿到獎牌，我卻學到一件重要的事。跌倒並不可怕，重要的是站起來再跑。"}],
+ [{en:"Last Sunday afternoon, I went to a big store with my mom. In the toy section, I stopped to look at a remote-control car.",zh:"上星期天下午，我和媽媽去一家大賣場。走到玩具區，我停下來看一台遙控車。"},
+  {en:"When I turned around, my mom was gone. I ran between the shelves, but every row looked the same, and I almost cried. Then I remembered her words: “If we get separated, stay where you are or find someone in a uniform.”",zh:"我回過頭的時候，媽媽不見了。我在貨架之間跑來跑去，可是每一排看起來都一樣，我差點哭出來。這時我想起她說過的話：「走散了就待在原地，或是找穿制服的人。」"},
+  {en:"I took a deep breath and walked to the service desk. I told the lady my name. Soon after the announcement, my mom ran over and hugged me tightly.",zh:"我深吸一口氣，走到服務臺，把名字告訴那位阿姨。廣播之後沒多久，媽媽就跑過來，緊緊抱住我。"},
+  {en:"I held my mom’s hand all the way home. I learned that when something goes wrong, I should stay calm and think first.",zh:"回家的路上，我一直牽著媽媽的手。我學到，事情出狀況的時候，要先冷靜下來想一想。"}]];
+var SLOT=[{n:"起因 Beginning",hint:"找交代時間、地點、人物的那一段，開頭常是 One Saturday morning、On sports day、Last Sunday afternoon 這類時間。"},{n:"經過 Middle",hint:"找事情出狀況的那一段，裡面常有 but、When、Then 這些詞，動作也最多。"},{n:"結果 End",hint:"找說出事情最後怎麼了的那一段，常有 In the end，或是有人說的一句話。"},{n:"感想 Lesson",hint:"找有 I learned 的那一段。"}];
+function zhTog(t,label){var d=el("details","zh"),s=el("summary","muted",label||"看中文");s.style.cursor="pointer";s.style.fontSize="14px";d.appendChild(s);d.appendChild(el("div","muted",t));return d}
 function bx(x,y,w,h,t,fill,sz){return R(x,y,w,h,fill||CARD,INK,6)+T(x+w/2,y+h/2+4,t,sz||10.5)}
 function lab(x,y,t){return T(x,y,t,9.5,MUT)}
 function n1(){var s="",B="var(--bad)";
@@ -423,7 +433,7 @@ function cmpSvg(){var s="",zh=["起因","經過","結果","感想"],en=["Beginni
   zh.forEach(function(z,i){var x=44+i*72;s+=bx(x,18,64,22,z,fl[i])+bx(x,72,64,22,en[i],fl[i],10);s+=P("M"+(x+32)+" 40V72",MUT,1.5)});
   return svg(340,104,s)}
 function stBoth(){
-  head("中英比一比","說故事的時候，國文和英文的四格順序是一樣的，不一樣的是句子裡的小地方。下面的英文句子都附中文意思，可以按 🔈 EN 聽。");
+  head("中英比一比","說故事的時候，國文和英文的四格順序是一樣的，不一樣的是句子裡的小地方。下面的英文可以按 🔈 EN 聽；中文意思先收起來，需要時再點「看中文」。");
   if(!S.both)S.both={};
   var pic=el("div","pic");pic.innerHTML=cmpSvg();view.appendChild(pic);
   key("先記住","故事的順序，中英文一樣：開頭（Beginning）→ 中間（Middle）→ 結尾（End），最後說學到什麼（Lesson）。");
@@ -431,13 +441,14 @@ function stBoth(){
   /* 一、排一排 */
   view.appendChild(el("h3","","一、排一排：把英文故事排成四格"));pick(6);
   var e=E(),st=STORY[S.cur]||STORY[0],box=el("div","card"),i=0,doneList=el("div");view.appendChild(box);
-  function ask(){box.innerHTML="";box.appendChild(el("p","muted","〈"+e.t+"〉的英文短版，四句順序被打亂了。"));box.appendChild(doneList);
+  function ask(){box.innerHTML="";box.appendChild(el("p","muted","〈"+e.t+"〉的英文版，四段的順序被打亂了。先聽、先讀英文，看不懂再點「看中文」。"));box.appendChild(doneList);
     if(i>=4){fb(box,true,"四格排好了。順序和中文一模一樣。");S.both.order=1;save();check();return}
-    box.appendChild(el("p","q","第 "+(i+1)+" 格："+SLOT[i].n+"　是哪一句？"));box.appendChild(el("p","muted","提示："+SLOT[i].hint));
-    shuffle(st.slice(i)).forEach(function(x){var b=el("button","opt",x.en);b.type="button";b.appendChild(el("div","muted","中文："+x.zh));b.onclick=function(){
-      var ok=x===st[i];sfx(ok);
-      if(ok){var d=el("div","line");d.appendChild(el("span","tag "+["t-d","t-a","t-c","t-b"][i],SLOT[i].n));d.appendChild(document.createTextNode(x.en));d.appendChild(enBtn(x.en));d.appendChild(el("div","muted","中文："+x.zh));doneList.appendChild(d);sayEn(x.en);i++;ask()}
-      else{b.className="opt no";fb(box,false,"不是這一句。"+SLOT[i].hint)}};box.appendChild(b)})}
+    box.appendChild(el("p","q","第 "+(i+1)+" 格："+SLOT[i].n+"　是哪一段？"));box.appendChild(zhTog(SLOT[i].hint,"看提示"));
+    shuffle(st.slice(i)).forEach(function(x){var o=el("div","line");o.appendChild(el("p","para",x.en));
+      var r=el("div","row"),b=el("button","btn small","選這一段");b.type="button";r.appendChild(b);r.appendChild(enBtn(x.en,"🔈 EN 聽這一段"));o.appendChild(r);o.appendChild(zhTog(x.zh));
+      b.onclick=function(){var ok=x===st[i];sfx(ok);
+        if(ok){var d=el("div","line");d.appendChild(el("span","tag "+["t-d","t-a","t-c","t-b"][i],SLOT[i].n));d.appendChild(enBtn(x.en));d.appendChild(el("p","para",x.en));d.appendChild(zhTog(x.zh));doneList.appendChild(d);sayEn(x.en);i++;ask()}
+        else{b.className="btn small ghost";fb(box,false,"不是這一段。點「看提示」再想一想。")}};box.appendChild(o)})}
   doneList.innerHTML="";ask();
   /* 二、四個主題 */
   view.appendChild(el("h3","","二、看圖比一比：四個小地方"));
@@ -445,7 +456,7 @@ function stBoth(){
   function drawT(){chips.innerHTML="";THEMES.forEach(function(t,n){var b=el("button","chip"+(n===cur?" on":""),(S.both["t"+n]?"✓ ":"")+(n+1)+" "+t.n);b.type="button";b.onclick=function(){cur=n;drawT()};chips.appendChild(b)});
     var t=THEMES[cur];tb.innerHTML="";var p=el("div","pic");p.innerHTML=t.d();tb.appendChild(p);
     var a=el("div","line");a.appendChild(el("span","tag t-d","國文"));a.appendChild(document.createTextNode(t.zh));a.appendChild(sayBtn(t.zh));tb.appendChild(a);
-    var b2=el("div","line");b2.appendChild(el("span","tag t-b","英文"));b2.appendChild(document.createTextNode(t.en));b2.appendChild(enBtn(t.en));b2.appendChild(el("div","muted","中文："+t.tr));tb.appendChild(b2);
+    var b2=el("div","line");b2.appendChild(el("span","tag t-b","英文"));b2.appendChild(document.createTextNode(t.en));b2.appendChild(enBtn(t.en));b2.appendChild(zhTog(t.tr));tb.appendChild(b2);
     var k=el("div","key");k.appendChild(el("b","","不一樣的地方"));k.appendChild(document.createTextNode("："+t.key));tb.appendChild(k);
     var q=el("div");q.appendChild(el("p","q",t.q));var hit=false;
     shuffle(t.o).forEach(function(x){var b=el("button","opt",x);b.type="button";b.onclick=function(){if(hit)return;var ok=x===t.o[0];sfx(ok);b.className="opt "+(ok?"ok":"no");
@@ -455,7 +466,7 @@ function stBoth(){
   drawT();
   /* 三、詞句補充 */
   view.appendChild(el("h3","","三、詞句補充：說故事的英文路標詞"));
-  var sc=el("div","card");SIGNAL.forEach(function(x){var d=el("div","line");d.appendChild(el("span","tag t-a",x.use));d.appendChild(el("b","",x.en));d.appendChild(enBtn(x.en.replace(/…/g,"").replace(/\//g,",")));d.appendChild(el("div","muted","中文："+x.zh));sc.appendChild(d)});view.appendChild(sc);
+  var sc=el("div","card");SIGNAL.forEach(function(x){var d=el("div","line");d.appendChild(el("span","tag t-a",x.use));d.appendChild(el("b","",x.en));d.appendChild(enBtn(x.en.replace(/…/g,"").replace(/\//g,",")));d.appendChild(zhTog(x.zh));sc.appendChild(d)});view.appendChild(sc);
   view.appendChild(el("p","muted","這些是「通常」的寫法，不是規定。先把中文的四格想清楚，再換成英文，會容易很多。"));
   check();
 }
