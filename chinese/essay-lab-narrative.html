@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>範文拆解站：記敘文</title>
+<script>try{var th0=localStorage.getItem("essay-lab-theme");if(th0)document.documentElement.setAttribute("data-theme",th0)}catch(e){}</script>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--panel:#ece6d8;--ink:#23201b;--muted:#6d665a;--line:#d9cfbc;--accent:#2f6f5e;--accent-soft:#dcefe7;--gold:#a56a12;--gold-soft:#f6e7c8;--blue:#2c6aa0;--blue-soft:#dfecf7;--bad:#b23a2e;--bad-soft:#f9e1dd;--vio:#6b46a3;--vio-soft:#ebe2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171a1d;--card:#22272b;--panel:#2a3035;--ink:#ece8df;--muted:#a8a294;--line:#454c53;--accent:#6fc5ab;--accent-soft:#1f3a33;--gold:#e0b060;--gold-soft:#382d16;--blue:#7fbdf0;--blue-soft:#193247;--bad:#ef9488;--bad-soft:#442825;--vio:#c9a3f0;--vio-soft:#33264a}}
+:root[data-theme=dark]{--bg:#171a1d;--card:#22272b;--panel:#2a3035;--ink:#ece8df;--muted:#a8a294;--line:#454c53;--accent:#6fc5ab;--accent-soft:#1f3a33;--gold:#e0b060;--gold-soft:#382d16;--blue:#7fbdf0;--blue-soft:#193247;--bad:#ef9488;--bad-soft:#442825;--vio:#c9a3f0;--vio-soft:#33264a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+a.back{color:var(--muted);text-decoration:none;font-size:15px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px;margin-top:12px}
+h1{font-size:28px;line-height:1.3;margin:8px 0 4px}
+.lead{color:var(--muted);margin:0 0 16px;line-height:1.7}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.tab{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1.5px solid var(--line);color:var(--muted);border-radius:12px;padding:8px 2px;font:inherit;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer;position:relative}
+.tab span{font-size:22px;line-height:1.3}
+.tab[aria-selected=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tab.done::after{content:"✓";position:absolute;top:2px;right:6px;color:var(--accent);font-size:13px}
+h2{font-size:21px;margin:0 0 2px}
+h3{font-size:17px;margin:16px 0 6px}
+.how{color:var(--muted);margin:0 0 12px;font-size:15.5px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.pic{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.pic svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:inherit}
+.key{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:12px;line-height:1.7}
+.key b{color:var(--gold)}
+.btn{border:0;border-radius:12px;background:var(--accent);color:var(--card);font:inherit;font-weight:800;padding:9px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:4px 12px;font-size:14px;border-radius:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:2px 12px;font:inherit;font-size:15px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.leg{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.leg.on{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+textarea{display:block;width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;line-height:1.7;min-height:64px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;margin:6px 0;font:inherit;line-height:1.7;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--accent);background:var(--accent-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.pbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.pbtns .opt{margin:0;text-align:center;padding:6px 2px}
+.fb{margin:6px 0 0;font-size:15.5px;line-height:1.7}
+.fb.ok{color:var(--accent)}.fb.no{color:var(--bad)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 10px;border-radius:6px;margin-right:6px}
+.t-a{background:var(--gold-soft);color:var(--gold)}.t-b{background:var(--blue-soft);color:var(--blue)}.t-c{background:var(--vio-soft);color:var(--vio)}.t-d{background:var(--accent-soft);color:var(--accent)}
+.para{margin:4px 0 0;line-height:2}
+.w{background:var(--gold-soft);color:var(--gold);border:0;border-radius:4px;padding:0 3px;font:inherit;font-weight:700;cursor:pointer}
+.mean{background:var(--gold-soft);border-radius:10px;padding:6px 12px;margin:8px 0 0;font-size:15.5px}
+.sent{background:none;border:0;border-bottom:2px dotted var(--line);color:inherit;font:inherit;line-height:2;padding:0;margin:0;cursor:pointer;text-align:left;display:inline}
+.sent:hover{border-bottom-color:var(--accent)}
+.sent.ok{background:var(--accent-soft);border-bottom:2px solid var(--accent)}
+.sent.no{background:var(--bad-soft)}
+.q{font-weight:700;margin:0 0 2px}
+.line{padding:6px 0;border-bottom:1px dashed var(--line);line-height:1.7}
+.line:last-child{border-bottom:0}
+.muted{color:var(--muted);font-size:15px}
+.out{background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;white-space:pre-wrap;line-height:1.9;margin-top:10px}
+.check{list-style:none;margin:8px 0 0;padding:0}
+.check li{padding:3px 0}
+.check .y{color:var(--accent);font-weight:700}.check .n{color:var(--muted)}
+details.demo{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:8px 14px;margin-bottom:12px}
+details.demo summary{cursor:pointer;font-weight:800;color:var(--blue)}
+.ex{white-space:pre-line;padding:6px 0;border-bottom:1px dashed var(--line);line-height:1.7}
+.ex:last-child{border-bottom:0}
+.ex b.g{color:var(--accent)}.ex b.b{color:var(--bad)}
+.ex small{display:block;color:var(--muted);font-size:14.5px}
+.next{margin-top:16px}
+footer{color:var(--muted);font-size:14px;margin-top:24px;line-height:1.7}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#tbl{transition:transform .5s ease}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.spk{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:0 9px;font:inherit;font-size:14px;line-height:1.7;cursor:pointer;margin:0 6px;vertical-align:middle}
+.spk:hover{border-color:var(--accent)}
+@media (max-width:600px){.tabs{grid-template-columns:repeat(4,1fr)}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="../index.html">← 回學習小站</a><button id="theme" class="btn ghost small" type="button"></button></div>
+<span class="badge">國文・寫作・記敘文</span>
+<h1>範文拆解站：記敘文</h1>
+<p class="lead">把一篇說故事的文章拆開來看：一件事怎麼分成四格、哪一句讓人像看到畫面。拆完三篇，再用同一張四格圖寫自己的；最後一站比一比國文和英文怎麼說故事。</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="view"></div>
+<footer>文章、題目與圖都是自編的，文章裡的人物是虛構的。「分段大意」和「評語」這兩個欄位，參考一本小學作文範本的編排方式。朗讀用的是這台裝置內建的語音，聲音好不好聽每台不一樣。寫的內容只存在這台裝置。</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="essay-lab-narrative-v1";
+var S={cur:0,read:{},split:{},find:{},judge:{},both:{},my:{topic:0,own:"",a:"",b:"",c:"",d:""},done:{}};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv)for(var k0 in sv)S[k0]=sv[k0]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function sfx(ok){if(window.SFX)SFX.judge(ok)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var view=document.getElementById("view"),tabsEl=document.getElementById("tabs");
+/* 深色／淺色：沒選過就跟著裝置設定 */
+(function(){var b=document.getElementById("theme"),R=document.documentElement;
+  function isDark(){var a=R.getAttribute("data-theme");return a?a==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)}
+  function label(){b.textContent=isDark()?"☀️ 淺色背景":"🌙 深色背景"}
+  b.onclick=function(){var t=isDark()?"light":"dark";R.setAttribute("data-theme",t);try{localStorage.setItem("essay-lab-theme",t)}catch(e){}label()};label()})();
+/* 朗讀鈕：用裝置內建語音念一段文字 */
+function sayBtn(get,txt){var b=el("button","spk",txt||"🔈");b.type="button";b.setAttribute("aria-label","朗讀");b.title="朗讀";
+  b.onclick=function(ev){ev.stopPropagation();var t=typeof get==="function"?get():get;if(!window.TTS||!TTS.say(t)){b.textContent="🔇";b.title="這台裝置沒有語音功能"}};return b}
+
+/* ---------- SVG 小工具 ---------- */
+var INK="var(--ink)",ACC="var(--accent)",MUT="var(--muted)",CARD="var(--card)";
+function P(d,c,w,f){return '<path d="'+d+'" stroke="'+(c||INK)+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round" stroke-linejoin="round" fill="'+(f||"none")+'"/>'}
+function C(x,y,r,f,c,w){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(f||"none")+'" stroke="'+(c||INK)+'" stroke-width="'+(w||2.5)+'"/>'}
+function R(x,y,w,h,f,c,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx==null?4:rx)+'" fill="'+(f||"none")+'" stroke="'+(c||INK)+'" stroke-width="2"/>'}
+function T(x,y,t,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||12)+'" fill="'+(c||INK)+'" text-anchor="middle" font-weight="700">'+t+'</text>'}
+function svg(w,h,s){return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" role="img">'+s+'</svg>'}
+function fig(x,y,o){
+  o=o||{};var s="",f=o.f||"smile";
+  function limb(ox,oy,p){var d="M"+ox+" "+oy;for(var i=0;i<p.length;i+=2)d+="L"+(ox+p[i])+" "+(oy+p[i+1]);return P(d)}
+  s+=P("M"+x+" "+y+"L"+x+" "+(y-21));
+  s+=limb(x,y-17,o.la||[-9,8,-11,17]);s+=limb(x,y-17,o.ra||[9,8,11,17]);
+  s+=limb(x,y,[-5,11,-7,22]);s+=limb(x,y,[5,11,7,22]);
+  var hy=y-29;s+=C(x,hy,8,CARD);
+  s+=C(x-3,hy-2,1.1,INK,INK,1)+C(x+3,hy-2,1.1,INK,INK,1);
+  if(f==="smile")s+=P("M"+(x-3.5)+" "+(hy+2)+"q3.5 3.5 7 0",INK,1.5);
+  else if(f==="frown")s+=P("M"+(x-3.5)+" "+(hy+4.5)+"q3.5-3.5 7 0",INK,1.5);
+  else s+=C(x,hy+3,1.8,"none",INK,1.3);
+  return s;
+}
+/* 四格故事線：起因 → 經過 → 結果 → 感想 */
+var GS="var(--gold-soft)",BS="var(--blue-soft)",VS="var(--vio-soft)",AS="var(--accent-soft)";
+var PARTS=[{k:"a",n:"起因",tip:"什麼時候、在哪裡、有誰、為什麼會發生。",fill:GS,miss:"少了起因：讀的人不知道這件事是誰、在哪裡、為什麼會發生。"},
+ {k:"b",n:"經過",tip:"事情怎麼一步一步發生。這一格寫最多，用動作、聲音、對話。",fill:BS,miss:"少了經過：故事一下子跳到結果，最精彩的地方不見了。"},
+ {k:"c",n:"結果",tip:"事情最後怎麼了。",fill:AS,miss:"少了結果：事情到底怎麼了？讀的人會一直掛在心上。"},
+ {k:"d",n:"感想",tip:"這件事讓我想到什麼、學到什麼。一兩句就夠。",fill:VS,miss:"少了感想：只是把事情講完，不知道這件事對你有什麼意義。"}];
+var POSE=[{f:"o"},{f:"o",la:[-11,-3,-16,-11],ra:[11,3,16,-5]},{f:"smile",la:[-9,-6,-13,-15],ra:[9,-6,13,-15]},{f:"smile",ra:[8,3,3,-7]}];
+function partCount(st){var n=0;PARTS.forEach(function(p){if(st[p.k])n++});return n}
+function lineSvg(st,sub){
+  var s="";
+  PARTS.forEach(function(p,i){var x=8+i*83,cx=x+37;
+    if(st[p.k]){s+=R(x,18,74,96,p.fill,INK,8)+T(cx,35,p.n,12)+fig(cx,86,POSE[i]);
+      if(i===0)s+=T(cx+19,58,"!",15,"var(--bad)");
+      if(i===1)s+=P("M"+(cx-26)+" 80h7M"+(cx-28)+" 88h8M"+(cx-26)+" 96h7",MUT,1.6);
+      if(i===2)s+=T(cx+21,60,"★",12,"var(--gold)");
+      if(i===3)s+=C(cx+14,62,2,MUT,MUT,1)+C(cx+20,54,3.2,MUT,MUT,1)+T(cx+22,45,"♥",13,"var(--bad)");}
+    else{s+='<rect x="'+x+'" y="18" width="74" height="96" rx="8" fill="none" stroke="'+MUT+'" stroke-width="2" stroke-dasharray="5 6"/>'+T(cx,35,p.n,12,MUT)+T(cx,82,"？",26,MUT)}
+    if(i<3)s+=T(x+78.5,71,"›",15,MUT);
+    if(sub&&sub[p.k])s+=T(cx,131,sub[p.k],10.5,MUT);
+  });
+  return svg(340,sub?140:122,s);
+}
+
+/* ---------- 三篇自編範文 ---------- */
+var ESSAYS=[
+{t:"第一次煎蛋",sub:{a:"媽媽感冒了",b:"敲蛋、下鍋",c:"端給媽媽",d:"一點也不簡單"},
+ words:{"瓦斯爐":"用瓦斯點火來煮東西的爐子。","撈":"把東西從水或湯汁裡拿出來。讀作ㄌㄠ。","鍋鏟":"炒菜、翻面用的鏟子。"},
+ paras:[
+  {role:"起因",s:["星期六早上，媽媽感冒了，躺在床上休息。","我看著空空的餐桌，決定自己煎一顆蛋給她吃。","這是我第一次一個人站在瓦斯爐前面。"],gist:"媽媽感冒了，我決定自己煎蛋給她吃。",ask:"哪一句交代了時間、人物和發生什麼事？",good:0,why:"一開頭就有時間（星期六早上）、人物（媽媽）、事情（感冒了），讀的人馬上知道故事從哪裡開始。"},
+  {role:"經過",s:["我學媽媽的樣子，把蛋往碗邊一敲，蛋殼卻碎成好幾片，掉進碗裡。","我用筷子夾了好久，才把碎殼一片一片撈出來。","油一熱，蛋「滋——」的一聲滑進鍋子，嚇得我往後跳了一步。","我握緊鍋鏟，手心全是汗。"],gist:"敲蛋、撈蛋殼、下鍋，一路手忙腳亂。",ask:"哪一句寫出了聲音？",good:2,why:"「滋——」讓人好像聽得到。後面的「往後跳了一步」用動作寫出害怕，比寫「我很害怕」更清楚。"},
+  {role:"結果",s:["翻面的時候，蛋黃破了，邊邊也有一點焦。","我把這顆不太好看的蛋端到媽媽床邊。","媽媽咬了一口，笑著說：「這是我吃過最好吃的蛋。」"],gist:"蛋煎得不好看，媽媽卻說最好吃。",ask:"哪一句是別人說的話（對話）？",good:2,why:"用媽媽說的話來寫結果，比寫「媽媽很高興」更有感覺。"},
+  {role:"感想",s:["原來，媽媽每天早上做的事，一點也不簡單。","那顆焦焦的蛋讓我知道，照顧一個人，要從願意動手開始。"],gist:"我明白媽媽的辛苦，也知道照顧人要從動手開始。",ask:"哪一句把前面的東西再拿出來收尾？",good:1,why:"「焦焦的蛋」是第 3 段出現過的東西。結尾再提一次，整篇文章就前後連起來了。"}],
+ q:{ok:"那顆焦焦的蛋讓我知道，照顧一個人，要從願意動手開始。",no:["我看著空空的餐桌，決定自己煎一顆蛋給她吃。","翻面的時候，蛋黃破了，邊邊也有一點焦。"]},
+ reviews:[{c:"開頭就交代時間、人物和原因，很清楚。",p:0},{c:"用聲音和動作寫出緊張，像看到畫面一樣。",p:1},{c:"用一句對話寫出結果，很溫暖。",p:2}],
+ weak:{p:1,text:"我開始煎蛋。煎蛋很難，我很緊張。後來我就煎好了。",why:"弱的那一段只說「很難、很緊張」，沒寫難在哪裡。強的那一段有蛋殼碎掉、油的聲音、往後跳、手心出汗，讀的人自己就感覺到緊張。"}},
+{t:"那一場接力賽",sub:{a:"我是第三棒",b:"掉棒、拼命追",c:"第四名",d:"撿起來繼續跑"},
+ words:{"領先":"跑在最前面。","愣":"一時呆住，不知道該做什麼。讀作ㄌㄥˋ。"},
+ paras:[
+  {role:"起因",s:["運動會那天，操場上擠滿了加油的人。","我是班上大隊接力的第三棒，站在跑道上，心跳得像打鼓一樣。"],gist:"運動會那天，我是接力賽第三棒，很緊張。",ask:"哪一句用了比喻（像……）？",good:1,why:"把心跳比成打鼓，看不見的緊張就變成聽得到的聲音。"},
+  {role:"經過",s:["槍聲一響，第一棒衝了出去，我們班一路領先。","接棒的時候，我太心急，手一滑，接力棒「咚」的一聲掉在地上。","我愣了一下，趕緊彎腰撿起來，咬著牙拼命往前追。","耳邊只聽得到風聲，和同學喊我名字的聲音。"],gist:"接棒時掉了棒，我撿起來拼命追。",ask:"哪一句是事情的轉折（突然出了狀況）？",good:1,why:"前一句還在領先，這一句棒子就掉了。故事有了轉折，讀的人才會緊張，想知道後來怎樣。"},
+  {role:"結果",s:["最後我們班得到第四名。","我低著頭走回隊伍，不敢看大家。","沒想到，阿哲拍拍我的肩膀說：「你後面那一段，跑得比誰都快。」"],gist:"我們得到第四名，同學卻安慰我。",ask:"哪一句用動作寫出難過？",good:1,why:"沒有寫「我很難過」，只寫「低著頭、不敢看大家」，讀的人自己就看出來了。"},
+  {role:"感想",s:["那一天我們沒有拿到獎牌，我卻記住了那隻拍在肩膀上的手。","我學到，跌倒不可怕，重要的是撿起來繼續跑。"],gist:"沒有得獎，但我學到跌倒了要繼續跑。",ask:"哪一句直接寫出學到的道理？",good:1,why:"「我學到……」是感想裡最重要的一句。它讓這件事不只是一場比賽。"}],
+ q:{ok:"我學到，跌倒不可怕，重要的是撿起來繼續跑。",no:["最後我們班得到第四名。","槍聲一響，第一棒衝了出去，我們班一路領先。"]},
+ reviews:[{c:"用比喻寫出緊張的心情。",p:0},{c:"中間有轉折，事情不是一路順利，讀起來有起伏。",p:1},{c:"沒有直接寫難過，用動作讓人看出來。",p:2}],
+ weak:{p:2,text:"最後我們輸了。我很難過。同學安慰我，我就不難過了。",why:"弱的那一段只說「很難過、安慰我」。強的那一段寫出低著頭的動作，還寫出同學說了哪一句話，讀的人像站在旁邊看。"}},
+{t:"迷路的下午",sub:{a:"停下來看玩具",b:"找不到媽媽",c:"到服務臺廣播",d:"先別慌"},
+ words:{"貨架":"賣場裡擺商品的架子。","打轉":"在同一個地方轉來轉去。","服務臺":"賣場裡幫客人解決問題的櫃臺。"},
+ paras:[
+  {role:"起因",s:["上個月的星期天下午，我和媽媽去大賣場買東西。","走到玩具區，我被一台會翻跟斗的遙控車吸引，停下來多看了幾眼。"],gist:"在大賣場，我停下來看玩具。",ask:"哪一句寫出走散的原因？",good:1,why:"「停下來多看了幾眼」就是後來走散的原因。起因寫清楚，後面的事才合理。"},
+  {role:"經過",s:["等我回過頭，媽媽已經不見了。","我在貨架之間跑來跑去，每一排看起來都一模一樣。","身邊的人越來越多，卻沒有一張認識的臉，我的眼淚在眼眶裡打轉。","這時，我想起媽媽說過：「走散了就站在原地，或是找穿制服的人。」"],gist:"媽媽不見了，我到處找，快哭出來，後來想起媽媽教的方法。",ask:"哪一句寫出害怕，卻沒有用「害怕」兩個字？",good:2,why:"「沒有一張認識的臉」和「眼淚在眼眶裡打轉」，讓人感覺到害怕，比直接寫「我很害怕」更有力。"},
+  {role:"結果",s:["我深吸一口氣，走到服務臺，小聲告訴穿背心的阿姨我的名字。","廣播響起沒多久，媽媽就從走道那一頭跑過來，緊緊抱住我。"],gist:"我到服務臺請人廣播，媽媽跑來抱住我。",ask:"哪一句用動作寫出媽媽的心情？",good:1,why:"「跑過來、緊緊抱住」兩個動作，寫出媽媽又著急又放心，不用再多說。"},
+  {role:"感想",s:["回家的路上，我一直牽著媽媽的手。","這次迷路讓我明白，遇到事情先別慌，停下來想一想，就能找到辦法。"],gist:"我明白遇到事情先別慌，想一想就有辦法。",ask:"哪一句直接寫出學到的道理？",good:1,why:"「這次迷路讓我明白……」把整件事收成一個道理，文章才有結尾。"}],
+ q:{ok:"這次迷路讓我明白，遇到事情先別慌，停下來想一想，就能找到辦法。",no:["等我回過頭，媽媽已經不見了。","我深吸一口氣，走到服務臺，小聲告訴穿背心的阿姨我的名字。"]},
+ reviews:[{c:"開頭把時間、地點、人物都交代了。",p:0},{c:"沒有寫「我很害怕」，卻讓人感覺到害怕。",p:1},{c:"用動作寫出媽媽的著急和放心。",p:2}],
+ weak:{p:1,text:"我找不到媽媽。我很害怕，一直哭。後來我想到辦法了。",why:"弱的那一段只說「很害怕、想到辦法」。強的那一段寫出每一排都一樣、沒有認識的臉，還寫出媽媽說過的那句話，讀的人知道辦法是怎麼來的。"}}
+];
+function E(){return ESSAYS[S.cur]||ESSAYS[0]}
+
+/* ---------- 共用 ---------- */
+function head(t,how){view.appendChild(el("h2","",t));view.appendChild(el("p","how",how))}
+function demo(title,rows){var d=el("details","demo");d.appendChild(el("summary","",title));
+  rows.forEach(function(r){var x=el("div","ex");if(r[0]!=null)x.appendChild(el("b",r[0]?"g":"b",r[0]?"○ 好　":"✕ 不好　"));
+    x.appendChild(document.createTextNode(r[1]));x.appendChild(sayBtn(r[1]));if(r[2])x.appendChild(el("small","",r[2]));d.appendChild(x)});view.appendChild(d)}
+function key(h,t){var d=el("div","key");d.appendChild(el("b","",h));d.appendChild(document.createTextNode("："+t));view.appendChild(d)}
+function nextBtn(i){var d=el("div","next"),b=el("button","btn","下一站 →");b.type="button";b.onclick=function(){go(i);window.scrollTo(0,0)};d.appendChild(b);view.appendChild(d)}
+function finish(i){if(!S.done[i]){S.done[i]=1;save();if(i===5&&window.SFX&&SFX.win)SFX.win()}var t=tabsEl.children[i];if(t)t.classList.add("done")}
+function pick(i){var r=el("div","chips");ESSAYS.forEach(function(e,n){var b=el("button","chip"+(n===S.cur?" on":""),"第 "+(n+1)+" 篇　"+e.t);b.type="button";b.onclick=function(){S.cur=n;save();go(i)};r.appendChild(b)});view.appendChild(r)}
+function fix(t){t=(t||"").trim();if(!t)return "";return /[。！？」]$/.test(t)?t:t+"。"}
+function fb(parent,ok,t){var p=parent.querySelector(".fb");if(!p){p=el("p","fb");parent.appendChild(p)}p.className="fb "+(ok?"ok":"no");p.textContent=t;return p}
+
+/* ---------- 1 四格圖 ---------- */
+var SORT=[
+ {s:"上星期三放學後，我和弟弟在公園發現一隻受傷的小鳥。",a:"a",why:"有時間、地點、人物，還說出發生了什麼事，是起因。"},
+ {s:"我們用外套把牠輕輕包起來，一路小跑步送到獸醫院。",a:"b",why:"寫的是一步一步做了什麼，是經過。"},
+ {s:"弟弟一邊跑一邊喊：「牠還在動，快一點！」",a:"b",why:"對話也是經過的一部分，讓過程更像真的。"},
+ {s:"醫生說牠只是翅膀扭傷，休息幾天就能飛。",a:"c",why:"說出事情最後怎麼了，是結果。"},
+ {s:"原來，伸出手幫一個小忙，自己心裡也會暖暖的。",a:"d",why:"「原來……」寫的是心裡的想法，是感想。"}];
+function stLine(){
+  head("記敘文像四格漫畫","記敘文是「把一件事說清楚」的文章。一件事可以分成四格：起因、經過、結果、感想。點下面的按鈕，把其中一格拿掉，看看會怎樣。");
+  var st={a:true,b:true,c:true,d:true},pic=el("div","pic"),row=el("div","row"),msg=el("div","card");
+  function draw(){pic.innerHTML=lineSvg(st);var m=PARTS.filter(function(p){return !st[p.k]}).map(function(p){return p.miss});
+    msg.textContent=m.length?m.join(""):"四格都在，故事完整：知道為什麼開始、怎麼發生、最後怎樣，還知道這件事對作者的意義。";
+    [].forEach.call(row.children,function(b,i){b.className="leg"+(st[PARTS[i].k]?" on":"")})}
+  PARTS.forEach(function(p){var b=el("button","leg",p.n);b.type="button";b.onclick=function(){st[p.k]=!st[p.k];draw()};row.appendChild(b)});
+  view.appendChild(pic);view.appendChild(row);view.appendChild(msg);draw();
+  var c=el("div","card");PARTS.forEach(function(p,i){var d=el("div","line");d.appendChild(el("span","tag "+["t-d","t-a","t-c","t-b"][i],p.n));d.appendChild(document.createTextNode(p.tip));c.appendChild(d)});view.appendChild(c);
+  demo("看範例：流水帳 和 有重點",[ [0,"早上我起床、刷牙、吃早餐、去學校、上課、放學、回家、睡覺。","每件事都只有幾個字，沒有哪一件是重點，這叫流水帳。"],
+    [1,"放學時下起大雨，我沒帶傘，站在走廊發呆。這時，一把藍色的傘伸到我頭上。","只挑一件事，把過程寫出來，讀的人會想知道接下來怎樣。"],
+    [null,"四格的長短不一樣：經過寫最多，感想一兩句就夠。","起因和結果也只要兩三句。"] ]);
+  view.appendChild(el("h3","","練習：這一句是哪一格？"));
+  var box=el("div","card"),i=0,right=0;view.appendChild(box);
+  function ask(){box.innerHTML="";
+    if(i>=SORT.length){box.appendChild(el("p","q","五句都分好了，第一次就答對 "+right+" 句。"));box.appendChild(el("p","muted","記住：先交代開頭，再寫過程，說出最後怎樣，最後寫心裡的想法。"));finish(0);nextBtn(1);return}
+    var it=SORT[i],tried=false;box.appendChild(el("p","muted","第 "+(i+1)+" ／ "+SORT.length+" 句"));var q=el("p","q",it.s);q.appendChild(sayBtn(it.s));box.appendChild(q);
+    var g=el("div","row");PARTS.forEach(function(k){var b=el("button","leg",k.n);b.type="button";b.onclick=function(){
+      var ok=k.k===it.a;sfx(ok);
+      if(ok){if(!tried)right++;[].forEach.call(g.children,function(x){x.disabled=true});b.className="leg on";fb(box,true,"對了。"+it.why);var n=el("button","btn small",i===SORT.length-1?"看結果":"下一句");n.type="button";n.onclick=function(){i++;ask()};box.appendChild(n)}
+      else{tried=true;fb(box,false,"再想想：這一句是在交代開頭、寫過程、說最後怎麼了，還是寫心裡的想法？")}};g.appendChild(b)});
+    box.appendChild(g)}
+  ask();
+}
+
+/* ---------- 2 讀一篇 ---------- */
+function rich(p,text,words,mean){
+  var ks=Object.keys(words);if(!ks.length){p.appendChild(document.createTextNode(text));return}
+  var re=new RegExp("("+ks.join("|")+")","g");
+  text.split(re).forEach(function(x){if(words[x]){var b=el("button","w",x);b.type="button";b.onclick=function(){mean.style.display="";mean.textContent=x+"："+words[x]};p.appendChild(b)}else if(x)p.appendChild(document.createTextNode(x))});
+}
+function nextIn(box,i){var d=el("div","next"),b=el("button","btn","下一站 →");b.type="button";b.onclick=function(){go(i);window.scrollTo(0,0)};d.appendChild(b);box.appendChild(d)}
+function stRead(){
+  head("讀一篇","選一篇來讀。黃色的詞可以點，會出現意思。讀完回答最下面的問題。");pick(1);
+  var e=E(),c=el("div","card essay");c.setAttribute("data-title",e.t);c.appendChild(el("h3","",e.t)).style.marginTop="0";var au=el("audio");au.setAttribute("data-tts","");c.appendChild(au);
+  e.paras.forEach(function(pa,n){var d=el("div","line"),m=el("div","mean");m.style.display="none";
+    d.appendChild(el("span","tag t-b","第 "+(n+1)+" 段"));d.appendChild(sayBtn(pa.s.join("")));var p=el("p","para tts-p");rich(p,pa.s.join(""),e.words,m);d.appendChild(p);d.appendChild(m);c.appendChild(d)});
+  view.appendChild(c);
+  var q=el("div","card");q.appendChild(el("p","q","作者從這件事得到的感想（學到的道理），是哪一句？"));
+  shuffle([e.q.ok].concat(e.q.no)).forEach(function(t){var b=el("button","opt",t);b.type="button";b.onclick=function(){
+    if(S.read[S.cur]&&q.querySelector(".opt.ok"))return;var ok=t===e.q.ok;sfx(ok);b.className="opt "+(ok?"ok":"no");
+    if(ok){fb(q,true,"對了。前面三段都在說「發生了什麼事」，這一句說的是「這件事對我的意義」。");S.read[S.cur]=1;save();finish(1);if(!q.querySelector(".next"))nextIn(q,2)}
+    else fb(q,false,"這一句是在寫事情怎麼發生。感想通常在最後一段，找找有「我學到、讓我知道、讓我明白」的句子。")};q.appendChild(b)});
+  view.appendChild(q);
+}
+
+/* ---------- 3 拆段落 ---------- */
+function skeleton(e){
+  var pic=el("div","pic");pic.innerHTML=lineSvg({a:true,b:true,c:true,d:true},e.sub);view.appendChild(pic);
+  var c=el("div","card");e.paras.forEach(function(pa,n){var d=el("div","line");d.appendChild(el("span","tag "+["t-d","t-a","t-c","t-b"][n],"第 "+(n+1)+" 段"));d.appendChild(el("b","",pa.role));d.appendChild(el("div","muted",pa.gist+"（"+pa.s.join("").length+" 個字）"));c.appendChild(d)});view.appendChild(c);
+  key("骨架","起因 → 經過 → 結果 → 感想。看看每一段的字數：經過寫得最多，其他三格都短短的。三篇都是這樣。");
+}
+function stSplit(){
+  head("拆段落","一段只說一件事。讀完每一段，選出它在說什麼。四段都配好，就會長出這篇文章的四格圖。");pick(2);
+  var e=E();
+  if(S.split[S.cur]){view.appendChild(el("h3","","〈"+e.t+"〉的四格圖"));skeleton(e);var r=el("div","row"),b=el("button","btn ghost small","再拆一次");b.type="button";b.onclick=function(){delete S.split[S.cur];save();go(2)};r.appendChild(b);view.appendChild(r);finish(2);nextBtn(3);return}
+  demo("看範例：怎麼寫一段的大意",[ [0,"這一段寫煎蛋。","太短，沒有說煎蛋的時候發生了什麼。"],[1,"敲蛋、撈蛋殼、下鍋，一路手忙腳亂。","說出這一段裡「做了哪些事」和「是什麼樣子」。"] ]);
+  var box=el("div","card"),i=0;view.appendChild(box);
+  function ask(){box.innerHTML="";var pa=e.paras[i];
+    box.appendChild(el("span","tag t-b","第 "+(i+1)+" 段"));box.appendChild(sayBtn(pa.s.join("")));box.appendChild(el("p","para",pa.s.join("")));
+    box.appendChild(el("p","q","這一段在說什麼？")).style.marginTop="10px";
+    shuffle(e.paras).forEach(function(x){var b=el("button","opt",x.gist);b.type="button";b.onclick=function(){
+      var ok=x===pa;sfx(ok);b.className="opt "+(ok?"ok":"no");
+      if(ok){[].forEach.call(box.querySelectorAll(".opt"),function(o){o.disabled=true});fb(box,true,"對了。這一段是四格裡的「"+pa.role+"」。");
+        var n=el("button","btn small",i===e.paras.length-1?"看四格圖":"下一段");n.type="button";n.onclick=function(){i++;if(i>=e.paras.length){S.split[S.cur]=1;save();go(2)}else ask()};box.appendChild(n)}
+      else fb(box,false,"這是別段的大意。再讀一次這一段，看它主要在講誰、做了什麼。")};box.appendChild(b)})}
+  ask();
+}
+
+/* ---------- 4 找好句 ---------- */
+function stFind(){
+  head("找好句","每一段都有一個問題。點出你覺得答案是哪一句，點對了會告訴你這一句好在哪裡。");pick(3);
+  var e=E(),got=0;
+  demo("看範例：記敘文的好句通常用了這些方法",[ [null,"聲音：讓人好像聽得到。","例：雨點打在鐵皮屋頂上，咚咚咚的響。"],[null,"動作：不說心情，用動作讓人看出來。","例：他低著頭，一直摳著書包的帶子。"],[null,"對話：直接寫出誰說了什麼。","例：小恩問我：「要不要一起走？」"],[null,"比喻：把感覺比成看得到、聽得到的東西。","例：我的心跳得像打鼓一樣。"] ]);
+  e.paras.forEach(function(pa,n){var c=el("div","card");c.appendChild(el("span","tag t-b","第 "+(n+1)+" 段"));c.appendChild(el("b","",pa.ask));c.appendChild(sayBtn(pa.s.join("")));
+    var p=el("p","para"),hit=false;pa.s.forEach(function(t,k){var b=el("button","sent",t);b.type="button";b.onclick=function(){
+      if(hit)return;var ok=k===pa.good;sfx(ok);
+      if(ok){hit=true;b.className="sent ok";fb(c,true,pa.why);got++;if(got===e.paras.length){S.find[S.cur]=1;save();finish(3);nextBtn(4)}}
+      else{b.className="sent no";fb(c,false,"不是這一句。再看一次問題，找找有那個特徵的句子。")}};p.appendChild(b)});
+    c.appendChild(p);view.appendChild(c)});
+}
+
+/* ---------- 5 當評審 ---------- */
+function stJudge(){
+  head("當評審","評語要說得出「好在哪裡」，還要指得出「在哪一段」。先替三張評語卡找到段落，再比一比哪一段寫得比較像真的。");pick(4);
+  var e=E(),got=0,need=e.reviews.length+1;
+  function one(){got++;if(got===need){S.judge[S.cur]=1;save();finish(4);nextBtn(5)}}
+  demo("看範例：怎樣的評語才有用",[ [0,"寫得很生動，很棒。","沒說哪裡生動，寫的人不知道下次要保留什麼。"],[1,"用油的聲音和往後跳的動作，寫出第一次煎蛋的緊張。","說出方法（聲音、動作）和效果（看得出緊張）。"] ]);
+  var c0=el("div","card");c0.appendChild(el("b","","〈"+e.t+"〉"));e.paras.forEach(function(pa,n){var d=el("div","line");d.appendChild(el("span","tag t-b","第 "+(n+1)+" 段"));d.appendChild(sayBtn(pa.s.join("")));d.appendChild(document.createTextNode(pa.s.join("")));c0.appendChild(d)});view.appendChild(c0);
+  view.appendChild(el("h3","","一、這句評語說的是哪一段？"));
+  e.reviews.forEach(function(rv){var c=el("div","card"),hit=false;c.appendChild(el("p","q","★ "+rv.c));var g=el("div","pbtns");
+    e.paras.forEach(function(pa,n){var b=el("button","opt","第 "+(n+1)+" 段");b.type="button";b.onclick=function(){
+      if(hit)return;var ok=n===rv.p;sfx(ok);b.className="opt "+(ok?"ok":"no");
+      if(ok){hit=true;fb(c,true,"對了，是第 "+(n+1)+" 段（"+pa.role+"）。");one()}else fb(c,false,"再回去讀一次，看哪一段用了評語說的方法。")};g.appendChild(b)});
+    c.appendChild(g);view.appendChild(c)});
+  view.appendChild(el("h3","","二、比一比：哪一段比較像真的發生過？"));
+  var w=e.weak,c=el("div","card"),hit2=false,strong=e.paras[w.p].s.join("");
+  c.appendChild(el("p","muted","兩段都在寫同一件事。選出讓你「好像看得到」的那一段。"));
+  shuffle([strong,w.text]).forEach(function(t){var b=el("button","opt",t);b.type="button";b.onclick=function(){
+    if(hit2)return;var ok=t===strong;sfx(ok);b.className="opt "+(ok?"ok":"no");
+    if(ok){hit2=true;fb(c,true,w.why);one()}else fb(c,false,"這一段的句子都很短，可是有沒有寫出看到什麼、聽到什麼、誰說了什麼？")};c.appendChild(sayBtn(t,"🔈 念這一段"));c.appendChild(b)});
+  view.appendChild(c);
+}
+
+/* ---------- 6 換我寫 ---------- */
+var TOPICS=[
+ {t:"第一次自己搭公車",demo:{a:["上個月的星期六，媽媽讓我第一次自己搭公車去外婆家。","那天早上，我握著車票卡，一個人站在公車站牌下。"],
+  b:["車子一來，我的心跳得好快。上車後，我緊盯著前面的跑馬燈，深怕坐過站。坐在旁邊的奶奶笑著問我：「小朋友，你要到哪一站？」"],c:["下車時，外婆已經站在站牌旁邊向我揮手。"],d:["原來，很多事情沒有想像中可怕，只要願意試一次。"]}},
+ {t:"一次比賽",demo:{a:["上學期，我代表班上參加說故事比賽。","比賽那天，我站在後臺，手裡的稿子都被我捏皺了。"],
+  b:["輪到我上臺時，底下一片安靜。講到一半，我突然忘了下一句，腦袋一片空白。我看見老師在臺下對我點點頭，才慢慢想起來，把故事說完。"],c:["最後我沒有得名，可是下臺時，同學都用力替我鼓掌。"],d:["我學到，忘詞不可怕，重要的是把它說完。"]}},
+ {t:"一件後悔的事",demo:{a:["三年級的時候，我向同學借了一枝很漂亮的自動鉛筆。","那枝筆是他生日時，爺爺送的禮物。"],
+  b:["下課時，我拿著筆轉來轉去，一不小心，筆掉在地上，筆頭摔歪了。我很慌，偷偷把筆放回他的鉛筆盒，什麼也沒說。"],c:["隔天他發現筆壞了，難過得趴在桌上。我的臉一下子熱了起來，卻還是開不了口。"],d:["到現在我還記得那個畫面。我明白了，做錯事不說，心裡會一直不舒服。"]}},
+ {t:"幫助別人",demo:{a:["有一次放學，我在校門口看見一年級的小妹妹蹲在地上哭。","那天下著小雨，路上的人都走得很快。"],
+  b:["我走過去問她怎麼了，她指著散了一地的彩色筆。我蹲下來，一枝一枝幫她撿，再用衛生紙把水擦乾。她小聲的說：「謝謝大姊姊。」"],c:["她的媽媽來接她時，她回頭對我揮了揮手。"],d:["原來，只花五分鐘，就能讓一個人不再哭。"]}},
+ {t:"下雨天",demo:{a:["上星期五放學時，天空突然下起大雨。","我沒有帶傘，只能站在走廊上，看著雨一直下。"],
+  b:["雨點打在鐵皮屋頂上，咚咚咚的響。這時，隔壁班的小恩撐著一把藍色的傘走過來，問我：「要不要一起走？」我們擠在一把傘下，肩膀都溼了一半。"],c:["走到路口，我們的鞋子都進了水，兩個人卻笑個不停。"],d:["那場雨讓我多了一個朋友，我再也不討厭下雨天了。"]}},
+ {t:"校外教學",demo:{a:["上個月，我們全班到海邊的溼地校外教學。","一下車，鹹鹹的海風就吹了過來。"],
+  b:["老師帶我們走上木棧道，要大家安靜的看。突然，泥地上有個小東西在動，原來是一隻舉著大螯的螃蟹。我蹲下來看了好久，腳都麻了。"],c:["回程的車上，我的學習單畫滿了螃蟹。"],d:["課本上的圖片，原來真的會動。我想，很多東西要親眼看過才算認識。"]}},
+ {t:"最難忘的生日",demo:{a:["去年生日那天，爸爸媽媽都要加班。","我一個人回到家，屋子裡安安靜靜的。"],
+  b:["我寫完功課，天已經黑了。忽然，門鈴響了，我打開門，燈「啪」的一聲亮起來。爸爸捧著蛋糕，媽媽大聲說：「生日快樂！」"],c:["那天的蛋糕很小，蠟燭也只有一根，我卻吃得特別慢。"],d:["我明白了，禮物多不多不重要，有人記得才重要。"]}},
+ {t:"和朋友和好",demo:{a:["上星期，我和最好的朋友小魚因為一張貼紙吵架了。","整整三天，我們誰也不跟誰說話。"],
+  b:["第四天早上，我在抽屜裡發現一張紙條，上面畫著兩條魚，旁邊寫著：「對不起。」我的鼻子酸酸的，馬上撕下一張紙，也畫了一條魚傳回去。"],c:["下課時，我們又一起去盪鞦韆，好像什麼事都沒發生過。"],d:["原來，先說對不起的人，不是輸了，是比較勇敢。"]}},
+ {t:"自己訂題目",demo:{a:["＿＿（什麼時候），我在＿＿（哪裡）＿＿。","有一次，我和＿＿一起＿＿。"],b:["一開始，＿＿。接著，＿＿。突然，＿＿。","＿＿說：「＿＿。」"],c:["最後，＿＿。","沒想到，＿＿。"],d:["原來，＿＿。","這件事讓我明白，＿＿。"]}}];
+var FIELDS=[
+ {k:"a",n:"第一格：起因",tag:"t-d",ask:"什麼時候？在哪裡？有誰？為什麼會發生這件事？",ch:["上個星期，","那天下午，","有一次，","我和"]},
+ {k:"b",n:"第二格：經過",tag:"t-a",ask:"事情怎麼一步一步發生？寫出動作、聲音，或誰說了什麼。這一格寫最多。",ch:["一開始，","接著，","突然，","只聽到","我的手","說：「"]},
+ {k:"c",n:"第三格：結果",tag:"t-c",ask:"事情最後怎麼了？",ch:["最後，","後來，","沒想到，"]},
+ {k:"d",n:"第四格：感想",tag:"t-b",ask:"這件事讓你明白了什麼？一兩句就好。",ch:["原來，","我學到，","這件事讓我明白，","下次"]}];
+function copied(){var t=TOPICS[S.my.topic]||TOPICS[0],hit=false;FIELDS.forEach(function(f){var v=(S.my[f.k]||"").trim();(t.demo[f.k]||[]).forEach(function(x){if(v&&v===x)hit=true})});return hit}
+function stWrite(){
+  head("換我寫","用同一張四格圖寫自己的大綱。先選題目，再一格一格填。每一格下面有示範句，可以按「借用再改」放進去，再改成自己的事。");
+  var M=S.my,pic=el("div","pic"),out=el("div","out"),chk=el("ul","check"),tr=el("div","chips");
+  function topic(){var t=TOPICS[M.topic]||TOPICS[0];return M.topic===TOPICS.length-1?((M.own||"").trim()||"我的題目"):t.t}
+  function draw(){
+    var st={};FIELDS.forEach(function(f){st[f.k]=!!(M[f.k]||"").trim()});var n=partCount(st),bl=(M.b||"").trim().length;
+    pic.innerHTML=lineSvg(st);
+    out.textContent="〈"+topic()+"〉\n"+FIELDS.map(function(f){return fix(M[f.k])}).filter(function(x){return x}).map(function(x){return "　　"+x}).join("\n");
+    chk.innerHTML="";[ {ok:n===4,t:"四格都有寫（現在 "+n+" 格）"},{ok:bl>=30,t:"經過至少三十個字（現在 "+bl+" 個字）"},{ok:bl>(M.d||"").trim().length&&bl>0,t:"經過比感想長"},{ok:!copied(),t:"借用的示範句已經改成自己的話"} ].forEach(function(x){chk.appendChild(el("li",x.ok?"y":"n",(x.ok?"✓ ":"□ ")+x.t))});
+    var talk=/「[^」]+」/.test(M.b||"");chk.appendChild(el("li",talk?"y":"n",(talk?"★ ":"☆ ")+"加分：經過裡有一句對話（用「」）"));
+    if(n===4&&bl>=30&&bl>(M.d||"").trim().length&&!copied())finish(5);
+  }
+  view.appendChild(el("h3","","題目"));
+  var own=el("textarea");own.style.minHeight="44px";own.placeholder="寫下你的題目，例如：第一次騎腳踏車";own.value=M.own||"";own.oninput=function(){M.own=own.value;save();draw()};
+  var DEMO=[];
+  function drawDemos(){var t=TOPICS[M.topic]||TOPICS[0],isOwn=M.topic===TOPICS.length-1;DEMO.forEach(function(o){o.sm.textContent=isOwn?"看句型（把空格換成自己的內容）":"看示範句（題目："+t.t+"）";o.dz.innerHTML="";
+    (t.demo[o.f.k]||[]).forEach(function(x){var m=el("div","mean",x);m.appendChild(sayBtn(x));var b=el("button","btn ghost small","借用再改");b.type="button";b.onclick=function(){o.ta.value+=x;M[o.f.k]=o.ta.value;save();draw();o.ta.focus()};m.appendChild(b);o.dz.appendChild(m)})})}
+  function drawTopics(){tr.innerHTML="";TOPICS.forEach(function(t,i){var b=el("button","chip"+(i===M.topic?" on":""),t.t);b.type="button";b.onclick=function(){M.topic=i;save();drawTopics();draw()};tr.appendChild(b)});
+    own.style.display=M.topic===TOPICS.length-1?"":"none";drawDemos()}
+  view.appendChild(tr);view.appendChild(own);view.appendChild(pic);
+  FIELDS.forEach(function(f){var c=el("div","card");c.appendChild(el("span","tag "+f.tag,f.n));c.appendChild(el("b","",f.ask));
+    var ta=el("textarea");ta.id="f-"+f.k;ta.value=M[f.k]||"";ta.oninput=function(){M[f.k]=ta.value;save();draw()};
+    var ch=el("div","chips");f.ch.forEach(function(x){var b=el("button","chip",x);b.type="button";b.onclick=function(){ta.value+=x;M[f.k]=ta.value;save();draw();ta.focus()};ch.appendChild(b)});
+    c.appendChild(ch);c.appendChild(ta);var d=el("details");d.open=true;var sm=el("summary","muted");d.appendChild(sm);var dz=el("div");d.appendChild(dz);c.appendChild(d);DEMO.push({f:f,ta:ta,sm:sm,dz:dz});view.appendChild(c)});
+  view.appendChild(el("h3","","我的大綱"));view.appendChild(out);view.appendChild(chk);
+  var r=el("div","row"),cp=el("button","btn ghost small","複製大綱");cp.type="button";cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(out.textContent).then(function(){cp.textContent="已複製"})};r.appendChild(cp);r.appendChild(sayBtn(function(){return out.textContent},"🔈 念我的大綱"));view.appendChild(r);
+  view.appendChild(el("p","muted","頁面只檢查有沒有寫、寫了多少字，不會判斷句子好不好。寫完請爸媽或老師看一看。"));
+  drawTopics();draw();
+}
+
+/* ---------- 7 中英比一比 ---------- */
+function sayEn(t){var sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return false;if(window.TTS)TTS.stop();sy.cancel();
+  var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=0.85;var v=sy.getVoices().filter(function(x){return /^en[-_]US/i.test(x.lang)})[0];if(v)u.voice=v;sy.speak(u);return true}
+function enBtn(t,txt){var b=el("button","spk",txt||"🔈 EN");b.type="button";b.setAttribute("aria-label","朗讀英文");b.onclick=function(ev){ev.stopPropagation();if(!sayEn(t))b.textContent="🔇"};return b}
+var STORY=[
+ [{en:"One Saturday morning, my mom was sick in bed.",zh:"某個星期六早上，媽媽生病躺在床上。"},{en:"I cracked an egg, but the shell fell into the bowl.",zh:"我把蛋敲開，蛋殼卻掉進碗裡。"},{en:"Finally, I took the egg to my mom, and she smiled.",zh:"最後，我把蛋端給媽媽，她笑了。"},{en:"I learned that cooking is not easy.",zh:"我學到，做菜並不簡單。"}],
+ [{en:"On sports day, I was the third runner in the relay race.",zh:"運動會那天，我是接力賽的第三棒。"},{en:"Suddenly, I dropped the baton.",zh:"突然，我把接力棒掉在地上。"},{en:"In the end, our class came in fourth.",zh:"最後，我們班得到第四名。"},{en:"I learned that I should get up and keep running.",zh:"我學到，要站起來繼續跑。"}],
+ [{en:"Last Sunday, I went to a big store with my mom.",zh:"上星期天，我和媽媽去一家大賣場。"},{en:"When I turned around, my mom was gone.",zh:"我回過頭的時候，媽媽不見了。"},{en:"After the announcement, my mom ran to me and hugged me.",zh:"廣播之後，媽媽跑過來抱住我。"},{en:"I learned that I should stay calm and think.",zh:"我學到，要冷靜下來想一想。"}]];
+var SLOT=[{n:"起因 Beginning",hint:"找有時間的句子，例如 One Saturday morning（某個星期六早上）、Last Sunday（上星期天）。"},{n:"經過 Middle",hint:"找出狀況的那一句，裡面常有 but（可是）、Suddenly（突然）、When（當……的時候）。"},{n:"結果 End",hint:"找有 Finally（最後）、In the end（最後）、After（在……之後）的句子。"},{n:"感想 Lesson",hint:"找 I learned that（我學到）開頭的句子。"}];
+function bx(x,y,w,h,t,fill,sz){return R(x,y,w,h,fill||CARD,INK,6)+T(x+w/2,y+h/2+4,t,sz||10.5)}
+function lab(x,y,t){return T(x,y,t,9.5,MUT)}
+function n1(){var s="",B="var(--bad)";
+  s+=lab(80,14,"國文：字不變")+lab(245,14,"英文：字會變");
+  s+=fig(30,62)+bx(52,30,70,22,"昨天　煎",GS)+bx(52,62,70,22,"明天　煎",BS);
+  s+=P("M160 10V96",MUT,1.2);
+  s+=fig(186,62)+bx(206,30,112,22,"yesterday　cooked",GS,9.5)+bx(206,62,112,22,"tomorrow　will cook",BS,9.5);
+  s+=P("M286 55h26",B,2)+P("M276 87h36",B,2);
+  return svg(330,104,s)}
+function n2(){var s="";
+  s+=lab(26,24,"國文")+bx(50,10,84,22,"星期六早上",VS)+bx(140,10,36,22,"我")+bx(182,10,84,22,"煎了一顆蛋",GS);
+  s+=lab(26,84,"英文")+bx(50,70,26,22,"I")+bx(82,70,96,22,"cooked an egg",GS,9.5)+bx(184,70,128,22,"on Saturday morning",VS,9.5);
+  s+=P("M92 32L248 70",MUT,1.5)+P("M158 32L63 70",MUT,1.5)+P("M224 32L130 70",MUT,1.5);
+  s+=lab(292,24,"時間在前")+lab(300,62,"時間在後");
+  return svg(330,100,s)}
+function n3(){var s="";
+  s+=lab(82,12,"國文：先寫誰說")+lab(248,12,"英文：話在前面");
+  s+=fig(26,70)+T(62,44,"媽媽說：",10.5)+R(88,30,66,24,CARD,INK,10)+T(121,46,"「最好吃。」",10);
+  s+=P("M162 6V100",MUT,1.2);
+  s+=fig(186,70)+R(202,30,66,24,CARD,INK,10)+T(235,46,"“The best,”",9.5)+T(297,46,"Mom said.",9.5);
+  s+=lab(100,74,"冒號 ＋「」")+lab(262,74,"“ ” ＋ 逗號");
+  return svg(330,104,s)}
+function n4(){var s="",xs=[84,170,256],zh=["先","接著","最後"],en=["First,","Then,","Finally,"];
+  s+=lab(22,30,"國文")+lab(22,84,"英文");
+  xs.forEach(function(x,i){s+=bx(x-34,16,68,22,zh[i],[GS,BS,AS][i])+bx(x-34,70,68,22,en[i],[GS,BS,AS][i]);s+=P("M"+x+" 38V70",MUT,1.5);if(i<2)s+=T(x+43,31,"›",14,MUT)+T(x+43,85,"›",14,MUT)});
+  s+=fig(313,62,{la:[-9,-6,-13,-15],ra:[9,-6,13,-15]});
+  return svg(330,100,s)}
+var THEMES=[
+ {n:"動作發生過了，字要變",d:n1,zh:"我昨天煎蛋。我明天煎蛋。",en:"I cooked an egg yesterday. I will cook an egg tomorrow.",tr:"我昨天煎了蛋。我明天會煎蛋。",
+  key:"中文的「煎」不會變，靠「昨天、明天、了」讓人知道時間。英文說已經發生的事，動詞要換成過去式：cook 變 cooked、go 變 went、drop 變 dropped。故事是發生過的事，所以英文故事幾乎整篇都用過去式。",
+  q:"「我跑得很快」放進英文故事裡，哪一句對？",o:["I ran fast.","I run fast.","I running fast."],why:"故事是已經發生的事，run（跑）要用過去式 ran。I ran fast. 的意思是「我跑得很快（那時候）」。"},
+ {n:"時間放哪裡",d:n2,zh:"星期六早上，我煎了一顆蛋。",en:"I cooked an egg on Saturday morning.",tr:"我煎了一顆蛋，在星期六早上。（英文字的順序：我／煎了／一顆蛋／在星期六早上）",
+  key:"中文習慣先說時間，再說事情。英文常把時間放在句子最後；也可以放最前面，後面加逗號：On Saturday morning, I cooked an egg.",
+  q:"哪一句是英文常見的順序？",o:["I went to the park yesterday.","I yesterday went to the park.","Went I to the park yesterday."],why:"yesterday（昨天）放在句尾最常見。中文說「我昨天去公園」，時間在中間；英文不能照這個順序放。"},
+ {n:"誰說的話怎麼寫",d:n3,zh:"媽媽說：「這是最好吃的蛋。」",en:"“This is the best egg,” Mom said.",tr:"「這是最好的蛋，」媽媽說。",
+  key:"中文用冒號加引號「」，通常先寫「誰說」。英文用引號 “ ”，「誰說」常放在話的後面，話的最後用逗號。",
+  q:"英文裡，別人說的話用哪一種符號包起來？",o:["“ ”","「 」","《 》"],why:"英文用 “ ”（雙引號）。「 」是中文的引號，《 》是中文的書名號。"},
+ {n:"順序詞：這一點很像",d:n4,zh:"我先敲蛋，接著下鍋，最後端給媽媽。",en:"First, I cracked the egg. Then, I cooked it. Finally, I took it to my mom.",tr:"首先，我把蛋敲開。然後，我煎它。最後，我把它端給媽媽。",
+  key:"寫事情的經過，中文和英文都靠順序詞帶路，這一點兩種語言很像。小差別是英文的順序詞後面常加逗號，而且常常一個動作就是一句。",
+  q:"「最後」的英文順序詞是哪一個？",o:["Finally","First","Then"],why:"Finally 是「最後」，First 是「首先」，Then 是「然後」。"}];
+var SIGNAL=[{en:"One day, … / Last week, …",zh:"有一天，……／上星期，……",use:"開頭說時間"},{en:"First, …",zh:"首先，……",use:"第一個動作"},{en:"Then, … / After that, …",zh:"然後，……／在那之後，……",use:"接下來"},{en:"Suddenly, …",zh:"突然，……",use:"出狀況、轉折"},{en:"Finally, … / In the end, …",zh:"最後，……",use:"說結果"},{en:"I felt …",zh:"我覺得……（心情）",use:"寫感受"},{en:"I learned that …",zh:"我學到……",use:"寫感想"}];
+function cmpSvg(){var s="",zh=["起因","經過","結果","感想"],en=["Beginning","Middle","End","Lesson"],fl=[GS,BS,AS,VS];
+  s+=lab(22,32,"國文")+lab(22,86,"英文");
+  zh.forEach(function(z,i){var x=44+i*72;s+=bx(x,18,64,22,z,fl[i])+bx(x,72,64,22,en[i],fl[i],10);s+=P("M"+(x+32)+" 40V72",MUT,1.5)});
+  return svg(340,104,s)}
+function stBoth(){
+  head("中英比一比","說故事的時候，國文和英文的四格順序是一樣的，不一樣的是句子裡的小地方。下面的英文句子都附中文意思，可以按 🔈 EN 聽。");
+  if(!S.both)S.both={};
+  var pic=el("div","pic");pic.innerHTML=cmpSvg();view.appendChild(pic);
+  key("先記住","故事的順序，中英文一樣：開頭（Beginning）→ 中間（Middle）→ 結尾（End），最後說學到什麼（Lesson）。");
+  function check(){if(S.both.order&&THEMES.every(function(t,i){return S.both["t"+i]}))finish(6)}
+  /* 一、排一排 */
+  view.appendChild(el("h3","","一、排一排：把英文故事排成四格"));pick(6);
+  var e=E(),st=STORY[S.cur]||STORY[0],box=el("div","card"),i=0,doneList=el("div");view.appendChild(box);
+  function ask(){box.innerHTML="";box.appendChild(el("p","muted","〈"+e.t+"〉的英文短版，四句順序被打亂了。"));box.appendChild(doneList);
+    if(i>=4){fb(box,true,"四格排好了。順序和中文一模一樣。");S.both.order=1;save();check();return}
+    box.appendChild(el("p","q","第 "+(i+1)+" 格："+SLOT[i].n+"　是哪一句？"));box.appendChild(el("p","muted","提示："+SLOT[i].hint));
+    shuffle(st.slice(i)).forEach(function(x){var b=el("button","opt",x.en);b.type="button";b.appendChild(el("div","muted","中文："+x.zh));b.onclick=function(){
+      var ok=x===st[i];sfx(ok);
+      if(ok){var d=el("div","line");d.appendChild(el("span","tag "+["t-d","t-a","t-c","t-b"][i],SLOT[i].n));d.appendChild(document.createTextNode(x.en));d.appendChild(enBtn(x.en));d.appendChild(el("div","muted","中文："+x.zh));doneList.appendChild(d);sayEn(x.en);i++;ask()}
+      else{b.className="opt no";fb(box,false,"不是這一句。"+SLOT[i].hint)}};box.appendChild(b)})}
+  doneList.innerHTML="";ask();
+  /* 二、四個主題 */
+  view.appendChild(el("h3","","二、看圖比一比：四個小地方"));
+  var chips=el("div","chips"),tb=el("div","card"),cur=0;view.appendChild(chips);view.appendChild(tb);
+  function drawT(){chips.innerHTML="";THEMES.forEach(function(t,n){var b=el("button","chip"+(n===cur?" on":""),(S.both["t"+n]?"✓ ":"")+(n+1)+" "+t.n);b.type="button";b.onclick=function(){cur=n;drawT()};chips.appendChild(b)});
+    var t=THEMES[cur];tb.innerHTML="";var p=el("div","pic");p.innerHTML=t.d();tb.appendChild(p);
+    var a=el("div","line");a.appendChild(el("span","tag t-d","國文"));a.appendChild(document.createTextNode(t.zh));a.appendChild(sayBtn(t.zh));tb.appendChild(a);
+    var b2=el("div","line");b2.appendChild(el("span","tag t-b","英文"));b2.appendChild(document.createTextNode(t.en));b2.appendChild(enBtn(t.en));b2.appendChild(el("div","muted","中文："+t.tr));tb.appendChild(b2);
+    var k=el("div","key");k.appendChild(el("b","","不一樣的地方"));k.appendChild(document.createTextNode("："+t.key));tb.appendChild(k);
+    var q=el("div");q.appendChild(el("p","q",t.q));var hit=false;
+    shuffle(t.o).forEach(function(x){var b=el("button","opt",x);b.type="button";b.onclick=function(){if(hit)return;var ok=x===t.o[0];sfx(ok);b.className="opt "+(ok?"ok":"no");
+      if(ok){hit=true;fb(q,true,t.why);S.both["t"+cur]=1;save();check();[].forEach.call(chips.children,function(c,n){if(n===cur&&c.textContent.charAt(0)!=="✓")c.textContent="✓ "+c.textContent})}
+      else fb(q,false,"再看一次上面的圖和「不一樣的地方」。")};q.appendChild(b)});
+    tb.appendChild(q)}
+  drawT();
+  /* 三、詞句補充 */
+  view.appendChild(el("h3","","三、詞句補充：說故事的英文路標詞"));
+  var sc=el("div","card");SIGNAL.forEach(function(x){var d=el("div","line");d.appendChild(el("span","tag t-a",x.use));d.appendChild(el("b","",x.en));d.appendChild(enBtn(x.en.replace(/…/g,"").replace(/\//g,",")));d.appendChild(el("div","muted","中文："+x.zh));sc.appendChild(d)});view.appendChild(sc);
+  view.appendChild(el("p","muted","這些是「通常」的寫法，不是規定。先把中文的四格想清楚，再換成英文，會容易很多。"));
+  check();
+}
+
+var TABS=[{i:"🎞️",n:"四格圖",f:stLine},{i:"📖",n:"讀一篇",f:stRead},{i:"🧩",n:"拆段落",f:stSplit},{i:"🔍",n:"找好句",f:stFind},{i:"⭐",n:"當評審",f:stJudge},{i:"✍️",n:"換我寫",f:stWrite},{i:"🌏",n:"中英比一比",f:stBoth}];
+function go(i){if(window.TTS)TTS.stop();view.innerHTML="";[].forEach.call(tabsEl.children,function(t,n){t.setAttribute("aria-selected",n===i?"true":"false")});TABS[i].f()}
+TABS.forEach(function(t,i){var b=el("button","tab"+(S.done[i]?" done":""));b.type="button";b.setAttribute("role","tab");b.appendChild(el("span","",t.i));b.appendChild(document.createTextNode(t.n));b.onclick=function(){go(i)};tabsEl.appendChild(b)});
+go(0);
+})();
+</script>
+<!-- TTS:BEGIN -->
+<script>window.TTS_CFG={lang:"zh-TW",rate:0.9,text:function(c){var k=c.closest(".essay");return k?[k.getAttribute("data-title")+"。"].concat([].slice.call(k.querySelectorAll(".tts-p"))):[]}};</script>
+<script>
+/* 學習小站共用朗讀器：用瀏覽器內建語音（Web Speech API）朗讀頁面上的文字。
+ *
+ * 為什麼：Neuralreader 個人方案（Personal Pro）生成的 mp3 只能私下收聽，條款明文不得用於網站，
+ * 所以網站版不放 mp3，改由使用者自己裝置上的語音朗讀（2026-11-28）。
+ *
+ * 用法（sync_english_games.py 會自動加到有 tts 設定的頁面）：
+ *   <script>window.TTS_CFG = {lang: "en-US", rate: 0.9, replace: ".audio-zone",
+ *                             text: function (ctl) { return ctl.closest("article").querySelectorAll(".script p"); }};<\/script>
+ *   <script src="../assets/tts.js"><\/script>
+ * 頁面上每個 <audio>（含之後由 JS 動態產生的）都會換成朗讀控制列；
+ * replace 有給時，換掉的是 audio 最近的那個外框。text(ctl) 在按下播放時才計算，回傳元素清單或字串陣列。
+ * 元素可加 data-tts-say="改念的文字"（修多音字、念法）與 data-tts-pitch="1.2"（音高，分角色用）。
+ * 單句朗讀：window.TTS.say("文字", 音高)（例：點詞庫的 🔈）。
+ * 朗讀中的控制列被頁面重繪移除時，會自動停止（2026-12-03）。
+ */
+(function () {
+  var CFG = window.TTS_CFG || {};
+  var LANG = CFG.lang || "en-US";
+  var ZH = LANG.indexOf("zh") === 0;
+  var synth = window.speechSynthesis;
+  var current = null;                       // 正在念的控制列狀態
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".tts-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;padding:8px 10px;border-radius:10px;" +
+    "border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.08);font-size:14px;line-height:1.4;color:inherit}" +
+    ".tts-box button,.tts-box select{font:inherit;font-size:14px;padding:5px 12px;border-radius:8px;cursor:pointer;" +
+    "border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit}" +
+    ".tts-box button.tts-play{font-weight:700}" +
+    ".tts-box .tts-st{font-size:13px;opacity:.8;flex:1 1 160px}" +
+    ".tts-reading{background:rgba(250,204,21,.28)!important;border-radius:4px;transition:background .2s}";
+  document.head.appendChild(css);
+
+  function pickVoice() {
+    if (!synth) return null;
+    var vs = synth.getVoices(), want = LANG.toLowerCase().replace("_", "-");
+    function norm(v) { return (v.lang || "").toLowerCase().replace("_", "-"); }
+    var exact = vs.filter(function (v) { return norm(v) === want; });
+    var same = vs.filter(function (v) { return norm(v).indexOf(want.slice(0, 2)) === 0; });
+    var pool = exact.length ? exact : same;
+    var good = pool.filter(function (v) { return /google|natural|neural|samantha|mei-jia|meijia|hanhan|yating/i.test(v.name); });
+    return good[0] || pool[0] || null;
+  }
+
+  // 一段文字切成短句（Chrome 念太長的單句會中途停掉）
+  function chunks(s) {
+    s = s.replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    var parts = s.match(ZH ? /[^。！？；!?;]+[。！？；!?;」』”）)]*/g : /[^.!?;]+[.!?;"'”’)]*\s*/g) || [s];
+    var out = [];
+    parts.forEach(function (p) {
+      p = p.trim();
+      while (p.length > 180) {
+        var cut = Math.max(p.lastIndexOf(ZH ? "，" : ", ", 180), p.lastIndexOf(ZH ? "、" : " ", 180));
+        if (cut < 40) cut = 180;
+        out.push(p.slice(0, cut + 1)); p = p.slice(cut + 1).trim();
+      }
+      if (p) out.push(p);
+    });
+    return out;
+  }
+
+  function collect(ctl) {
+    var got = [];
+    try { got = CFG.text ? CFG.text(ctl) : []; } catch (e) { got = []; }
+    var items = [];
+    Array.prototype.forEach.call(got || [], function (x) {
+      var el = typeof x === "string" ? null : x;
+      var t = typeof x === "string" ? x : (x.getAttribute && x.getAttribute("data-tts-say")) || x.textContent;
+      var pitch = el && el.getAttribute ? parseFloat(el.getAttribute("data-tts-pitch")) : NaN;
+      chunks(t || "").forEach(function (c) { items.push({ el: el, text: c, pitch: pitch }); });
+    });
+    return items;
+  }
+
+  function mark(st, el) {
+    if (st.markEl) st.markEl.classList.remove("tts-reading");
+    st.markEl = el || null;
+    if (el) el.classList.add("tts-reading");
+  }
+
+  function stop(st, keepPos) {
+    if (!st) return;
+    st.token++;
+    if (synth) synth.cancel();
+    mark(st, null);
+    st.playing = false;
+    if (!keepPos) st.pos = 0;
+    st.play.textContent = keepPos ? "▶ 繼續" : "▶ 朗讀";
+    if (current === st && !keepPos) current = null;
+  }
+
+  // 一次把剩下的句子都排進佇列（iOS 只允許在點擊當下開始念）
+  function speakFrom(st) {
+    var tok = ++st.token, voice = pickVoice(), rate = parseFloat(st.speed.value);
+    synth.cancel();
+    st.items.slice(st.pos).forEach(function (it, k) {
+      var idx = st.pos + k, u = new SpeechSynthesisUtterance(it.text);
+      u.lang = LANG; if (voice) u.voice = voice; u.rate = rate;
+      if (it.pitch > 0) u.pitch = it.pitch;
+      u.onstart = function () { if (tok !== st.token) return; st.pos = idx; mark(st, it.el); st.st.textContent = "朗讀中 " + (idx + 1) + "／" + st.items.length; };
+      u.onend = function () {
+        if (tok !== st.token || idx !== st.items.length - 1) return;
+        mark(st, null); st.playing = false; st.pos = 0; st.play.textContent = "▶ 再聽一次"; st.st.textContent = "念完了";
+      };
+      synth.speak(u);
+    });
+  }
+
+  function onPlay(st) {
+    if (!synth) return;
+    if (st.playing) { stop(st, true); st.st.textContent = "已暫停，按「繼續」從這句接著念"; return; }
+    if (current && current !== st) stop(current);
+    current = st;
+    if (!st.pos || !st.items.length) st.items = collect(st.box);
+    if (!st.items.length) { st.st.textContent = "找不到要念的文字"; return; }
+    st.playing = true; st.play.textContent = "⏸ 暫停";
+    speakFrom(st);
+  }
+
+  function build(audio) {
+    if (audio.getAttribute("data-tts-done")) return;
+    audio.setAttribute("data-tts-done", "1");
+    try { audio.pause(); audio.removeAttribute("src"); } catch (e) {}
+    var target = (CFG.replace && audio.closest(CFG.replace)) || audio;
+    var box = document.createElement("div");
+    box.className = "tts-box";
+    var st = { box: box, items: [], pos: 0, token: 0, playing: false };
+    if (!synth || !window.SpeechSynthesisUtterance) {
+      box.innerHTML = '<span class="tts-st">這個瀏覽器不支援朗讀，請改用手機或電腦的 Chrome、Safari 開啟。</span>';
+      target.parentNode.replaceChild(box, target);
+      return;
+    }
+    st.play = document.createElement("button"); st.play.type = "button"; st.play.className = "tts-play"; st.play.textContent = "▶ 朗讀";
+    var again = document.createElement("button"); again.type = "button"; again.textContent = "⏮ 從頭";
+    st.speed = document.createElement("select"); st.speed.setAttribute("aria-label", "朗讀速度");
+    var def = String(CFG.rate || 1);
+    [["0.7", "0.7x 慢"], ["0.85", "0.85x"], ["0.9", "0.9x"], ["1", "1x"], ["1.15", "1.15x 快"]].forEach(function (o) {
+      var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if (o[0] === def) op.selected = true; st.speed.appendChild(op);
+    });
+    st.st = document.createElement("span"); st.st.className = "tts-st";
+    st.st.textContent = ZH ? "用這台裝置內建的語音朗讀，聲音因手機、電腦而不同" : "用這台裝置內建的英文語音朗讀，聲音因手機、電腦而不同";
+    st.play.onclick = function () { onPlay(st); };
+    again.onclick = function () { stop(st); st.items = []; onPlay(st); };
+    st.speed.onchange = function () { if (st.playing) speakFrom(st); };
+    box.appendChild(st.play); box.appendChild(again); box.appendChild(st.speed); box.appendChild(st.st);
+    target.parentNode.replaceChild(box, target);
+  }
+
+  function scan(root) {
+    if (root.tagName === "AUDIO") return build(root);
+    if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll("audio"), build);
+  }
+
+  window.TTS = {
+    say: function (text, pitch) {
+      if (!synth || !window.SpeechSynthesisUtterance) return false;
+      if (current) stop(current);
+      synth.cancel();
+      var voice = pickVoice();
+      chunks(String(text || "")).forEach(function (c) {
+        var u = new SpeechSynthesisUtterance(c);
+        u.lang = LANG; if (voice) u.voice = voice; u.rate = CFG.rate || 1;
+        if (pitch > 0) u.pitch = pitch;
+        synth.speak(u);
+      });
+      return true;
+    },
+    stop: function () { if (current) stop(current); else if (synth) synth.cancel(); }
+  };
+
+  function init() {
+    scan(document);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) scan(n); }); });
+      if (current && !document.body.contains(current.box)) stop(current);
+    }).observe(document.body, { childList: true, subtree: true });
+    if (synth) { synth.getVoices(); if ("onvoiceschanged" in synth) synth.addEventListener("voiceschanged", function () {}); }
+    window.addEventListener("pagehide", function () { if (current) stop(current); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- TTS:END -->
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime(v || 0.07, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+</body>
+</html>
