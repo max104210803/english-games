@@ -107,6 +107,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div id="view"></div>
 <footer>文章、題目與圖都是自編的。「分段大意」和「評語」這兩個欄位，參考一本小學作文範本的編排方式。朗讀用的是這台裝置內建的語音，聲音好不好聽每台不一樣。寫的內容只存在這台裝置。</footer>
 </main>
+<script>window.SFX_VOL=2.5;</script>
 <script>
 (function(){
 "use strict";
@@ -814,11 +815,12 @@ go(0);
  * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
  *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
  * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
  * 純 Web Audio 合成，不含音檔。
  */
 (function () {
   if (window.SFX) return;
-  var KEY = "sfx-on", on = true, ctx = null, judged = false;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
   try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
 
   function play(type) {
@@ -830,7 +832,7 @@ go(0);
       var tone = function (f, s, d, w, v) {
         var o = ctx.createOscillator(), g = ctx.createGain();
         o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
-        g.gain.setValueAtTime(v || 0.07, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
         g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
         o.connect(g); g.connect(ctx.destination);
         o.start(now + s); o.stop(now + s + d + 0.02);
