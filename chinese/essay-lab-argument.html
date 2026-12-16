@@ -555,8 +555,9 @@ function cmpSvg(){
     s+=R(178,y,128,32,(i===0||i===3)?"var(--gold-soft)":CARD,INK,i===0||i===3?14:4)+T(242,y+20,Rr[i],10.5)});
   return svg(320,200,s);
 }
+function zhTog(t,label){var d=el("details","zh"),m=el("summary","muted",label||"看中文");m.style.cursor="pointer";m.style.fontSize="14px";d.appendChild(m);d.appendChild(el("div","muted",t));return d}
 function stBoth(){
-  head("中英比一比","同一個想法，用國文寫和用英文寫，排的順序、用的詞、句子的樣子都不太一樣。先排一段英文，再用八張火柴人圖看八個不一樣的地方，最後對照詞句。");pick(6);
+  head("中英比一比","同一個想法，用國文寫和用英文寫，排的順序、用的詞、句子的樣子都不太一樣。先排一段英文，再用八張火柴人圖看八個不一樣的地方，最後對照詞句。英文的中文意思先收起來，需要時再點「看中文」。");pick(6);
   var e=E(),o=OREO[S.cur]||OREO[0],got=0;
   function one(){got++;if(got===3)finish(6)}
   var pic=el("div","pic");pic.innerHTML=cmpSvg();view.appendChild(pic);
@@ -568,11 +569,11 @@ function stBoth(){
   function ask(){box.innerHTML="";box.appendChild(stack);
     if(i>=4){box.appendChild(el("p","fb ok","排好了。對照中文那一篇：英文版沒有「引入」和「名言」，只留下意見、理由、例子，再把意見說一次。"));box.appendChild(enBtn(o.map(function(x){return x.en}).join(" "),"🔈 整段念一次"));one();return}
     box.appendChild(el("p","q","第 "+(i+1)+" 塊："+SLOT[i].n+"，是哪一句？")).style.marginTop="8px";pool.innerHTML="";box.appendChild(pool);
-    cards.forEach(function(c){var w=el("div"),b=el("button","opt",c.x.en);b.type="button";b.appendChild(el("div","muted","中文："+c.x.zh));b.onclick=function(){
+    cards.forEach(function(c){var w=el("div"),b=el("button","opt",c.x.en);b.type="button";b.onclick=function(){
       var ok=c.n===i;sfx(ok);
-      if(ok){var d=el("div","line");d.appendChild(el("span","tag "+(SLOT[i].k==="O"?"t-a":"t-b"),SLOT[i].k));d.appendChild(document.createTextNode(c.x.en));d.appendChild(enBtn(c.x.en));d.appendChild(el("div","muted",c.x.zh));stack.appendChild(d);
+      if(ok){var d=el("div","line");d.appendChild(el("span","tag "+(SLOT[i].k==="O"?"t-a":"t-b"),SLOT[i].k));d.appendChild(document.createTextNode(c.x.en));d.appendChild(enBtn(c.x.en));d.appendChild(zhTog(c.x.zh));stack.appendChild(d);
         cards=cards.filter(function(k){return k!==c});i++;ask()}
-      else{b.className="opt no";fb(box,false,SLOT[i].hint)}};w.appendChild(enBtn(c.x.en));w.appendChild(b);pool.appendChild(w)})}
+      else{b.className="opt no";fb(box,false,SLOT[i].hint)}};w.appendChild(enBtn(c.x.en));w.appendChild(b);w.appendChild(zhTog(c.x.zh));w.style.marginBottom="8px";pool.appendChild(w)})}
   ask();
 
   view.appendChild(el("h3","","二、八個不一樣的地方（火柴人圖解）"));
@@ -583,7 +584,7 @@ function stBoth(){
   function drawT(){tr.innerHTML="";THEMES.forEach(function(t,i){var b=el("button","chip"+(i===cur?" on":""),chipText(i));b.type="button";b.onclick=function(){cur=i;drawT()};tr.appendChild(b)});
     var t=THEMES[cur];tc.innerHTML="";var pic=el("div","pic");pic.innerHTML=t.d();tc.appendChild(pic);
     var a=el("div","line");a.appendChild(el("span","tag t-a","國文"));a.appendChild(document.createTextNode(t.zh));a.appendChild(sayBtn(t.zh));tc.appendChild(a);
-    var b2=el("div","line");b2.appendChild(el("span","tag t-b","英文"));b2.appendChild(document.createTextNode(t.en));b2.appendChild(enBtn(t.en));b2.appendChild(el("div","muted","中文："+t.tr));tc.appendChild(b2);
+    var b2=el("div","line");b2.appendChild(el("span","tag t-b","英文"));b2.appendChild(document.createTextNode(t.en));b2.appendChild(enBtn(t.en));b2.appendChild(zhTog(t.tr));tc.appendChild(b2);
     var k=el("div","key");k.style.marginTop="10px";k.appendChild(el("b","","不一樣的地方"));k.appendChild(document.createTextNode("："+t.key));tc.appendChild(k);
     tc.appendChild(el("p","q",t.q));
     shuffle(t.o).forEach(function(x){var o=el("button","opt",x);o.type="button";o.onclick=function(){var ok=x===t.o[0];sfx(ok);o.className="opt "+(ok?"ok":"no");
@@ -595,9 +596,9 @@ function stBoth(){
 
   view.appendChild(el("h3","","三、詞句補充"));
   var sg=el("details","demo");sg.appendChild(el("summary","","英文的路標詞（連接詞）對照"));
-  SIGNAL.forEach(function(x){var d=el("div","ex");d.appendChild(el("b","",x.use+"　"));d.appendChild(document.createTextNode(x.en));d.appendChild(enBtn(x.en.replace(/…/g,"")));d.appendChild(el("small","",x.zh));sg.appendChild(d)});view.appendChild(sg);
+  SIGNAL.forEach(function(x){var d=el("div","ex");d.appendChild(el("b","",x.use+"　"));d.appendChild(document.createTextNode(x.en));d.appendChild(enBtn(x.en.replace(/…/g,"")));d.appendChild(zhTog(x.zh));sg.appendChild(d)});view.appendChild(sg);
   var pr=el("details","demo");pr.appendChild(el("summary","","中文名言 和 意思相近的英文諺語"));
-  PAIRS.forEach(function(x){var d=el("div","ex");d.appendChild(document.createTextNode(x.zh));d.appendChild(sayBtn(x.zh));d.appendChild(el("br"));d.appendChild(document.createTextNode(x.en));d.appendChild(enBtn(x.en));d.appendChild(el("small","","英文字面意思："+x.lit+"　兩句都在說："+x.same));pr.appendChild(d)});
+  PAIRS.forEach(function(x){var d=el("div","ex");d.appendChild(document.createTextNode(x.zh));d.appendChild(sayBtn(x.zh));d.appendChild(el("br"));d.appendChild(document.createTextNode(x.en));d.appendChild(enBtn(x.en));d.appendChild(zhTog("英文字面意思："+x.lit+"　兩句都在說："+x.same,"看英文的意思"));pr.appendChild(d)});
   pr.appendChild(el("p","muted","道理一樣，拿來比的東西不同：中文用千里路、黃金、四匹馬拉的車；英文用羅馬城、小鳥和蟲。這些是「意思相近」的句子，不是互相翻譯。"));view.appendChild(pr);
   var more=el("p","muted","想記更多："),ml=el("a","","中英名言佳句記憶卡（26 句，翻卡、配對、填空、情境）");ml.href="sayings-cards.html";ml.style.color="var(--accent)";more.appendChild(ml);view.appendChild(more);
   var mb=el("div","card"),m=0,order=shuffle(PAIRS).slice(0,4);view.appendChild(mb);
@@ -605,10 +606,10 @@ function stBoth(){
     if(m>=order.length){mb.appendChild(el("p","q","四組都配好了。"));mb.appendChild(el("p","muted","下次寫英文作文想用名言時，不要把中文名言一個字一個字翻過去，找一句意思相近的英文諺語比較自然。"));one();return}
     var it=order[m];mb.appendChild(el("p","muted","配一配　第 "+(m+1)+" ／ "+order.length+" 組"));mb.appendChild(el("p","q","「"+it.zh+"」意思最接近哪一句英文？"));
     var others=shuffle(PAIRS.filter(function(x){return x!==it})).slice(0,2);
-    shuffle([it].concat(others)).forEach(function(x){var b=el("button","opt",x.en);b.type="button";b.appendChild(el("div","muted","字面意思："+x.lit));b.onclick=function(){
+    shuffle([it].concat(others)).forEach(function(x){var b=el("button","opt",x.en);b.type="button";b.onclick=function(){
       var ok=x===it;sfx(ok);b.className="opt "+(ok?"ok":"no");
       if(ok){[].forEach.call(mb.querySelectorAll(".opt"),function(q){q.disabled=true});fb(mb,true,"對了。字面意思是「"+it.lit+"」，和中文一樣在說："+it.same);var n=el("button","btn small",m===order.length-1?"看完了":"下一組");n.type="button";n.onclick=function(){m++;askM()};mb.appendChild(n)}
-      else fb(mb,false,"這一句的意思是「"+x.lit+"」，再選一次。")};mb.appendChild(b)})}
+      else fb(mb,false,"這一句的意思是「"+x.lit+"」，再選一次。")};mb.appendChild(b);var z=zhTog(x.lit,"看字面意思");z.style.margin="0 0 8px";mb.appendChild(z)})}
   askM();
 }
 
