@@ -58,6 +58,10 @@ ul.tips li{margin:4px 0}
 .gap.on{background:var(--gold-soft);color:var(--gold)}
 .btn{border:1.5px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--card);font-weight:700;padding:7px 16px}
 .btn.ghost{background:transparent;color:var(--accent)}
+.en{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;margin:-8px 0 20px;padding:8px 12px;font-size:17px;line-height:1.6}
+.en small{display:block;color:var(--muted);font-size:14px}
+.en b{color:var(--blue)}
+.noen .en{display:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 textarea{display:block;width:100%;min-height:92px;resize:vertical;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;line-height:1.7;margin-top:6px}
 .out{white-space:pre-wrap;border:1px dashed var(--accent)}
@@ -80,150 +84,223 @@ footer{color:var(--muted);font-size:15px;margin-top:28px;line-height:1.7}
 <script>
 /* 新增一篇：在 ESSAYS 加一筆，並在 FIGS 加同 id 的架構圖，不必另開檔案。
  * p[].t 內：{詞} = 重點詞（words 要有同一個詞）；<字> = 句型用字（畫底線）。
- * p[].k = 「看關鍵詞說一遍」的提示；p[].q = 「換我寫」的提示問題。 */
+ * p[].k = 「看關鍵詞說一遍」的提示；p[].q = 「換我寫」的提示問題。
+ * 可加英譯：te 英文篇名；p[].et 英文段名、ej 這段的任務、en 譯文；words／pats 第 4 欄英文。沒有填就不顯示。 */
 var ESSAYS=[
-{id:"relay",kind:"記事",title:"最後一棒",
+{id:"relay",kind:"記事",title:"最後一棒",te:"The Last Runner",
  p:[
  {tag:"起因",job:"誰、什麼時候、遇到什麼事",k:"運動會前一天 → 小傑扭傷 → 我舉手",q:"什麼時候、在哪裡？事情怎麼開始的？",
-  t:"運動會前一天，跑最後一棒的小傑突然扭傷了腳。老師問誰願意代替他，教室裡忽然安靜下來。我吞了吞口水，慢慢舉起手，接下這個{重擔}。"},
+  t:"運動會前一天，跑最後一棒的小傑突然扭傷了腳。老師問誰願意代替他，教室裡忽然安靜下來。我吞了吞口水，慢慢舉起手，接下這個{重擔}。",
+  et:"Beginning",ej:"Who, when, and what problem came up.",
+  en:"The day before Sports Day, Xiaojie, who was going to run the last leg of the relay, suddenly twisted an ankle. The teacher asked who was willing to take over, and the classroom went quiet at once. I swallowed hard, slowly raised my hand, and took on this heavy responsibility."},
  {tag:"經過",job:"事情怎麼發展，遇到什麼困難",k:"槍聲 → 接棒 → 轉彎跌倒 → 膝蓋痛",q:"接著發生什麼事？最困難的是哪一刻？",
-  t:"比賽當天，槍聲<一>響，第一棒<就>像箭一樣衝出去。輪到我時，我們班暫時領先。我<一>接到棒子<就>{拚命}往前跑，沒想到在轉彎的地方腳一滑，整個人撲倒在地。膝蓋{火辣辣}的痛，後面的腳步聲越來越近。"},
+  t:"比賽當天，槍聲<一>響，第一棒<就>像箭一樣衝出去。輪到我時，我們班暫時領先。我<一>接到棒子<就>{拚命}往前跑，沒想到在轉彎的地方腳一滑，整個人撲倒在地。膝蓋{火辣辣}的痛，後面的腳步聲越來越近。",
+  et:"Middle",ej:"How things went and what went wrong.",
+  en:"On the day of the race, as soon as the starting gun went off, our first runner shot out like an arrow. When it was my turn, our class was in the lead. As soon as I got the baton, I ran as hard as I could. But at the turn my foot slipped, and I fell flat on the ground. My knee burned with pain, and the footsteps behind me were getting closer and closer."},
  {tag:"轉折",job:"用一句話、一個動作寫出改變",k:"小傑大喊 → 咬牙 → 衝過終點",q:"誰說了什麼、做了什麼，讓事情改變？",
-  t:"這時，我聽見小傑在場邊大喊：「站起來！你可以的！」我{咬緊牙關}，抓起棒子繼續跑。<即使>已經落到最後，我<也>沒有停下來，一步一步衝過終點線。"},
+  t:"這時，我聽見小傑在場邊大喊：「站起來！你可以的！」我{咬緊牙關}，抓起棒子繼續跑。<即使>已經落到最後，我<也>沒有停下來，一步一步衝過終點線。",
+  et:"Turning Point",ej:"Show the change with one line and one action.",
+  en:"Just then, I heard Xiaojie shouting from the side of the track, \"Get up! You can do it!\" I gritted my teeth, grabbed the baton, and kept running. Even though I was already in last place, I did not stop. Step by step, I ran across the finish line."},
  {tag:"結果和感想",job:"結局怎樣，我明白了什麼",k:"沒得獎 → 拍肩膀 → 不放棄的那一刻",q:"最後怎麼了？你明白了什麼？",
-  t:"我們沒有得獎，同學卻圍過來拍拍我的肩膀。小傑笑著說：「謝謝你幫我跑完。」那天我明白了，比賽的名次會被忘記，不放棄的那一刻卻會一直留在心裡。"}],
+  t:"我們沒有得獎，同學卻圍過來拍拍我的肩膀。小傑笑著說：「謝謝你幫我跑完。」那天我明白了，比賽的名次會被忘記，不放棄的那一刻卻會一直留在心裡。",
+  et:"Ending and Reflection",ej:"How it ended and what I learned.",
+  en:"We did not win a prize, but my classmates gathered around and patted me on the shoulder. Xiaojie smiled and said, \"Thank you for finishing the race for me.\" That day I understood that people forget who won a race, but the moment you refuse to give up stays in your heart forever."}],
  motto:"記事四步：起因、經過、轉折、感想。",
  tips:["全文只寫一場比賽，所以每一步都能寫清楚。","沒有寫「我很緊張」，而是寫「吞了吞口水，慢慢舉起手」，讓動作說出心情。","從跌倒到重新站起來最緊張，所以寫得最仔細。"],
- words:[["重擔","很重的責任。「擔」在這裡念ㄉㄢˋ。","哥哥出門後，照顧小狗的重擔就落在我身上。"],["拚命","用盡全部的力氣。","螞蟻拚命把餅乾屑搬回家。"],["火辣辣","像被火燒一樣又熱又痛。","手肘擦破皮，火辣辣的痛。"],["咬緊牙關","忍住痛苦，堅持下去。","爬到半山腰，大家咬緊牙關繼續走。"]],
- pats:[["一……就……","前一件事剛發生，後一件事馬上跟著發生。","鐘聲一響，大家就跑向操場。"],["即使……也……","就算情況不好，決定還是不變。","即使下著小雨，爺爺也會去散步。"]],
+ words:[["重擔","很重的責任。「擔」在這裡念ㄉㄢˋ。","哥哥出門後，照顧小狗的重擔就落在我身上。","a heavy responsibility"],["拚命","用盡全部的力氣。","螞蟻拚命把餅乾屑搬回家。","with all one's strength"],["火辣辣","像被火燒一樣又熱又痛。","手肘擦破皮，火辣辣的痛。","burning (with pain)"],["咬緊牙關","忍住痛苦，堅持下去。","爬到半山腰，大家咬緊牙關繼續走。","grit one's teeth"]],
+ pats:[["一……就……","前一件事剛發生，後一件事馬上跟著發生。","鐘聲一響，大家就跑向操場。","As soon as …, …"],["即使……也……","就算情況不好，決定還是不變。","即使下著小雨，爺爺也會去散步。","Even though …, (still) …"]],
  care:"「突然」的「突」下面是「犬」，「研究」的「究」下面是「九」。「忽然」的「忽」下面有「心」。"},
 
-{id:"rain",kind:"寫景",title:"雨後的校園",
+{id:"rain",kind:"寫景",title:"雨後的校園",te:"The School After the Rain",
  p:[
  {tag:"開頭",job:"時間、地點和第一眼的感覺",k:"雷陣雨停 → 推開門 → 像洗過澡",q:"什麼時候、在哪裡？第一眼覺得怎樣？",
-  t:"午後的雷陣雨，來得急，去得也快。下課鐘一響，我推開教室的門，眼前的校園<像>剛洗過澡<一樣>，{煥然一新}。"},
+  t:"午後的雷陣雨，來得急，去得也快。下課鐘一響，我推開教室的門，眼前的校園<像>剛洗過澡<一樣>，{煥然一新}。",
+  et:"Opening",ej:"Time, place, and first impression.",
+  en:"The afternoon thunderstorm came quickly and left quickly, too. As soon as the bell rang, I pushed open the classroom door. The school looked as if it had just taken a bath, all fresh and new."},
  {tag:"遠景",job:"先寫最遠的地方",k:"遠山 → 白霧 → 彩虹",q:"最遠的地方看得到什麼？",
-  t:"遠方的山披著一層薄薄的白霧，看起來{若隱若現}。山頂上掛著一道淡淡的彩虹，有人大喊：「快看！」走廊上立刻擠滿了人。"},
+  t:"遠方的山披著一層薄薄的白霧，看起來{若隱若現}。山頂上掛著一道淡淡的彩虹，有人大喊：「快看！」走廊上立刻擠滿了人。",
+  et:"Far View",ej:"Start with what is farthest away.",
+  en:"The mountains in the distance wore a thin veil of white mist, so I could see them one moment and lose them the next. A pale rainbow hung above the mountaintop. Someone shouted, \"Look!\" and the hallway filled with people right away."},
  {tag:"近景",job:"再寫近一點的地方，加上聲音和觸感",k:"操場水窪 → 榕樹 → 水珠滴進衣領",q:"近一點有什麼？聽到什麼、摸到什麼？",
-  t:"近一點的操場上，大大小小的水窪映著藍天，好像地上開了一扇一扇的窗。榕樹的葉子{青翠欲滴}，風一吹，水珠就滴滴答答落下來，掉進我的衣領，冰冰涼涼的。"},
+  t:"近一點的操場上，大大小小的水窪映著藍天，好像地上開了一扇一扇的窗。榕樹的葉子{青翠欲滴}，風一吹，水珠就滴滴答答落下來，掉進我的衣領，冰冰涼涼的。",
+  et:"Near View",ej:"Move closer, and add sound and touch.",
+  en:"Closer by, on the playground, puddles big and small reflected the blue sky, as if windows had opened in the ground. The leaves of the banyan tree were a fresh, bright green. When the wind blew, drops of water pitter-pattered down and fell inside my collar, icy and cool."},
  {tag:"特寫",job:"鏡頭拉到最近，只看一樣小東西",k:"蝸牛 → 銀色小路 → 青草香",q:"蹲下來看，有什麼小東西？牠（它）在做什麼？",
-  t:"最近的是腳邊的一隻蝸牛。牠背著小房子，{不慌不忙}的爬過石階，留下一條銀色的小路。空氣裡飄著泥土和青草的香味，我忍不住深深吸了一口氣。"},
+  t:"最近的是腳邊的一隻蝸牛。牠背著小房子，{不慌不忙}的爬過石階，留下一條銀色的小路。空氣裡飄著泥土和青草的香味，我忍不住深深吸了一口氣。",
+  et:"Close-up",ej:"Zoom in on just one small thing.",
+  en:"Closest of all was a snail by my feet. Carrying its little house on its back, it crawled over the stone step in no hurry at all, leaving a silver trail behind. The smell of soil and grass floated in the air, and I could not help taking a deep breath."},
  {tag:"結尾",job:"寫出自己的發現",k:"捨不得 → 放慢腳步 → 看見風景",q:"看完以後，你有什麼感覺或發現？",
-  t:"上課鐘響了，我依依不捨的走回教室。原來天天經過的校園，<只要>放慢腳步，<就>能看見這麼美的風景。"}],
+  t:"上課鐘響了，我依依不捨的走回教室。原來天天經過的校園，<只要>放慢腳步，<就>能看見這麼美的風景。",
+  et:"Ending",ej:"Tell what you discovered.",
+  en:"The bell rang for class, and I walked back to the classroom, not wanting to leave. I realized that as long as I slow down, I can see such beautiful scenery in the school I walk through every day."}],
  motto:"寫景像拍照：先拍遠，再拍近，最後蹲下來拍特寫。",
  tips:["順序是遠山、操場、腳邊，讀的人眼睛跟著走，不會迷路。","看到彩虹、聽到滴滴答答、聞到青草香、摸到冰涼的水珠，一共用了四種感覺。","最後一段從風景寫回自己，文章就有了想法。"],
- words:[["煥然一新","樣子改變，看起來像新的一樣。","大掃除以後，教室煥然一新。"],["若隱若現","好像看得見，又好像看不見。","月亮躲在雲後面，若隱若現。"],["青翠欲滴","綠得很鮮豔，好像要滴下水來。只能形容植物或山色。","春天的茶園青翠欲滴。"],["不慌不忙","不著急，慢慢來。","烏龜不慌不忙的過馬路。"]],
- pats:[["像……一樣","把一樣東西比成另一樣，讓人容易想像。","弟弟的臉像蘋果一樣紅。"],["只要……就……","做到前面的條件，後面的結果就會出現。","只要每天練習，就會進步。"]],
+ words:[["煥然一新","樣子改變，看起來像新的一樣。","大掃除以後，教室煥然一新。","look brand new"],["若隱若現","好像看得見，又好像看不見。","月亮躲在雲後面，若隱若現。","partly hidden; now seen, now not"],["青翠欲滴","綠得很鮮豔，好像要滴下水來。只能形容植物或山色。","春天的茶園青翠欲滴。","fresh and bright green"],["不慌不忙","不著急，慢慢來。","烏龜不慌不忙的過馬路。","calm and unhurried"]],
+ pats:[["像……一樣","把一樣東西比成另一樣，讓人容易想像。","弟弟的臉像蘋果一樣紅。","like …; as if …"],["只要……就……","做到前面的條件，後面的結果就會出現。","只要每天練習，就會進步。","As long as …, …"]],
  care:"「煥然一新」是火部的「煥」，不是交換的「換」。形容山很壯觀，用「氣勢雄偉」；「氣勢洶洶」是形容人很凶。"},
 
-{id:"breakfast",kind:"寫人",title:"早餐店的記憶王",
+{id:"breakfast",kind:"寫人",title:"早餐店的記憶王",te:"The Memory Master of the Breakfast Shop",
  p:[
  {tag:"開頭",job:"這個人是誰，最特別的地方是什麼",k:"早餐店 → 秀阿姨 → 記得每個人的口味",q:"你要寫誰？這個人最特別的地方是什麼？",
-  t:"學校旁邊有一家小小的早餐店，老闆娘秀阿姨有一項{與眾不同}的本領：她記得每一個熟客的口味。"},
+  t:"學校旁邊有一家小小的早餐店，老闆娘秀阿姨有一項{與眾不同}的本領：她記得每一個熟客的口味。",
+  et:"Opening",ej:"Who this person is and what is most special.",
+  en:"Next to our school there is a small breakfast shop. The owner, Auntie Xiu, has an unusual talent: she remembers what every regular customer likes to eat."},
  {tag:"外表和動作",job:"讓讀的人看見、聽見這個人",k:"馬尾紅圍裙 → 翻蛋餅裝豆漿 → 大嗓門",q:"這個人穿什麼？常做什麼動作、說什麼話？",
-  t:"秀阿姨總是綁著馬尾，圍著一條沾了麵粉的紅圍裙。她<一手>翻蛋餅，<一手>裝豆漿，動作{俐落}得像在表演。鐵板滋滋作響，她的嗓門比鐵板還響亮：「早安！今天也是蛋餅不加醬，對不對？」"},
+  t:"秀阿姨總是綁著馬尾，圍著一條沾了麵粉的紅圍裙。她<一手>翻蛋餅，<一手>裝豆漿，動作{俐落}得像在表演。鐵板滋滋作響，她的嗓門比鐵板還響亮：「早安！今天也是蛋餅不加醬，對不對？」",
+  et:"Looks and Actions",ej:"Let readers see and hear the person.",
+  en:"Auntie Xiu always wears her hair in a ponytail and a red apron dusted with flour. She flips egg pancakes with one hand and pours soy milk with the other, so quick and neat that it looks like a performance. The hot griddle sizzles, but her voice is even louder: \"Good morning! Egg pancake with no sauce again today, right?\""},
  {tag:"一件事",job:"用一件事證明這個人的個性",k:"下雨天忘了錢包 → 先吃飽 → 隔天還錢",q:"哪一件事最能看出這個人的個性？",
-  t:"有一個下雨天，我忘了帶錢包，站在櫃檯前急得滿臉通紅。秀阿姨把{熱騰騰}的早餐塞進我手裡，說：「先吃飽再去上課，錢明天再說。」隔天我把錢還給她，她{笑盈盈}的說：「你看，我沒有看錯人。」"},
+  t:"有一個下雨天，我忘了帶錢包，站在櫃檯前急得滿臉通紅。秀阿姨把{熱騰騰}的早餐塞進我手裡，說：「先吃飽再去上課，錢明天再說。」隔天我把錢還給她，她{笑盈盈}的說：「你看，我沒有看錯人。」",
+  et:"One Event",ej:"Use one event to show what the person is like.",
+  en:"One rainy day, I forgot my wallet. I stood at the counter, so worried that my whole face turned red. Auntie Xiu pushed a steaming hot breakfast into my hands and said, \"Eat first, then go to class. We can talk about the money tomorrow.\" The next day, when I paid her back, she said with a big smile, \"See? I was right about you.\""},
  {tag:"結尾",job:"說出這個人給我的感覺",k:"不只早餐 → 體貼 → 心裡暖暖的",q:"這個人給你什麼感覺？你想說什麼？",
-  t:"秀阿姨賣的<不只是>早餐，<還有>一份{體貼}。每次經過那家店，聞到蛋餅的香味，我的心裡就暖暖的。"}],
+  t:"秀阿姨賣的<不只是>早餐，<還有>一份{體貼}。每次經過那家店，聞到蛋餅的香味，我的心裡就暖暖的。",
+  et:"Ending",ej:"Tell how this person makes you feel.",
+  en:"Auntie Xiu sells not only breakfast but also kindness. Every time I pass her shop and smell the egg pancakes, my heart feels warm."}],
  motto:"寫人三件寶：樣子、說話、一件事。",
  tips:["開頭先說「記得口味」，後面秀阿姨說的話馬上證明這一點。","「沾了麵粉的紅圍裙」是小細節，比「她很忙」更有畫面。","沒有直接寫「她很善良」，而是用忘了帶錢的那件事讓人看出來。"],
- words:[["與眾不同","和大家不一樣，很特別。","他畫的貓有六種顏色，與眾不同。"],["俐落","動作又快又乾淨。","廚師俐落的切好一盤水果。"],["熱騰騰","冒著熱氣，很燙的樣子。","冬天喝一碗熱騰騰的湯，真舒服。"],["笑盈盈","滿臉笑容的樣子。","奶奶笑盈盈的站在門口等我。"],["體貼","懂得替別人著想。","姐姐體貼的幫媽媽捶背。"]],
- pats:[["一手……一手……","同一個人的兩隻手，同時做兩件事。","爸爸一手撐傘，一手牽著我。"],["不只是……還有……","除了前面這個，再多加一個更重要的。","這本相簿裝的不只是照片，還有全家的回憶。"]],
+ words:[["與眾不同","和大家不一樣，很特別。","他畫的貓有六種顏色，與眾不同。","different from everyone else"],["俐落","動作又快又乾淨。","廚師俐落的切好一盤水果。","quick and neat"],["熱騰騰","冒著熱氣，很燙的樣子。","冬天喝一碗熱騰騰的湯，真舒服。","steaming hot"],["笑盈盈","滿臉笑容的樣子。","奶奶笑盈盈的站在門口等我。","smiling happily"],["體貼","懂得替別人著想。","姐姐體貼的幫媽媽捶背。","thoughtful; considerate"]],
+ pats:[["一手……一手……","同一個人的兩隻手，同時做兩件事。","爸爸一手撐傘，一手牽著我。","with one hand … with the other …"],["不只是……還有……","除了前面這個，再多加一個更重要的。","這本相簿裝的不只是照片，還有全家的回憶。","not only … but also …"]],
  care:"「笑盈盈」的「盈」是皿部，意思是滿滿的；「輸贏」的「贏」是貝部。"},
 
-{id:"letter",kind:"書信",title:"寫給小宇的信",
+{id:"letter",kind:"書信",title:"寫給小宇的信",te:"A Letter to Xiaoyu",
  p:[
  {tag:"稱呼",job:"頂格寫，後面加冒號",k:"親愛的小宇",q:"你要寫給誰？",flat:1,
-  t:"親愛的小宇："},
+  t:"親愛的小宇：",
+  et:"Greeting",ej:"Start at the left edge of the page.",
+  en:"Dear Xiaoyu,"},
  {tag:"問候",job:"先關心對方",k:"最近好嗎 → 搬走兩個月 → 想起你",q:"怎麼問候對方？為什麼想寫這封信？",
-  t:"好久不見，你最近好嗎？你搬到臺東已經兩個月了，我每次經過你以前的座位，都會想起你。"},
+  t:"好久不見，你最近好嗎？你搬到臺東已經兩個月了，我每次經過你以前的座位，都會想起你。",
+  et:"Saying Hello",ej:"Show that you care about the reader first.",
+  en:"Long time no see! How have you been? It has been two months since you moved to Taitung. Every time I walk past your old seat, I think of you."},
  {tag:"近況",job:"挑一件對方也會有興趣的事",k:"菜園豐收 → 小番茄像燈籠 → 取名字",q:"最近發生什麼事，對方會想知道？",
-  t:"告訴你一個好消息，我們班的菜園{豐收}了！你種的小番茄結了一大串，紅通通的，像一盞一盞的小燈籠。大家<一邊>採收，<一邊>聊起你幫番茄取名字的事，笑得{合不攏嘴}。"},
+  t:"告訴你一個好消息，我們班的菜園{豐收}了！你種的小番茄結了一大串，紅通通的，像一盞一盞的小燈籠。大家<一邊>採收，<一邊>聊起你幫番茄取名字的事，笑得{合不攏嘴}。",
+  et:"News",ej:"Choose something the reader will enjoy, too.",
+  en:"I have good news for you. Our class garden had a great harvest! The cherry tomatoes you planted grew in a big bunch, bright red like little lanterns. While we were picking them, we talked about the names you gave the tomatoes, and we could not stop laughing."},
  {tag:"心裡話",job:"這封信最想說的話",k:"對不起 → 鬧彆扭 → 你先和好",q:"你最想對他（她）說的話是什麼？",
-  t:"其實，我一直想跟你說對不起。上學期我們為了分組的事{鬧彆扭}，我三天沒跟你說話。後來是你先把橡皮擦借給我，我們才和好。你的{度量}比我大，我要向你學習。"},
+  t:"其實，我一直想跟你說對不起。上學期我們為了分組的事{鬧彆扭}，我三天沒跟你說話。後來是你先把橡皮擦借給我，我們才和好。你的{度量}比我大，我要向你學習。",
+  et:"From the Heart",ej:"Say what you want to say most.",
+  en:"Actually, I have always wanted to say sorry to you. Last semester we had a fight about choosing groups, and I did not talk to you for three days. Later, you lent me your eraser first, and that was how we made up. You have a bigger heart than I do, and I want to learn from you."},
  {tag:"邀約",job:"約定下一次聯絡或見面",k:"寒假 → 騎腳踏車 → 保持聯繫",q:"你想約對方做什麼？",
-  t:"寒假你有空閒的時間嗎？<如果>你回來，<就>到我家住一晚，我們再一起去騎腳踏車。<不管>距離多遠，我們<都>要保持{聯繫}喔！"},
+  t:"寒假你有空閒的時間嗎？<如果>你回來，<就>到我家住一晚，我們再一起去騎腳踏車。<不管>距離多遠，我們<都>要保持{聯繫}喔！",
+  et:"Invitation",ej:"Plan the next time you will meet or talk.",
+  en:"Do you have any free time during winter vacation? If you come back, stay at my house for a night, and we can go bike riding together again. No matter how far apart we are, let us always keep in touch!"},
  {tag:"祝福和署名",job:"祝福對方，寫上自己的名字和日期",k:"祝天天開心 → 小安 → 日期",q:"祝福什麼？署名和日期怎麼寫？",flat:1,
-  t:"祝你天天開心！你的好朋友小安。十二月七日。",show:["祝","天天開心","　　　　　　你的好朋友　小安","　　　　　　十二月七日"]}],
+  t:"祝你天天開心！你的好朋友小安。十二月七日。",
+  et:"Closing and Signature",ej:"Give a good wish, your name, and the date.",
+  en:"Wishing you happiness every day! Your good friend, Xiao An. December 7",show:["祝","天天開心","　　　　　　你的好朋友　小安","　　　　　　十二月七日"]}],
  motto:"寫信六格：稱呼、問候、近況、心裡話、邀約、祝福署名。",
  tips:["寫信像面對面說話，所以常出現「你」和「我」。","近況選菜園，因為小宇也種過番茄，他會想知道。","寫給長輩時，署名後面加「敬上」；寫給同學，寫名字就可以。"],
- words:[["豐收","收成很多。","今年雨水充足，稻米豐收。"],["合不攏嘴","笑得嘴巴閉不起來，形容很高興。","爺爺看到孫子上臺領獎，笑得合不攏嘴。"],["鬧彆扭","心裡不高興，故意不合作或不理人。","妹妹鬧彆扭，不肯吃飯。"],["度量","能原諒別人、包容別人的心胸。","他度量大，從不記仇。"],["聯繫","互相聯絡，保持關係。","畢業以後，他們還是常常聯繫。"]],
- pats:[["一邊……一邊……","同一段時間做兩件事。","媽媽一邊唱歌，一邊澆花。"],["如果……就……","先假設一件事，再說會怎麼做。","如果明天放晴，我們就去爬山。"],["不管……都……","什麼情況，結果都一樣。","不管功課多忙，他都會運動。"]],
+ words:[["豐收","收成很多。","今年雨水充足，稻米豐收。","a good harvest"],["合不攏嘴","笑得嘴巴閉不起來，形容很高興。","爺爺看到孫子上臺領獎，笑得合不攏嘴。","grin from ear to ear"],["鬧彆扭","心裡不高興，故意不合作或不理人。","妹妹鬧彆扭，不肯吃飯。","sulk; be upset with someone"],["度量","能原諒別人、包容別人的心胸。","他度量大，從不記仇。","a big heart; being forgiving"],["聯繫","互相聯絡，保持關係。","畢業以後，他們還是常常聯繫。","keep in touch"]],
+ pats:[["一邊……一邊……","同一段時間做兩件事。","媽媽一邊唱歌，一邊澆花。","While …, …"],["如果……就……","先假設一件事，再說會怎麼做。","如果明天放晴，我們就去爬山。","If …, …"],["不管……都……","什麼情況，結果都一樣。","不管功課多忙，他都會運動。","No matter …, …"]],
  care:"「空閒」是有空，門裡面是「月」；「時間」的「間」，門裡面是「日」。「聯繫」的「繫」下面是「糸」，「攻擊」的「擊」下面是「手」。"},
 
-{id:"habit",kind:"說道理",title:"小習慣，大改變",
+{id:"habit",kind:"說道理",title:"小習慣，大改變",te:"Small Habits, Big Changes",
  p:[
  {tag:"論點",job:"先說出自己的看法",k:"小學生能改變什麼 → 從小習慣做起",q:"你的看法是什麼？用一句話說清楚。",
-  t:"有人說：「我只是一個小學生，能改變什麼呢？」我卻認為，只要從小小的習慣做起，每個人都能讓身邊變得更好。"},
+  t:"有人說：「我只是一個小學生，能改變什麼呢？」我卻認為，只要從小小的習慣做起，每個人都能讓身邊變得更好。",
+  et:"Main Idea",ej:"State your opinion first.",
+  en:"Some people say, \"I am only an elementary school student. What can I change?\" But I believe that as long as we start with small habits, everyone can make the world around them better."},
  {tag:"例子一",job:"用自己的經驗證明",k:"瓶裝水 → 帶水壺 → 一個月少二十個",q:"你自己有什麼經驗可以證明？",
-  t:"先從我自己說起。以前我每天上學都買一瓶水，喝完就丟。後來我改成自己帶水壺，一天少用一個寶特瓶，一個月上課二十天，就少了二十個。一個人的力量<雖然>小，{累積}起來<卻>很{可觀}。"},
+  t:"先從我自己說起。以前我每天上學都買一瓶水，喝完就丟。後來我改成自己帶水壺，一天少用一個寶特瓶，一個月上課二十天，就少了二十個。一個人的力量<雖然>小，{累積}起來<卻>很{可觀}。",
+  et:"Example 1",ej:"Use your own experience as proof.",
+  en:"Let me start with myself. I used to buy a bottle of water every school day and throw the bottle away when it was empty. Later, I started bringing my own water bottle. That saves one plastic bottle a day. With twenty school days in a month, that makes twenty fewer bottles. Although one person's power is small, it adds up to a lot."},
  {tag:"例子二",job:"從自己擴大到一群人",k:"回收桶 → 提醒卡 → 全班響應",q:"身邊的人或班上，有什麼例子？",
-  t:"再看看我們班。回收桶裡常有沒洗的餐盒，又臭又黏，值日生就在旁邊貼了一張提醒卡。起初只有幾個人{響應}，過了一個星期，大家<不但>會先沖洗，<還>會主動分類。一個人的好習慣，影響了全班。"},
+  t:"再看看我們班。回收桶裡常有沒洗的餐盒，又臭又黏，值日生就在旁邊貼了一張提醒卡。起初只有幾個人{響應}，過了一個星期，大家<不但>會先沖洗，<還>會主動分類。一個人的好習慣，影響了全班。",
+  et:"Example 2",ej:"Grow from one person to a whole group.",
+  en:"Now look at our class. There were often unwashed food boxes in the recycling bin, smelly and sticky, so the student on duty put up a reminder card next to it. At first, only a few people joined in. A week later, everyone was not only rinsing the boxes first but also sorting the recycling without being told. One person's good habit changed the whole class."},
  {tag:"結論",job:"回到開頭的看法，再說得更有力",k:"不必等長大 → 與其抱怨 → 從小事開始",q:"回到你的看法，想請大家怎麼做？",
-  t:"由此可知，改變不一定要等到長大，也不必{驚天動地}。<與其>抱怨環境不好，<不如>從今天的一件小事開始。小小的習慣，也能帶來大大的改變。"}],
+  t:"由此可知，改變不一定要等到長大，也不必{驚天動地}。<與其>抱怨環境不好，<不如>從今天的一件小事開始。小小的習慣，也能帶來大大的改變。",
+  et:"Conclusion",ej:"Go back to your opinion and make it stronger.",
+  en:"This shows that change does not have to wait until we grow up, and it does not have to be earth-shaking. Instead of complaining about the world around us, let us start with one small thing today. Small habits can bring big changes, too."}],
  motto:"說道理：先說看法，再舉兩個例子，最後回到看法。",
  tips:["例子從「我」寫到「全班」，範圍越來越大，更能說服人。","「一天一個、二十天二十個」用了數字，比「少了很多」清楚。","「一個月少了二十個」是事實，可以算；「每個人都能讓身邊變得更好」是觀點，是自己的看法。"],
- words:[["累積","一點一點加起來，越來越多。","每天存十元，累積一年就不少了。"],["可觀","數量很多，值得注意。","園遊會的收入相當可觀。"],["響應","用行動支持別人的提議。","全校響應節約用水。"],["驚天動地","形容事情很大，讓很多人震驚。","他的發明雖然不驚天動地，卻很實用。"]],
- pats:[["雖然……卻……","前後意思相反，重點在後面。","外婆雖然年紀大，卻很有活力。"],["不但……還……","做了前面的，再多做一件。","她不但會彈琴，還會作曲。"],["與其……不如……","兩個比一比，後面的比較好。","與其坐著等，不如自己動手做。"]],
+ words:[["累積","一點一點加起來，越來越多。","每天存十元，累積一年就不少了。","add up; build up"],["可觀","數量很多，值得注意。","園遊會的收入相當可觀。","quite a lot"],["響應","用行動支持別人的提議。","全校響應節約用水。","support; join in"],["驚天動地","形容事情很大，讓很多人震驚。","他的發明雖然不驚天動地，卻很實用。","earth-shaking"]],
+ pats:[["雖然……卻……","前後意思相反，重點在後面。","外婆雖然年紀大，卻很有活力。","Although …, …"],["不但……還……","做了前面的，再多做一件。","她不但會彈琴，還會作曲。","not only … but also …"],["與其……不如……","兩個比一比，後面的比較好。","與其坐著等，不如自己動手做。","Instead of …, (do) …"]],
  care:"「累積」的「積」是禾部，像稻子越堆越多；「成績」的「績」是糸部。"},
 
-{id:"good",kind:"寫心情",title:"睡前的三件好事",
+{id:"good",kind:"寫心情",title:"睡前的三件好事",te:"Three Good Things Before Bed",
  p:[
  {tag:"開頭",job:"介紹一個新習慣，留下一個疑問",k:"小本子 → 三件好事 → 半信半疑",q:"你想寫哪一種心情？它是怎麼開始的？",
-  t:"最近，我多了一個新習慣：睡覺前，在小本子上寫下三件好事。一開始我{半信半疑}，平凡的一天，哪有那麼多好事呢？"},
+  t:"最近，我多了一個新習慣：睡覺前，在小本子上寫下三件好事。一開始我{半信半疑}，平凡的一天，哪有那麼多好事呢？",
+  et:"Opening",ej:"Introduce a new habit and leave a question.",
+  en:"Recently, I have started a new habit: before I go to sleep, I write down three good things in a small notebook. At first I only half believed in it. How could an ordinary day have that many good things?"},
  {tag:"例子一",job:"一件小事，加上當時的心情",k:"忘了傘 → 騎樓 → 分一半的傘",q:"哪一件小事讓你心情改變？",
-  t:"星期一，我忘了帶傘，被突然落下的大雨困在騎樓。正在{焦急}的時候，隔壁班的同學走過來，把傘移到我頭上。那天晚上，我寫下：「有人分我一半的傘。」"},
+  t:"星期一，我忘了帶傘，被突然落下的大雨困在騎樓。正在{焦急}的時候，隔壁班的同學走過來，把傘移到我頭上。那天晚上，我寫下：「有人分我一半的傘。」",
+  et:"Example 1",ej:"One small event and how you felt.",
+  en:"On Monday, I forgot my umbrella, and a sudden downpour trapped me under a covered walkway. Just when I was getting worried, a student from the class next door walked over and moved an umbrella over my head. That night I wrote, \"Someone shared half an umbrella with me.\""},
  {tag:"例子二",job:"再一件事，從難過變成安心",k:"考卷錯很多 → 爸爸陪我 → 只是粗心",q:"還有哪一次，本來難過，後來變好了？",
-  t:"星期三，我的數學考卷錯了好多題，心情像石頭一樣{沉重}。爸爸<沒有>責備我，<反而>陪我一題一題弄懂。那天晚上，我寫下：「原來很多題我都會，只是太粗心。」"},
+  t:"星期三，我的數學考卷錯了好多題，心情像石頭一樣{沉重}。爸爸<沒有>責備我，<反而>陪我一題一題弄懂。那天晚上，我寫下：「原來很多題我都會，只是太粗心。」",
+  et:"Example 2",ej:"Another event, from sad to relieved.",
+  en:"On Wednesday, I got many questions wrong on my math test, and my heart felt as heavy as a stone. Dad did not scold me. Instead, he sat with me and helped me understand the questions one by one. That night I wrote, \"It turns out I knew how to do many of them. I was just too careless.\""},
  {tag:"結尾",job:"回答開頭的疑問",k:"本子越寫越滿 → 心情開朗 → 好事等人發現",q:"現在的你，和開頭有什麼不一樣？",
-  t:"本子<越>寫<越>滿，我的心情也越來越{開朗}。遇到不順心的事，我也能從裡面找到一點光。原來好事一直都在，只是等著我們去發現。"}],
+  t:"本子<越>寫<越>滿，我的心情也越來越{開朗}。遇到不順心的事，我也能從裡面找到一點光。原來好事一直都在，只是等著我們去發現。",
+  et:"Ending",ej:"Answer the question from the opening.",
+  en:"The fuller my notebook gets, the more cheerful I feel. Even when things do not go my way, I can find a little light in its pages. Good things have been there all along, just waiting for us to notice them."}],
  motto:"寫心情：先有疑問，用小事回答，最後心情變了。",
  tips:["開頭問「哪有那麼多好事」，結尾回答「好事一直都在」，前後接得起來。","兩個例子都用「那天晚上，我寫下」收尾，重複的句子讓文章有節奏。","心情從焦急、沉重，變成開朗，讀的人看得到變化。"],
- words:[["半信半疑","有一點相信，又有一點懷疑。","聽說海邊會發光，我半信半疑。"],["焦急","非常著急。","公車一直沒來，大家都很焦急。"],["沉重","心裡有壓力，不輕鬆；也可以形容東西很重。","比賽輸了，大家踏著沉重的腳步回家。"],["開朗","心情好、想得開。","她個性開朗，很多人喜歡和她聊天。"]],
- pats:[["沒有……反而……","結果和原本想的相反。","他跌倒了沒有哭，反而笑了出來。"],["越……越……","後面跟著前面一起增加。","雨越下越大。"]],
+ words:[["半信半疑","有一點相信，又有一點懷疑。","聽說海邊會發光，我半信半疑。","half believing, half doubting"],["焦急","非常著急。","公車一直沒來，大家都很焦急。","worried; anxious"],["沉重","心裡有壓力，不輕鬆；也可以形容東西很重。","比賽輸了，大家踏著沉重的腳步回家。","heavy"],["開朗","心情好、想得開。","她個性開朗，很多人喜歡和她聊天。","cheerful"]],
+ pats:[["沒有……反而……","結果和原本想的相反。","他跌倒了沒有哭，反而笑了出來。","did not …; instead, …"],["越……越……","後面跟著前面一起增加。","雨越下越大。","the more …, the more …"]],
  care:"「焦急」的「焦」下面是四點（火），像被火烤一樣著急。"},
 
-{id:"tofu",kind:"寫食物",title:"夜市裡的臭豆腐",
+{id:"tofu",kind:"寫食物",title:"夜市裡的臭豆腐",te:"Stinky Tofu at the Night Market",
  p:[
  {tag:"起因",job:"時間、地點、人物，帶出食物",k:"星期六夜市 → 特別的味道 → 捏鼻子",q:"哪一天、和誰、在哪裡遇到這道食物？",
-  t:"星期六晚上，我和家人到夜市散步。遠遠的，我聞到一股特別的味道，原來是有人正在炸臭豆腐。媽媽問我要不要試試看，我{捏著鼻子}，點了點頭。"},
+  t:"星期六晚上，我和家人到夜市散步。遠遠的，我聞到一股特別的味道，原來是有人正在炸臭豆腐。媽媽問我要不要試試看，我{捏著鼻子}，點了點頭。",
+  et:"Beginning",ej:"Time, place, people, and the food.",
+  en:"On Saturday evening, my family and I took a walk in the night market. From far away, I noticed a special smell. Someone was frying stinky tofu. Mom asked me if I wanted to try some. I held my nose and nodded."},
  {tag:"經過",job:"用聲音、樣子和口感寫清楚",k:"滋滋聲 → 金黃酥脆 → 泡菜 → 一小口",q:"聽到、看到、吃到什麼？照順序寫。",
-  t:"臭豆腐放進油鍋後，發出滋滋的聲音。炸好以後，外皮變得{金黃酥脆}，裡面卻軟軟嫩嫩的。老闆放上酸甜的泡菜，我咬了一小口，<先>吃到酥脆的外皮，<再>嘗到豆腐的香味。"},
+  t:"臭豆腐放進油鍋後，發出滋滋的聲音。炸好以後，外皮變得{金黃酥脆}，裡面卻軟軟嫩嫩的。老闆放上酸甜的泡菜，我咬了一小口，<先>吃到酥脆的外皮，<再>嘗到豆腐的香味。",
+  et:"Middle",ej:"Describe the sound, the look, and the texture.",
+  en:"When the stinky tofu went into the hot oil, it sizzled. After it was fried, the outside was golden and crispy, but the inside was soft and tender. The owner added some sweet and sour pickled cabbage. I took a small bite. First I tasted the crispy outside, and then the rich flavor of the tofu."},
  {tag:"感受",job:"寫出想法的改變",k:"本來以為 → 沒想到 → 下次再買",q:"你本來怎麼想？後來呢？",
-  t:"我<本來以為>臭豆腐一定很難吃，<沒想到>味道比想像中好。它聞起來很特別，吃起來卻讓人{回味}。下次到夜市，我還想再買一份，和家人分享這份難忘的臺灣味。"}],
+  t:"我<本來以為>臭豆腐一定很難吃，<沒想到>味道比想像中好。它聞起來很特別，吃起來卻讓人{回味}。下次到夜市，我還想再買一份，和家人分享這份難忘的臺灣味。",
+  et:"Feelings",ej:"Show how your idea changed.",
+  en:"I thought stinky tofu would taste terrible, but it was better than I had imagined. It smells unusual, but it tastes so good that I keep thinking about it. Next time I go to the night market, I want to buy another serving and share this unforgettable taste of Taiwan with my family."}],
  motto:"寫食物：先聞、再看、後吃，最後說感受。",
  tips:["從「捏著鼻子」到「還想再買一份」，想法改變就是故事。","「好吃」拆成酥脆、軟嫩、酸甜，讀的人才嘗得到。"],
- words:[["捏著鼻子","用手指夾住鼻子，不想聞到味道。","我捏著鼻子把垃圾拿出去。"],["金黃酥脆","顏色金黃，咬起來脆脆的。","剛炸好的薯條金黃酥脆。"],["回味","事後想起來，還覺得很美好。","那次旅行讓我回味很久。"]],
- pats:[["先……再……","把兩個動作照順序說清楚。","先洗手，再吃飯。"],["本來以為……沒想到……","想的和結果不一樣。","我本來以為會下雨，沒想到出太陽了。"]],
+ words:[["捏著鼻子","用手指夾住鼻子，不想聞到味道。","我捏著鼻子把垃圾拿出去。","hold one's nose"],["金黃酥脆","顏色金黃，咬起來脆脆的。","剛炸好的薯條金黃酥脆。","golden and crispy"],["回味","事後想起來，還覺得很美好。","那次旅行讓我回味很久。","remember with pleasure"]],
+ pats:[["先……再……","把兩個動作照順序說清楚。","先洗手，再吃飯。","First …, then …"],["本來以為……沒想到……","想的和結果不一樣。","我本來以為會下雨，沒想到出太陽了。","I thought …, but …"]],
  care:"「酥脆」的「脆」是肉部（月），「嘗到」的「嘗」裡面有「旨」，意思是美味。"},
 
-{id:"oyster",kind:"寫食物",title:"熱騰騰的蚵仔煎",
+{id:"oyster",kind:"寫食物",title:"熱騰騰的蚵仔煎",te:"A Steaming Hot Oyster Omelet",
  p:[
  {tag:"起因",job:"看老闆做，把步驟寫出來",k:"和爸爸 → 小吃攤 → 蚵仔青菜蛋 → 粉漿",q:"在哪裡看到這道食物？它怎麼做出來的？",
-  t:"有一次，我和爸爸到夜市吃晚餐。走到小吃攤前，我看見老闆把蚵仔、青菜和蛋放進鍋裡，{接著}淋上粉漿。鍋子立刻傳來滋滋的聲音，香味也飄了過來。"},
+  t:"有一次，我和爸爸到夜市吃晚餐。走到小吃攤前，我看見老闆把蚵仔、青菜和蛋放進鍋裡，{接著}淋上粉漿。鍋子立刻傳來滋滋的聲音，香味也飄了過來。",
+  et:"Beginning",ej:"Watch the cook and write down the steps.",
+  en:"Once, Dad and I went to the night market for dinner. In front of a food stand, I saw the owner put oysters, green vegetables, and an egg into the pan and then pour in a starchy batter. The pan sizzled right away, and a delicious smell floated over."},
  {tag:"經過",job:"先寫樣子，再寫味道",k:"端上桌 → 金黃的蛋 → 沾醬 → 三種味道",q:"端上桌是什麼樣子？咬下去有哪些味道？",
-  t:"{不一會兒}，蚵仔煎就端上桌了。金黃的蛋包著青菜和蚵仔，旁邊還有一層軟軟的粉皮。我先吹了吹熱氣，再沾一點甜甜的醬汁。咬下去時，<有>蛋香、菜的{清甜}，<還有>蚵仔的鮮味。"},
+  t:"{不一會兒}，蚵仔煎就端上桌了。金黃的蛋包著青菜和蚵仔，旁邊還有一層軟軟的粉皮。我先吹了吹熱氣，再沾一點甜甜的醬汁。咬下去時，<有>蛋香、菜的{清甜}，<還有>蚵仔的鮮味。",
+  et:"Middle",ej:"First how it looks, then how it tastes.",
+  en:"Before long, the oyster omelet was on our table. The golden egg was wrapped around the vegetables and oysters, with a soft, chewy layer beside it. I blew on it first and then dipped it in a little sweet sauce. When I took a bite, I could taste the egg, the light sweetness of the vegetables, and the fresh flavor of the oysters, too."},
  {tag:"感受",job:"把味道和家人連在一起",k:"爸爸笑著問 → 吃光 → 快樂時光",q:"這個味道讓你想起誰？",
-  t:"爸爸笑著問我好不好吃，我<一邊>點頭，<一邊>把最後一口也吃光。每次想起那股熱騰騰的香味，我就想起和爸爸逛夜市的快樂時光。"}],
+  t:"爸爸笑著問我好不好吃，我<一邊>點頭，<一邊>把最後一口也吃光。每次想起那股熱騰騰的香味，我就想起和爸爸逛夜市的快樂時光。",
+  et:"Feelings",ej:"Connect the taste with your family.",
+  en:"Dad smiled and asked me if it was good. I nodded while I finished the very last bite. Every time I think of that steaming hot smell, I remember the happy time I spent at the night market with Dad."}],
  motto:"寫食物：怎麼做、長怎樣、什麼味、想起誰。",
  tips:["「放進、淋上、端上、吹、沾、咬」，一連串動作讓畫面動起來。","味道分成蛋香、清甜、鮮味三種來寫，不只說「好吃」。"],
- words:[["接著","前一個動作做完，馬上做下一個。","他打開書，接著拿出鉛筆。"],["不一會兒","過了很短的時間。","不一會兒，天就黑了。"],["清甜","味道淡淡的，有一點甜。","剛採的玉米很清甜。"]],
- pats:[["有……還有……","把好幾樣東西一個一個說出來。","書包裡有課本，還有水壺。"],["一邊……一邊……","同一段時間做兩件事。","我們一邊走路，一邊聊天。"]],
+ words:[["接著","前一個動作做完，馬上做下一個。","他打開書，接著拿出鉛筆。","then; next"],["不一會兒","過了很短的時間。","不一會兒，天就黑了。","before long"],["清甜","味道淡淡的，有一點甜。","剛採的玉米很清甜。","lightly sweet and fresh"]],
+ pats:[["有……還有……","把好幾樣東西一個一個說出來。","書包裡有課本，還有水壺。","there is … and also …"],["一邊……一邊……","同一段時間做兩件事。","我們一邊走路，一邊聊天。","… while …"]],
  care:"「沾醬」的「沾」是水部，「黏貼」的「黏」是黍部。「蚵仔煎」用臺灣台語念更道地，電腦念的是國語。"},
 
-{id:"pineapple",kind:"寫食物",title:"一口鳳梨酥",
+{id:"pineapple",kind:"寫食物",title:"一口鳳梨酥",te:"One Bite of Pineapple Cake",
  p:[
  {tag:"起因",job:"從一個平常的時刻開始",k:"放學 → 一盒鳳梨酥 → 奶香",q:"平常的哪一個時刻，遇到這樣點心？",
-  t:"放學回家時，桌上放著一盒鳳梨酥，是媽媽帶回來和我們分享的。我打開盒子，聞到淡淡的奶香，金黃色的小點心{整整齊齊}的排在裡面。"},
+  t:"放學回家時，桌上放著一盒鳳梨酥，是媽媽帶回來和我們分享的。我打開盒子，聞到淡淡的奶香，金黃色的小點心{整整齊齊}的排在裡面。",
+  et:"Beginning",ej:"Start from an ordinary moment.",
+  en:"When I came home from school, there was a box of pineapple cakes on the table. Mom had brought them home to share with us. I opened the box and smelled a light, milky scent. The little golden cakes were lined up neatly inside."},
  {tag:"經過",job:"慢慢寫一口，再寫身邊的人",k:"咬下去 → 碎屑 → 酸酸甜甜 → 茶和雨聲",q:"第一口是什麼感覺？旁邊有誰、有什麼聲音？",
-  t:"我拿起一個，輕輕咬下去，外皮酥酥的，立刻掉下幾片碎屑。裡面的鳳梨餡酸酸甜甜，<越>嚼<越>有果香。媽媽泡了一壺茶，我們坐在桌邊慢慢{品嘗}，窗外的雨聲也變得{柔和}起來。"},
+  t:"我拿起一個，輕輕咬下去，外皮酥酥的，立刻掉下幾片碎屑。裡面的鳳梨餡酸酸甜甜，<越>嚼<越>有果香。媽媽泡了一壺茶，我們坐在桌邊慢慢{品嘗}，窗外的雨聲也變得{柔和}起來。",
+  et:"Middle",ej:"Write slowly about one bite, then the people around you.",
+  en:"I picked one up and took a gentle bite. The crust was so crumbly that a few crumbs fell off right away. The pineapple filling was sweet and sour, and the more I chewed, the fruitier it tasted. Mom made a pot of tea, and we sat at the table, slowly enjoying the cakes. Even the sound of the rain outside became soft."},
  {tag:"感受",job:"小點心裡的大感受",k:"平常的午後 → 特別 → 家人的溫暖",q:"這樣點心為什麼特別？",
-  t:"小小一塊鳳梨酥，讓平常的午後變得特別。它<不只是>好吃的點心，<也>讓我感受到家人一起分享的溫暖。"}],
+  t:"小小一塊鳳梨酥，讓平常的午後變得特別。它<不只是>好吃的點心，<也>讓我感受到家人一起分享的溫暖。",
+  et:"Feelings",ej:"A small snack, a big feeling.",
+  en:"One small pineapple cake made an ordinary afternoon special. It is not just a tasty snack. It also lets me feel the warmth of sharing with my family."}],
  motto:"小東西也能寫大感受：一口點心，一家人的溫暖。",
  tips:["只寫「一口」，所以碎屑、果香都寫得到。","窗外的雨聲變柔和，其實是心情變好了，這是用景物寫心情。"],
- words:[["整整齊齊","排得很有次序，一點也不亂。","鞋子整整齊齊的排在門口。"],["品嘗","慢慢吃，仔細感覺味道。","大家一起品嘗奶奶做的年糕。"],["柔和","溫和、不刺眼也不刺耳。","檯燈的光很柔和。"]],
- pats:[["越……越……","後面跟著前面一起增加。","這首歌越聽越好聽。"],["不只是……也……","除了前面的，後面的也重要。","這不只是一場比賽，也是一次學習。"]],
+ words:[["整整齊齊","排得很有次序，一點也不亂。","鞋子整整齊齊的排在門口。","neatly; in good order"],["品嘗","慢慢吃，仔細感覺味道。","大家一起品嘗奶奶做的年糕。","taste slowly and enjoy"],["柔和","溫和、不刺眼也不刺耳。","檯燈的光很柔和。","soft; gentle"]],
+ pats:[["越……越……","後面跟著前面一起增加。","這首歌越聽越好聽。","the more …, the more …"],["不只是……也……","除了前面的，後面的也重要。","這不只是一場比賽，也是一次學習。","not just … but also …"]],
  care:"「碎屑」的「屑」是尸部；「鳳梨餡」的「餡」是食部，「陷阱」的「陷」是阜部。"}
 ];
 
@@ -319,6 +396,11 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({id:S.id,d:S.d}))}ca
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==="button")e.type="button";return e}
 function cur(){return ESSAYS.filter(function(e){return e.id===S.id})[0]||ESSAYS[0]}
 function speak(t){if(window.TTS)TTS.say(t.replace(/……$/,"").replace(/……/g,"，"))}
+/* 英文用另一個語音念（共用朗讀器固定念中文） */
+function speakEn(t){var y=window.speechSynthesis;if(!y||!window.SpeechSynthesisUtterance)return;if(window.TTS)TTS.stop();y.cancel();
+  var v=y.getVoices().filter(function(x){return /^en[-_]US/i.test(x.lang)}),g=v.filter(function(x){return /google|natural|samantha/i.test(x.name)})[0]||v[0];
+  (t.match(/[^.!?]+[.!?"]*/g)||[t]).forEach(function(s){var u=new SpeechSynthesisUtterance(s.trim());u.lang="en-US";u.rate=.85;if(g)u.voice=g;y.speak(u)})}
+function enBtn(t,label){var b=el("button","say","🔈");b.setAttribute("aria-label","念英文"+label);b.onclick=function(){speakEn(t)};return b}
 function sayBtn(t,label){var b=el("button","say","🔈");b.setAttribute("aria-label","朗讀"+label);b.onclick=function(){speak(t)};return b}
 function plain(t){return t.replace(/[{}<>]/g,"")}
 function tokens(t){return t.split(/(\{[^}]+\}|<[^>]+>)/).filter(Boolean)}
@@ -367,12 +449,21 @@ function figure(e){
 function read(e){
   view.appendChild(el("p","how","按「朗讀」聽全文，念到哪一句會亮起來。點一句可以只聽那一句，點黃色的詞可以看意思。"));
   var c=el("div","card essay");c.setAttribute("data-title",e.title);c.appendChild(document.createElement("audio"));
+  if(e.te){
+    var er=el("div","row"),eh=el("button","btn ghost","🔈 念英文全文"),et=el("button","btn ghost","收起英文");
+    eh.onclick=function(){speakEn(e.te.replace(/ \(.*/,"")+". "+e.p.map(function(p){return p.en}).join(" "))};
+    et.onclick=function(){et.textContent=c.classList.toggle("noen")?"顯示英文":"收起英文"};
+    er.appendChild(eh);er.appendChild(et);c.appendChild(er);
+    var eb=el("div","en");eb.style.marginTop="0";eb.lang="en";eb.appendChild(el("b","",e.te));c.appendChild(eb);
+  }
+  function english(p){if(!p.en)return;var d2=el("div","en"),sm=el("small");d2.lang="en";sm.appendChild(el("b","",p.et));sm.appendChild(document.createTextNode("　"+p.ej));
+      d2.appendChild(sm);d2.appendChild(document.createTextNode(p.en));d2.appendChild(enBtn(p.en,p.et));c.appendChild(d2)}
   var mean=el("div","mean");mean.hidden=true;mean.setAttribute("aria-live","polite");
   e.p.forEach(function(p){
     c.appendChild(head(p));
     if(p.show){
       var d=el("p","para s");d.style.whiteSpace="pre-wrap";d.textContent=p.show.join("\n");d.setAttribute("data-tts-say",p.t);
-      d.onclick=function(){speak(p.t)};c.appendChild(d);return;
+      d.onclick=function(){speak(p.t)};c.appendChild(d);english(p);return;
     }
     var q=el("p","para"+(p.flat?"":" in"));
     sentences(p.t).forEach(function(s){
@@ -387,6 +478,7 @@ function read(e){
       q.appendChild(sp);
     });
     c.appendChild(q);
+    english(p);
   });
   c.appendChild(mean);view.appendChild(c);
 
@@ -402,7 +494,7 @@ function read(e){
 function list(rows){
   var c=el("div","card");
   rows.forEach(function(r){var d=el("div","row2"),p=el("p");p.appendChild(el("b","",r[0]));p.appendChild(sayBtn(r[0]+"。"+r[1]+"例句："+r[2],r[0]));
-    d.appendChild(p);d.appendChild(el("p","m",r[1]));d.appendChild(el("p","","例：「"+r[2]+"」"));c.appendChild(d)});
+    d.appendChild(p);d.appendChild(el("p","m",r[1]));if(r[3]){var q=el("p","m",r[3]);q.lang="en";q.style.color="var(--blue)";d.appendChild(q)}d.appendChild(el("p","","例：「"+r[2]+"」"));c.appendChild(d)});
   view.appendChild(c);
 }
 
