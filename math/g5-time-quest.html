@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>五上 時間換算列車・日時分秒單位換算</title>
+<script>try{var t=localStorage.getItem('g5-time-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* 顏色只有一個規則：日、時、分、秒各有固定顏色，全頁一致。底色用灰，不用純白。 */
+:root{--bg:#C9D0D8;--panel:#DDE2E8;--well:#CDD4DC;--ink:#1C2531;--muted:#465262;--line:#AFB9C5;
+ --d:#414D94;--h:#11655F;--m:#85500A;--s:#A03427;--on:#fff;
+ --bad:#B3261E;--badbg:#EBCFCB;--ok:#1B6B3A;--okbg:#C9DFCF;--warn:#F2C230;--warnink:#2A2000}
+html[data-theme="dark"]{--bg:#141A22;--panel:#1F2733;--well:#171E28;--ink:#E5EAF0;--muted:#A3B0C0;--line:#374353;
+ --d:#A3AFF4;--h:#63CCC1;--m:#EDB65F;--s:#F29485;--on:#10151C;
+ --bad:#FF8F85;--badbg:#42201E;--ok:#7DD69C;--okbg:#17352A;--warn:#E5B52A;--warnink:#1E1700}
+*{box-sizing:border-box}
+html{font-size:112%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 90px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.back{color:var(--ink);font-size:.9rem}
+h1{font-size:1.75rem;line-height:1.25;margin:6px 0 2px;letter-spacing:.02em}
+.sub{margin:0;color:var(--muted)}
+h2{font-size:1.35rem;line-height:1.35;margin:0 0 6px}
+h3{font-size:1.06rem;margin:22px 0 8px}
+p{margin:.5em 0}
+.ver{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:5px;padding:0 7px;color:var(--muted)}
+/* 路線圖 */
+.track{display:flex;overflow-x:auto;margin:16px 0 10px;padding:4px 2px 8px;scrollbar-width:thin}
+.stop{flex:1 0 84px;background:none;border:0;padding:0 2px;position:relative;font-size:.86rem;line-height:1.3;color:var(--muted)}
+.stop::before{content:"";position:absolute;left:-50%;width:100%;top:16px;height:5px;background:var(--line)}
+.stop:first-child::before{display:none}
+.stop span{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 5px;border-radius:50%;background:var(--panel);border:4px solid var(--line);font-weight:800;color:var(--ink)}
+.stop.done span{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.stop.on{color:var(--ink);font-weight:800}
+.stop.on span{border-color:var(--ink);box-shadow:0 0 0 4px var(--warn)}
+/* 地雷板 */
+.mines{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.mines>b{font-size:.92rem}
+.mine{border:2px solid var(--warnink);background:var(--warn);color:var(--warnink);border-radius:8px;min-width:44px;height:44px;font-weight:800;position:relative;padding:0 10px}
+html[data-theme="dark"] .mine{border-color:var(--warn)}
+.mine.off{background:var(--panel);color:var(--ok);border-color:var(--ok)}
+.mine em{position:absolute;right:-7px;top:-9px;background:var(--bad);color:var(--on);font-style:normal;font-size:.74rem;min-width:21px;height:21px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
+.card{background:var(--panel);border-radius:12px;padding:18px;margin:0 0 16px}
+.well{background:var(--well);border-radius:10px;padding:14px}
+/* 單位數字 */
+.u{display:inline-block;border-radius:6px;padding:0 .38em;color:var(--on);font-weight:800;white-space:nowrap;line-height:1.55;font-variant-numeric:tabular-nums}
+.u i{font-style:normal;font-weight:600;font-size:.82em;margin-left:.18em}
+.u+.u{margin-left:4px}
+.u.d{background:var(--d)}.u.h{background:var(--h)}.u.m{background:var(--m)}.u.s{background:var(--s)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.82em;margin:0 .15em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+/* 按鈕 */
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.btn{min-height:46px;border-radius:9px;border:2px solid var(--ink);background:var(--panel);padding:5px 15px;font-weight:700;text-align:left}
+.btn:hover:not(:disabled){background:var(--well)}
+.btn:disabled{opacity:.42;cursor:default}
+#theme{flex:none;white-space:nowrap}
+.grp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-right:14px}
+.btn.go{background:var(--ink);color:var(--bg)}
+.btn.go:hover:not(:disabled){background:var(--muted)}
+.btn.on{background:var(--warn);color:var(--warnink)}
+.btn.good:disabled,.btn.nope:disabled{opacity:1}
+.btn.good{background:var(--okbg);border-color:var(--ok)}.btn.nope{background:var(--badbg);border-color:var(--bad)}
+.lnk{background:none;border:0;text-decoration:underline;padding:8px 4px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+input.n{width:4.8em;height:46px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);text-align:center;font-weight:800;font-size:1.12rem}
+input.n.x{border-color:var(--bad);background:var(--badbg)}input.n.v{border-color:var(--ok);background:var(--okbg)}
+.say{border-radius:9px;padding:10px 14px;margin:10px 0}
+.say.ok{background:var(--okbg)}.say.bad{background:var(--badbg)}
+.say:empty{display:none}
+/* 地雷警示條與警報 */
+.alert{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:12px;margin:0 0 16px;padding:0;overflow:hidden;background:var(--warn);color:var(--warnink)}
+.alert .no{flex:none;align-self:stretch;display:grid;place-items:center;width:64px;font-size:1.7rem;font-weight:900;background:repeating-linear-gradient(135deg,#2A2000 0 9px,#F2C230 9px 18px)}
+.alert .no b{background:#F2C230;color:#2A2000;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;line-height:1}
+.alert .tx{padding:11px 14px 11px 0;line-height:1.5}
+.alert .tx b{font-size:1.08rem}
+.alert .tx span{display:block;font-size:.92rem}
+.boom{background:var(--bad);color:var(--on);border-radius:12px;padding:14px 16px;margin:12px 0}
+.boom b.t{display:block;font-size:1.18rem}
+.boom .rule{background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 12px;margin-top:8px;font-weight:700}
+/* 對照 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.vs>div{border-radius:10px;padding:12px 14px}
+.vs .w{background:var(--badbg)}.vs .r{background:var(--okbg)}
+.vs h4{margin:0 0 4px;font-size:1rem}.vs .w h4{color:var(--bad)}.vs .r h4{color:var(--ok)}
+.vs .w del{text-decoration-color:var(--bad);text-decoration-thickness:3px}
+/* 樓梯 */
+.stairs{position:relative;height:292px;margin:8px 0 4px}
+.step{position:absolute;bottom:0;width:25%;border-radius:8px 8px 0 0;color:var(--on);text-align:center;font-weight:800;font-size:1.5rem;padding-top:8px}
+.gap{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:3px 8px;font-size:.84rem;font-weight:700;line-height:1.35;text-align:center;z-index:2}
+.tok{position:absolute;width:25%;text-align:center;transition:left .55s cubic-bezier(.3,1.35,.5,1),bottom .55s cubic-bezier(.3,1.35,.5,1);z-index:3;padding-bottom:5px}
+.tok>span{display:inline-block;background:var(--ink);color:var(--bg);border-radius:10px;padding:5px 10px;font-weight:900;font-size:1.12rem;line-height:1.3;min-width:3em;position:relative;font-variant-numeric:tabular-nums}
+.tok>span::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.log{margin:0;padding:0;list-style:none}
+.log li{padding:8px 0;border-top:1px solid var(--line)}
+.log small{display:block;color:var(--muted);font-size:.9rem}
+/* 裝箱 */
+.dots{display:grid;gap:3px;max-width:560px}
+.dots i{aspect-ratio:1;border-radius:50%}
+.dots i.pk{animation:pk .4s forwards}
+@keyframes pk{to{transform:scale(0) translateY(-40px)}}
+.shelf{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;margin:10px 0}
+.crate{border:3px solid var(--ink);border-radius:8px;padding:3px 10px;font-weight:800;animation:pop .35s}
+@keyframes pop{from{transform:scale(.3)}}
+.tot{font-size:1.4rem}
+/* 分給每個人 */
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0}
+.ppl div{background:var(--well);border-radius:9px;padding:8px;text-align:center;min-height:86px;font-size:.9rem}
+.ppl .u{display:block;margin:4px auto 0;width:max-content;animation:pop .35s}
+/* 切段 */
+.bar{display:flex;height:56px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--panel)}
+.bar i{display:grid;place-items:center;font-style:normal;font-weight:800;border-right:2px solid var(--panel);color:var(--on);animation:pop .3s;min-width:0;overflow:hidden}
+/* 抓錯 */
+.line{display:block;width:100%;min-height:50px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:9px;margin:7px 0;padding:7px 13px;font-weight:600}
+button.line:hover{border-color:var(--ink)}
+.line.hit{background:var(--badbg);border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--bad);animation:shake .4s}
+.line.fine{border-color:var(--ok);opacity:.75}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.pips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pips i{width:26px;height:10px;border-radius:5px;background:var(--line)}
+.pips i.o{background:var(--ok)}.pips i.x{background:var(--bad)}.pips i.c{background:var(--ink)}
+.stem{font-size:1.13rem;font-weight:600;line-height:1.85}
+.steps{margin:6px 0 0;padding-left:1.4em}.steps li{margin:5px 0}
+.stat{display:grid;grid-template-columns:8.5em 1fr 4em;gap:8px;align-items:center;margin:7px 0}
+.stat .b{height:14px;border-radius:7px;background:var(--well);overflow:hidden}.stat .b i{display:block;height:100%;background:var(--ok)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.ogrid button{min-height:58px;border-radius:9px;border:2px solid var(--line);background:var(--well);text-align:left;padding:5px 10px;line-height:1.35;font-weight:700}
+.ogrid button small{display:block;font-weight:500;font-size:.8rem}
+.ogrid .bad{border-color:var(--bad)}.ogrid .now{box-shadow:0 0 0 3px var(--warn)}.ogrid .fixed{border-color:var(--ok);background:var(--okbg)}
+dialog{border:0;border-radius:14px;padding:20px;max-width:620px;width:calc(100% - 28px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(10,14,20,.62)}
+@media(max-width:560px){input.n{width:3.9em}.vs{grid-template-columns:1fr}.card{padding:14px}h1{font-size:1.5rem}.stairs{height:262px}.step{font-size:1.25rem}.tok>span{font-size:.98rem;padding:4px 7px;min-width:0}.gap{font-size:.74rem;padding:2px 5px}.stat{grid-template-columns:6.6em 1fr 3.4em}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><a class="back" href="../index.html">← 回學習小站</a>
+    <h1>時間換算列車</h1>
+    <p class="sub">日、時、分、秒怎麼換？一站一站搞懂，順便拆掉 5 個最常踩的地雷。</p></div>
+    <button class="btn" id="theme" type="button">夜間</button></div>
+  <nav class="track" id="track" aria-label="站點"></nav>
+  <div class="mines" id="mines" aria-label="地雷板"></div>
+  <main id="app" tabindex="-1"></main>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+"use strict";
+
+const U=['日','時','分','秒'],K=['d','h','m','s'],FAC=[24,60,60];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const snd=k=>{try{window.SFX&&SFX[k]()}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const Q=(n,d=1)=>{const g=gcd(n,d)||1;return{n:n/g,d:d/g}};
+const eq=(a,b)=>a.n*b.d===b.n*a.d;
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const fmt=q=>{if(q.d===1)return String(q.n);const w=Math.floor(q.n/q.d);return(w?w:'')+frac(q.n-w*q.d,q.d)};
+const C=(v,u)=>{const i=typeof u==='number'?u:U.indexOf(u);return`<b class="u ${K[i]}">${typeof v==='object'?fmt(v):v}<i>${U[i]}</i></b>`};
+// 文字標記：{12|時} 變成有顏色的單位數字；[3/4] 變成直式分數
+const md=s=>String(s).replace(/\{([^|}]+)\|([日時分秒])\}/g,(_,v,u)=>C(v.replace(/\[(\d+)\/(\d+)\]/g,(_,a,b)=>frac(a,b)),u)).replace(/\[(\d+)\/(\d+)\]/g,(_,a,b)=>frac(a,b));
+function parse(t){t=t.replace(/[０-９．／]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).trim();let m;
+  if(m=t.match(/^(\d+)\s*[又 ]\s*(\d+)\/(\d+)$/))return +m[3]?Q(+m[1]*+m[3]+ +m[2],+m[3]):null;
+  if(m=t.match(/^(\d+)\/(\d+)$/))return +m[2]?Q(+m[1],+m[2]):null;
+  if(m=t.match(/^(\d+)(?:\.(\d+))?$/)){const k=(m[2]||'').length;return Q(+(m[1]+(m[2]||'')),10**k)}return null}
+
+/* ---------- 紀錄 ---------- */
+const KEY='g5-time-site';let S={done:{},off:{},hits:{},fix:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- 五個地雷 ---------- */
+const TR=[null,
+ {n:'一天是 24 小時，不是 60',rule:'分、秒裝 60；只有「時變成日」裝 24。',
+  q:'太空船繞行星一圈要 {1|日}{6|時}，繞 6 圈要多久？',
+  l:['{1|日}{6|時} ＝ {30|時}','{30|時} × 6 ＝ {180|時}','180 ÷ 60 ＝ 3，所以是 {3|日}'],b:2,
+  why:'時要變成日，一盒是 24 時。這裡用 60 去裝，裝錯盒子了。',w:'180 ÷ <del>60</del> ＝ 3 → {3|日}',r:'180 ÷ <b>24</b> ＝ 7 餘 12 → {7|日}{12|時}',
+  feel:'一圈就要一天多，繞 6 圈一定超過 6 天。算出 3 天，馬上知道不對。',
+  c:'{100|時} 是幾日幾時？要除以多少？',o:['÷ 24','÷ 60'],a:0,e:'100 ÷ 24 ＝ 4 餘 4，是 {4|日}{4|時}。'},
+ {n:'裝滿的盒子不能丟掉',rule:'裝滿一盒，就變成 1 個大單位，要「加」到前面那一格。',
+  q:'一場表演 {5|時}{15|分}，演 8 場共多久？',
+  l:['5 × 8 ＝ {40|時}','15 × 8 ＝ {120|分}','120 分剛好裝滿，所以分是 0','答：{40|時}{0|分}'],b:3,
+  why:'120 分裝成 2 盒，就是 2 時。分變成 0 沒錯，但這 2 時要加到前面去。',w:'{40|時}{120|分} → <del>{40|時}{0|分}</del>',r:'{40|時}{120|分} → 40 ＋ 2 → {42|時}{0|分}',
+  feel:'把 120 分鐘寫成 0，等於兩個小時憑空消失了。',
+  c:'{9|時}{180|分} 整理以後是多少？',o:['9 時 0 分','12 時 0 分','9 時 3 分'],a:1,e:'180 分 ＝ 3 盒 ＝ 3 時，9 ＋ 3 ＝ 12。'},
+ {n:'時間 ÷ 時間，答案沒有單位',rule:'問的是「有幾個」，不是「多久」。',
+  q:'{4|日} 裡面有幾個 {6|時}？',
+  l:['{4|日} ＝ {96|時}','96 ÷ 6 ＝ 16','答：{16|時}'],b:2,
+  why:'這裡在數「有幾段 6 時」。數出來是 16 段，不是 16 小時。',w:'{96|時} ÷ {6|時} ＝ <del>{16|時}</del>',r:'{96|時} ÷ {6|時} ＝ <b>16</b>（16 個）',
+  feel:'就像 12 顆糖，每 3 顆裝一包，是 4 包，不是 4 顆。',
+  c:'{6|分} ÷ {2|分} ＝ ？',o:['3 分','3','3 秒'],a:1,e:'6 分裡面有 3 個 2 分。'},
+ {n:'0 不能少，也不能多',rule:'× 60：先 × 6，再補一個 0。算完估一下大小。',
+  q:'{2[1/2]|日} 是多少秒？',
+  l:['2[1/2] × 24 ＝ {60|時}','60 × 60 ＝ {3600|分}','3600 × 60 ＝ {21600|秒}'],b:2,
+  why:'3600 × 6 ＝ 21600，還要再補一個 0，才是 × 60。',w:'3600 × 60 ＝ <del>21600</del>',r:'3600 × 6 ＝ 21600 → 補 0 → {216000|秒}',
+  feel:'3600 有兩個 0，60 有一個 0，答案最後面至少要有三個 0。',
+  c:'{450|秒} ÷ {150|秒} ＝ ？',o:['30','3','300'],a:1,e:'150 × 3 ＝ 450。如果是 30，150 × 30 ＝ 4500，太大了。'},
+ {n:'先想清楚：誰除以誰',rule:'「可以做幾次」＝ 全部的時間 ÷ 做一次的時間。',
+  q:'烤一爐麵包要 {1|時}{40|分}，{1|日}{1|時} 可以烤幾爐？',
+  l:['{1|時}{40|分} ＝ {100|分}','{1|日}{1|時} ＝ {25|時} ＝ {1500|分}','100 ÷ 1500 ＝ 幾爐'],b:2,
+  why:'要看「1500 分裡面有幾個 100 分」，全部的時間要放前面。',w:'<del>100 ÷ 1500</del>',r:'1500 ÷ 100 ＝ 15 → 15 爐',
+  feel:'一天多的時間，一定可以烤很多爐，答案不會比 1 小。',
+  c:'洗一車要 {20|分}，{3|時} 可以洗幾車？',o:['20 ÷ 180','180 ÷ 20','20 × 3'],a:1,e:'3 時 ＝ 180 分，180 ÷ 20 ＝ 9 車。'}];
+const NO=['','①','②','③','④','⑤'];
+function mines(){$('#mines').innerHTML='<b>地雷板</b>'+TR.slice(1).map((t,i)=>{i++;const h=S.hits[i]||0;
+  return`<button type="button" class="mine ${S.off[i]?'off':''}" data-t="${i}" title="${t.n}" aria-label="地雷 ${i}：${t.n}${S.off[i]?'，已拆除':''}${h?`，踩過 ${h} 次`:''}">${NO[i]}${S.off[i]?' ✓':''}${h?`<em>${h}</em>`:''}</button>`}).join('')+'<small>點號碼隨時看提醒</small>';
+  $$('.mine').forEach(b=>b.onclick=()=>openTrap(+b.dataset.t))}
+const vs=t=>`<div class="vs"><div class="w"><h4>✗ 踩雷</h4>${md(t.w)}</div><div class="r"><h4>✓ 這樣才對</h4>${md(t.r)}</div></div>`;
+const alertBar=i=>`<button type="button" class="alert" data-t="${i}"><span class="no"><b>${i}</b></span><span class="tx"><b>小心地雷：${TR[i].n}</b><span>${TR[i].rule}（點開看例子）</span></span></button>`;
+function openTrap(i){const t=TR[i],d=$('#dlg');d.innerHTML=`<h2>地雷${NO[i]}　${t.n}</h2>${vs(t)}<p>${md(t.why)}</p><p><b>估一估：</b>${md(t.feel)}</p><div class="boom"><b class="t">記住這句</b><div class="rule">${t.rule}</div></div><div class="btns"><button class="btn go" type="button">知道了</button></div>`;
+  $('.btn',d).onclick=()=>d.close();d.showModal()}
+const boom=(i,m)=>`<div class="boom" role="alert"><b class="t">踩到地雷${NO[i]}！${TR[i].n}</b>${md(m)}<div class="rule">${TR[i].rule}</div></div>`;
+function hit(i){S.hits[i]=(S.hits[i]||0)+1;save();mines()}
+const bindAlerts=r=>$$('button.alert',r).forEach(b=>b.onclick=()=>openTrap(+b.dataset.t));
+
+/* ---------- 共用：填空一步 ---------- */
+// host 內放 {0}{1} 變輸入格；ans 為整數陣列
+function fill(host,html,ans,ok,hint){let tries=0;
+  host.innerHTML=`<div class="row">${md(html.split('　　').map(x=>`<span class="grp"><span>${x.replace(/<<\d>>/g,m=>`</span>${m}<span>`)}</span></span>`).join('')).replace(/<<(\d)>>/g,(_,i)=>`<input class="n" inputmode="numeric" autocomplete="off" data-i="${i}" aria-label="第 ${+i+1} 格">`)}</div><div class="btns"><button type="button" class="btn go">檢查</button></div><div class="say"></div>`;
+  const ins=$$('input',host),bt=$('.btn',host),say=$('.say',host);
+  const finish=()=>{ins.forEach((x,i)=>{x.value=ans[+x.dataset.i];x.className='n v';x.disabled=true});$('.btns',host).remove();say.remove();ok()};
+  bt.onclick=()=>{let good=true;ins.forEach(x=>{const r=x.value.trim()===''?null:parse(x.value),y=r&&eq(r,Q(ans[+x.dataset.i]));x.className='n '+(y?'v':'x');if(!y)good=false});
+    if(good){snd('ok');finish();return}
+    snd('no');tries++;say.className='say bad';say.innerHTML=md(hint||'紅色那格再算一次。');
+    if(tries>=2&&!$('.lnk',host)){const b=document.createElement('button');b.type='button';b.className='lnk';b.textContent='看這一步的答案';b.onclick=finish;$('.btns',host).append(b)}};
+  ins.forEach((x,i)=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ins[i+1]?ins[i+1].focus():bt.click()}})}
+const add=(host,cls='')=>{const d=document.createElement('div');d.className=cls;host.append(d);return d};
+const show=e=>e.scrollIntoView({block:'nearest',behavior:'smooth'});
+
+/* ---------- 站點 ---------- */
+const ST=[{t:'換算樓梯',f:stStairs},{t:'裝箱進位',f:stPack},{t:'平分拆箱',f:stDiv},{t:'切段數數',f:stCut},{t:'拆地雷',f:stTrap},{t:'終點挑戰',f:stGo}];
+
+let cur=0;
+function track(){$('#track').innerHTML=ST.map((s,i)=>`<button type="button" class="stop ${i===cur?'on':''} ${S.done[i]?'done':''}" ${i===cur?'aria-current="step"':''}><span>${S.done[i]?'✓':i+1}</span>${s.t}</button>`).join('');
+  $$('.stop').forEach((b,i)=>b.onclick=()=>go(i))}
+function go(i){cur=i;track();const a=$('#app');a.innerHTML='';ST[i].f(a);bindAlerts(a);
+  const s=$$('.stop')[i],t=$('#track');t.scrollLeft=s.offsetLeft-t.clientWidth/2+s.clientWidth/2;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function stamp(i,host){if(!S.done[i]){S.done[i]=1;save();track()}snd('win');
+  const d=add(host,'say ok');d.innerHTML=`<b>「${ST[i].t}」過站！</b><div class="btns"><button type="button" class="btn go">下一站：${ST[(i+1)%ST.length].t}</button></div>`;$('.btn',d).onclick=()=>{go((i+1)%ST.length);scrollTo({top:0,behavior:'smooth'})};show(d)}
+
+/* 1 樓梯 */
+function stairs(host){const H=[66,52,38,24];
+  host.innerHTML=`<div class="stairs">${U.map((u,i)=>`<div class="step" style="left:${i*25}%;height:${H[i]}%;background:var(--${K[i]})">${u}</div>`).join('')}
+   ${['1 日＝24 時','1 時＝60 分','1 分＝60 秒'].map((t,i)=>`<div class="gap" style="left:${(i+1)*25}%;bottom:${H[i+1]/2-5}%">${t.split('＝').join('<br>＝')}</div>`).join('')}<div class="tok"><span></span></div></div>`;
+  const t=$('.tok',host);return(v,u)=>{t.style.left=u*25+'%';t.style.bottom=`calc(${H[u]}% + 4px)`;$('span',t).innerHTML=fmt(v)+' '+U[u]}}
+const opOf=(a,b)=>b>a?['×',FAC[a]]:['÷',FAC[b]];
+const step=(v,a,b)=>{const[o,f]=opOf(a,b);return o==='×'?Q(v.n*f,v.d):Q(v.n,v.d*f)};
+function stStairs(a){
+  a.innerHTML=`<div class="card"><h2>第 1 站　換算樓梯</h2><p>大單位在高處，小單位在低處。<b>往下走用乘的</b>，數字變大；<b>往上走用除的</b>，數字變小。</p>
+   <div class="well"><div class="sh"></div></div>
+   <h3>先自己走走看</h3><p>選一個時間，按箭頭上下樓梯。</p><div class="btns pre"></div>
+   <div class="btns mv"><button type="button" class="btn go" data-d="-1">↖ 往上：換大單位</button><button type="button" class="btn go" data-d="1">往下：換小單位 ↘</button></div><ul class="log"></ul></div>
+   ${alertBar(1)}<div class="card ms"><h3 style="margin-top:0">任務：每走一步，選對算式</h3><div class="well"><div class="sh2"></div></div><div class="mb"></div></div>`;
+  const put=stairs($('.sh',a)),put2=stairs($('.sh2',a)),log=$('.log',a);let v,u;
+  const P=[ ['3 日',Q(3),0],['2.5 時',Q(5,2),1],['[5/8] 日',Q(5,8),0],['150 分',Q(150),2],['7200 秒',Q(7200),3],['15 秒',Q(15),3]];
+  const set=(x,y)=>{v=x;u=y;put(v,u);$$('.mv .btn',a).forEach(b=>b.disabled=u+ +b.dataset.d<0||u+ +b.dataset.d>3)};
+  $('.pre',a).innerHTML=P.map(p=>`<button type="button" class="btn">${md(p[0])}</button>`).join('');
+  $$('.pre .btn',a).forEach((b,i)=>b.onclick=()=>{$$('.pre .btn',a).forEach(x=>x.classList.toggle('on',x===b));log.innerHTML='';set(P[i][1],P[i][2])});
+  $$('.mv .btn',a).forEach(b=>b.onclick=()=>{const w=u+ +b.dataset.d,[o,f]=opOf(u,w),n=step(v,u,w),li=document.createElement('li');
+    li.innerHTML=`${C(v,u)} ${o} ${f} ＝ ${C(n,w)}<small>${o==='×'?`1 ${U[u]} 裡面有 ${f} ${U[w]}，所以用 × ${f}。`:`每 ${f} ${U[u]} 才能換 1 ${U[w]}，所以用 ÷ ${f}。`}</small>`;log.prepend(li);set(n,w)});
+  $('.pre .btn',a).click();
+  const M=[ [Q(2),0,2],[Q(96),1,0],[Q(5400),3,1],[Q(5,4),0,2],[Q(12),2,1]];let k=0;const mb=$('.mb',a);
+  (function mission(){if(k>=M.length){mb.innerHTML='<p>五個任務都走完了。</p>';stamp(0,mb);return}
+    let[x,s,e]=M[k],c=s;const dir=e>s?1:-1;let tr=[C(x,s)];
+    mb.innerHTML=`<p>任務 ${k+1}／${M.length}：把 ${C(x,s)} 換成「<b>${U[e]}</b>」</p><div class="stem tr"></div><p class="ask"></p><div class="btns"></div><div class="say"></div>`;
+    const bs=$('.btns',mb),say=$('.say',mb);
+    const draw=()=>{$('.tr',mb).innerHTML=tr.join(' ');put2(x,c);
+      if(c===e){$('.ask',mb).textContent='';bs.innerHTML='<button type="button" class="btn go">下一個任務</button>';$('.btn',bs).onclick=()=>{k++;mission()};return}
+      $('.ask',mb).innerHTML=`下一步：${U[c]} → ${U[c+dir]}，要怎麼算？`;
+      bs.innerHTML=['× 24','÷ 24','× 60','÷ 60'].map(t=>`<button type="button" class="btn">${t}</button>`).join('');
+      $$('.btn',bs).forEach(b=>b.onclick=()=>{const[o,f]=opOf(c,c+dir),[bo,bf]=b.textContent.split(' ');
+        if(bo===o&&+bf===f){snd('ok');const n=step(x,c,c+dir);tr.push(`${o} ${f} ＝ ${C(n,c+dir)}`);x=n;c+=dir;say.className='say ok';say.textContent=c===e?'走到了！':'對，再走一步。';draw()}
+        else{snd('no');b.disabled=true;
+          if(bo!==o){say.className='say bad';say.innerHTML=dir>0?`往下走到小單位，數字要變大，用乘的。`:`往上走到大單位，數字要變小，用除的。`}
+          else{say.className='';say.innerHTML=boom(1,f===24?'用乘用除選對了，可是「日」和「時」之間是 24。一天有 24 小時！':'用乘用除選對了，可是這兩階之間是 60。24 只用在「日」和「時」。');hit(1)}}})};
+    draw()})()}
+
+/* 2 裝箱 */
+function stPack(a){const T=[ [2,35,6,1],[5,18,10,1],[1,15,4,0],[3,40,9,2]];let k=0;
+  a.innerHTML=`<div class="card"><h2>第 2 站　裝箱進位</h2><p>時間乘以幾次，先兩邊各自乘。小單位太多了，就<b>裝箱</b>：裝滿一盒，送到隔壁變成 1 個大單位。</p></div>${alertBar(2)}<div class="card bd"></div>`;
+  const bd=$('.bd',a);(function one(){const[A,B,n,i]=T[k],bx=FAC[i],ot=bx===24?60:24,bg=U[i],sm=U[i+1];
+    bd.innerHTML=`<p>第 ${k+1}／${T.length} 題</p><p class="stem">${C(A,i)}${C(B,i+1)} × ${n} ＝ ？</p>`;
+    const s1=add(bd);s1.innerHTML='<h3>一、兩邊各自乘</h3>';fill(add(s1),`${A} × ${n} ＝ <<0>> ${bg}　　${B} × ${n} ＝ <<1>> ${sm}`,[A*n,B*n],()=>{
+      const s2=add(bd);s2.innerHTML=`<h3>二、選盒子：幾${sm}裝滿一盒，變成 1 ${bg}？</h3><div class="btns">${[10,24,60,100].map(x=>`<button type="button" class="btn">${x} ${sm}</button>`).join('')}</div><div class="o"></div>`;show(s2);
+      $$('.btn',s2).forEach(b=>b.onclick=()=>{const x=parseInt(b.textContent);if(x===bx){snd('ok');$$('.btn',s2).forEach(y=>y.disabled=true);b.classList.add('good');$('.o',s2).innerHTML='';pack()}
+        else{snd('no');b.disabled=true;if(x===ot){$('.o',s2).innerHTML=boom(1,bx===24?'時要變成日，24 時就是一天了。':'24 是「時變成日」用的。這裡是'+sm+'變成'+bg+'，要 60。');hit(1)}else $('.o',s2).innerHTML='<div class="say bad">時間不是滿 10 或滿 100 進位喔。</div>'}})},'先不要進位，直接乘就好。');
+    function pack(){let big=A*n,left=B*n;const s3=add(bd),cols=bx===24?24:30;
+      s3.innerHTML=`<h3>三、動手裝箱</h3><p class="tot"></p><div class="shelf" aria-label="裝好的盒子"></div><div class="well"><div class="dots" style="grid-template-columns:repeat(${cols},1fr)"></div></div>
+        <div class="btns"><button type="button" class="btn go pk1">裝一盒（${bx} ${sm}）</button><button type="button" class="btn end">裝完了</button></div><div class="o"></div>`;
+      const ds=$('.dots',s3),o=$('.o',s3);ds.innerHTML=`<i style="background:var(--${K[i+1]})"></i>`.repeat(left);
+      const tot=()=>$('.tot',s3).innerHTML=`${C(big,i)} ${C(left,i+1)}`;tot();show(s3);
+      $('.pk1',s3).onclick=()=>{if(left<bx){snd('no');o.innerHTML=`<div class="say bad">只剩 ${left} ${sm}，裝不滿一盒了。</div>`;return}
+        const p=$$('i:not(.pk)',ds).slice(0,bx);p.forEach(x=>x.classList.add('pk'));setTimeout(()=>p.forEach(x=>x.remove()),380);left-=bx;big++;tot();
+        const c=document.createElement('div');c.className='crate';c.innerHTML=`${bx} ${sm} → ${C(1,i)}`;$('.shelf',s3).append(c);o.innerHTML=''};
+      $('.end',s3).onclick=()=>{if(left>=bx){snd('no');o.innerHTML=boom(2,`還有 ${left} ${sm}，裝得下一盒（${bx}），不能停在這裡。`);hit(2);return}
+        snd('ok');$$('.btn',s3).forEach(x=>x.disabled=true);const q=Math.floor(B*n/bx);
+        o.innerHTML=`<div class="say ok"><b>答案：${C(big,i)}${C(left,i+1)}</b><br>寫成算式：${B*n} ÷ ${bx} ＝ ${q}${left?` 餘 ${left}`:''}，${A*n} ＋ ${q} ＝ ${big}。${left?'':`<br>${sm}剛好是 0，但那 ${q} 盒有加到「${bg}」，沒有弄丟。`}</div>`;
+        k++;if(k<T.length){const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent='下一題';b.onclick=()=>{one();show(bd)};o.append(b)}else stamp(1,o)}}
+  })()}
+
+/* 3 平分 */
+function stDiv(a){const T=[ [9,20,4,1,'一共花了'],[5,6,3,0,'一共布置了'],[23,24,6,2,'一共用了']];let k=0;
+  a.innerHTML=`<div class="card"><h2>第 3 站　平分拆箱</h2><p>分給每一份時，大單位先分。<b>分不完的大單位要拆箱</b>，換成小單位，再和原來的小單位一起分。</p></div><div class="card bd"></div>`;
+  const bd=$('.bd',a);(function one(){const[A,B,n,i]=T[k],bx=FAC[i],bg=U[i],sm=U[i+1],p=Math.floor(A/n),r=A%n,all=r*bx+B,q=all/n;
+    bd.innerHTML=`<p>第 ${k+1}／${T.length} 題</p><p class="stem">${C(A,i)}${C(B,i+1)} ÷ ${n} ＝ ？</p><div class="ppl">${Array.from({length:n},(_,j)=>`<div>第 ${j+1} 份</div>`).join('')}</div>`;
+    const give=(v,u)=>$$('.ppl div',bd).forEach(d=>d.insertAdjacentHTML('beforeend',C(v,u)));
+    const s1=add(bd);s1.innerHTML=`<h3>一、先分「${bg}」</h3>`;fill(add(s1),`${A} ÷ ${n} ＝ <<0>> 餘 <<1>> ${bg}`,[p,r],()=>{give(p,i);
+      const s2=add(bd);s2.innerHTML=`<h3>二、剩下的 ${r} ${bg}拆箱</h3>`;show(s2);fill(add(s2),`${r} ${bg} ＝ <<0>> ${sm}，加上原來的 ${B} ${sm}，一共 <<1>> ${sm}`,[r*bx,all],()=>{
+        const s3=add(bd);s3.innerHTML=`<h3>三、再分「${sm}」</h3>`;show(s3);fill(add(s3),`${all} ÷ ${n} ＝ <<0>> ${sm}`,[q],()=>{give(q,i+1);
+          const o=add(bd);const tt=A*bx+B;o.innerHTML=`<div class="say ok"><b>每一份是 ${C(p,i)}${C(q,i+1)}</b><br>另一種算法：全部先換成${sm}。${tt} ÷ ${n} ＝ ${tt/n}，${tt/n} ÷ ${bx} ＝ ${p} 餘 ${q}。答案一樣！</div>`;
+          k++;if(k<T.length){const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent='下一題';b.onclick=()=>{one();show(bd)};o.append(b)}else stamp(2,o)})},
+        `1 ${bg}＝${bx} ${sm}，所以 ${r} ${bg}是 ${r} × ${bx}。`)},`想 ${n} 的乘法，最接近 ${A} 又不超過的是多少？`)})()}
+
+/* 4 切段 */
+function stCut(a){const T=[ ['{9|分}','{1|分}{30|秒}',3,540,90],['{4|時}','{40|分}',2,240,40],['{2|日}','{6|時}',1,48,6]];let k=0;
+  a.innerHTML=`<div class="card"><h2>第 4 站　切段數數</h2><p>時間除以時間，是在問「<b>裡面有幾個</b>」。先把兩個時間換成同一種單位，再一段一段切。</p></div>${alertBar(3)}${alertBar(5)}<div class="card bd"></div>`;
+  const bd=$('.bd',a);(function one(){const[x,y,u,X,Y]=T[k],sm=U[u],c=X/Y;
+    bd.innerHTML=`<p>第 ${k+1}／${T.length} 題</p><p class="stem">${md(x)} ÷ ${md(y)} ＝ ？<br>意思是：${md(x)} 裡面有幾個 ${md(y)}？</p>`;
+    const s1=add(bd);s1.innerHTML=`<h3>一、換成同一種單位（都用「${sm}」）</h3>`;
+    fill(add(s1),`${x} ＝ <<0>> ${sm}　　${y} ＝ <<1>> ${sm}`,[X,Y],()=>{const s2=add(bd);let m=0;
+      s2.innerHTML=`<h3>二、切！看可以切幾段</h3><div class="bar"></div><p class="lf"></p><div class="btns"><button type="button" class="btn go">切下 ${Y} ${sm}</button></div>`;show(s2);
+      const L=()=>$('.lf',s2).innerHTML=`已經切了 <b>${m}</b> 段，還剩 ${C(X-m*Y,u)}`;L();
+      $('.btn',s2).onclick=()=>{m++;$('.bar',s2).insertAdjacentHTML('beforeend',`<i style="width:${100/c}%;background:var(--${K[u]})">${m}</i>`);L();
+        if(m===c){$('.btns',s2).remove();const s3=add(bd);s3.innerHTML=`<h3>三、答案怎麼寫？</h3><div class="btns">${[`${c} ${sm}`,`${c}`,`${c} ${U[u-1]}`].map(t=>`<button type="button" class="btn">${t}</button>`).join('')}</div><div class="o"></div>`;show(s3);
+          $$('.btn',s3).forEach(b=>b.onclick=()=>{const o=$('.o',s3);if(b.textContent===String(c)){snd('ok');$$('.btn',s3).forEach(z=>z.disabled=true);b.classList.add('good');
+              o.innerHTML=`<div class="say ok"><b>${X} ÷ ${Y} ＝ ${c}</b>，有 ${c} 個，不寫時間單位。</div>`;k++;
+              if(k<T.length){const n=document.createElement('button');n.type='button';n.className='btn go';n.textContent='下一題';n.onclick=()=>{one();show(bd)};o.append(n)}else stamp(3,o)}
+            else{snd('no');b.disabled=true;b.classList.add('nope');o.innerHTML=boom(3,`你剛剛數到 ${c} 段。「段」是個數，不是「${b.textContent.split(' ')[1]}」。`);hit(3)}})}}},
+      `想想第 1 站的樓梯：往下走用乘的。`)})()}
+
+/* 5 拆地雷 */
+function stTrap(a){a.innerHTML=`<div class="card"><h2>第 5 站　拆地雷</h2><p>迷糊機器人算了 5 題，每一題都踩到地雷。先<b>點出第一個錯的那一行</b>，再回答一個小問題，就能拆掉它。</p></div><div class="L"></div>`;
+  const L=$('.L',a);TR.slice(1).forEach((t,j)=>{const i=j+1,c=add(L,'card');
+    c.innerHTML=`<div class="alert" style="cursor:default"><span class="no"><b>${i}</b></span><span class="tx"><b class="nm">地雷${NO[i]}　？？？</b><span>找出錯的那一行</span></span></div><p class="stem">${md(t.q)}</p><div class="ls">${t.l.map(x=>`<button type="button" class="line">${md(x)}</button>`).join('')}</div><div class="o"></div>`;
+    const ls=$$('.line',c),o=$('.o',c);ls.forEach((b,x)=>b.onclick=()=>{if(x!==t.b){snd('ok');b.classList.add('fine');b.disabled=true;o.innerHTML='<div class="say">這一行是對的，再找找看。</div>';return}
+      snd('no');ls.forEach(z=>z.disabled=true);b.classList.add('hit');$('.nm',c).textContent=`地雷${NO[i]}　${t.n}`;$('.alert .tx span',c).textContent=t.rule;
+      o.innerHTML=`<p><b>抓到了！</b>${md(t.why)}</p>${vs(t)}<p><b>估一估：</b>${md(t.feel)}</p><div class="well"><b>拆除密碼：</b>${md(t.c)}<div class="btns">${t.o.map(z=>`<button type="button" class="btn">${z}</button>`).join('')}</div><div class="say"></div></div>`;
+      const say=$('.say',o);$$('.btn',o).forEach((z,y)=>z.onclick=()=>{z.disabled=true;if(y===t.a){snd('ok');$$('.btn',o).forEach(q=>q.disabled=true);z.classList.add('good');say.className='say ok';say.innerHTML=`<b>地雷${NO[i]}拆除！</b>${md(t.e)}`;S.off[i]=1;save();mines();
+          if([1,2,3,4,5].every(q=>S.off[q])&&!$('.fin',a)){stamp(4,add(a,'card fin'))}}
+        else{snd('no');z.classList.add('nope');say.className='say bad';say.textContent='再想想上面綠色的那一邊。'}});show(o)})})}
+
+/* ---------- 題目引擎：本機原題與隨機挑戰共用 ---------- */
+// q:{ty,q,f:[{u,a}|{o:[],a,l}],s:[步驟],k:種類,p:參數}
+const num=x=>Array.isArray(x)?Q(x[0],x[1]):Q(x);
+function diag(q,vs,raw){const p=q.p||{},v=vs.map(x=>x?x.n/x.d:null);
+  if(q.k==='ratio'&&raw.some(r=>/[日時分秒天]/.test(r)))return[3,'這題在數「有幾個」，答案只寫數字就好。'];
+  if(q.k==='mul'||q.k==='div'){const bx=p.box,ot=bx===24?60:24,bg=U[p.i],sm=U[p.i+1];
+    if(q.k==='mul'){const an=p.A*p.n,bn=p.B*p.n,c=Math.floor(bn/bx),r=bn%bx,T=(p.A*bx+p.B)*p.n;
+      if(c>0&&v[0]===an&&v[1]===bn)return[2,`兩邊都乘對了！可是 ${bn} ${sm}已經裝得滿一盒（${bx}），要裝箱進位。`];
+      if(c>0&&v[0]===an&&v[1]===r)return[2,`${r} ${sm}對了，可是裝滿的 ${c} 盒不見了，要加到「${bg}」：${an} ＋ ${c}。`];
+      if((v[0]===an+Math.floor(bn/ot)&&v[1]===bn%ot)||(v[0]===Math.floor(T/ot)&&v[1]===T%ot))return[1,`你用 ${ot} 來裝箱了。${sm}變成${bg}，一盒是 ${bx}。`]}
+    else{const T=p.A*bx+p.B,r=p.A%p.n,b=Math.floor(p.A/p.n);
+      if(v[0]===b&&r&&v[1]===Math.floor(p.B/p.n))return[2,`${p.A} ÷ ${p.n} 還剩 ${r} ${bg}，不能丟掉！要拆成 ${r*bx} ${sm}再分。`];
+      if(v[0]===b&&r&&v[1]===Math.floor((r*ot+p.B)/p.n))return[1,`剩下的 ${r} ${bg}拆箱時用了 ${ot}。1 ${bg}＝${bx} ${sm}。`]}
+    if(v.length===2&&v[1]!==null&&v[1]>=bx)return[2,`「${sm}」那一格有 ${v[1]}，還裝得滿一盒（${bx}）。`]}
+  if(p.w60!==undefined&&v[0]===p.w60)return[1,'你把一天當成 60 小時了。日變成時，要 × 24。'];
+  if(p.rev!==undefined&&v[0]!==null&&Math.abs(v[0]-p.rev)<1e-9)return[5,'前後放反了。要看全部的時間裡面，有幾個「一次的時間」。'];
+  for(let i=0;i<q.f.length;i++){if(q.f[i].o||v[i]===null)continue;const a=num(q.f[i].a),x=a.n/a.d;
+    if(x&&(Math.abs(v[i]*10-x)<1e-9||Math.abs(v[i]-x*10)<1e-9||v[i]*100===x))return[4,v[i]<x?`第 ${i+1} 格少了 0。`:`第 ${i+1} 格多了 0。`]}
+  return null}
+function renderQ(host,q,end){let tries=0,over=false;
+  host.innerHTML=`<p><span class="ver">${q.ty}</span></p><div class="stem">${md(q.q)}</div><div class="row fs">${q.f.map((f,i)=>f.o?`<div style="width:100%">${f.l?`<div>${md(f.l)}</div>`:''}<div class="btns" data-f="${i}">${f.o.map((o,j)=>`<button type="button" class="btn" data-j="${j}">${md(o)}</button>`).join('')}</div></div>`:
+     `<label class="row" style="margin:0">${f.l?`<span>${md(f.l)}</span>`:''}<input class="n" autocomplete="off" inputmode="${f.t||Array.isArray(f.a)?'text':'decimal'}" data-f="${i}" aria-label="${f.u||'答案'}">${f.u?`<span>${f.u}</span>`:''}</label>`).join('')}</div>
+   ${q.f.some(f=>Array.isArray(f.a))?'<p><small>分數這樣打：3/4，或 1 又 1/2</small></p>':''}
+   <div class="btns"><button type="button" class="btn go ck">檢查</button><button type="button" class="btn hp">看換算樓梯</button></div><div class="hb"></div><div class="o"></div>`;
+  const sel={},ins=$$('input',host),o=$('.o',host);
+  $$('[data-j]',host).forEach(b=>b.onclick=()=>{if(over)return;const g=b.parentNode;sel[g.dataset.f]=+b.dataset.j;$$('.btn',g).forEach(x=>x.classList.toggle('on',x===b))});
+  $('.hp',host).onclick=()=>{const h=$('.hb',host);h.innerHTML=h.innerHTML?'':`<div class="well">${C(1,0)} ＝ ${C(24,1)}　${C(1,1)} ＝ ${C(60,2)}　${C(1,2)} ＝ ${C(60,3)}<br>換小單位用乘的，換大單位用除的。</div>`};
+  const steps=()=>`<b>一步一步看</b><ol class="steps">${q.s.map(x=>`<li>${md(x)}</li>`).join('')}</ol>`;
+  const fin=ok=>{over=true;ins.forEach(x=>x.disabled=true);$('.ck',host).remove();end(ok,o)};
+  $('.ck',host).onclick=()=>{const raw=ins.map(x=>x.value),vs=[],good=[];let blank=false;
+    q.f.forEach((f,i)=>{if(f.o){if(sel[i]===undefined)blank=true;vs.push(null);good.push(sel[i]===f.a);return}
+      const x=$(`input[data-f="${i}"]`,host),t=x.value.trim();if(!t)blank=true;const r=parse(t);vs.push(r);good.push(!!r&&eq(r,num(f.a)))});
+    if(blank){snd('no');o.innerHTML='<div class="say bad">還有空格沒填完。</div>';return}
+    q.f.forEach((f,i)=>{if(!f.o)$(`input[data-f="${i}"]`,host).className='n '+(good[i]?'v':'x');else $$(`[data-f="${i}"] .btn`,host).forEach((b,j)=>{b.classList.remove('good','nope');if(sel[i]===j)b.classList.add(good[i]?'good':'nope')})});
+    if(good.every(Boolean)){snd('ok');o.innerHTML=`<div class="say ok"><b>${tries?'改對了！':'答對了！'}</b> ${steps()}</div>`;fin(tries===0);return}
+    tries++;snd('no');let d=diag(q,vs,raw);const ci=q.f.findIndex((f,i)=>f.o&&!good[i]);if(!d&&ci>=0&&q.k==='ratio')d=[3,'時間 ÷ 時間，是在數「有幾個」，不是多久。'];
+    let h=d?boom(d[0],d[1]):'<div class="say bad">還差一點。先寫下兩個時間各是多少小單位，再算一次。</div>';if(d)hit(d[0]);
+    if(tries>=2){h+=`<div class="say">${steps()}</div>`;o.innerHTML=h;fin(false)}else o.innerHTML=h+'<p>改一改，再按一次「檢查」。</p>';show(o)};
+  ins.forEach((x,i)=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ins[i+1]?ins[i+1].focus():$('.ck',host)&&$('.ck',host).click()}})}
+
+/* ---------- 隨機出題 ---------- */
+const two=(T,i)=>{const b=FAC[i],A=Math.floor(T/b),B=T%b;return(A?`{${A}|${U[i]}}`:'')+(B||!A?`{${B}|${U[i+1]}}`:'')};
+const G={
+ conv(){const t=rnd(0,3);
+  if(t===0){const[d,ns]=pick([ [2,[1]],[3,[1,2]],[4,[1,3]],[6,[1,5]],[8,[1,3,7]],[12,[7,11]]]),n=pick(ns),w=rnd(0,4),v=Q(w*d+n,d),h=step(v,0,1),m=step(h,1,2);
+   return{ty:'換算',q:`${w||''}[${n}/${d}] 日 ＝（　）時 ＝（　）分`,f:[{u:'時',a:h.n},{u:'分',a:m.n}],s:[`日 → 時，往下走 × 24：{${h.n}|時}`,`時 → 分，往下走 × 60：${h.n} × 60 ＝ {${m.n}|分}`],k:'conv',p:{w60:v.n*60/v.d}}}
+  if(t===1){const i=rnd(1,2),x=pick([12,15,24,35,45,52,64,75,125,175,225,325]),dec=x>100?100:10,v=x/dec,a=x*60/dec;return{ty:'換算',q:`${v} ${U[i]} ＝（　）${U[i+1]}`,f:[{u:U[i+1],a:Q2(a)}],s:[`${U[i]} → ${U[i+1]}，往下走 × 60。`,`${v} × 60 ＝ {${a}|${U[i+1]}}`],k:'conv'}}
+  if(t===2){const h=pick([30,40,50,52,75,80,100,110,130]),A=Math.floor(h/24),B=h%24;return{ty:'換算',q:`${h} 時 ＝（　）日（　）時`,f:[{u:'日',a:A},{u:'時',a:B}],s:['時 → 日，往上走，一盒 24：÷ 24',`${h} ÷ 24 ＝ ${A} 餘 ${B}，所以是 {${A}|日}{${B}|時}`],k:'mul',p:{A:0,B:h,n:1,box:24,i:0}}}
+  const[i,x]=pick([ [3,20],[3,45],[2,15],[2,40],[2,12],[1,6],[1,9],[1,18]]),f=FAC[i-1],r=Q(x,f);return{ty:'換算',q:`${x} ${U[i]} ＝（　）${U[i-1]}（用分數回答）`,f:[{u:U[i-1],a:[r.n,r.d]}],s:[`${U[i]} → ${U[i-1]}，往上走 ÷ ${f}。`,`${x} ÷ ${f} ＝ [${x}/${f}]，約分是 [${r.n}/${r.d}]`],k:'conv',p:i===1?{w60:x/60}:{}}},
+ mul(story){const i=story?0:rnd(0,2),b=FAC[i];let A,B,n;do{A=rnd(1,6);B=i?rnd(2,11)*5+pick([0,0,2]):rnd(3,23);n=rnd(3,9)}while(B*n<b||B>=b);
+  const an=A*n,bn=B*n,c=Math.floor(bn/b),r=bn%b,bg=U[i],sm=U[i+1];
+  return{ty:story?'應用題':'乘法進位',q:story?pick([`太空站每 ${A} 日 ${B} 時補給一次，${n} 次一共隔了幾日幾時？`,`一種種子發芽要 ${A} 日 ${B} 時，一批接一批種 ${n} 批，一共要幾日幾時？`]):`${A} ${bg} ${B} ${sm} × ${n} ＝（　）${bg}（　）${sm}`,f:[{u:bg,a:an+c},{u:sm,a:r}],
+   s:[`各自乘：{${an}|${bg}}{${bn}|${sm}}`,`裝箱：${bn} ÷ ${b} ＝ ${c}${r?` 餘 ${r}`:''}`,`加過去：${an} ＋ ${c} ＝ ${an+c}，答案是 {${an+c}|${bg}}{${r}|${sm}}`],k:'mul',p:{A,B,n,box:b,i}}},
+ div(){const i=rnd(0,2),b=FAC[i];let p,q,n,T,A;do{p=rnd(1,5);q=i?rnd(1,11)*5+pick([0,1,3]):rnd(1,23);n=rnd(3,8);T=(p*b+q)*n;A=Math.floor(T/b)}while(q>=b||A%n===0);
+  const B=T%b,r=A%n,bg=U[i],sm=U[i+1];return{ty:'除法拆箱',q:`${A} ${bg} ${B} ${sm} ÷ ${n} ＝（　）${bg}（　）${sm}`,f:[{u:bg,a:p},{u:sm,a:q}],
+   s:[`先分大的：${A} ÷ ${n} ＝ ${p} 餘 ${r}`,`拆箱：{${r}|${bg}} ＝ ${r*b} ${sm}，加上 ${B} 是 {${r*b+B}|${sm}}`,`再分小的：${r*b+B} ÷ ${n} ＝ {${q}|${sm}}`],k:'div',p:{A,B,n,box:b,i}}},
+ ratio(){const i=rnd(0,2),b=FAC[i],P=pick(i?[20,30,40,45,75,80,90,100,150]:[4,8,9,16,18,30,36]),L=[];for(let c=2;c<=24;c++)if(P*c%b===0&&P*c>b)L.push(c);const c=pick(L),T=P*c,sm=U[i+1];
+  return{ty:'時間÷時間',q:`${T/b} ${U[i]} ÷ ${two(P,i)} ＝（　）`,f:[{u:'',a:c},{o:['不寫，這是「幾個」',`寫「${U[i]}」`,`寫「${sm}」`],a:0,l:'答案要寫時間單位嗎？'}],
+   s:[`換成同單位：${T/b} ${U[i]} ＝ {${T}|${sm}}，${two(P,i)} ＝ {${P}|${sm}}`,`${T} ÷ ${P} ＝ ${c}，表示有 ${c} 個，不寫單位。`],k:'ratio',p:{rev:P/T}}},
+ word(){return[()=>G.mul(1),
+  ()=>{const h=rnd(8,10),m=pick([10,20,40,45]),e=rnd(4,7),d=(12+e)*60-h*60-m,n=rnd(5,9),T=d*n,D=Math.floor(T/1440),H=Math.floor(T%1440/60),M=T%60;
+   return{ty:'應用題',q:`圖書館志工每天上午 ${h} 時 ${m} 分開始服務，下午 ${e} 時結束。服務 ${n} 天，合起來是幾日幾時幾分？（1 日＝24 時）`,f:[{u:'日',a:D},{u:'時',a:H},{u:'分',a:M}],
+    s:[`下午 ${e} 時 ＝ ${12+e} 時。${12+e} 時 － ${h} 時 ${m} 分 ＝ ${two(d,1)}`,`× ${n}：{${Math.floor(d/60)*n}|時}{${d%60*n}|分}，裝箱後是 ${two(T,1)}`,`時再裝箱（÷ 24）：{${D}|日}{${H}|時}{${M}|分}`],k:'w'}},
+  ()=>{let a,b,k;do{a=rnd(40,200);b=rnd(20,150);k=rnd(4,15)}while((a+b)*k%60||a===b);const T=(a+b)*k;
+   return{ty:'應用題',q:`兩個鐘對準以後，紅鐘每天慢 ${a} 秒，藍鐘每天快 ${b} 秒。幾天後兩個鐘會相差 ${T/60} 分？`,f:[{u:'天',a:k}],s:[`一個慢、一個快，越走越開，每天相差 ${a} ＋ ${b} ＝ {${a+b}|秒}`,`${T/60} 分 ＝ {${T}|秒}`,`${T} ÷ ${a+b} ＝ ${k} 天`],k:'w',p:{rev:(a+b)/T}}},
+  ()=>{let d,n,e;do{d=rnd(2,18);n=pick([6,8,9,12,15,16]);e=d*24/n}while(!Number.isInteger(e)||e<3||e>40);return G.lamp(d,n,e)},
+  ()=>{let P,c;do{P=pick([70,75,80,95,100,105,110,130]);c=rnd(10,26)}while(P*c%60||P*c<=1440||P*c>2400);const H=P*c/60;
+   return{ty:'應用題',q:`烘一批餅乾要 ${two(P,1)}，烤箱不停地烤 ${two(H,0)}，可以烘幾批？`,f:[{u:'批',a:c}],s:[`一批：{${P}|分}`,`全部：${two(H,0)} ＝ {${H}|時} ＝ {${H*60}|分}`,`全部 ÷ 一批：${H*60} ÷ ${P} ＝ ${c} 批`],k:'w',p:{rev:P/(H*60)}}},
+  ()=>{const a=pick([12,18,25]),b=pick([3,4,5]),c=a+b;let m;do{m=rnd(20,59)}while([0,a].includes(m%c));const r=m%c,ad=r>a;
+   return{ty:'應用題',q:`卡通台每播 ${a} 分節目，就播 ${b} 分廣告。下午 3 時開始播節目，下午 3 時 ${m} 分正在播什麼？`,f:[{o:['節目','廣告'],a:ad?1:0}],s:[`一輪是 ${a} ＋ ${b} ＝ {${c}|分}`,`${m} ÷ ${c} ＝ ${Math.floor(m/c)} 餘 ${r}，新的一輪過了 {${r}|分}`,`節目只有 ${a} 分，${r} ${ad?'比 '+a+' 多，所以是廣告':'還在 '+a+' 裡面，所以是節目'}。`],k:'w'}}
+ ][rnd(0,5)]()},
+ lamp(d,n,e){return{ty:'應用題',q:`燈塔連續亮燈 ${d} 日，由 ${n} 位管理員平均輪流看守。每人看守幾小時？`,f:[{u:'小時',a:e}],s:[`{${d}|日} × 24 ＝ {${d*24}|時}`,`${d*24} ÷ ${n} ＝ ${e} 小時`],k:'w',p:{w60:d*60/n}}}};
+function Q2(x){const r=Math.round(x*100);return r%100?[r/gcd(r,100),100/gcd(r,100)]:r/100}
+
+/* 6 挑戰 */
+const MIX=[ ['全部混合',null],['只練換算',['conv']],['只練乘法進位',['mul']],['只練除法拆箱',['div']],['只練時間÷時間',['ratio']],['只練應用題',['word']]];
+function stGo(a){a.innerHTML=`<div class="card bd"></div>`;const bd=$('.bd',a);
+  (function menu(){bd.innerHTML=`<h2>第 6 站　終點挑戰</h2><p>一輪 8 題，每次數字都不一樣。答錯可以改一次；踩到地雷會拉警報，最後告訴你哪個地雷最常踩。</p><div class="btns">${MIX.map(m=>`<button type="button" class="btn">${m[0]}</button>`).join('')}</div>`;
+    $$('.btn',bd).forEach((b,i)=>b.onclick=()=>run(MIX[i][1]||['conv','mul','ratio','div','word','conv','mul','word']))})();
+  function run(ks){const N=8,res=[],h0={...S.hits};let n=0;const seen=new Set();
+    (function nx(){if(n===N)return sum();let q,g=0;do{q=G[ks[n%ks.length]]()}while(seen.has(q.q)&&g++<20);seen.add(q.q);
+      bd.innerHTML=`<div class="pips" aria-label="第 ${n+1} 題，共 ${N} 題">${Array.from({length:N},(_,i)=>`<i class="${i<n?(res[i].ok?'o':'x'):i===n?'c':''}"></i>`).join('')}</div><div class="q"></div>`;
+      renderQ($('.q',bd),q,(ok,o)=>{res.push({ok,ty:q.ty});n++;$$('.pips i',bd)[n-1].className=ok?'o':'x';const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent=n===N?'看結果':'下一題';b.onclick=()=>{nx();scrollTo({top:bd.offsetTop-20,behavior:'smooth'})};o.append(b);show(b)})})();
+    function sum(){const ok=res.filter(r=>r.ok).length,ty={};res.forEach(r=>{(ty[r.ty]=ty[r.ty]||[0,0])[1]++;if(r.ok)ty[r.ty][0]++});
+      const h=[1,2,3,4,5].map(i=>[i,(S.hits[i]||0)-(h0[i]||0)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]);const GO={1:0,2:1,3:3,4:4,5:3};
+      bd.innerHTML=`<h2>一次就答對 ${ok}／${N} 題</h2>${Object.entries(ty).map(([k,v])=>`<div class="stat"><span>${k}</span><div class="b"><i style="width:${v[0]/v[1]*100}%"></i></div><span>${v[0]}／${v[1]}</span></div>`).join('')}
+        <h3>這一輪踩到的地雷</h3>${h.length?h.map(([i,c])=>alertBar(i).replace('（點開看例子）',`　這輪踩了 ${c} 次`)).join(''):'<p>一個都沒踩到！</p>'}
+        <div class="btns"><button type="button" class="btn go ag">再來一輪</button>${h.length?`<button type="button" class="btn bk">回「${ST[GO[h[0][0]]].t}」複習</button>`:''}<button type="button" class="btn mn">換題型</button></div>`;
+      bindAlerts(bd);$('.ag',bd).onclick=()=>run(ks);$('.mn',bd).onclick=()=>stGo2();if($('.bk',bd))$('.bk',bd).onclick=()=>go(GO[h[0][0]]);
+      if(ok>=6){if(!S.done[5]){S.done[5]=1;save();track()}snd('win')}}
+    const stGo2=()=>go(5)}}
+
+
+/* ---------- 啟動 ---------- */
+const th=$('#theme'),paint=()=>th.textContent=document.documentElement.dataset.theme==='dark'?'日間':'夜間';paint();
+th.onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('g5-time-theme',n)}catch(e){}paint()};
+mines();go(Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),ST.length-1));
+</script>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+</body>
+</html>
