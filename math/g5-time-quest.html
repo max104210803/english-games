@@ -54,6 +54,40 @@ html[data-theme="dark"] .mine{border-color:var(--warn)}
 .u.d{background:var(--d)}.u.h{background:var(--h)}.u.m{background:var(--m)}.u.s{background:var(--s)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.82em;margin:0 .15em}
 .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+/* 題目框 */
+.qbox{border:3px solid var(--ink);border-radius:12px;background:var(--bg);padding:10px 14px;margin:0 0 12px}
+.qbox>span{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 9px;font-size:.86rem;font-weight:800}
+.qbox>b{display:block;font-size:1.4rem;line-height:1.6;margin:4px 0 2px}
+.qbox>b.story{font-size:1.18rem}.eqline{font-size:1.1rem;font-weight:700;margin:2px 0 4px}
+.qbox>small{display:block;color:var(--muted);font-size:.92rem}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:6px 0 0}
+.route i{font-style:normal;border-radius:6px;padding:0 8px;border:2px solid var(--line);font-weight:700}
+.route i.ok{border-color:var(--ok);background:var(--okbg)}.route i.now{border-color:var(--ink);background:var(--warn);color:var(--warnink)}
+.ask{font-weight:800;font-size:1.08rem;background:var(--well);border-left:6px solid var(--warn);border-radius:6px;padding:8px 12px;margin:12px 0 6px}
+.ask:empty{display:none}
+.ex3>div{margin:10px 0}.ex3>div>b:first-child{display:block;font-size:1.02rem}.ex3 p{margin:.2em 0}
+.ex3 .mem{background:var(--bad);color:var(--on);border-radius:10px;padding:10px 14px}
+.chain{margin:6px 0 0;padding-left:1.4em}.chain li{margin:4px 0}
+/* 消單位 */
+.uw{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.uw i{font-style:normal}
+.uw.d{color:var(--d)}.uw.h{color:var(--h)}.uw.m{color:var(--m)}.uw.s{color:var(--s)}
+.uw .cut{position:relative;opacity:.75}
+.uw .cut::after{content:"";position:absolute;left:-4px;right:-4px;top:46%;height:4px;border-radius:2px;background:var(--bad);transform:rotate(-16deg);animation:cut .35s}
+@keyframes cut{from{right:100%}}
+.fr.uf{font-size:1em;line-height:1.45;margin:0 .2em}.fr.uf>span:first-child{padding:0 .4em}
+.eqn{font-size:1.3rem;line-height:2.1}
+.eqn .w0{white-space:nowrap}
+.pk{display:grid;grid-template-columns:4em 1fr;gap:8px;align-items:center;margin:8px 0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:440px}.seg .btn{text-align:center;padding:4px 2px;line-height:1.3}
+.lg{flex:none;white-space:nowrap}
+.ub{background:var(--warn);color:var(--warnink);border:2px dashed var(--warnink);border-radius:8px;padding:0 .4em;min-height:44px;font-weight:800;animation:beat 1s infinite alternate}
+@keyframes beat{to{transform:scale(1.1)}}
+.same{margin:10px 0}.same>div{display:flex;height:38px;border-radius:7px;overflow:hidden;margin:4px 0;color:var(--on);font-weight:800}
+.same>div i{flex:1;display:grid;place-items:center;font-style:normal;font-size:.86rem;min-width:0;border-right:2px solid var(--well)}
+.flip{animation:flip .4s}
+@keyframes flip{from{transform:rotateX(90deg)}}
+.cardbtn{min-height:78px;min-width:92px;border:3px solid var(--ink);border-radius:10px;background:var(--bg);padding:6px 12px;text-align:center}
+.cardbtn:hover:not(:disabled){background:var(--panel)}.cardbtn:disabled{opacity:.4}
 /* 按鈕 */
 .btns{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
 .btn{min-height:46px;border-radius:9px;border:2px solid var(--ink);background:var(--panel);padding:5px 15px;font-weight:700;text-align:left}
@@ -90,15 +124,16 @@ input.n.x{border-color:var(--bad);background:var(--badbg)}input.n.v{border-color
 .vs h4{margin:0 0 4px;font-size:1rem}.vs .w h4{color:var(--bad)}.vs .r h4{color:var(--ok)}
 .vs .w del{text-decoration-color:var(--bad);text-decoration-thickness:3px}
 /* 樓梯 */
-.stairs{position:relative;height:292px;margin:8px 0 4px}
-.step{position:absolute;bottom:0;width:25%;border-radius:8px 8px 0 0;color:var(--on);text-align:center;font-weight:800;font-size:1.5rem;padding-top:8px}
+.stairs{position:relative;height:190px;margin:4px 0}
+.step{position:absolute;bottom:0;width:25%;border-radius:8px 8px 0 0;color:var(--on);text-align:center;font-weight:800;font-size:1.25rem;padding-top:2px}
 .gap{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:3px 8px;font-size:.84rem;font-weight:700;line-height:1.35;text-align:center;z-index:2}
 .tok{position:absolute;width:25%;text-align:center;transition:left .55s cubic-bezier(.3,1.35,.5,1),bottom .55s cubic-bezier(.3,1.35,.5,1);z-index:3;padding-bottom:5px}
 .tok>span{display:inline-block;background:var(--ink);color:var(--bg);border-radius:10px;padding:5px 10px;font-weight:900;font-size:1.12rem;line-height:1.3;min-width:3em;position:relative;font-variant-numeric:tabular-nums}
 .tok>span::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--ink)}
-.log{margin:0;padding:0;list-style:none}
-.log li{padding:8px 0;border-top:1px solid var(--line)}
-.log small{display:block;color:var(--muted);font-size:.9rem}
+.log{margin:8px 0 0;padding:10px 14px;background:var(--well);border-radius:10px;min-height:3.2em}
+.log .big{font-size:1.15rem}
+.log small{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.log .from{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
 /* 裝箱 */
 .dots{display:grid;gap:3px;max-width:560px}
 .dots i{aspect-ratio:1;border-radius:50%}
@@ -135,7 +170,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .ogrid .bad{border-color:var(--bad)}.ogrid .now{box-shadow:0 0 0 3px var(--warn)}.ogrid .fixed{border-color:var(--ok);background:var(--okbg)}
 dialog{border:0;border-radius:14px;padding:20px;max-width:620px;width:calc(100% - 28px);background:var(--panel);color:var(--ink)}
 dialog::backdrop{background:rgba(10,14,20,.62)}
-@media(max-width:560px){input.n{width:3.9em}.vs{grid-template-columns:1fr}.card{padding:14px}h1{font-size:1.5rem}.stairs{height:262px}.step{font-size:1.25rem}.tok>span{font-size:.98rem;padding:4px 7px;min-width:0}.gap{font-size:.74rem;padding:2px 5px}.stat{grid-template-columns:6.6em 1fr 3.4em}}
+@media(max-width:560px){input.n{width:3.9em}.pk{grid-template-columns:1fr;gap:4px}.vs{grid-template-columns:1fr}.card{padding:14px}h1{font-size:1.5rem}.stairs{height:170px}.step{font-size:1.05rem}.tok>span{font-size:.98rem;padding:4px 7px;min-width:0}.gap{font-size:.74rem;padding:2px 5px}.stat{grid-template-columns:6.6em 1fr 3.4em}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -143,7 +178,7 @@ dialog::backdrop{background:rgba(10,14,20,.62)}
 <div class="wrap">
   <div class="top"><div><a class="back" href="../index.html">← 回學習小站</a>
     <h1>時間換算列車</h1>
-    <p class="sub">日、時、分、秒怎麼換？一站一站搞懂，順便拆掉 5 個最常踩的地雷。</p></div>
+    <p class="sub">日、時、分、秒怎麼換？一站一站搞懂，順便拆掉 6 個最常踩的地雷。</p></div>
     <button class="btn" id="theme" type="button">夜間</button></div>
   <nav class="track" id="track" aria-label="站點"></nav>
   <div class="mines" id="mines" aria-label="地雷板"></div>
@@ -164,7 +199,12 @@ const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const fmt=q=>{if(q.d===1)return String(q.n);const w=Math.floor(q.n/q.d);return(w?w:'')+frac(q.n-w*q.d,q.d)};
 const C=(v,u)=>{const i=typeof u==='number'?u:U.indexOf(u);return`<b class="u ${K[i]}">${typeof v==='object'?fmt(v):v}<i>${U[i]}</i></b>`};
 // 文字標記：{12|時} 變成有顏色的單位數字；[3/4] 變成直式分數
-const md=s=>String(s).replace(/\{([^|}]+)\|([日時分秒])\}/g,(_,v,u)=>C(v.replace(/\[(\d+)\/(\d+)\]/g,(_,a,b)=>frac(a,b)),u)).replace(/\[(\d+)\/(\d+)\]/g,(_,a,b)=>frac(a,b));
+const EN=['day','hr','min','sec'];
+const uw=(n,u,cut,en)=>`<b class="uw ${K[u]}">${n===''?'':`<span>${n}</span> `}<i class="${cut?'cut':''}">${(en?EN:U)[u]}</i></b>`;
+const ufr=(a,b)=>`<span class="fr uf"><span>${a}</span><span>${b}</span></span>`;
+// 換算卡 ⟨60 分|1 時⟩
+const cardMd=(_,a,b)=>{const f=t=>{const[n,u]=t.split(' ');return uw(n,U.indexOf(u))};return ufr(f(a),f(b))};
+const md=s=>String(s).replace(/⟨([^|⟩]+)\|([^⟩]+)⟩/g,cardMd).replace(/\{([^|}]+)\|([日時分秒])\}/g,(_,v,u)=>C(v.replace(/\[(\d+)\/(\d+)\]/g,(_,a,b)=>frac(a,b)),u)).replace(/\[(\d+)\/(\d+)\]/g,(_,a,b)=>frac(a,b));
 function parse(t){t=t.replace(/[０-９．／]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).trim();let m;
   if(m=t.match(/^(\d+)\s*[又 ]\s*(\d+)\/(\d+)$/))return +m[3]?Q(+m[1]*+m[3]+ +m[2],+m[3]):null;
   if(m=t.match(/^(\d+)\/(\d+)$/))return +m[2]?Q(+m[1],+m[2]):null;
@@ -175,45 +215,52 @@ const KEY='g5-time-site';let S={done:{},off:{},hits:{},fix:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
-/* ---------- 五個地雷 ---------- */
+/* ---------- 六個地雷 ---------- */
 const TR=[null,
- {n:'一天是 24 小時，不是 60',rule:'分、秒裝 60；只有「時變成日」裝 24。',
+ {n:'時換成日，要除以 24',rule:'1 日＝24 時：時換成日 ÷ 24。分換成時、秒換成分才是 ÷ 60。',
   q:'太空船繞行星一圈要 {1|日}{6|時}，繞 6 圈要多久？',
   l:['{1|日}{6|時} ＝ {30|時}','{30|時} × 6 ＝ {180|時}','180 ÷ 60 ＝ 3，所以是 {3|日}'],b:2,
-  why:'時要變成日，一盒是 24 時。這裡用 60 去裝，裝錯盒子了。',w:'180 ÷ <del>60</del> ＝ 3 → {3|日}',r:'180 ÷ <b>24</b> ＝ 7 餘 12 → {7|日}{12|時}',
-  feel:'一圈就要一天多，繞 6 圈一定超過 6 天。算出 3 天，馬上知道不對。',
-  c:'{100|時} 是幾日幾時？要除以多少？',o:['÷ 24','÷ 60'],a:0,e:'100 ÷ 24 ＝ 4 餘 4，是 {4|日}{4|時}。'},
- {n:'裝滿的盒子不能丟掉',rule:'裝滿一盒，就變成 1 個大單位，要「加」到前面那一格。',
+  why:'問「180 時是幾天」，就是問 180 裡面有幾個 24，因為 1 天有 24 小時。這裡卻除以 60（60 是 1 時有 60 分用的）。',w:'180 ÷ <del>60</del> ＝ 3 → {3|日}',r:'180 ÷ <b>24</b> ＝ 7 … 12 → {7|日}{12|時}',
+  feel:'繞一圈就超過 1 天，繞 6 圈一定超過 6 天。只算出 3 天，一定錯了。',
+  c:'{100|時} 是幾日幾時？要除以多少？',o:['÷ 24','÷ 60'],a:0,e:'1 天有 24 小時，100 ÷ 24 ＝ 4 … 4，是 {4|日}{4|時}。'},
+ {n:'分滿 60，要換成 1 時加上去',rule:'每 60 分換成 1 時，加到「時」上面；「分」只留下不到 60 的部分。',
   q:'一場表演 {5|時}{15|分}，演 8 場共多久？',
-  l:['5 × 8 ＝ {40|時}','15 × 8 ＝ {120|分}','120 分剛好裝滿，所以分是 0','答：{40|時}{0|分}'],b:3,
-  why:'120 分裝成 2 盒，就是 2 時。分變成 0 沒錯，但這 2 時要加到前面去。',w:'{40|時}{120|分} → <del>{40|時}{0|分}</del>',r:'{40|時}{120|分} → 40 ＋ 2 → {42|時}{0|分}',
-  feel:'把 120 分鐘寫成 0，等於兩個小時憑空消失了。',
-  c:'{9|時}{180|分} 整理以後是多少？',o:['9 時 0 分','12 時 0 分','9 時 3 分'],a:1,e:'180 分 ＝ 3 盒 ＝ 3 時，9 ＋ 3 ＝ 12。'},
- {n:'時間 ÷ 時間，答案沒有單位',rule:'問的是「有幾個」，不是「多久」。',
+  l:['5 × 8 ＝ {40|時}','15 × 8 ＝ {120|分}','120 分剛好是 2 個 60，所以分寫 0','答：{40|時}{0|分}'],b:3,
+  why:'120 分是 2 個 60 分，也就是 2 小時。分寫成 0 是對的，可是這 2 小時要加到 40 時上面，不能不見。',w:'{40|時}{120|分} → <del>{40|時}{0|分}</del>',r:'120 分 ＝ 2 時，40 ＋ 2 ＝ 42 → {42|時}{0|分}',
+  feel:'把 120 分鐘寫成 0，等於 2 個小時不見了。整理後，總時間不能變少。',
+  c:'{9|時}{180|分} 整理以後是多少？',o:['9 時 0 分','12 時 0 分','9 時 3 分'],a:1,e:'180 分是 3 個 60 分，就是 3 時；9 ＋ 3 ＝ 12，是 {12|時}{0|分}。'},
+ {n:'時間 ÷ 時間，答案沒有單位',rule:'問「裡面有幾個」，答案只寫數字，不寫日、時、分、秒。',
   q:'{4|日} 裡面有幾個 {6|時}？',
   l:['{4|日} ＝ {96|時}','96 ÷ 6 ＝ 16','答：{16|時}'],b:2,
-  why:'這裡在數「有幾段 6 時」。數出來是 16 段，不是 16 小時。',w:'{96|時} ÷ {6|時} ＝ <del>{16|時}</del>',r:'{96|時} ÷ {6|時} ＝ <b>16</b>（16 個）',
-  feel:'就像 12 顆糖，每 3 顆裝一包，是 4 包，不是 4 顆。',
-  c:'{6|分} ÷ {2|分} ＝ ？',o:['3 分','3','3 秒'],a:1,e:'6 分裡面有 3 個 2 分。'},
- {n:'0 不能少，也不能多',rule:'× 60：先 × 6，再補一個 0。算完估一下大小。',
+  why:'這題在問：4 天可以分成幾段「6 小時」？答案是 16 段，所以只寫 16，不寫「時」。',w:'{96|時} ÷ {6|時} ＝ <del>{16|時}</del>',r:'{96|時} ÷ {6|時} ＝ <b>16</b>（16 段）',
+  feel:'就像 12 顆糖，每 3 顆裝一包，答案是 4 包，不是 4 顆。',
+  c:'{6|分} ÷ {2|分} ＝ ？',o:['3 分','3','3 秒'],a:1,e:'6 分裡面有 3 個 2 分，答案是 3。'},
+ {n:'× 60 或 ÷ 60，0 的個數要算對',rule:'× 60 ＝ 先 × 6，再在後面補 1 個 0。算完估一估大小。',
   q:'{2[1/2]|日} 是多少秒？',
   l:['2[1/2] × 24 ＝ {60|時}','60 × 60 ＝ {3600|分}','3600 × 60 ＝ {21600|秒}'],b:2,
-  why:'3600 × 6 ＝ 21600，還要再補一個 0，才是 × 60。',w:'3600 × 60 ＝ <del>21600</del>',r:'3600 × 6 ＝ 21600 → 補 0 → {216000|秒}',
-  feel:'3600 有兩個 0，60 有一個 0，答案最後面至少要有三個 0。',
-  c:'{450|秒} ÷ {150|秒} ＝ ？',o:['30','3','300'],a:1,e:'150 × 3 ＝ 450。如果是 30，150 × 30 ＝ 4500，太大了。'},
- {n:'先想清楚：誰除以誰',rule:'「可以做幾次」＝ 全部的時間 ÷ 做一次的時間。',
+  why:'3600 × 60：先算 3600 × 6 ＝ 21600，還要在後面補一個 0，變成 216000。這裡忘了補 0。',w:'3600 × 60 ＝ <del>21600</del>',r:'3600 × 6 ＝ 21600，補 1 個 0 → {216000|秒}',
+  feel:'3600 後面有 2 個 0，60 後面有 1 個 0，答案後面至少要有 3 個 0。',
+  c:'{450|秒} ÷ {150|秒} ＝ ？',o:['30','3','300'],a:1,e:'150 × 3 ＝ 450，所以是 3。如果是 30，150 × 30 ＝ 4500，太大了。'},
+ {n:'問「可以做幾次」，用全部 ÷ 一次',rule:'可以做幾次 ＝ 全部的時間 ÷ 做一次要的時間。',
   q:'烤一爐麵包要 {1|時}{40|分}，{1|日}{1|時} 可以烤幾爐？',
   l:['{1|時}{40|分} ＝ {100|分}','{1|日}{1|時} ＝ {25|時} ＝ {1500|分}','100 ÷ 1500 ＝ 幾爐'],b:2,
-  why:'要看「1500 分裡面有幾個 100 分」，全部的時間要放前面。',w:'<del>100 ÷ 1500</del>',r:'1500 ÷ 100 ＝ 15 → 15 爐',
-  feel:'一天多的時間，一定可以烤很多爐，答案不會比 1 小。',
-  c:'洗一車要 {20|分}，{3|時} 可以洗幾車？',o:['20 ÷ 180','180 ÷ 20','20 × 3'],a:1,e:'3 時 ＝ 180 分，180 ÷ 20 ＝ 9 車。'}];
-const NO=['','①','②','③','④','⑤'];
+  why:'一共有 1500 分，每烤一爐用掉 100 分。要問的是：1500 裡面有幾個 100？所以是 1500 ÷ 100。這裡前後放反了。',w:'<del>100 ÷ 1500</del>',r:'1500 ÷ 100 ＝ 15 → 15 爐',
+  feel:'一天多的時間可以烤很多爐，答案一定比 1 大。',
+  c:'洗一車要 {20|分}，{3|時} 可以洗幾車？',o:['20 ÷ 180','180 ÷ 20','20 × 3'],a:1,e:'3 時 ＝ 180 分；180 裡面有 9 個 20，是 9 車。'},
+ {n:'換算卡要讓單位一上一下',rule:'想消掉哪個單位，就把它放在卡片「下面」。',
+  q:'{3|時} 是多少秒？先換成分，再換成秒。',
+  l:['要消掉「時」，留下「分」','卡片要用 ⟨60 分|1 時⟩ 這張','算式：3 時 × ⟨1 時|60 分⟩'],b:2,
+  why:'3 時要換成分，要把「時」消掉。「時」要一個在上、一個在下才能消掉；這張卡把「時」放在上面，兩個「時」都在上面，消不掉。',w:'3 時 × <del>⟨1 時|60 分⟩</del>',r:'3 時 × ⟨60 分|1 時⟩ ＝ {180|分}，再 × ⟨60 秒|1 分⟩ ＝ {10800|秒}',
+  feel:'分比時小，換成分，數字一定要變大。',
+  c:'{120|分} 要換成「時」，要乘哪一張？',o:['⟨60 分|1 時⟩','⟨1 時|60 分⟩'],a:1,e:'「分」放在下面才能消掉：120 ÷ 60 ＝ {2|時}。'}];
+const NO=['','①','②','③','④','⑤','⑥'];
 function mines(){$('#mines').innerHTML='<b>地雷板</b>'+TR.slice(1).map((t,i)=>{i++;const h=S.hits[i]||0;
   return`<button type="button" class="mine ${S.off[i]?'off':''}" data-t="${i}" title="${t.n}" aria-label="地雷 ${i}：${t.n}${S.off[i]?'，已拆除':''}${h?`，踩過 ${h} 次`:''}">${NO[i]}${S.off[i]?' ✓':''}${h?`<em>${h}</em>`:''}</button>`}).join('')+'<small>點號碼隨時看提醒</small>';
   $$('.mine').forEach(b=>b.onclick=()=>openTrap(+b.dataset.t))}
-const vs=t=>`<div class="vs"><div class="w"><h4>✗ 踩雷</h4>${md(t.w)}</div><div class="r"><h4>✓ 這樣才對</h4>${md(t.r)}</div></div>`;
+const vs=t=>`<div class="vs"><div class="w"><h4>✗ 錯的算法</h4>${md(t.w)}</div><div class="r"><h4>✓ 對的算法</h4>${md(t.r)}</div></div>`;
 const alertBar=i=>`<button type="button" class="alert" data-t="${i}"><span class="no"><b>${i}</b></span><span class="tx"><b>小心地雷：${TR[i].n}</b><span>${TR[i].rule}（點開看例子）</span></span></button>`;
-function openTrap(i){const t=TR[i],d=$('#dlg');d.innerHTML=`<h2>地雷${NO[i]}　${t.n}</h2>${vs(t)}<p>${md(t.why)}</p><p><b>估一估：</b>${md(t.feel)}</p><div class="boom"><b class="t">記住這句</b><div class="rule">${t.rule}</div></div><div class="btns"><button class="btn go" type="button">知道了</button></div>`;
+const explain=t=>`<div class="ex3"><div><b>1 錯在哪裡</b><p>${md(t.why)}</p></div>${vs(t)}<div><b>2 怎麼檢查</b><p>${md(t.feel)}</p></div><div class="mem"><b>3 記住這句</b><p>${t.rule}</p></div></div>`;
+function openTrap(i){const t=TR[i],d=$('#dlg');d.innerHTML=`<h2>地雷${NO[i]}　${t.n}</h2>${explain(t)}<div class="btns"><button class="btn go" type="button">知道了</button></div>`;
   $('.btn',d).onclick=()=>d.close();d.showModal()}
 const boom=(i,m)=>`<div class="boom" role="alert"><b class="t">踩到地雷${NO[i]}！${TR[i].n}</b>${md(m)}<div class="rule">${TR[i].rule}</div></div>`;
 function hit(i){S.hits[i]=(S.hits[i]||0)+1;save();mines()}
@@ -234,14 +281,16 @@ const add=(host,cls='')=>{const d=document.createElement('div');d.className=cls;
 const show=e=>e.scrollIntoView({block:'nearest',behavior:'smooth'});
 
 /* ---------- 站點 ---------- */
-const ST=[{t:'換算樓梯',f:stStairs},{t:'裝箱進位',f:stPack},{t:'平分拆箱',f:stDiv},{t:'切段數數',f:stCut},{t:'拆地雷',f:stTrap},{t:'終點挑戰',f:stGo}];
+const ST=[{k:'stairs',t:'換算樓梯',f:stStairs},{k:'unit',t:'消單位',f:stUnit},{k:'pack',t:'裝箱進位',f:stPack},{k:'div',t:'平分拆箱',f:stDiv},{k:'cut',t:'切段數數',f:stCut},{k:'trap',t:'拆地雷',f:stTrap},{k:'go',t:'終點挑戰',f:stGo}];
 
+['stairs','pack','div','cut','trap','go','orig'].forEach((k,i)=>{if(S.done[i]){S.done[k]=1;delete S.done[i]}}); // 舊進度轉成代號
+const at=k=>ST.findIndex(s=>s.k===k),NM=k=>`第 ${at(k)+1} 站　${ST[at(k)].t}`;
 let cur=0;
-function track(){$('#track').innerHTML=ST.map((s,i)=>`<button type="button" class="stop ${i===cur?'on':''} ${S.done[i]?'done':''}" ${i===cur?'aria-current="step"':''}><span>${S.done[i]?'✓':i+1}</span>${s.t}</button>`).join('');
+function track(){$('#track').innerHTML=ST.map((s,i)=>`<button type="button" class="stop ${i===cur?'on':''} ${S.done[s.k]?'done':''}" ${i===cur?'aria-current="step"':''}><span>${S.done[s.k]?'✓':i+1}</span>${s.t}</button>`).join('');
   $$('.stop').forEach((b,i)=>b.onclick=()=>go(i))}
 function go(i){cur=i;track();const a=$('#app');a.innerHTML='';ST[i].f(a);bindAlerts(a);
   const s=$$('.stop')[i],t=$('#track');t.scrollLeft=s.offsetLeft-t.clientWidth/2+s.clientWidth/2;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
-function stamp(i,host){if(!S.done[i]){S.done[i]=1;save();track()}snd('win');
+function stamp(k,host){const i=at(k);if(!S.done[k]){S.done[k]=1;save();track()}snd('win');
   const d=add(host,'say ok');d.innerHTML=`<b>「${ST[i].t}」過站！</b><div class="btns"><button type="button" class="btn go">下一站：${ST[(i+1)%ST.length].t}</button></div>`;$('.btn',d).onclick=()=>{go((i+1)%ST.length);scrollTo({top:0,behavior:'smooth'})};show(d)}
 
 /* 1 樓梯 */
@@ -252,40 +301,100 @@ function stairs(host){const H=[66,52,38,24];
 const opOf=(a,b)=>b>a?['×',FAC[a]]:['÷',FAC[b]];
 const step=(v,a,b)=>{const[o,f]=opOf(a,b);return o==='×'?Q(v.n*f,v.d):Q(v.n,v.d*f)};
 function stStairs(a){
-  a.innerHTML=`<div class="card"><h2>第 1 站　換算樓梯</h2><p>大單位在高處，小單位在低處。<b>往下走用乘的</b>，數字變大；<b>往上走用除的</b>，數字變小。</p>
+  a.innerHTML=`<div class="card"><h2>${NM('stairs')}</h2><p>大單位在高處，小單位在低處。<b>往下走用乘的</b>，數字變大；<b>往上走用除的</b>，數字變小。</p>
    <div class="well"><div class="sh"></div></div>
    <h3>先自己走走看</h3><p>選一個時間，按箭頭上下樓梯。</p><div class="btns pre"></div>
-   <div class="btns mv"><button type="button" class="btn go" data-d="-1">↖ 往上：換大單位</button><button type="button" class="btn go" data-d="1">往下：換小單位 ↘</button></div><ul class="log"></ul></div>
-   ${alertBar(1)}<div class="card ms"><h3 style="margin-top:0">任務：每走一步，選對算式</h3><div class="well"><div class="sh2"></div></div><div class="mb"></div></div>`;
-  const put=stairs($('.sh',a)),put2=stairs($('.sh2',a)),log=$('.log',a);let v,u;
+   <div class="btns mv"><button type="button" class="btn go" data-d="-1">↖ 往上：換大單位</button><button type="button" class="btn go" data-d="1">往下：換小單位 ↘</button></div><div class="log" aria-live="polite"></div></div>
+   ${alertBar(1)}<div class="card ms"><h3 style="margin-top:0">任務：一階一階換單位</h3><div class="qh"></div><div class="well"><div class="sh2"></div></div><div class="mb"></div></div>`;
+  const put=stairs($('.sh',a)),put2=stairs($('.sh2',a)),log=$('.log',a);let v,u,v0,u0;
   const P=[ ['3 日',Q(3),0],['2.5 時',Q(5,2),1],['[5/8] 日',Q(5,8),0],['150 分',Q(150),2],['7200 秒',Q(7200),3],['15 秒',Q(15),3]];
   const set=(x,y)=>{v=x;u=y;put(v,u);$$('.mv .btn',a).forEach(b=>b.disabled=u+ +b.dataset.d<0||u+ +b.dataset.d>3)};
   $('.pre',a).innerHTML=P.map(p=>`<button type="button" class="btn">${md(p[0])}</button>`).join('');
-  $$('.pre .btn',a).forEach((b,i)=>b.onclick=()=>{$$('.pre .btn',a).forEach(x=>x.classList.toggle('on',x===b));log.innerHTML='';set(P[i][1],P[i][2])});
-  $$('.mv .btn',a).forEach(b=>b.onclick=()=>{const w=u+ +b.dataset.d,[o,f]=opOf(u,w),n=step(v,u,w),li=document.createElement('li');
-    li.innerHTML=`${C(v,u)} ${o} ${f} ＝ ${C(n,w)}<small>${o==='×'?`1 ${U[u]} 裡面有 ${f} ${U[w]}，所以用 × ${f}。`:`每 ${f} ${U[u]} 才能換 1 ${U[w]}，所以用 ÷ ${f}。`}</small>`;log.prepend(li);set(n,w)});
+  $$('.pre .btn',a).forEach((b,i)=>b.onclick=()=>{$$('.pre .btn',a).forEach(x=>x.classList.toggle('on',x===b));v0=P[i][1];u0=P[i][2];log.innerHTML=`<span class="from">起點：${C(v0,u0)}</span>按箭頭走一階，這裡會告訴你怎麼算。`;set(v0,u0)});
+  $$('.mv .btn',a).forEach(b=>b.onclick=()=>{const w=u+ +b.dataset.d,[o,f]=opOf(u,w),n=step(v,u,w);
+    log.innerHTML=`<span class="from">起點：${C(v0,u0)}　→　現在：${C(n,w)}</span><span class="big">${C(v,u)} ${o} ${f} ＝ ${C(n,w)}</span><small>${o==='×'?`1 ${U[u]}有 ${f} ${U[w]}，換成小單位用 × ${f}。`:`${f} ${U[u]}是 1 ${U[w]}，換成大單位用 ÷ ${f}。`}</small>`;set(n,w)});
   $('.pre .btn',a).click();
   const M=[ [Q(2),0,2],[Q(96),1,0],[Q(5400),3,1],[Q(5,4),0,2],[Q(12),2,1]];let k=0;const mb=$('.mb',a);
-  (function mission(){if(k>=M.length){mb.innerHTML='<p>五個任務都走完了。</p>';stamp(0,mb);return}
+  (function mission(){if(k>=M.length){mb.innerHTML='<p>五個任務都走完了。</p>';stamp('stairs',mb);return}
     let[x,s,e]=M[k],c=s;const dir=e>s?1:-1;let tr=[C(x,s)];
-    mb.innerHTML=`<p>任務 ${k+1}／${M.length}：把 ${C(x,s)} 換成「<b>${U[e]}</b>」</p><div class="stem tr"></div><p class="ask"></p><div class="btns"></div><div class="say"></div>`;
+    const x0=x,qh=$('.qh',a),path=[];for(let q=s;q!==e+dir;q+=dir)path.push(q);
+    mb.innerHTML=`<div class="stem tr"></div><p class="ask"></p><div class="btns"></div><div class="say"></div>`;
     const bs=$('.btns',mb),say=$('.say',mb);
-    const draw=()=>{$('.tr',mb).innerHTML=tr.join(' ');put2(x,c);
-      if(c===e){$('.ask',mb).textContent='';bs.innerHTML='<button type="button" class="btn go">下一個任務</button>';$('.btn',bs).onclick=()=>{k++;mission()};return}
-      $('.ask',mb).innerHTML=`下一步：${U[c]} → ${U[c+dir]}，要怎麼算？`;
+    const head=()=>qh.innerHTML=`<div class="qbox"><span>題目 ${k+1}／${M.length}</span><b>${C(x0,s)} ＝ ？ ${U[e]}</b><small>樓梯一次只能走一階，要經過：</small><div class="route">${path.map(q=>`<i class="${q===c?'now':(dir>0?q<c:q>c)?'ok':''}">${U[q]}</i>`).join('→')}</div></div>`;
+    const draw=()=>{head();$('.tr',mb).innerHTML=tr.join(' ');put2(x,c);
+      if(c===e){$('.ask',mb).innerHTML=`答案：${C(x0,s)} ＝ ${C(x,e)}`;bs.innerHTML='<button type="button" class="btn go">下一個任務</button>';$('.btn',bs).onclick=()=>{k++;mission();show(qh)};return}
+      $('.ask',mb).innerHTML=`第 ${path.indexOf(c)+1} 步：把 ${C(x,c)} 換成「${U[c+dir]}」，要按哪一個？`;
       bs.innerHTML=['× 24','÷ 24','× 60','÷ 60'].map(t=>`<button type="button" class="btn">${t}</button>`).join('');
       $$('.btn',bs).forEach(b=>b.onclick=()=>{const[o,f]=opOf(c,c+dir),[bo,bf]=b.textContent.split(' ');
-        if(bo===o&&+bf===f){snd('ok');const n=step(x,c,c+dir);tr.push(`${o} ${f} ＝ ${C(n,c+dir)}`);x=n;c+=dir;say.className='say ok';say.textContent=c===e?'走到了！':'對，再走一步。';draw()}
+        if(bo===o&&+bf===f){snd('ok');const n=step(x,c,c+dir);tr.push(`${o} ${f} ＝ ${C(n,c+dir)}`);say.className='say ok';
+          say.innerHTML=`對！${dir>0?`1 ${U[c]}有 ${f} ${U[c+dir]}，所以 ${o} ${f}`:`${f} ${U[c]}才是 1 ${U[c+dir]}，所以 ${o} ${f}`}：${C(x,c)} ${o} ${f} ＝ ${C(n,c+dir)}。`;x=n;c+=dir;draw()}
         else{snd('no');b.disabled=true;
-          if(bo!==o){say.className='say bad';say.innerHTML=dir>0?`往下走到小單位，數字要變大，用乘的。`:`往上走到大單位，數字要變小，用除的。`}
-          else{say.className='';say.innerHTML=boom(1,f===24?'用乘用除選對了，可是「日」和「時」之間是 24。一天有 24 小時！':'用乘用除選對了，可是這兩階之間是 60。24 只用在「日」和「時」。');hit(1)}}})};
+          if(bo!==o){say.className='say bad';say.innerHTML=dir>0?`${U[c]}換成${U[c+dir]}，是換成比較小的單位，數字會變大，要用乘的。`:`${U[c]}換成${U[c+dir]}，是換成比較大的單位，數字會變小，要用除的。`}
+          else{say.className='';say.innerHTML=boom(1,f===24?'用乘或用除選對了，可是「日」和「時」之間是 24：1 日＝24 時。':'用乘或用除選對了，可是「時、分、秒」之間是 60：1 時＝60 分，1 分＝60 秒。');hit(1)}}})};
     draw()})()}
 
+/* 消單位：秒 ＝ 時 × 秒/時 */
+const ratio=(a,b)=>FAC.slice(Math.min(a,b),Math.max(a,b)).reduce((x,y)=>x*y,1);
+const cardOf=(a,b)=>b>a?{n:ratio(a,b),nu:b,d:1,du:a}:{n:1,nu:b,d:ratio(a,b),du:a};
+const cardTx=c=>`⟨${c.n} ${U[c.nu]}|${c.d} ${U[c.du]}⟩`;
+function stUnit(a){let en=false,f=1,t=3,fl=false;
+  a.innerHTML=`<div class="card"><h2>${NM('unit')}</h2><p>單位也可以像分數約分一樣<b>消掉</b>。乘上一張「換算卡」，把不要的單位放在下面，上下一樣就消掉。<b>一張卡只換一階</b>（日↔時、時↔分、分↔秒），差兩階就乘兩張。</p>
+    <h3>公式產生器</h3><div class="pk"><b>從</b><div class="seg sf"></div><b>換成</b><div class="seg st"></div><b>數字</b><div><input class="n nn" inputmode="decimal" value="2" aria-label="要換的數字"></div></div>
+    <div class="well gen"></div></div>
+   ${alertBar(6)}<div class="card"><div class="top"><h3 style="margin-top:0">任務：選換算卡，把單位消掉</h3><button type="button" class="btn lg">sec、hr</button></div><div class="mb"></div></div>`;
+  const gen=$('.gen',a);
+  const seg=()=>{[ ['.sf',f],['.st',t]].forEach(([q,v])=>{$(q,a).innerHTML=U.map((u,i)=>`<button type="button" class="btn ${i===v?'on':''}" aria-pressed="${i===v}">${u} ${EN[i]}</button>`).join('');
+      $$('.btn',$(q,a)).forEach((b,i)=>b.onclick=()=>{fl=false;if(q==='.sf'){if(i===t)t=f;f=i}else{if(i===f)f=t;t=i}seg()})});
+    const dir=t>f?1:-1,P=[];for(let q=f;q!==t;q+=dir)P.push(q);
+    const cs=P.map(q=>cardOf(q,q+dir)),x=parse($('.nn',a).value),v=$('.nn',a).value.trim();
+    const vals=[x];if(x)cs.forEach((c,i)=>vals.push(step(vals[i],P[i],P[i]+dir)));
+    const line=e=>`<div class="eqn">${uw('',t,0,e)} ＝ ${uw('',f,1,e)}${cs.map((c,i)=>' × '+ufr(uw('',c.nu,i<cs.length-1,e),uw('',c.du,1,e))).join('')}</div>`;
+    const card=(c,i)=>i===0&&fl?ufr(uw(c.d,c.du),uw(c.n,c.nu)):ufr(uw(c.n,c.nu,i<cs.length-1),uw(c.d,c.du,1));
+    const bar=c=>{const bg=Math.min(c.nu,c.du),sm=Math.max(c.nu,c.du),r=FAC[bg];return`<div class="same" aria-label="1 ${U[bg]}和 ${r} ${U[sm]}一樣長"><div><i style="background:var(--${K[bg]});border:0">1 ${U[bg]}</i></div><div style="background:var(--${K[sm]})">${Array.from({length:r},()=>'<i style="border-right-width:1px"></i>').join('')}</div></div><small>上面 1 ${U[bg]}，下面切成 ${r} 格，每格 1 ${U[sm]}：一樣長。</small>`};
+    gen.innerHTML=`${line(0)}${line(1)}${x?`<div class="eqn">${uw(v,f,!fl)}${cs.map((c,i)=>` × <span class="${i===0&&gen.dataset.f!==String(fl)?'flip':''}" style="display:inline-block">${card(c,i)}</span>`).join('')} ＝ ${fl?'？':C(vals[cs.length],t)}</div>`:'<p>請填一個數字。</p>'}
+      <div class="btns"><button type="button" class="btn fb">把第一張卡翻過來</button></div>
+      ${fl?boom(6,`「${U[f]}」在上面，卡片的「${U[f]}」也跑到上面，消不掉！再翻一次，讓「${U[f]}」到下面。`):x?`<b>一步一步看：</b><ol class="chain">${cs.map((c,i)=>`<li>${C(vals[i],P[i])} × ${ufr(uw(c.n,c.nu),uw(c.d,c.du))} ＝ ${C(vals[i+1],P[i]+dir)}　<small>（${c.n>1?`× ${c.n}`:`÷ ${c.d}`}，「${U[P[i]]}」消掉）</small></li>`).join('')}</ol>`:''}
+      <p><b>為什麼可以乘這張卡？</b>卡片上面和下面的時間一樣長，所以卡片等於 1。乘以 1，時間沒有變，只是換了單位。</p>${cs.map(bar).join('')}`;
+    gen.dataset.f=String(fl);$('.fb',gen).onclick=()=>{fl=!fl;snd(fl?'no':'ok');seg()}};
+  seg();$('.nn',a).oninput=seg;
+  // 任務
+  const M=[ [Q(3),1,2],[Q(2),1,3],[Q(10800),3,1],[Q(120),1,0],[Q(3,2),0,2]];let k=0;const mb=$('.mb',a);let redraw=()=>{};
+  $('.lg',a).onclick=()=>{en=!en;$('.lg',a).textContent=en?'秒、時':'sec、hr';redraw()};
+  const name=u=>(en?EN:U)[u];
+  (function one(){const[x,s0,e]=M[k],dir=e>s0?1:-1,cs=[];let c=s0,opts=[],wait=false;
+    mb.innerHTML=`<div class="goal"></div><div class="well"><div class="eqn ex"></div></div><p class="ask"></p><div class="btns op"></div><div class="o"></div>`;
+    const o=$('.o',mb),op=$('.op',mb),num=x.d===1?x.n:x.n/x.d;
+    const face=d=>ufr(uw(d.n,d.nu,0,en),uw(d.d,d.du,0,en));
+    const roll=()=>{const A=cardOf(c,c+dir),B=cardOf(c+dir,c),z=[A,B];let q=c-dir,r=c;if(q<0||q>3){q=c+2*dir;r=c+dir}if(q>=0&&q<=3)z.push(cardOf(r,q),cardOf(q,r));opts=z.sort(()=>Math.random()-.5)};
+    const draw=()=>{const path=[];for(let q=s0;q!==e+dir;q+=dir)path.push(q);$('.goal',mb).innerHTML=`<div class="qbox"><span>題目 ${k+1}／${M.length}</span><b>${uw(num,s0,0,en)} ＝ ？ ${name(e)}</b><small>一張卡換一階，要經過：</small><div class="route">${path.map(q=>`<i class="${q===c?'now':(dir>0?q<c:q>c)?'ok':''}">${name(q)}</i>`).join('→')}</div></div>`;
+      const L=cs.length,ub=(n,u)=>`<b class="uw ${K[u]}">${n}</b> <button type="button" class="ub">${name(u)}</button>`,last=i=>wait&&i===L-1;
+      $('.ex',mb).innerHTML=(wait&&L===1?ub(num,s0):uw(num,s0,L>0,en))+cs.map((d,i)=>' × '+ufr(wait&&i===L-2?ub(d.n,d.nu):uw(d.n,d.nu,i<L-1,en),last(i)?ub(d.d,d.du):uw(d.d,d.du,1,en))).join('')+(c===e||wait?'':' × <span class="w0">？</span>');
+      if(wait){const z=cs[L-1].du;$('.ask',mb).innerHTML=`卡片放對了！「<b>${name(z)}</b>」一個在上、一個在下。點一下「${name(z)}」，把它消掉。`;op.innerHTML='';
+        $$('.ub',mb).forEach(b=>b.onclick=()=>{wait=false;snd('ok');if(c!==e)roll();draw();if(c===e)calc()});return}
+      if(c!==e){$('.ask',mb).innerHTML=`現在留下來的是「<b>${name(c)}</b>」。要乘哪一張卡，才能消掉它？`;op.innerHTML=opts.map(d=>`<button type="button" class="cardbtn">${face(d)}</button>`).join('');
+        $$('.cardbtn',op).forEach((b,i)=>b.onclick=()=>choose(opts[i],b))}
+      else{$('.ask',mb).innerHTML='';op.innerHTML=''}};redraw=draw;
+    const choose=(d,b)=>{if(d.du===c&&d.nu===c+dir){snd('ok');cs.push(d);c+=dir;o.innerHTML='';wait=true;draw();return}
+      snd('no');b.disabled=true;
+      if(d.du===c)o.innerHTML=`<div class="say bad">「${name(c)}」消掉了，可是變成「${name(d.nu)}」，離「${name(e)}」更遠了。</div>`;
+      else if(d.nu===c){o.innerHTML=boom(6,`「${name(c)}」在上面，卡片的「${name(c)}」也在上面，消不掉。把卡片翻過來！`);hit(6)}
+      else o.innerHTML=`<div class="say bad">現在要消掉「${name(c)}」，這張卡片下面是「${name(d.du)}」，對不起來。</div>`};
+    const calc=()=>{const up=cs.map(d=>d.n).filter(v=>v>1),dn=cs.map(d=>d.d).filter(v=>v>1),y=cs.reduce((v,d)=>Q(v.n*d.n,v.d*d.d),x);
+      o.innerHTML='<div class="say ok">單位都消好了，只剩想要的。現在算數字：上面用乘的，下面用除的。</div><div class="nb"></div>';
+      fill($('.nb',o),`${num}${up.map(v=>' × '+v).join('')}${dn.map(v=>' ÷ '+v).join('')} ＝ <<0>> ${U[e]}`,[y.n],()=>{
+        const g=cardOf(s0,e);o.insertAdjacentHTML('beforeend',`<div class="say ok"><b>${C(x,s0)} ＝ ${C(y,e)}</b>${cs.length>1?`<br><small>（進階）兩張卡也可以合成一張：<span class="eqn">${uw('',e,0,en)} ＝ ${uw('',s0,1,en)} × ${ufr(uw(g.n,e,0,en),uw(g.d,s0,1,en))}</span></small>`:''}</div>`);
+        const n=document.createElement('button');n.type='button';n.className='btn go';k++;n.textContent=k<M.length?'下一個任務':'最後一個發現';n.onclick=()=>{k<M.length?one():last();show(mb)};o.append(n)},'上面的數字乘起來，再除以下面的數字。')};
+    roll();draw()})();
+  function last(){redraw=()=>last();
+    mb.innerHTML=`<p><b>最後一個發現：時間 ÷ 時間</b></p><div class="well"><div class="eqn">${ufr(uw(48,1,0,en),uw(6,1,0,en))} ＝ ？</div></div><p>上面是「${name(1)}」，下面也是「${name(1)}」。消掉以後，答案還有單位嗎？</p><div class="btns"><button type="button" class="btn">有，是 8 ${name(1)}</button><button type="button" class="btn">沒有，就是 8</button></div><div class="o"></div>`;
+    const[b1,b2]=$$('.btns .btn',mb),o=$('.o',mb);b1.onclick=()=>{snd('no');b1.disabled=true;o.innerHTML=boom(3,`上下的「${name(1)}」都消掉了，沒有單位留下來。`);hit(3)};
+    b2.onclick=()=>{snd('ok');b1.disabled=b2.disabled=true;b2.classList.add('good');$('.eqn',mb).innerHTML=`${ufr(uw(48,1,1,en),uw(6,1,1,en))} ＝ 8`;o.innerHTML='<div class="say ok">對！單位全部消掉，所以時間 ÷ 時間的答案沒有單位（就是地雷③）。</div>';redraw=()=>{};stamp('unit',o)}}}
+
 /* 2 裝箱 */
-function stPack(a){const T=[ [2,35,6,1],[5,18,10,1],[1,15,4,0],[3,40,9,2]];let k=0;
-  a.innerHTML=`<div class="card"><h2>第 2 站　裝箱進位</h2><p>時間乘以幾次，先兩邊各自乘。小單位太多了，就<b>裝箱</b>：裝滿一盒，送到隔壁變成 1 個大單位。</p></div>${alertBar(2)}<div class="card bd"></div>`;
-  const bd=$('.bd',a);(function one(){const[A,B,n,i]=T[k],bx=FAC[i],ot=bx===24?60:24,bg=U[i],sm=U[i+1];
-    bd.innerHTML=`<p>第 ${k+1}／${T.length} 題</p><p class="stem">${C(A,i)}${C(B,i+1)} × ${n} ＝ ？</p>`;
+function stPack(a){const T=[ [2,35,6,1,'火車跑一趟要','跑 6 趟'],[5,18,10,1,'做一個模型要','做 10 個'],[1,15,4,0,'太空船繞行星一圈要','繞 4 圈'],[3,40,9,2,'唱一首歌要','連唱 9 首']];let k=0;
+  a.innerHTML=`<div class="card"><h2>${NM('pack')}</h2><p>做一次要多久，做好幾次一共要多久？用乘的。先把兩個單位<b>各自乘</b>；乘完如果小單位太多，就換成大單位加上去（分滿 60 換 1 時，時滿 24 換 1 日）。下面用「裝箱」動手做：一箱裝滿，就換成 1 個大單位。</p></div>${alertBar(2)}<div class="card bd"></div>`;
+  const bd=$('.bd',a);(function one(){const[A,B,n,i,say1,verb]=T[k],bx=FAC[i],ot=bx===24?60:24,bg=U[i],sm=U[i+1];
+    bd.innerHTML=`<div class="qbox"><span>題目 ${k+1}／${T.length}</span><b class="story">${say1} ${C(A,i)}${C(B,i+1)}，${verb}，一共要幾${bg}幾${sm}？</b><div class="eqline">算式：${C(A,i)}${C(B,i+1)} × ${n} ＝ ？${bg} ？${sm}</div><small>怎麼做：兩邊先各自乘，${sm}有 ${bx} 以上的部分，換成${bg}加上去。</small></div>`;
     const s1=add(bd);s1.innerHTML='<h3>一、兩邊各自乘</h3>';fill(add(s1),`${A} × ${n} ＝ <<0>> ${bg}　　${B} × ${n} ＝ <<1>> ${sm}`,[A*n,B*n],()=>{
       const s2=add(bd);s2.innerHTML=`<h3>二、選盒子：幾${sm}裝滿一盒，變成 1 ${bg}？</h3><div class="btns">${[10,24,60,100].map(x=>`<button type="button" class="btn">${x} ${sm}</button>`).join('')}</div><div class="o"></div>`;show(s2);
       $$('.btn',s2).forEach(b=>b.onclick=()=>{const x=parseInt(b.textContent);if(x===bx){snd('ok');$$('.btn',s2).forEach(y=>y.disabled=true);b.classList.add('good');$('.o',s2).innerHTML='';pack()}
@@ -301,27 +410,27 @@ function stPack(a){const T=[ [2,35,6,1],[5,18,10,1],[1,15,4,0],[3,40,9,2]];let k
       $('.end',s3).onclick=()=>{if(left>=bx){snd('no');o.innerHTML=boom(2,`還有 ${left} ${sm}，裝得下一盒（${bx}），不能停在這裡。`);hit(2);return}
         snd('ok');$$('.btn',s3).forEach(x=>x.disabled=true);const q=Math.floor(B*n/bx);
         o.innerHTML=`<div class="say ok"><b>答案：${C(big,i)}${C(left,i+1)}</b><br>寫成算式：${B*n} ÷ ${bx} ＝ ${q}${left?` 餘 ${left}`:''}，${A*n} ＋ ${q} ＝ ${big}。${left?'':`<br>${sm}剛好是 0，但那 ${q} 盒有加到「${bg}」，沒有弄丟。`}</div>`;
-        k++;if(k<T.length){const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent='下一題';b.onclick=()=>{one();show(bd)};o.append(b)}else stamp(1,o)}}
+        k++;if(k<T.length){const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent='下一題';b.onclick=()=>{one();show(bd)};o.append(b)}else stamp('pack',o)}}
   })()}
 
 /* 3 平分 */
-function stDiv(a){const T=[ [9,20,4,1,'一共花了'],[5,6,3,0,'一共布置了'],[23,24,6,2,'一共用了']];let k=0;
-  a.innerHTML=`<div class="card"><h2>第 3 站　平分拆箱</h2><p>分給每一份時，大單位先分。<b>分不完的大單位要拆箱</b>，換成小單位，再和原來的小單位一起分。</p></div><div class="card bd"></div>`;
-  const bd=$('.bd',a);(function one(){const[A,B,n,i]=T[k],bx=FAC[i],bg=U[i],sm=U[i+1],p=Math.floor(A/n),r=A%n,all=r*bx+B,q=all/n;
-    bd.innerHTML=`<p>第 ${k+1}／${T.length} 題</p><p class="stem">${C(A,i)}${C(B,i+1)} ÷ ${n} ＝ ？</p><div class="ppl">${Array.from({length:n},(_,j)=>`<div>第 ${j+1} 份</div>`).join('')}</div>`;
+function stDiv(a){const T=[ [9,20,4,1,'做好 4 個一樣的蛋糕，一共花了','做一個要'],[5,6,3,0,'布置 3 間一樣的教室，一共花了','布置一間要'],[23,24,6,2,'跑 6 圈，每圈一樣快，一共用了','跑一圈要']];let k=0;
+  a.innerHTML=`<div class="card"><h2>${NM('div')}</h2><p>分給每一份時，大單位先分。<b>分不完的大單位要拆箱</b>，換成小單位，再和原來的小單位一起分。</p></div><div class="card bd"></div>`;
+  const bd=$('.bd',a);(function one(){const[A,B,n,i,say1,say2]=T[k],bx=FAC[i],bg=U[i],sm=U[i+1],p=Math.floor(A/n),r=A%n,all=r*bx+B,q=all/n;
+    bd.innerHTML=`<div class="qbox"><span>題目 ${k+1}／${T.length}</span><b class="story">${say1} ${C(A,i)}${C(B,i+1)}。${say2}幾${bg}幾${sm}？</b><div class="eqline">算式：${C(A,i)}${C(B,i+1)} ÷ ${n} ＝ ？${bg} ？${sm}</div><small>怎麼做：平分成 ${n} 份。先分${bg}，分不完的${bg}換成${sm}，再一起分。</small></div><div class="ppl">${Array.from({length:n},(_,j)=>`<div>第 ${j+1} 份</div>`).join('')}</div>`;
     const give=(v,u)=>$$('.ppl div',bd).forEach(d=>d.insertAdjacentHTML('beforeend',C(v,u)));
     const s1=add(bd);s1.innerHTML=`<h3>一、先分「${bg}」</h3>`;fill(add(s1),`${A} ÷ ${n} ＝ <<0>> 餘 <<1>> ${bg}`,[p,r],()=>{give(p,i);
       const s2=add(bd);s2.innerHTML=`<h3>二、剩下的 ${r} ${bg}拆箱</h3>`;show(s2);fill(add(s2),`${r} ${bg} ＝ <<0>> ${sm}，加上原來的 ${B} ${sm}，一共 <<1>> ${sm}`,[r*bx,all],()=>{
         const s3=add(bd);s3.innerHTML=`<h3>三、再分「${sm}」</h3>`;show(s3);fill(add(s3),`${all} ÷ ${n} ＝ <<0>> ${sm}`,[q],()=>{give(q,i+1);
           const o=add(bd);const tt=A*bx+B;o.innerHTML=`<div class="say ok"><b>每一份是 ${C(p,i)}${C(q,i+1)}</b><br>另一種算法：全部先換成${sm}。${tt} ÷ ${n} ＝ ${tt/n}，${tt/n} ÷ ${bx} ＝ ${p} 餘 ${q}。答案一樣！</div>`;
-          k++;if(k<T.length){const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent='下一題';b.onclick=()=>{one();show(bd)};o.append(b)}else stamp(2,o)})},
+          k++;if(k<T.length){const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent='下一題';b.onclick=()=>{one();show(bd)};o.append(b)}else stamp('div',o)})},
         `1 ${bg}＝${bx} ${sm}，所以 ${r} ${bg}是 ${r} × ${bx}。`)},`想 ${n} 的乘法，最接近 ${A} 又不超過的是多少？`)})()}
 
 /* 4 切段 */
 function stCut(a){const T=[ ['{9|分}','{1|分}{30|秒}',3,540,90],['{4|時}','{40|分}',2,240,40],['{2|日}','{6|時}',1,48,6]];let k=0;
-  a.innerHTML=`<div class="card"><h2>第 4 站　切段數數</h2><p>時間除以時間，是在問「<b>裡面有幾個</b>」。先把兩個時間換成同一種單位，再一段一段切。</p></div>${alertBar(3)}${alertBar(5)}<div class="card bd"></div>`;
+  a.innerHTML=`<div class="card"><h2>${NM('cut')}</h2><p>時間除以時間，是在問「<b>裡面有幾個</b>」。先把兩個時間換成同一種單位，再一段一段切。</p></div>${alertBar(3)}${alertBar(5)}<div class="card bd"></div>`;
   const bd=$('.bd',a);(function one(){const[x,y,u,X,Y]=T[k],sm=U[u],c=X/Y;
-    bd.innerHTML=`<p>第 ${k+1}／${T.length} 題</p><p class="stem">${md(x)} ÷ ${md(y)} ＝ ？<br>意思是：${md(x)} 裡面有幾個 ${md(y)}？</p>`;
+    bd.innerHTML=`<div class="qbox"><span>題目 ${k+1}／${T.length}</span><b>${md(x)} ÷ ${md(y)} ＝ ？</b><small>意思是：${md(x)} 裡面有幾個 ${md(y)}？先換成同一種單位，再切切看。</small></div>`;
     const s1=add(bd);s1.innerHTML=`<h3>一、換成同一種單位（都用「${sm}」）</h3>`;
     fill(add(s1),`${x} ＝ <<0>> ${sm}　　${y} ＝ <<1>> ${sm}`,[X,Y],()=>{const s2=add(bd);let m=0;
       s2.innerHTML=`<h3>二、切！看可以切幾段</h3><div class="bar"></div><p class="lf"></p><div class="btns"><button type="button" class="btn go">切下 ${Y} ${sm}</button></div>`;show(s2);
@@ -330,42 +439,43 @@ function stCut(a){const T=[ ['{9|分}','{1|分}{30|秒}',3,540,90],['{4|時}','{
         if(m===c){$('.btns',s2).remove();const s3=add(bd);s3.innerHTML=`<h3>三、答案怎麼寫？</h3><div class="btns">${[`${c} ${sm}`,`${c}`,`${c} ${U[u-1]}`].map(t=>`<button type="button" class="btn">${t}</button>`).join('')}</div><div class="o"></div>`;show(s3);
           $$('.btn',s3).forEach(b=>b.onclick=()=>{const o=$('.o',s3);if(b.textContent===String(c)){snd('ok');$$('.btn',s3).forEach(z=>z.disabled=true);b.classList.add('good');
               o.innerHTML=`<div class="say ok"><b>${X} ÷ ${Y} ＝ ${c}</b>，有 ${c} 個，不寫時間單位。</div>`;k++;
-              if(k<T.length){const n=document.createElement('button');n.type='button';n.className='btn go';n.textContent='下一題';n.onclick=()=>{one();show(bd)};o.append(n)}else stamp(3,o)}
+              if(k<T.length){const n=document.createElement('button');n.type='button';n.className='btn go';n.textContent='下一題';n.onclick=()=>{one();show(bd)};o.append(n)}else stamp('cut',o)}
             else{snd('no');b.disabled=true;b.classList.add('nope');o.innerHTML=boom(3,`你剛剛數到 ${c} 段。「段」是個數，不是「${b.textContent.split(' ')[1]}」。`);hit(3)}})}}},
-      `想想第 1 站的樓梯：往下走用乘的。`)})()}
+      `想想換算樓梯：往下走用乘的。`)})()}
 
 /* 5 拆地雷 */
-function stTrap(a){a.innerHTML=`<div class="card"><h2>第 5 站　拆地雷</h2><p>迷糊機器人算了 5 題，每一題都踩到地雷。先<b>點出第一個錯的那一行</b>，再回答一個小問題，就能拆掉它。</p></div><div class="L"></div>`;
+function stTrap(a){a.innerHTML=`<div class="card"><h2>${NM('trap')}</h2><p>迷糊機器人算了 6 題，每一題都踩到地雷。先<b>點出第一個錯的那一行</b>，再回答一個小問題，就能拆掉它。</p></div><div class="L"></div>`;
   const L=$('.L',a);TR.slice(1).forEach((t,j)=>{const i=j+1,c=add(L,'card');
     c.innerHTML=`<div class="alert" style="cursor:default"><span class="no"><b>${i}</b></span><span class="tx"><b class="nm">地雷${NO[i]}　？？？</b><span>找出錯的那一行</span></span></div><p class="stem">${md(t.q)}</p><div class="ls">${t.l.map(x=>`<button type="button" class="line">${md(x)}</button>`).join('')}</div><div class="o"></div>`;
     const ls=$$('.line',c),o=$('.o',c);ls.forEach((b,x)=>b.onclick=()=>{if(x!==t.b){snd('ok');b.classList.add('fine');b.disabled=true;o.innerHTML='<div class="say">這一行是對的，再找找看。</div>';return}
       snd('no');ls.forEach(z=>z.disabled=true);b.classList.add('hit');$('.nm',c).textContent=`地雷${NO[i]}　${t.n}`;$('.alert .tx span',c).textContent=t.rule;
-      o.innerHTML=`<p><b>抓到了！</b>${md(t.why)}</p>${vs(t)}<p><b>估一估：</b>${md(t.feel)}</p><div class="well"><b>拆除密碼：</b>${md(t.c)}<div class="btns">${t.o.map(z=>`<button type="button" class="btn">${z}</button>`).join('')}</div><div class="say"></div></div>`;
+      o.innerHTML=`<p><b>抓到了！</b></p>${explain(t)}<div class="well"><b>拆除密碼：</b>${md(t.c)}<div class="btns">${t.o.map(z=>`<button type="button" class="btn">${md(z)}</button>`).join('')}</div><div class="say"></div></div>`;
       const say=$('.say',o);$$('.btn',o).forEach((z,y)=>z.onclick=()=>{z.disabled=true;if(y===t.a){snd('ok');$$('.btn',o).forEach(q=>q.disabled=true);z.classList.add('good');say.className='say ok';say.innerHTML=`<b>地雷${NO[i]}拆除！</b>${md(t.e)}`;S.off[i]=1;save();mines();
-          if([1,2,3,4,5].every(q=>S.off[q])&&!$('.fin',a)){stamp(4,add(a,'card fin'))}}
+          if(TR.slice(1).every((_,q)=>S.off[q+1])&&!$('.fin',a)){stamp('trap',add(a,'card fin'))}}
         else{snd('no');z.classList.add('nope');say.className='say bad';say.textContent='再想想上面綠色的那一邊。'}});show(o)})})}
 
 /* ---------- 題目引擎：本機原題與隨機挑戰共用 ---------- */
 // q:{ty,q,f:[{u,a}|{o:[],a,l}],s:[步驟],k:種類,p:參數}
 const num=x=>Array.isArray(x)?Q(x[0],x[1]):Q(x);
-function diag(q,vs,raw){const p=q.p||{},v=vs.map(x=>x?x.n/x.d:null);
+function diag(q,vs,raw,sel){const p=q.p||{};if(q.k==='card'&&sel&&sel[0]!==q.f[0].a){if(sel[0]===p.flip)return[6,`「${p.fu}」兩個都在上面，消不掉。把卡片翻過來。`];return p.day?[1,'「日」和「時」之間是 24，其他相鄰的單位之間是 60。']:null}
+  const v=vs.map(x=>x?x.n/x.d:null);
   if(q.k==='ratio'&&raw.some(r=>/[日時分秒天]/.test(r)))return[3,'這題在數「有幾個」，答案只寫數字就好。'];
   if(q.k==='mul'||q.k==='div'){const bx=p.box,ot=bx===24?60:24,bg=U[p.i],sm=U[p.i+1];
     if(q.k==='mul'){const an=p.A*p.n,bn=p.B*p.n,c=Math.floor(bn/bx),r=bn%bx,T=(p.A*bx+p.B)*p.n;
-      if(c>0&&v[0]===an&&v[1]===bn)return[2,`兩邊都乘對了！可是 ${bn} ${sm}已經裝得滿一盒（${bx}），要裝箱進位。`];
-      if(c>0&&v[0]===an&&v[1]===r)return[2,`${r} ${sm}對了，可是裝滿的 ${c} 盒不見了，要加到「${bg}」：${an} ＋ ${c}。`];
-      if((v[0]===an+Math.floor(bn/ot)&&v[1]===bn%ot)||(v[0]===Math.floor(T/ot)&&v[1]===T%ot))return[1,`你用 ${ot} 來裝箱了。${sm}變成${bg}，一盒是 ${bx}。`]}
+      if(c>0&&v[0]===an&&v[1]===bn)return[2,`兩邊都乘對了！可是 ${bn} ${sm}超過 ${bx} 了，還要換成${bg}：${bn} ÷ ${bx} ＝ ${c}${r?' … '+r:''}。`];
+      if(c>0&&v[0]===an&&v[1]===r)return[2,`${r} ${sm}對了，可是換出來的 ${c} ${bg}不見了，要加上去：${an} ＋ ${c}。`];
+      if((v[0]===an+Math.floor(bn/ot)&&v[1]===bn%ot)||(v[0]===Math.floor(T/ot)&&v[1]===T%ot))return[1,`你除以 ${ot} 了。1 ${bg}＝${bx} ${sm}，所以${sm}換成${bg}要除以 ${bx}。`]}
     else{const T=p.A*bx+p.B,r=p.A%p.n,b=Math.floor(p.A/p.n);
       if(v[0]===b&&r&&v[1]===Math.floor(p.B/p.n))return[2,`${p.A} ÷ ${p.n} 還剩 ${r} ${bg}，不能丟掉！要拆成 ${r*bx} ${sm}再分。`];
       if(v[0]===b&&r&&v[1]===Math.floor((r*ot+p.B)/p.n))return[1,`剩下的 ${r} ${bg}拆箱時用了 ${ot}。1 ${bg}＝${bx} ${sm}。`]}
-    if(v.length===2&&v[1]!==null&&v[1]>=bx)return[2,`「${sm}」那一格有 ${v[1]}，還裝得滿一盒（${bx}）。`]}
+    if(v.length===2&&v[1]!==null&&v[1]>=bx)return[2,`「${sm}」那一格是 ${v[1]}，還有 ${bx} 以上，要再換成${bg}。`]}
   if(p.w60!==undefined&&v[0]===p.w60)return[1,'你把一天當成 60 小時了。日變成時，要 × 24。'];
   if(p.rev!==undefined&&v[0]!==null&&Math.abs(v[0]-p.rev)<1e-9)return[5,'前後放反了。要看全部的時間裡面，有幾個「一次的時間」。'];
   for(let i=0;i<q.f.length;i++){if(q.f[i].o||v[i]===null)continue;const a=num(q.f[i].a),x=a.n/a.d;
     if(x&&(Math.abs(v[i]*10-x)<1e-9||Math.abs(v[i]-x*10)<1e-9||v[i]*100===x))return[4,v[i]<x?`第 ${i+1} 格少了 0。`:`第 ${i+1} 格多了 0。`]}
   return null}
 function renderQ(host,q,end){let tries=0,over=false;
-  host.innerHTML=`<p><span class="ver">${q.ty}</span></p><div class="stem">${md(q.q)}</div><div class="row fs">${q.f.map((f,i)=>f.o?`<div style="width:100%">${f.l?`<div>${md(f.l)}</div>`:''}<div class="btns" data-f="${i}">${f.o.map((o,j)=>`<button type="button" class="btn" data-j="${j}">${md(o)}</button>`).join('')}</div></div>`:
+  host.innerHTML=`<p><span class="ver">${q.ty}</span></p><div class="qbox"><span>題目</span><b style="font-size:1.15rem">${md(q.q)}</b></div><div class="row fs">${q.f.map((f,i)=>f.o?`<div style="width:100%">${f.l?`<div>${md(f.l)}</div>`:''}<div class="btns" data-f="${i}">${f.o.map((o,j)=>`<button type="button" class="btn" data-j="${j}">${md(o)}</button>`).join('')}</div></div>`:
      `<label class="row" style="margin:0">${f.l?`<span>${md(f.l)}</span>`:''}<input class="n" autocomplete="off" inputmode="${f.t||Array.isArray(f.a)?'text':'decimal'}" data-f="${i}" aria-label="${f.u||'答案'}">${f.u?`<span>${f.u}</span>`:''}</label>`).join('')}</div>
    ${q.f.some(f=>Array.isArray(f.a))?'<p><small>分數這樣打：3/4，或 1 又 1/2</small></p>':''}
    <div class="btns"><button type="button" class="btn go ck">檢查</button><button type="button" class="btn hp">看換算樓梯</button></div><div class="hb"></div><div class="o"></div>`;
@@ -380,26 +490,31 @@ function renderQ(host,q,end){let tries=0,over=false;
     if(blank){snd('no');o.innerHTML='<div class="say bad">還有空格沒填完。</div>';return}
     q.f.forEach((f,i)=>{if(!f.o)$(`input[data-f="${i}"]`,host).className='n '+(good[i]?'v':'x');else $$(`[data-f="${i}"] .btn`,host).forEach((b,j)=>{b.classList.remove('good','nope');if(sel[i]===j)b.classList.add(good[i]?'good':'nope')})});
     if(good.every(Boolean)){snd('ok');o.innerHTML=`<div class="say ok"><b>${tries?'改對了！':'答對了！'}</b> ${steps()}</div>`;fin(tries===0);return}
-    tries++;snd('no');let d=diag(q,vs,raw);const ci=q.f.findIndex((f,i)=>f.o&&!good[i]);if(!d&&ci>=0&&q.k==='ratio')d=[3,'時間 ÷ 時間，是在數「有幾個」，不是多久。'];
-    let h=d?boom(d[0],d[1]):'<div class="say bad">還差一點。先寫下兩個時間各是多少小單位，再算一次。</div>';if(d)hit(d[0]);
+    tries++;snd('no');let d=diag(q,vs,raw,sel);const ci=q.f.findIndex((f,i)=>f.o&&!good[i]);if(!d&&ci>=0&&q.k==='ratio')d=[3,'時間 ÷ 時間，是在數「有幾個」，不是多久。'];
+    let h=d?boom(d[0],d[1]):`<div class="say bad">${q.hint||'還差一點。先寫下兩個時間各是多少小單位，再算一次。'}</div>`;if(d)hit(d[0]);
     if(tries>=2){h+=`<div class="say">${steps()}</div>`;o.innerHTML=h;fin(false)}else o.innerHTML=h+'<p>改一改，再按一次「檢查」。</p>';show(o)};
   ins.forEach((x,i)=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ins[i+1]?ins[i+1].focus():$('.ck',host)&&$('.ck',host).click()}})}
 
 /* ---------- 隨機出題 ---------- */
 const two=(T,i)=>{const b=FAC[i],A=Math.floor(T/b),B=T%b;return(A?`{${A}|${U[i]}}`:'')+(B||!A?`{${B}|${U[i+1]}}`:'')};
 const G={
+ card(){let a,b;do{a=rnd(0,3);b=rnd(0,3)}while(Math.abs(a-b)!==1);const r=ratio(a,b),down=b>a,n=down?rnd(2,9):r*rnd(2,5),y=down?n*r:n/r;
+  const day=Math.min(a,b)===0&&Math.abs(a-b)===1,w=Math.abs(a-b)===1?(day?60:24):(Math.min(a,b)===0?600:60),mk=(k,x,z)=>z>x?`⟨${k} ${U[z]}|1 ${U[x]}⟩`:`⟨1 ${U[z]}|${k} ${U[x]}⟩`;
+  const L=[mk(r,a,b),mk(r,b,a),mk(w,a,b),mk(w,b,a)],ix=[0,1,2,3].sort(()=>Math.random()-.5);
+  return{ty:'消單位',q:`{${n}|${U[a]}} 要換成「${U[b]}」。`,f:[{o:ix.map(i=>L[i]),a:ix.indexOf(0),l:'一、要乘哪一張換算卡？'},{l:'二、答案是',u:U[b],a:y}],
+   s:[`要消掉「${U[a]}」，所以「${U[a]}」放下面，「${U[b]}」放上面。`,`${n} ${U[a]} × ${L[0]} ＝ {${y}|${U[b]}}`],k:'card',p:{flip:ix.indexOf(1),fu:U[a],day:Math.abs(a-b)===1},hint:`先檢查卡片：1 ${U[Math.min(a,b)]}是多少${U[Math.max(a,b)]}？再看要用乘還是用除。`}},
  conv(){const t=rnd(0,3);
   if(t===0){const[d,ns]=pick([ [2,[1]],[3,[1,2]],[4,[1,3]],[6,[1,5]],[8,[1,3,7]],[12,[7,11]]]),n=pick(ns),w=rnd(0,4),v=Q(w*d+n,d),h=step(v,0,1),m=step(h,1,2);
-   return{ty:'換算',q:`${w||''}[${n}/${d}] 日 ＝（　）時 ＝（　）分`,f:[{u:'時',a:h.n},{u:'分',a:m.n}],s:[`日 → 時，往下走 × 24：{${h.n}|時}`,`時 → 分，往下走 × 60：${h.n} × 60 ＝ {${m.n}|分}`],k:'conv',p:{w60:v.n*60/v.d}}}
-  if(t===1){const i=rnd(1,2),x=pick([12,15,24,35,45,52,64,75,125,175,225,325]),dec=x>100?100:10,v=x/dec,a=x*60/dec;return{ty:'換算',q:`${v} ${U[i]} ＝（　）${U[i+1]}`,f:[{u:U[i+1],a:Q2(a)}],s:[`${U[i]} → ${U[i+1]}，往下走 × 60。`,`${v} × 60 ＝ {${a}|${U[i+1]}}`],k:'conv'}}
-  if(t===2){const h=pick([30,40,50,52,75,80,100,110,130]),A=Math.floor(h/24),B=h%24;return{ty:'換算',q:`${h} 時 ＝（　）日（　）時`,f:[{u:'日',a:A},{u:'時',a:B}],s:['時 → 日，往上走，一盒 24：÷ 24',`${h} ÷ 24 ＝ ${A} 餘 ${B}，所以是 {${A}|日}{${B}|時}`],k:'mul',p:{A:0,B:h,n:1,box:24,i:0}}}
-  const[i,x]=pick([ [3,20],[3,45],[2,15],[2,40],[2,12],[1,6],[1,9],[1,18]]),f=FAC[i-1],r=Q(x,f);return{ty:'換算',q:`${x} ${U[i]} ＝（　）${U[i-1]}（用分數回答）`,f:[{u:U[i-1],a:[r.n,r.d]}],s:[`${U[i]} → ${U[i-1]}，往上走 ÷ ${f}。`,`${x} ÷ ${f} ＝ [${x}/${f}]，約分是 [${r.n}/${r.d}]`],k:'conv',p:i===1?{w60:x/60}:{}}},
+   return{ty:'換算',q:`${w||''}[${n}/${d}] 日 ＝（　）時 ＝（　）分`,f:[{u:'時',a:h.n},{u:'分',a:m.n}],s:[`${w||''}[${n}/${d}] 日 × ⟨24 時|1 日⟩ ＝ {${h.n}|時}`,`${h.n} 時 × ⟨60 分|1 時⟩ ＝ {${m.n}|分}`],k:'conv',p:{w60:v.n*60/v.d}}}
+  if(t===1){const i=rnd(1,2),x=pick([12,15,24,35,45,52,64,75,125,175,225,325]),dec=x>100?100:10,v=x/dec,a=x*60/dec;return{ty:'換算',q:`${v} ${U[i]} ＝（　）${U[i+1]}`,f:[{u:U[i+1],a:Q2(a)}],s:[`${U[i]} → ${U[i+1]}，往下走 × 60。`,`${v} ${U[i]} × ⟨60 ${U[i+1]}|1 ${U[i]}⟩ ＝ {${a}|${U[i+1]}}`],k:'conv'}}
+  if(t===2){const h=pick([30,40,50,52,75,80,100,110,130]),A=Math.floor(h/24),B=h%24;return{ty:'換算',q:`${h} 時 ＝（　）日（　）時`,f:[{u:'日',a:A},{u:'時',a:B}],s:[`時要消掉，放下面：${h} 時 × ⟨1 日|24 時⟩，就是 ÷ 24`,`${h} ÷ 24 ＝ ${A} 餘 ${B}，所以是 {${A}|日}{${B}|時}`],k:'mul',p:{A:0,B:h,n:1,box:24,i:0}}}
+  const[i,x]=pick([ [3,20],[3,45],[2,15],[2,40],[2,12],[1,6],[1,9],[1,18]]),f=FAC[i-1],r=Q(x,f);return{ty:'換算',q:`${x} ${U[i]} ＝（　）${U[i-1]}（用分數回答）`,f:[{u:U[i-1],a:[r.n,r.d]}],s:[`${U[i]}要消掉，放下面：${x} ${U[i]} × ⟨1 ${U[i-1]}|${f} ${U[i]}⟩，就是 ÷ ${f}`,`${x} ÷ ${f} ＝ [${x}/${f}]，約分是 [${r.n}/${r.d}]`],k:'conv',p:i===1?{w60:x/60}:{}}},
  mul(story){const i=story?0:rnd(0,2),b=FAC[i];let A,B,n;do{A=rnd(1,6);B=i?rnd(2,11)*5+pick([0,0,2]):rnd(3,23);n=rnd(3,9)}while(B*n<b||B>=b);
   const an=A*n,bn=B*n,c=Math.floor(bn/b),r=bn%b,bg=U[i],sm=U[i+1];
-  return{ty:story?'應用題':'乘法進位',q:story?pick([`太空站每 ${A} 日 ${B} 時補給一次，${n} 次一共隔了幾日幾時？`,`一種種子發芽要 ${A} 日 ${B} 時，一批接一批種 ${n} 批，一共要幾日幾時？`]):`${A} ${bg} ${B} ${sm} × ${n} ＝（　）${bg}（　）${sm}`,f:[{u:bg,a:an+c},{u:sm,a:r}],
+  return{ty:story?'應用題':'乘法進位',q:story?pick([`太空站每 ${A} 日 ${B} 時補給一次，${n} 次一共隔了幾日幾時？`,`一種種子發芽要 ${A} 日 ${B} 時，一批接一批種 ${n} 批，一共要幾日幾時？`]):`${A} ${bg} ${B} ${sm} 的 ${n} 倍，是幾${bg}幾${sm}？<br>${A} ${bg} ${B} ${sm} × ${n} ＝（　）${bg}（　）${sm}`,f:[{u:bg,a:an+c},{u:sm,a:r}],
    s:[`各自乘：{${an}|${bg}}{${bn}|${sm}}`,`裝箱：${bn} ÷ ${b} ＝ ${c}${r?` 餘 ${r}`:''}`,`加過去：${an} ＋ ${c} ＝ ${an+c}，答案是 {${an+c}|${bg}}{${r}|${sm}}`],k:'mul',p:{A,B,n,box:b,i}}},
  div(){const i=rnd(0,2),b=FAC[i];let p,q,n,T,A;do{p=rnd(1,5);q=i?rnd(1,11)*5+pick([0,1,3]):rnd(1,23);n=rnd(3,8);T=(p*b+q)*n;A=Math.floor(T/b)}while(q>=b||A%n===0);
-  const B=T%b,r=A%n,bg=U[i],sm=U[i+1];return{ty:'除法拆箱',q:`${A} ${bg} ${B} ${sm} ÷ ${n} ＝（　）${bg}（　）${sm}`,f:[{u:bg,a:p},{u:sm,a:q}],
+  const B=T%b,r=A%n,bg=U[i],sm=U[i+1];return{ty:'除法拆箱',q:`${A} ${bg} ${B} ${sm} 平分成 ${n} 份，每份是幾${bg}幾${sm}？<br>${A} ${bg} ${B} ${sm} ÷ ${n} ＝（　）${bg}（　）${sm}`,f:[{u:bg,a:p},{u:sm,a:q}],
    s:[`先分大的：${A} ÷ ${n} ＝ ${p} 餘 ${r}`,`拆箱：{${r}|${bg}} ＝ ${r*b} ${sm}，加上 ${B} 是 {${r*b+B}|${sm}}`,`再分小的：${r*b+B} ÷ ${n} ＝ {${q}|${sm}}`],k:'div',p:{A,B,n,box:b,i}}},
  ratio(){const i=rnd(0,2),b=FAC[i],P=pick(i?[20,30,40,45,75,80,90,100,150]:[4,8,9,16,18,30,36]),L=[];for(let c=2;c<=24;c++)if(P*c%b===0&&P*c>b)L.push(c);const c=pick(L),T=P*c,sm=U[i+1];
   return{ty:'時間÷時間',q:`${T/b} ${U[i]} ÷ ${two(P,i)} ＝（　）`,f:[{u:'',a:c},{o:['不寫，這是「幾個」',`寫「${U[i]}」`,`寫「${sm}」`],a:0,l:'答案要寫時間單位嗎？'}],
@@ -420,22 +535,22 @@ const G={
 function Q2(x){const r=Math.round(x*100);return r%100?[r/gcd(r,100),100/gcd(r,100)]:r/100}
 
 /* 6 挑戰 */
-const MIX=[ ['全部混合',null],['只練換算',['conv']],['只練乘法進位',['mul']],['只練除法拆箱',['div']],['只練時間÷時間',['ratio']],['只練應用題',['word']]];
+const MIX=[ ['全部混合',null],['只練換算',['conv']],['只練消單位',['card']],['只練乘法進位',['mul']],['只練除法拆箱',['div']],['只練時間÷時間',['ratio']],['只練應用題',['word']]];
 function stGo(a){a.innerHTML=`<div class="card bd"></div>`;const bd=$('.bd',a);
-  (function menu(){bd.innerHTML=`<h2>第 6 站　終點挑戰</h2><p>一輪 8 題，每次數字都不一樣。答錯可以改一次；踩到地雷會拉警報，最後告訴你哪個地雷最常踩。</p><div class="btns">${MIX.map(m=>`<button type="button" class="btn">${m[0]}</button>`).join('')}</div>`;
-    $$('.btn',bd).forEach((b,i)=>b.onclick=()=>run(MIX[i][1]||['conv','mul','ratio','div','word','conv','mul','word']))})();
+  (function menu(){bd.innerHTML=`<h2>${NM('go')}</h2><p>一輪 8 題，每次數字都不一樣。答錯可以改一次；踩到地雷會拉警報，最後告訴你哪個地雷最常踩。</p><div class="btns">${MIX.map(m=>`<button type="button" class="btn">${m[0]}</button>`).join('')}</div>`;
+    $$('.btn',bd).forEach((b,i)=>b.onclick=()=>run(MIX[i][1]||['card','mul','ratio','div','word','conv','mul','word']))})();
   function run(ks){const N=8,res=[],h0={...S.hits};let n=0;const seen=new Set();
     (function nx(){if(n===N)return sum();let q,g=0;do{q=G[ks[n%ks.length]]()}while(seen.has(q.q)&&g++<20);seen.add(q.q);
       bd.innerHTML=`<div class="pips" aria-label="第 ${n+1} 題，共 ${N} 題">${Array.from({length:N},(_,i)=>`<i class="${i<n?(res[i].ok?'o':'x'):i===n?'c':''}"></i>`).join('')}</div><div class="q"></div>`;
       renderQ($('.q',bd),q,(ok,o)=>{res.push({ok,ty:q.ty});n++;$$('.pips i',bd)[n-1].className=ok?'o':'x';const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent=n===N?'看結果':'下一題';b.onclick=()=>{nx();scrollTo({top:bd.offsetTop-20,behavior:'smooth'})};o.append(b);show(b)})})();
     function sum(){const ok=res.filter(r=>r.ok).length,ty={};res.forEach(r=>{(ty[r.ty]=ty[r.ty]||[0,0])[1]++;if(r.ok)ty[r.ty][0]++});
-      const h=[1,2,3,4,5].map(i=>[i,(S.hits[i]||0)-(h0[i]||0)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]);const GO={1:0,2:1,3:3,4:4,5:3};
+      const h=TR.slice(1).map((_,i)=>i+1).map(i=>[i,(S.hits[i]||0)-(h0[i]||0)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]);const GO={1:'stairs',2:'pack',3:'cut',4:'trap',5:'cut',6:'unit'};
       bd.innerHTML=`<h2>一次就答對 ${ok}／${N} 題</h2>${Object.entries(ty).map(([k,v])=>`<div class="stat"><span>${k}</span><div class="b"><i style="width:${v[0]/v[1]*100}%"></i></div><span>${v[0]}／${v[1]}</span></div>`).join('')}
         <h3>這一輪踩到的地雷</h3>${h.length?h.map(([i,c])=>alertBar(i).replace('（點開看例子）',`　這輪踩了 ${c} 次`)).join(''):'<p>一個都沒踩到！</p>'}
-        <div class="btns"><button type="button" class="btn go ag">再來一輪</button>${h.length?`<button type="button" class="btn bk">回「${ST[GO[h[0][0]]].t}」複習</button>`:''}<button type="button" class="btn mn">換題型</button></div>`;
-      bindAlerts(bd);$('.ag',bd).onclick=()=>run(ks);$('.mn',bd).onclick=()=>stGo2();if($('.bk',bd))$('.bk',bd).onclick=()=>go(GO[h[0][0]]);
-      if(ok>=6){if(!S.done[5]){S.done[5]=1;save();track()}snd('win')}}
-    const stGo2=()=>go(5)}}
+        <div class="btns"><button type="button" class="btn go ag">再來一輪</button>${h.length?`<button type="button" class="btn bk">回「${ST[at(GO[h[0][0]])].t}」複習</button>`:''}<button type="button" class="btn mn">換題型</button></div>`;
+      bindAlerts(bd);$('.ag',bd).onclick=()=>run(ks);$('.mn',bd).onclick=()=>stGo2();if($('.bk',bd))$('.bk',bd).onclick=()=>go(at(GO[h[0][0]]));
+      if(ok>=6){if(!S.done.go){S.done.go=1;save();track()}snd('win')}}
+    const stGo2=()=>go(at('go'))}}
 
 
 /* ---------- 啟動 ---------- */
@@ -443,6 +558,7 @@ const th=$('#theme'),paint=()=>th.textContent=document.documentElement.dataset.t
 th.onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('g5-time-theme',n)}catch(e){}paint()};
 mines();go(Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),ST.length-1));
 </script>
+<script>window.SFX_VOL=3;document.addEventListener('input',e=>{if(e.target.matches('input.n'))try{SFX.tap()}catch(x){}});</script>
 <!-- SFX:BEGIN -->
 <script>
 /* 共用按鍵音效 sfx.js（2026-12-03，Claude）
