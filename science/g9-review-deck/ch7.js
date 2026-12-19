@@ -766,7 +766,7 @@ window.DECK = window.DECK || [];
             s += ARW(ox, oy, ox + 172, oy, INK, 1.8) + ARW(ox, oy, ox, oy - 196, INK, 1.8);
             for (let v = 2; v <= 6; v += 2) s += LN(ox + v * sx, oy, ox + v * sx, oy + 5, INK, 1.5) + TX(ox + v * sx, oy + 18, v, { fs: 11, anchor: 'middle', c: GRY });
             for (let a = 1; a <= 2; a++) s += LN(ox - 5, oy - a * sy, ox, oy - a * sy, INK, 1.5) + TX(ox - 9, oy - a * sy + 4, a, { fs: 11, anchor: 'end', c: GRY });
-            s += TX(ox + 176, oy + 4, 'V', { fs: 12, c: GRY }) + TX(ox + 6, oy - 196, 'I（A）', { fs: 12, c: GRY });
+            s += TX(ox + 170, oy - 8, 'V', { fs: 12, c: GRY, anchor: 'end' }) + TX(ox + 6, oy - 196, 'I（A）', { fs: 12, c: GRY });
             s += LN(ox, oy, ox + 6 * sx, oy - 0.6 * sy, GRY, 2, '5 4') + TX(ox + 6 * sx, oy - 0.6 * sy + 16, '基準 10 Ω', { fs: 11, c: GRY, anchor: 'end' });
             const vEnd = Math.min(6, 2 * R);   // 超出 2 A 的部分截掉
             s += LN(ox, oy, ox + vEnd * sx, oy - (vEnd / R) * sy, C, 3.5);
