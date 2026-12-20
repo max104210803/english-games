@@ -58,13 +58,13 @@ window.DECK = window.DECK || [];
         points: [
           '<span class="k">\\(P＝F÷A\\)</span>：固體壓力＝重量除以底面積。',
           '等高同材圓柱：\\(P＝ρhg\\)，<b>面積約掉</b>。',
-          '粗細不同也一樣：a＝b＝c。'
+          '粗蠟燭、細蠟燭，只要一樣高、同材質，壓力就一樣。'
         ],
         formula: { label: '固體壓力', tex: 'P=\\frac{W}{A}=\\rho hg' },
         visual: (h) => {
           let s = `<rect x="40" y="220" width="360" height="10" rx="4" fill="#94a3b8"/>`;
-          const cols = [[90, 40], [190, 80], [310, 120]];
-          const names = ['a', 'b', 'c'];
+          const cols = [ [70, 40], [155, 80], [270, 110] ];
+          const names = ['細', '中', '粗'];
           cols.forEach((c, i) => {
             s += `<rect x="${c[0]}" y="${220 - 110}" width="${c[1]}" height="110" rx="4" fill="rgba(124,58,237,.15)" stroke="${VIO}" stroke-width="2"/>`;
             s += TX(c[0] + c[1] / 2, 250, names[i], { fs: 16, c: VIO, anchor: 'middle' });
@@ -74,9 +74,9 @@ window.DECK = window.DECK || [];
         },
         caption: '一樣高、一樣重料：底面積在除法裡自己消掉。',
         example: {
-          q: '同材質等高圓柱 a、b、c 粗細不同，對桌面壓力關係？',
-          steps: ['\\(P=W/A=(\\rho Ahg)/A=\\rho hg\\)。', '\\(\\rho\\)、\\(h\\) 相同 → 與 A 無關。'],
-          ans: 'a＝b＝c'
+          q: '兩根蠟燭都高 \\(10\\)cm、密度 \\(0.9\\) g/cm\\(^3\\)，底面積分別是 \\(20\\) 和 \\(50\\)cm\\(^2\\)，對桌面的壓力各是多少？',
+          steps: ['細的重 \\(0.9×20×10=180\\)gw，\\(180÷20=9\\)。', '粗的重 \\(0.9×50×10=450\\)gw，\\(450÷50=9\\)。', '底面積約掉，只剩密度 × 高 \\(=0.9×10=9\\)。'],
+          ans: '都是 \\(9\\) gw/cm\\(^2\\)'
         }
       },
 
@@ -124,25 +124,25 @@ window.DECK = window.DECK || [];
       /* ---------- 大氣壓力 ---------- */
       {
         sec: '2-2', secName: '大氣與氣體壓力',
-        title: '大氣壓＝管內氣體＋水銀柱：75－38＝37',
+        title: '大氣壓＝管內氣體＋水銀柱：76－60＝16',
         points: [
           '托里切利：大氣撐起水銀柱，<b>管內若有氣就幫忙撐</b>。',
-          '\\(1020÷13.6＝75\\) cm-Hg：當天大氣可撐 75cm。',
-          '管內水銀 38cm → 管內氣體 \\(75－38＝37\\)。'
+          '1 大氣壓 ＝ 76 cm-Hg：管頂真空時，水銀柱高 76 cm。',
+          '水銀柱只剩 60 cm → 管內氣體 \\(76－60＝16\\)。'
         ],
         formula: { label: '氣壓平衡', tex: 'P_{大氣}=P_{管內}+P_{水銀柱}' },
         visual: (h) => {
           h.innerHTML = SV.fbox([
-            { label: '大氣', tex: '1020\\div13.6=75\\text{cm-Hg}', color: BLU, fill: '#eef4ff', border: BLU, size: 18 },
-            { label: '水銀柱', tex: '38\\text{cm}', color: AMB, fill: '#fdf6e8', border: AMB, size: 18 },
-            { label: '管內氣體', tex: '75-38=37\\text{cm-Hg}', color: GRN, fill: '#eef7f2', border: '#bfe0d1', size: 20 }
+            { label: '大氣', tex: '76\\text{ cm-Hg}', color: BLU, fill: '#eef4ff', border: BLU, size: 18 },
+            { label: '水銀柱', tex: '60\\text{ cm-Hg}', color: AMB, fill: '#fdf6e8', border: AMB, size: 18 },
+            { label: '管內氣體', tex: '76-60=16\\text{ cm-Hg}', color: GRN, fill: '#eef7f2', border: '#bfe0d1', size: 20 }
           ]);
         },
-        caption: '38 不是答案：先扣掉水銀柱，剩的才是管內氣體。',
+        caption: '60 不是答案：先扣掉水銀柱，剩的才是管內氣體。',
         example: {
-          q: '大氣 \\(1020\\)gw/cm\\(^2\\)，水銀 \\(13.6\\)，管內水銀高 \\(38\\)cm，求管內氣壓。',
-          steps: ['大氣＝\\(1020÷13.6=75\\) cm-Hg。', '管內＝\\(75-38=37\\) cm-Hg。'],
-          ans: '37 cm-Hg（A）'
+          q: '山上某天的大氣壓是 \\(70\\) cm-Hg。做托里切利實驗時，管頂混進一點空氣，水銀柱只有 \\(64\\)cm 高。管內空氣的壓力是多少？合多少 gw/cm\\(^2\\)？',
+          steps: ['管內＝\\(70-64=6\\) cm-Hg。', '水銀密度 13.6：\\(6×13.6=81.6\\) gw/cm\\(^2\\)。'],
+          ans: '\\(6\\) cm-Hg，即 \\(81.6\\) gw/cm\\(^2\\)'
         }
       },
 
@@ -182,34 +182,34 @@ window.DECK = window.DECK || [];
         },
         caption: 'n＝4（體積剩 1/4）時 P＝304：四倍奉還。',
         example: {
-          q: '定溫下氣柱由 \\(20\\)cm 被壓成 \\(10\\)cm，初壓 \\(76\\)cmHg，求末壓。',
-          steps: ['\\(76×20=P_{2}×10\\)。', '\\(P_{2}=152\\) cmHg（2 倍）。'],
-          ans: '152 cmHg'
+          q: '針筒裡有 \\(60\\) mL、1 大氣壓的空氣。封住筒口，把活塞推到剩 \\(20\\) mL，溫度不變，筒內壓力是幾大氣壓？',
+          steps: ['\\(1×60=P_{2}×20\\)。', '\\(P_{2}=3\\) 大氣壓（體積剩 1/3，壓力 3 倍）。'],
+          ans: '\\(3\\) 大氣壓'
         }
       },
 
       /* ---------- 波以耳題型 ---------- */
       {
         sec: '2-2', secName: '大氣與氣體壓力',
-        title: '量筒壓水銀：末體積是 (10＋x)，不是 x',
+        title: '試管倒壓進水銀：氣柱要量到「管內」水銀面',
         points: [
-          '初：整筒 \\(20\\)cm，\\(76\\) cmHg。',
-          '末：密封端到筒內水銀面＝<b>\\(10＋x\\)</b> cm。',
-          '\\(76×20＝P2×(10＋x)\\) → 選 (D)。'
+          '初：整根管子都是空氣，長 \\(32\\)cm，當天大氣壓 \\(75\\) cmHg。',
+          '末：管底高出管外水銀面 25 cm，管內水銀面又低 5 cm → 氣柱 <b>\\(25＋5＝30\\)</b> cm。',
+          '\\(75×32＝P2×30\\) → \\(P2＝80\\) cmHg。'
         ],
-        formula: { label: '量筒', tex: 'P_{2}=\\frac{76\\times20}{x+10}' },
+        formula: { label: '氣柱', tex: 'P_{2}=\\frac{75\\times32}{25+5}=80' },
         visual: (h) => {
           h.innerHTML = SV.fbox([
-            { label: '初', tex: '76\\times20', color: BLU, fill: '#eef4ff', border: BLU, size: 18 },
-            { label: '末', tex: 'P_{2}\\times(10+x)', color: AMB, fill: '#fdf6e8', border: AMB, size: 18 },
-            { label: '答案', tex: 'P_{2}=20\\div(x+10)\\times76', color: GRN, fill: '#eef7f2', border: '#bfe0d1', size: 18, note: '選 (D)' }
+            { label: '初', tex: '75\\times32', color: BLU, fill: '#eef4ff', border: BLU, size: 18 },
+            { label: '末', tex: 'P_{2}\\times(25+5)', color: AMB, fill: '#fdf6e8', border: AMB, size: 18 },
+            { label: '答案', tex: 'P_{2}=80\\text{ cmHg}', color: GRN, fill: '#eef7f2', border: '#bfe0d1', size: 18, note: '驗算：管內水銀面低 5 cm → 75＋5＝80 ✓' }
           ]);
         },
-        caption: '氣柱長從密封端量到筒內水銀面：10＋x，不是 x。',
+        caption: '氣柱從封住的管底量到管內水銀面：25＋5，不是只有 25。',
         example: {
-          q: '接上題情境，筒內壓力以 x 表示為何？',
-          steps: ['初體積（氣柱長）\\(20\\)，末 \\(10+x\\)。', '\\(P_{2}=76×20÷(10+x)\\)。'],
-          ans: '(D)'
+          q: '長 \\(40\\)cm 的試管，管口朝下壓進水銀，管內水銀面比管外低 \\(4\\)cm，大氣壓 \\(76\\) cmHg。管內氣壓多大？管內氣柱多長？',
+          steps: ['管內水銀面低 4 cm → \\(P_{2}=76+4=80\\) cmHg。', '\\(76×40=80×L\\)，\\(L=38\\)cm。'],
+          ans: '\\(80\\) cmHg；\\(38\\)cm'
         }
       },
 
@@ -220,20 +220,20 @@ window.DECK = window.DECK || [];
         points: [
           '等高同材只看 <span class="k">ρh</span>，粗細是煙霧彈。',
           '托里切利先問：管頂有沒有氣？有就扣掉。',
-          '波以耳體積用<span class="k">氣柱長</span>，不是筒高。'
+          '波以耳體積用<span class="k">氣柱長</span>，要量到管內水銀面。'
         ],
         visual: (h) => {
           h.innerHTML = xo([
             ['圓柱粗的壓力大', '等高同材 P＝ρhg，面積約掉，全相等'],
-            ['管內水銀 38cm 就是答案', '大氣＝管內氣＋水銀柱，答案是 75－38＝37'],
-            ['末體積直接用 x', '從密封端量到筒內水銀面：10＋x']
+            ['水銀柱 60 cm 就是管內氣壓', '大氣＝管內氣＋水銀柱，管內是 76－60＝16'],
+            ['氣柱只算到管外水銀面：25', '要量到管內水銀面：25＋5＝30']
           ]);
         },
         caption: '三坑填平：約面積、扣管氣、量氣柱。',
         example: {
-          q: '三圓柱同材等高、粗細 a＞b＞c，桌面壓力比？',
-          steps: ['\\(P=\\rho hg\\)，與底面積無關。', '三者 ρ、h 相同。'],
-          ans: 'a＝b＝c'
+          q: '一塊長方體豆腐放在桌上，從中間直直切開，拿走一半。剩下的半塊對桌面的壓力，是原來的幾倍？',
+          steps: ['重量剩一半，底面積也剩一半。', '\\(P=\\rho hg\\)，密度和高度都沒變。'],
+          ans: '\\(1\\) 倍（不變）'
         }
       }
 

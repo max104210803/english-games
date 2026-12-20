@@ -130,36 +130,36 @@ window.DECK = window.DECK || [];
         formula: { label: '視重法', tex: 'B=W_{空}-W_{水}' },
         visual: (h) => {
           h.innerHTML = `<div style="width:100%"><div id="fig"></div>
-            <div class="ictrl"><label>水中視重 W水 ＝ <span class="ival" id="wv">70</span>gw</label>
-            <input type="range" id="ws" min="0" max="120" step="10" value="70"></div></div>`;
+            <div class="ictrl"><label>水中視重 W水 ＝ <span class="ival" id="wv">90</span>gw</label>
+            <input type="range" id="ws" min="0" max="150" step="10" value="90"></div></div>`;
           const draw = () => {
             const w = +h.querySelector('#ws').value;
             h.querySelector('#wv').textContent = w;
-            const b = 120 - w;
+            const b = 150 - w;
             // 彈簧秤：掛鉤、秤身、讀數、吊線
             const scale = (x, read, col) =>
               SV.seg(x, 8, x, 22, '#64748b', 2) +
               `<rect x="${x - 20}" y="22" width="40" height="64" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>` +
               TX(x, 60, read, { fs: 15, c: col, anchor: 'middle' }) + SV.seg(x, 86, x, 140, '#64748b', 2);
             const block = (x) => `<rect x="${x - 22}" y="140" width="44" height="44" rx="5" fill="rgba(100,116,139,.40)" stroke="#475569" stroke-width="2"/>`;
-            let s = scale(100, '120', BLU) + block(100);
-            s += TX(100, 214, '空氣中：W空 ＝ 120', { fs: 13, c: BLU, anchor: 'middle' });
+            let s = scale(100, '150', BLU) + block(100);
+            s += TX(100, 214, '空氣中：W空 ＝ 150', { fs: 13, c: BLU, anchor: 'middle' });
             s += `<rect x="225" y="112" width="150" height="122" rx="6" fill="rgba(37,99,235,.14)" stroke="${BLU}" stroke-width="2"/>`;
             s += TX(370, 128, '水', { fs: 12, c: BLU, anchor: 'end' });
             s += scale(300, String(w), RED) + block(300);
-            s += ARW(300, 186 + b * 0.35, 300, 188, GRN, 4);
+            s += ARW(300, 188 + b * 0.28, 300, 188, GRN, 4);
             if (b > 0) s += TX(312, 200 + b * 0.18, 'B ＝ ' + b, { fs: 13, c: GRN });
             s += TX(300, 254, '水中：W水 ＝ ' + w, { fs: 13, c: RED, anchor: 'middle' });
-            s += TX(220, 284, 'B ＝ 120－' + w + ' ＝ ' + b + ' gw' + (w === 70 ? '（課本情境：V＝50，D＝2.4）' : ''), { fs: 16, c: GRN, anchor: 'middle' });
+            s += TX(220, 284, 'B ＝ 150－' + w + ' ＝ ' + b + ' gw' + (w === 90 ? '（玻璃塊：V＝60，D＝2.5）' : ''), { fs: 16, c: GRN, anchor: 'middle' });
             h.querySelector('#fig').innerHTML = svg('0 0 440 296', s);
           };
           h.querySelector('#ws').oninput = draw; draw();
         },
-        caption: '拖滑桿：W水＝70 時 B＝50；W水 越小，代表浮力越大。',
+        caption: '拖滑桿：W水＝90 時 B＝60；W水 越小，代表浮力越大。',
         example: {
-          q: '一物空重 \\(120\\)gw，水中視重 \\(70\\)gw，求浮力、體積、密度。',
-          steps: ['\\(B=120-70=50\\)gw。', '\\(V_{排}=50÷1=50\\)cm\\(^3\\)。', '\\(D_{物}=120÷50=2.4\\) g/cm\\(^3\\)（沉體）。'],
-          ans: '\\(B=50\\)gw，\\(D=2.4\\)'
+          q: '一塊玻璃在空氣中重 \\(150\\)gw，整塊浸入水中時彈簧秤讀數 \\(90\\)gw，求浮力、體積、密度。',
+          steps: ['\\(B=150-90=60\\)gw。', '\\(V_{排}=60÷1=60\\)cm\\(^3\\)。', '\\(D_{物}=150÷60=2.5\\) g/cm\\(^3\\)（沉體）。'],
+          ans: '\\(B=60\\)gw，\\(V=60\\)cm\\(^3\\)，\\(D=2.5\\) g/cm\\(^3\\)'
         }
       },
 
@@ -195,9 +195,9 @@ window.DECK = window.DECK || [];
         },
         caption: 'v＝5（密度 0.5）時藍色恰占一半：沒入 5 成。',
         example: {
-          q: '冰密度 \\(0.95\\) 浮水上，浮出占幾分之幾？融化一半後比例變嗎？加鹽呢？',
-          steps: ['浮出＝\\(1-0.95=0.05=1/20\\)。', '融化只變大小，密度不變 → 比例不變。', '加鹽液密度大 → 沒入小 → 浮出變大。'],
-          ans: '1/20、不變、變大'
+          q: '密度 \\(0.8\\) 的塑膠積木浮在水上，露出水面的占幾分之幾？切成小塊再放，比例會變嗎？改放進密度 \\(1.2\\) 的濃鹽水呢？',
+          steps: ['露出＝\\(1-0.8=0.2=1/5\\)。', '切小只改變大小，密度不變 → 比例不變。', '鹽水：沒入 \\(0.8÷1.2=2/3\\)，露出 \\(1/3\\)，變多了。'],
+          ans: '1/5；不變；露出 1/3'
         }
       },
 
@@ -206,23 +206,23 @@ window.DECK = window.DECK || [];
         sec: '3-3', secName: '沒入比例',
         title: '排水法量到的是沉下體積，不是物體真體積',
         points: [
-          '石塊全沉：\\(V2－V1＝S\\)（整顆體積）。',
-          '浮球只沉一部分：\\(V4－V2＝b\\) 只是<b>沒入部分</b>。',
-          '陷阱：把 \\(b\\) 當整顆球體積就中計。'
+          '石頭沉到底：水面從 100 升到 130，\\(30\\) 就是整顆體積。',
+          '再放一顆浮著的木球：水面只多 \\(12\\)，那是<b>沒入部分</b>。',
+          '用細針把木球整顆壓進水裡：水面多 \\(20\\)，才是真體積。'
         ],
-        formula: { label: '排水法', tex: 'V_{2}-V_{1}=S\\;,\\;V_{4}-V_{5}=S' },
+        formula: { label: '排水法', tex: 'V_{\\text{物}}=V_{\\text{後}}-V_{\\text{前}}\\;(\\text{要全部沒入})' },
         visual: (h) => {
           h.innerHTML = SV.fbox([
-            { label: '石塊', tex: 'V_{2}-V_{1}=S', color: BLU, fill: '#eef4ff', border: BLU, size: 18, note: '全沉，整顆體積' },
-            { label: '浮球', tex: 'V_{4}-V_{2}=b', color: RED, fill: '#fdeef2', border: '#f3c4d0', size: 18, note: '只沉一部分，不是整顆' },
-            { label: '答案', tex: 'V_{4}-V_{5}=S', color: GRN, fill: '#eef7f2', border: '#bfe0d1', size: 18, note: '相減消去 b' }
+            { label: '石頭', tex: '130-100=30', color: BLU, fill: '#eef4ff', border: BLU, size: 18, note: '全沉，整顆體積' },
+            { label: '木球浮著', tex: '142-130=12', color: RED, fill: '#fdeef2', border: '#f3c4d0', size: 18, note: '只沉一部分，不是整顆' },
+            { label: '木球壓下去', tex: '150-130=20', color: GRN, fill: '#eef7f2', border: '#bfe0d1', size: 18, note: '全部沒入，才是整顆體積' }
           ]);
         },
-        caption: 'V₃ 能代表整顆球，只因細繩把它壓在水下。',
+        caption: '單位都是 mL（＝cm³）；細針很細，它的體積不計。',
         example: {
-          q: '石塊球體積皆 S，球浮時沒入 b，哪個選項等於 S？',
-          steps: ['\\(V_{2}-V_{1}=(V_{1}+S)-V_{1}=S\\)。', '\\(V_{4}-V_{5}=(V_{1}+S+b)-(V_{1}+b)=S\\)。'],
-          ans: '(C) 兩式皆 S'
+          q: '量筒裡有水 \\(80\\) mL，放進浮著的木塊，水面升到 \\(95\\) mL；用細針把木塊整塊壓進水裡，升到 \\(105\\) mL。木塊的體積和密度各是多少？',
+          steps: ['整塊體積 \\(=105-80=25\\)cm\\(^3\\)。', '浮著時沒入 \\(95-80=15\\)cm\\(^3\\)。', '密度 \\(=15÷25=0.6\\) g/cm\\(^3\\)。'],
+          ans: '\\(25\\)cm\\(^3\\)；\\(0.6\\) g/cm\\(^3\\)'
         }
       },
 
@@ -232,21 +232,21 @@ window.DECK = window.DECK || [];
         title: '浮力三個坑：公式用錯、比例隨大小、排水當真體',
         points: [
           '浮體 <span class="k">\\(B＝W\\)</span>，沉體才用視重法，別混用。',
-          '沒入比例只看<span class="k">密度比</span>，冰融化一半比例不變。',
-          '排水法對浮體只量到沒入部分 \\(b\\)。'
+          '沒入比例只看<span class="k">密度比</span>，切成小塊比例不變。',
+          '排水法對浮體只量到沒入部分。'
         ],
         visual: (h) => {
           h.innerHTML = xo([
             ['浮體也用 B＝W空－W水', '浮體直接 B＝W；視重法留給沉體'],
-            ['冰融化變小，浮出比例變小', '比例只看密度比，大小改變不影響'],
-            ['V4－V2＝b 是整顆球體積', 'b 只是沒入部分；整顆要看全沉的量']
+            ['浮著的東西切小塊，露出的比例就變小', '比例只看密度比，大小改變不影響'],
+            ['木球浮著，水面升 12，體積就是 12', '12 只是沒入部分；要整顆壓進水裡再量']
           ]);
         },
         caption: '考前看這頁：浮用等、沉用減、比例看密度、排水看沉下。',
         example: {
-          q: '船從港口開到鹽分高的大西洋，浮力有何變化？',
-          steps: ['仍是浮體 → \\(B＝W\\)，浮力不變。', '液密度大 → 沒入比例小 → 排開體積減少。'],
-          ans: '浮力不變，V排減少'
+          q: '玩具小鴨從清水盆移到濃鹽水盆，仍然浮著。它受的浮力變大了嗎？露出水面的部分呢？',
+          steps: ['兩盆都是浮體 → \\(B＝W\\)，小鴨重量沒變，浮力不變。', '鹽水密度大 → 沒入比例小 → 露出變多。'],
+          ans: '浮力不變；露出變多'
         }
       }
 
