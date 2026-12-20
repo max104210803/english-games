@@ -93,6 +93,7 @@
 | 字形每日一小局 Daily Characters | `chinese/zixing-daily.html` | 國中國文：每天 12 題，答錯的隔天再出 |
 | 作文闖關 Writing Quest | `chinese/writing-quest.html` | 國中作文四關（寫具體、抓重點、連接詞、分段落）加總結短文；觀念參考《作文力中階》，內容與例句皆為自編，插圖為 AI 生成 |
 | 五格觀察寫作卡 Writing Card | `chinese/writing-card.html` | 小五小六國語寫作：用五格拆解一樣東西再寫成短文 |
+| 故事關聯網 Story Net | `chinese/story-net.html` | 小五小六國語：7 個古文故事（自己改寫、中英對照），用關聯網串起來；時間線、人物、詞句、唐詩、看圖說故事與回想練習 |
 | 短文朗讀館 Essay Hall | `chinese/essay-hall.html` | 小五小六國語：11 篇自編短文（中英對照），朗讀、架構解析、記憶練習與寫作（舊網址 `home-flavour-card.html` 會跳轉到這裡） |
 | 漢語拼音學習機 Pinyin | `chinese/pinyin-neon.html` | 課外延伸：注音轉拼音，含總對照表與拼寫挑戰 |
 
