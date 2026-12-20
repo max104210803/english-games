@@ -16,12 +16,12 @@
 | :--- | :--- | :--- |
 | 上下文線索偵探社 Context Clue Detectives | `practice/context-clue-detectives.html` | 五上 Wonders U3–U4 共 11 課 138 個字；每字兩小題（猜字義、找線索）。句子皆為原創，非課本原文 |
 | Tornado 闖關複習 | `practice/tornado-quest.html` | 五上 Wonders U3 W4：換句話說、找線索、簡答自動檢核；題目自編，引用課本只摘短句並標頁碼，插圖為 AI 生成 |
-| They've Got the Beat! 寫作摘要闖關 | `practice/got-the-beat-quest.html` | 五上 Wonders U3 W5：13 格摘要填空、摘要自動檢核、8 題文法病句；插圖為原創圖解 |
+| The Rain Boots 寫作摘要闖關 | `practice/got-the-beat-quest.html` | 搭配五上 Wonders U3 W5 單字：自編合唱團短文、13 格摘要填空、摘要自動檢核、8 題文法；短文、題目、插圖皆原創 |
 | 練習本 Unit 4 闖關 | `practice/practice-book-u4-quest.html` | 五上 Wonders 練習本 U4：複合字、單字日記、切題判斷、上下文線索與明喻、時序詞寫作、拼字文法，6 關 |
 | 寫作工坊闖關 Writing Workshop | `practice/writing-workshop-quest.html` | 五上 Wonders 寫作：摘要信號字、改錯、四種文體、寫信寫故事、事實與意見，6 關 |
 | Wonders of the Sea 海洋闖關 | `practice/wonders-of-the-sea-quest.html` | 五上 Our World Level 5 U1：海洋分層與珊瑚生態科普閱讀、情態助動詞、線索推論、自然發音，6 關 |
-| The Red Watch 閱讀闖關 | `practice/red-watch-quest.html` | 搭配五上 Wonders U5 W1 的原創平行故事（用裝置內建語音朗讀）；故事、題目、插圖皆原創，不含課本原文與圖片 |
-| The New Kid 閱讀闖關 | `practice/new-kid-quest.html` | 搭配五上 Wonders U5 W2 的原創平行故事（用裝置內建語音朗讀）；故事、題目、插圖皆原創 |
+| The Red Watch 閱讀闖關 | `practice/red-watch-quest.html` | 搭配五上 Wonders U5 W1 單字的原創故事（用裝置內建語音朗讀）；故事、題目、插圖皆原創，不含課本原文與圖片 |
+| The New Kid 閱讀闖關 | `practice/new-kid-quest.html` | 搭配五上 Wonders U5 W2 單字的原創故事（用裝置內建語音朗讀）；故事、題目、插圖皆原創 |
 
 ## 📚 學習方法（`guide/`）
 
