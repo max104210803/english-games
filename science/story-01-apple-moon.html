@@ -133,6 +133,14 @@
       <p>妹妹生日剩下一顆紅氣球。我拿它在頭上搓了幾下，一舉高，頭髮就一根一根站起來追著氣球跑，妹妹笑到在床上打滾。</p>
       <p>奇怪的是，氣球<mark>根本沒碰到</mark>那些頭髮。隔著空氣，頭髮就被拉過去了。我把氣球拿遠一點，頭髮馬上垂下來；拿近，又站起來。</p>
       <p>不用碰到就有力，而且<mark>越近越強</mark>。這種感覺我好像在哪一章看過。</p>
+
+      <div class="fig"><svg id="balloon" viewBox="0 0 360 250" aria-label="氣球離頭越遠，頭髮站得越低的互動圖"></svg></div>
+      <div class="ctrl">
+        <label for="balD">氣球離頭 <span id="balV">1</span> 格</label>
+        <input type="range" id="balD" min="1" max="4" step="1" value="1">
+      </div>
+      <div class="read" id="balRead"></div>
+
       <div class="tip">
         <p><b>串連｜4-1 靜電</b>　摩擦讓電子搬家，氣球和頭髮帶上不同的電，異性電相吸。</p>
         <p><b>串連｜力的分類</b>　不用接觸就能作用的力叫<b>超距力</b>：重力（萬有引力）、靜電力、磁力。</p>
@@ -149,6 +157,9 @@
       <p>我拿著蘋果到陽台吹風。月亮很圓。手一鬆，蘋果一定往下掉，這是地球在拉它，也是不用碰到的力。</p>
       <p>那月亮呢？地球也在拉月亮吧。<mark>蘋果會掉，月亮為什麼不掉下來？</mark></p>
       <p>三百多年前，有個二十幾歲的年輕人也卡在同一個問題。那年倫敦一帶鬧瘟疫，大學停課，牛頓回鄉下老家。他晚年跟朋友說，是看到蘋果落下，才開始想：把蘋果往下拉的力，會不會一路伸到月亮那麼遠？</p>
+
+      <div class="fig"><svg id="pair" viewBox="0 0 360 218" aria-label="地球拉蘋果和蘋果拉地球，兩個箭頭一樣長"></svg></div>
+
       <div class="tip">
         <p><b>小知識</b>　蘋果「砸到頭」是後人加的戲。牛頓自己只說他看到蘋果落下。</p>
         <p><b>串連｜2-3 作用與反作用</b>　地球拉蘋果多大力，蘋果就拉地球多大力。地球太重，所以看不出它在動。</p>
@@ -236,6 +247,12 @@
   <!-- ===== 數學工具箱 ===== -->
   <div class="card">
     <h2>數學工具箱：四種「跟著變」<small>自然科的公式，大多是這四種關係。先分清楚是哪一種，再算倍數。</small></h2>
+    <div class="fig"><svg id="four" viewBox="0 0 360 336" aria-label="正比、反比、平方正比、平方反比四條線，拖動看各變幾倍"></svg></div>
+    <div class="ctrl">
+      <label for="fourN">橫軸變成 <span id="fourV">2</span> 倍</label>
+      <input type="range" id="fourN" min="1" max="4" step="1" value="2">
+    </div>
+    <div class="read" id="fourRead"></div>
     <table class="cmp">
       <thead><tr><th>關係</th><th style="width:5.6em">甲變 2 倍，乙變</th><th>自然科哪裡用到</th></tr></thead>
       <tbody>
@@ -461,6 +478,88 @@
       $('#twinSign').textContent=same?'換成異性電':'換成同性電';
     }
     $('#twinR').oninput=draw;$('#twinSign').onclick=function(){same=!same;draw();};draw();
+  })();
+
+  /* ---------- 氣球離頭多遠，頭髮站多高 ---------- */
+  function LN(x1,y1,x2,y2,c,w,dash){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(c||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';}
+  (function(){
+    var hx=150,hy=212,hr=42;
+    function draw(){
+      var d=+$('#balD').value||1,k=1/(d*d);$('#balV').textContent=d;
+      var bot=hy-hr-8-d*22,bcy=bot-34,s='',a;
+      // 氣球
+      s+='<ellipse cx="'+hx+'" cy="'+bcy+'" rx="28" ry="34" fill="#e2574c" stroke="#ffb3ad" stroke-width="2"/>';
+      s+='<polygon points="'+hx+','+bot+' '+(hx-5)+','+(bot+7)+' '+(hx+5)+','+(bot+7)+'" fill="#e2574c"/>';
+      s+=T(hx-13,bcy+2,'−',{a:'middle',fs:20,c:'#fff'})+T(hx+13,bcy+2,'−',{a:'middle',fs:20,c:'#fff'})+T(hx,bcy+20,'−',{a:'middle',fs:20,c:'#fff'});
+      // 頭
+      s+='<circle cx="'+hx+'" cy="'+hy+'" r="'+hr+'" fill="#3a4350" stroke="'+MUT+'" stroke-width="2"/>';
+      s+='<circle cx="'+(hx-14)+'" cy="'+(hy+4)+'" r="3.5" fill="'+INK+'"/><circle cx="'+(hx+14)+'" cy="'+(hy+4)+'" r="3.5" fill="'+INK+'"/>';
+      s+='<path d="M'+(hx-12)+' '+(hy+20)+' Q'+hx+' '+(hy+30)+' '+(hx+12)+' '+(hy+20)+'" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round"/>';
+      // 頭髮：越近越朝氣球站起來
+      for(a=-60;a<=60;a+=15){
+        var ar=a*Math.PI/180,bx=hx+hr*Math.sin(ar),by=hy-hr*Math.cos(ar);
+        var rest=(a>=0?1:-1)*(75+Math.abs(a)*0.6)*Math.PI/180;
+        var to=Math.atan2(hx-bx,by-(bot+7));
+        var ang=rest+(to-rest)*k;
+        s+=LN(bx,by,bx+36*Math.sin(ang),by-36*Math.cos(ang),'#d9b27a',3);
+      }
+      s+=T(hx-58,hy-30,'＋',{a:'middle',fs:17,c:STAR})+T(hx+58,hy-30,'＋',{a:'middle',fs:17,c:STAR});
+      // 右邊：力的大小
+      var len=Math.max(6,96*k);
+      s+=T(262,60,'吸力',{a:'middle',fs:16,c:ELEC});
+      s+=arrow(262,190,262,190-len,ELEC,6);
+      s+=T(262,214,d===1?'1（最大）':frac(d*d),{a:'middle',fs:17,c:ELEC});
+      s+=T(262,236,'距離 '+d+' 格',{a:'middle',fs:16,c:MUT});
+      $('#balloon').innerHTML=s;
+      var r='氣球離頭 <span class="s">'+d+' 格</span>：吸力是最近時的 <span class="e">'+(d===1?'1 倍':frac(d*d))+'</span>。<br>';
+      r+=d===1?'貼得很近，頭髮全部站起來。':(d===2?'才遠一倍，力就只剩 1/4，頭髮倒下一大半。':(d===3?'遠 3 倍，力剩 1/9，頭髮幾乎不動了。':'遠 4 倍，力剩 1/16，頭髮垂下來。'));
+      $('#balRead').innerHTML=r;
+    }
+    $('#balD').oninput=draw;draw();
+  })();
+
+  /* ---------- 地球和蘋果互拉：兩個箭頭一樣長（靜態圖） ---------- */
+  (function(){
+    var s='';
+    s+='<circle cx="92" cy="96" r="62" fill="#27415e" stroke="'+GRAV+'" stroke-width="2"/>';
+    s+='<circle cx="292" cy="96" r="13" fill="#e2574c" stroke="#ffb3ad" stroke-width="2"/>'+LN(292,83,296,74,'#8fd19e',3);
+    s+=arrow(92,96,172,96,STAR,6)+arrow(279,96,199,96,STAR,6);
+    s+=T(92,136,'地球',{a:'middle',fs:16,c:'#fff'})+T(292,132,'蘋果',{a:'middle',fs:16,c:'#fff'});
+    s+=T(112,80,'蘋果拉地球',{a:'middle',fs:15,c:STAR})+T(244,80,'地球拉蘋果',{a:'middle',fs:15,c:STAR});
+    s+=T(180,186,'兩個箭頭一樣長：力一樣大、方向相反',{a:'middle',fs:15,c:'#fff'});
+    s+=T(180,208,'蘋果很輕，所以看起來只有蘋果在動',{a:'middle',fs:15,c:MUT});
+    $('#pair').innerHTML=s;
+  })();
+
+  /* ---------- 四種「跟著變」：同一個 n，四條線各變幾倍 ---------- */
+  (function(){
+    var W=180,H=168;
+    var F=[
+      {t:'正比',f:function(x){return x;},max:4,from:0,c:GRAV,v:function(n){return n+'';}},
+      {t:'反比',f:function(x){return 1/x;},max:1,from:1,c:ELEC,v:function(n){return frac(n);}},
+      {t:'平方正比',f:function(x){return x*x;},max:16,from:0,c:STAR,v:function(n){return (n*n)+'';}},
+      {t:'平方反比',f:function(x){return 1/(x*x);},max:1,from:1,c:MATH,v:function(n){return frac(n*n);}}];
+    function draw(){
+      var n=+$('#fourN').value||1,s='',i;$('#fourV').textContent=n;
+      F.forEach(function(p,idx){
+        var x0=(idx%2)*W,y0=Math.floor(idx/2)*H,ox=x0+34,oy=y0+124;
+        var X=function(x){return ox+x*28;},Y=function(x){return oy-p.f(x)/p.max*84;};
+        s+=T(x0+W/2,y0+21,p.t,{a:'middle',fs:16,c:p.c});
+        s+=arrow(ox,oy,ox+130,oy,INK,2)+arrow(ox,oy,ox,y0+30,INK,2);
+        for(i=1;i<=4;i++)s+=T(X(i),oy+17,i,{a:'middle',fs:15,c:i===n?'#fff':MUT});
+        var pts=[],x;for(x=p.from;x<=4.001;x+=0.1)pts.push(X(x).toFixed(1)+','+Y(x).toFixed(1));
+        s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+p.c+'" stroke-width="3.5" stroke-linecap="round"/>';
+        s+=LN(X(n),oy,X(n),Y(n),'#fff',1.5,'4 4')+LN(ox,Y(n),X(n),Y(n),'#fff',1.5,'4 4');
+        s+='<circle cx="'+X(n)+'" cy="'+Y(n).toFixed(1)+'" r="6" fill="#fff"/>';
+        s+=T(x0+W/2,y0+160,n+' 倍 → '+p.v(n)+' 倍',{a:'middle',fs:16,c:'#fff'});
+      });
+      s+=LN(W,8,W,2*H-8,'#3b434d',1)+LN(8,H,2*W-8,H,'#3b434d',1);
+      $('#four').innerHTML=s;
+      $('#fourRead').innerHTML='橫軸的量變成 <span class="s">'+n+' 倍</span> 時：<br>'+
+        '<span class="g">正比</span> '+n+' 倍（合力和加速度）；<span class="e">反比</span> '+frac(n)+' 倍（力臂和施力）；<br>'+
+        '<span class="s">平方正比</span> '+n*n+' 倍（速率和動能）；<span class="m">平方反比</span> '+frac(n*n)+' 倍（距離和引力、靜電力）。';
+    }
+    $('#fourN').oninput=draw;draw();
   })();
 
   /* ---------- 換數字再練 ---------- */

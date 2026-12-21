@@ -132,9 +132,18 @@
       <p>新手錶會記錄我騎到哪裡。到學校我把紀錄畫成圖：橫軸是時間，縱軸是離家的距離。</p>
       <p>前 5 分鐘我騎了 1500 公尺，圖上是一條往上的斜線。等紅燈那 1 分鐘，位置沒變，線變成<mark>水平</mark>。最後 2 分鐘快遲到了，我衝了 900 公尺，線變得<mark>更陡</mark>。</p>
       <p>原來不用看數字，光看線有多陡，就知道我那一段騎多快。</p>
+
+      <div class="fig"><svg id="ride" viewBox="0 0 380 300" aria-label="阿川騎車上學的位置時間圖，可以切換三段看斜率三角形"></svg></div>
+      <div class="ctrl" id="rideBtns">
+        <button class="btn on" data-k="0">前 5 分鐘</button>
+        <button class="btn" data-k="1">等紅燈</button>
+        <button class="btn" data-k="2">最後衝刺</button>
+      </div>
+      <div class="read" id="rideRead"></div>
+
       <div class="tip">
-        <p><b>串連｜1-3 位置–時間圖</b>　斜率 ＝ 位置變化 ÷ 時間 ＝ 速度。水平線是靜止。</p>
-        <p><b>算算看</b>　前段 1500 ÷ 5 ＝ 每分鐘 300 公尺（5 m/s）；後段 900 ÷ 2 ＝ 每分鐘 450 公尺（7.5 m/s）。</p>
+        <p><b>串連｜1-3 位置–時間圖</b>　斜率 ＝ 往上多少（位置變化）÷ 往右多少（時間）＝ 速度。水平線是靜止。</p>
+        <p><b>看圖的方法</b>　在線的下面畫一個直角三角形：橫的邊是時間，直的邊是走的距離。直的邊除以橫的邊，就是那一段的速度。</p>
       </div>
     </div>
   </div>
@@ -208,6 +217,7 @@
 
   <div class="card">
     <h2>斜率家族<small>斜率永遠是「縱軸的變化 ÷ 橫軸的變化」。軸換了，斜率的意思就換了。</small></h2>
+    <div class="fig"><svg id="family" viewBox="0 0 360 336" aria-label="四張小圖：位置時間圖、速度時間圖、電流電壓圖、質量體積圖，越陡各代表什麼"></svg></div>
     <table class="cmp">
       <thead><tr><th>圖</th><th>縱軸 ÷ 橫軸</th><th>斜率是</th><th>線下面積</th></tr></thead>
       <tbody>
@@ -223,7 +233,53 @@
   </div>
 
   <div class="card">
+    <h2>自然和數學在哪裡交會<small>斜率只問一件事：橫軸每多 1，縱軸跟著多多少。這個「多多少」是什麼，要看兩個軸寫了什麼。</small></h2>
+
+    <p><b>一、直線：數學課的 y ＝ ax ＋ b</b>　數學課在坐標平面上畫的直線（線型函數），自然課一直在用。a 是斜率，b 是線和縱軸的交點，也就是「一開始就有的量」。換一個場景，看 a 和 b 各變成什麼。</p>
+    <div class="fig"><svg id="meet" viewBox="0 0 360 300" aria-label="同一條直線 y 等於 a x 加 b，換成不同自然場景的互動圖"></svg></div>
+    <div class="ctrl" id="meetBtns">
+      <button class="btn on" data-m="xt">騎車</button>
+      <button class="btn" data-m="vt">滾球</button>
+      <button class="btn" data-m="mv">量筒裝水</button>
+      <button class="btn" data-m="iv">接電線</button>
+    </div>
+    <div class="ctrl">
+      <label for="meetA">斜率 a ＝ <span id="meetAV">1</span></label>
+      <input type="range" id="meetA" min="1" max="4" step="1" value="2">
+    </div>
+    <div class="ctrl">
+      <label for="meetB">起點 b ＝ <span id="meetBV">0</span></label>
+      <input type="range" id="meetB" min="0" max="2" step="1" value="1">
+    </div>
+    <div class="read" id="meetRead"></div>
+
+    <p style="margin-top:18px"><b>二、圓：數學課的切線</b>　國三數學說，圓的切線只碰到圓一點，而且和半徑垂直。自然課的圓周運動用的就是這條線：繞圈的東西，每一瞬間的速度方向就是切線方向。</p>
+    <div class="fig"><svg id="circ" viewBox="0 0 360 300" aria-label="圓周運動的速度方向沿著切線，和半徑垂直的互動圖"></svg></div>
+    <div class="ctrl">
+      <label for="circA">把球轉到 <span id="circV">0</span>°</label>
+      <input type="range" id="circA" min="0" max="345" step="15" value="30">
+    </div>
+    <div class="read" id="circRead"></div>
+
+    <table class="cmp" style="margin-top:16px">
+      <thead><tr><th>數學課學的</th><th>自然課變成</th><th>在哪一節</th></tr></thead>
+      <tbody>
+        <tr><th style="color:var(--math)">坐標平面</th><td>把兩個量各放一個軸，一個點就是「這個時刻在這個位置」</td><td>每一張關係圖</td></tr>
+        <tr><th style="color:var(--math)">斜率 a</th><td>速度、加速度、密度，或電阻的倒數</td><td>1-3、1-4、4-4、國二密度</td></tr>
+        <tr><th style="color:var(--math)">交點 b</th><td>出發時的位置、一開始的速度、空量筒的質量</td><td>1-3、1-4、國二密度</td></tr>
+        <tr><th style="color:var(--math)">正比 y ＝ ax</th><td>b ＝ 0 的直線：電壓 0 就沒有電流</td><td>4-4</td></tr>
+        <tr><th style="color:var(--math)">圓的切線</th><td>圓周運動的速度方向；向心力沿半徑指向圓心</td><td>2-4</td></tr>
+        <tr><th style="color:var(--math)">圓周長 2πr</th><td>繞一圈走的路程；除以繞一圈的時間就是速率</td><td>2-4</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      <p><b>曲線怎麼辦</b>　位置–時間圖如果是彎的，每一點的陡度都不同。那一點的速度，就是在那一點畫切線，再算切線的斜率。直線和圓的切線，在這裡接起來。</p>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>數學工具箱：斜率、單位、面積<small>數學課算的是 x 和 y；自然課只是把 x、y 換成有單位的量。</small></h2>
+    <div class="fig"><svg id="tools" viewBox="0 0 360 336" aria-label="四張小圖：斜率怎麼算、單位怎麼來、通過原點才是正比、線下面積是位移"></svg></div>
     <table class="cmp">
       <thead><tr><th>工具</th><th>數學課</th><th>自然課怎麼用</th></tr></thead>
       <tbody>
@@ -366,6 +422,18 @@ window.NS = (function () {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + c + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"/>' +
       '<polygon points="' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' + (bx - uy * 6).toFixed(1) + ',' + (by + ux * 6).toFixed(1) + ' ' + (bx + uy * 6).toFixed(1) + ',' + (by - ux * 6).toFixed(1) + '" fill="' + c + '"/>';
   }
+  // 2×2 小圖的一格：body(ox, oy, x, y) 回傳 SVG 字串；noAxes=true 不畫座標軸
+  function panel(col, row, title, tc, yn, xn, cap, body, noAxes) {
+    var W = 180, H = 168, x = col * W, y = row * H, ox = x + 34, oy = y + 122, s = '';
+    s += T(x + W / 2, y + 21, title, { a: 'middle', fs: 16, c: tc });
+    if (!noAxes) {
+      s += arrow(ox, oy, ox + 128, oy, C.INK, 2) + arrow(ox, oy, ox, y + 30, C.INK, 2);
+      s += T(ox + 6, y + 40, yn, { fs: 15, c: C.MUT }) + T(ox + 128, oy + 18, xn, { a: 'end', fs: 15, c: C.MUT });
+    }
+    s += body(ox, oy, x, y);
+    s += T(x + W / 2, y + 160, cap, { a: 'middle', fs: 15, c: '#fff' });
+    return s;
+  }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function num(v) { return String(+(+v).toFixed(2)); }
@@ -412,12 +480,167 @@ window.NS = (function () {
     }
     $('#drillNext').onclick = next; next();
   }
-  return { $: $, C: C, T: T, line: line, arrow: arrow, pick: pick, shuffle: shuffle, num: num, quiz: quiz, drill: drill };
+  return { $: $, C: C, T: T, line: line, arrow: arrow, panel: panel, pick: pick, shuffle: shuffle, num: num, quiz: quiz, drill: drill };
 })();
 </script>
 <script>
 (function(){
   var $=NS.$,T=NS.T,L=NS.line,C=NS.C,num=NS.num;
+
+  /* ---------- x–t 圖：騎車上學三段的斜率三角形 ---------- */
+  (function(){
+    var ox=58,oy=250,ux=30,uy=0.085;           // 1 分鐘 30px；1 公尺 0.085px
+    var P=[[0,0],[5,1500],[6,1500],[8,2400]];   // (分鐘, 公尺)
+    var X=function(t){return ox+t*ux;},Y=function(d){return oy-d*uy;};
+    var k=0;
+    function draw(){
+      var s='',i,a=P[k],b=P[k+1],dt=b[0]-a[0],dd=b[1]-a[1],per=dd/dt;
+      // 格線與座標軸
+      for(i=600;i<=2400;i+=600)s+=L(ox,Y(i),X(8),Y(i),'#3b434d',1)+T(ox-8,Y(i)+5,i,{a:'end',fs:15,c:C.MUT});
+      for(i=1;i<=8;i++)s+=L(X(i),oy,X(i),oy+4,C.INK,1.5)+T(X(i),oy+21,i,{a:'middle',fs:15,c:C.MUT});
+      s+=NS.arrow(ox,oy,X(8)+30,oy,C.INK,2)+NS.arrow(ox,oy,ox,22,C.INK,2);
+      s+=T(X(8)+34,oy+42,'時間（分鐘）',{a:'end',fs:15,c:C.MUT})+T(ox+8,20,'離家（公尺）',{fs:15,c:C.MUT});
+      // 斜率三角形（選到的那一段）
+      if(dd>0){
+        s+='<polygon points="'+X(a[0])+','+Y(a[1])+' '+X(b[0])+','+Y(a[1])+' '+X(b[0])+','+Y(b[1])+'" fill="'+C.STAR+'" opacity="0.16"/>';
+        // 每 1 分鐘一階的階梯
+        for(i=0;i<dt;i++){
+          s+=L(X(a[0]+i),Y(a[1]+per*i),X(a[0]+i+1),Y(a[1]+per*i),C.GRN,1.5,'4 4');
+          s+=L(X(a[0]+i+1),Y(a[1]+per*i),X(a[0]+i+1),Y(a[1]+per*(i+1)),C.GRN,3);
+        }
+        s+=L(X(a[0]),Y(a[1]),X(b[0]),Y(a[1]),C.STAR,2.5)+L(X(b[0]),Y(a[1]),X(b[0]),Y(b[1]),C.STAR,2.5);
+        s+=T((X(a[0])+X(b[0]))/2,Y(a[1])+(k===0?-9:19),'往右 '+dt+' 分鐘',{a:'middle',fs:16,c:C.STAR});
+        s+=T(X(b[0])+7,(Y(a[1])+Y(b[1]))/2+(k===0?22:6),'↑'+dd,{fs:16,c:C.STAR});
+        s+=T(X(b[0])+7,(Y(a[1])+Y(b[1]))/2+(k===0?42:26),'公尺',{fs:16,c:C.STAR});
+      }else{
+        s+=T((X(a[0])+X(b[0]))/2,Y(a[1])-14,'1 分鐘，沒往上',{a:'middle',fs:16,c:C.STAR});
+      }
+      // 三段折線：選到的亮、其他暗
+      for(i=0;i<3;i++)s+='<line x1="'+X(P[i][0])+'" y1="'+Y(P[i][1])+'" x2="'+X(P[i+1][0])+'" y2="'+Y(P[i+1][1])+'" stroke="'+C.BLU+'" stroke-width="'+(i===k?5:3)+'" stroke-linecap="round" opacity="'+(i===k?1:0.4)+'"/>';
+      for(i=0;i<4;i++)s+='<circle cx="'+X(P[i][0])+'" cy="'+Y(P[i][1])+'" r="4.5" fill="'+C.BLU+'"/>';
+      $('#ride').innerHTML=s;
+      var r;
+      if(k===0)r='往右 <span class="s">5 分鐘</span>，往上 <span class="s">1500 公尺</span>。<br>1500 ÷ 5 ＝ <span class="m">每分鐘 300 公尺</span>（每秒 5 公尺）。<br>綠色階梯：每過 1 分鐘，就往上一階 300 公尺。';
+      else if(k===1)r='往右 <span class="s">1 分鐘</span>，往上 <span class="s">0 公尺</span>。<br>0 ÷ 1 ＝ <span class="m">0</span>，線是水平的，表示停著沒動。<br>沒有階梯可以爬，所以速度是 0。';
+      else r='往右 <span class="s">2 分鐘</span>，往上 <span class="s">900 公尺</span>。<br>900 ÷ 2 ＝ <span class="m">每分鐘 450 公尺</span>（每秒 7.5 公尺）。<br>每一階 450 公尺，比前段的 300 高，所以線更陡、騎得更快。';
+      $('#rideRead').innerHTML=r;
+    }
+    var bs=document.querySelectorAll('#rideBtns .btn');
+    Array.prototype.forEach.call(bs,function(b){b.onclick=function(){k=+b.dataset.k;Array.prototype.forEach.call(bs,function(x){x.classList.toggle('on',x===b);});draw();};});
+    draw();
+  })();
+
+  /* ---------- 自然和數學的交會一：y = ax + b 換場景 ---------- */
+  (function(){
+    var ox=58,oy=252,ux=64,uy=20,mode='xt';   // 橫軸 0–4；縱軸 0–10 格
+    var M={
+      xt:{x:'時間（秒）',y:'位置（公尺）',yu:1,c:C.BLU,Y:'位置',Xn:'時間',au:'公尺/秒',bu:'公尺',
+          am:'<span class="s">速度</span>：每過 1 秒，位置多',bm:'出發時已經離家'},
+      vt:{x:'時間（秒）',y:'速度（m/s）',yu:1,c:C.STAR,Y:'速度',Xn:'時間',au:'m/s²',bu:'m/s',
+          am:'<span class="s">加速度</span>：每過 1 秒，速度多',bm:'一開始就有的速度（初速）是'},
+      mv:{x:'水的體積（cm³）',y:'總質量（公克）',yu:1,c:C.GRN,Y:'總質量',Xn:'體積',au:'公克/cm³',bu:'公克',
+          am:'<span class="s">密度</span>：每多 1 cm³，質量多',bm:'還沒裝水，空量筒自己就有'},
+      iv:{x:'電壓（伏特）',y:'電流（安培）',yu:0.1,c:C.PNK,Y:'電流',Xn:'電壓',au:'安培/伏特',bu:'安培',
+          am:'每多 1 伏特，電流多',bm:''}};
+    function draw(){
+      var m=M[mode],k=+$('#meetA').value||1,a=k/2,b=mode==='iv'?0:(+$('#meetB').value||0);
+      $('#meetB').disabled=mode==='iv';
+      var av=num(a*m.yu),bv=num(b*m.yu);
+      $('#meetAV').textContent=av;$('#meetBV').textContent=mode==='iv'?'0（固定）':bv;
+      var s='',i,X=function(t){return ox+t*ux;},Y=function(v){return oy-v*uy;};
+      for(i=2;i<=10;i+=2)s+=L(ox,Y(i),X(4),Y(i),'#3b434d',1)+T(ox-8,Y(i)+5,num(i*m.yu),{a:'end',fs:15,c:C.MUT});
+      for(i=1;i<=4;i++)s+=L(X(i),oy,X(i),oy+4,C.INK,1.5)+T(X(i),oy+21,i,{a:'middle',fs:15,c:C.MUT});
+      s+=NS.arrow(ox,oy,X(4)+30,oy,C.INK,2)+NS.arrow(ox,oy,ox,24,C.INK,2);
+      s+=T(X(4)+34,oy+42,m.x,{a:'end',fs:15,c:C.MUT})+T(ox+8,20,m.y,{fs:15,c:C.MUT});
+      // 每往右 1 格的階梯
+      for(i=0;i<4;i++){
+        s+=L(X(i),Y(b+a*i),X(i+1),Y(b+a*i),C.GRN,1.5,'4 4');
+        s+=L(X(i+1),Y(b+a*i),X(i+1),Y(b+a*(i+1)),mode==='mv'?C.STAR:C.GRN,3);
+      }
+      s+=L(X(0),Y(b),X(4),Y(b+4*a),m.c,4.5);
+      s+=T(X(2)+8,Y(b+a)+ (a>=1?20:18),'往右 1，往上 '+av,{fs:16,c:'#fff'});
+      if(b>0){s+='<circle cx="'+X(0)+'" cy="'+Y(b)+'" r="6" fill="'+C.RED+'"/>'+T(X(0)+10,Y(b)-10,'b ＝ '+bv,{fs:16,c:C.RED});}
+      else s+='<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="6" fill="'+C.RED+'"/>'+T(X(0)+12,Y(0)-10,'從原點出發',{fs:16,c:C.RED});
+      $('#meet').innerHTML=s;
+      var r='數學課：y ＝ <span class="s">'+av+'</span> x'+(b>0?' ＋ <span class="e">'+bv+'</span>':'')+'<br>'+
+        '自然課：'+m.Y+' ＝ <span class="s">'+av+'</span> × '+m.Xn+(b>0?' ＋ <span class="e">'+bv+'</span>':'')+'<br>'+
+        '斜率是'+m.am+' '+av+'（'+m.au+'）。';
+      if(mode==='iv')r+='<br>電阻 ＝ 1 ÷ '+av+' ＝ <span class="m">'+num(1/(a*m.yu))+' 歐姆</span>。電壓 0 就沒有電流，所以一定通過原點，是<span class="m">正比</span>。';
+      else if(b>0)r+='<br>起點 b：'+m.bm+' <span class="e">'+bv+' '+m.bu+'</span>。線沒通過原點，就不是正比。';
+      else r+='<br>b ＝ 0，線通過原點，兩個量成<span class="m">正比</span>。';
+      $('#meetRead').innerHTML=r;
+    }
+    var bs=document.querySelectorAll('#meetBtns .btn');
+    Array.prototype.forEach.call(bs,function(b){b.onclick=function(){mode=b.dataset.m;Array.prototype.forEach.call(bs,function(x){x.classList.toggle('on',x===b);});draw();};});
+    $('#meetA').oninput=draw;$('#meetB').oninput=draw;draw();
+  })();
+
+  /* ---------- 自然和數學的交會二：圓的切線＝圓周運動的速度方向 ---------- */
+  (function(){
+    var cx=180,cy=152,R=92;
+    function draw(){
+      var d=+$('#circA').value||0,t=d*Math.PI/180;$('#circV').textContent=d;
+      var px=cx+R*Math.cos(t),py=cy-R*Math.sin(t);       // 球的位置
+      var tx=-Math.sin(t),ty=-Math.cos(t);                // 切線方向（逆時針繞）
+      var nx=(cx-px)/R,ny=(cy-py)/R,q=13;                 // 指向圓心
+      var s='';
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+C.MUT+'" stroke-width="2" stroke-dasharray="6 6"/>';
+      s+=L(px-tx*105,py-ty*105,px+tx*105,py+ty*105,C.GRN,1.5,'5 5');
+      s+=L(cx,cy,px,py,C.STAR,3.5);
+      s+='<polyline points="'+(px+nx*q).toFixed(1)+','+(py+ny*q).toFixed(1)+' '+(px+nx*q+tx*q).toFixed(1)+','+(py+ny*q+ty*q).toFixed(1)+' '+(px+tx*q).toFixed(1)+','+(py+ty*q).toFixed(1)+'" fill="none" stroke="#fff" stroke-width="2"/>';
+      s+=NS.arrow(px,py,px+tx*78,py+ty*78,C.GRN,5);
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="'+C.STAR+'"/>';
+      s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="10" fill="'+C.BLU+'" stroke="#fff" stroke-width="2"/>';
+      s+=T(8,22,'黃線：半徑（繩子）',{fs:16,c:C.STAR})+T(8,292,'綠箭頭：速度方向（切線）',{fs:16,c:C.GRN});
+      $('#circ').innerHTML=s;
+      $('#circRead').innerHTML='球轉到哪裡，<span class="s">半徑</span>和<span class="m">切線</span>都夾 <span class="m">90°</span>。<br>速度沿切線；繩子的拉力沿半徑指向圓心，只負責讓球轉彎。<br>這時候放手，球會沿綠色虛線直直飛出去。';
+    }
+    $('#circA').oninput=draw;draw();
+  })();
+
+  /* ---------- 斜率家族、數學工具箱的小圖（2×2 靜態圖） ---------- */
+  (function(){
+    var W=180,H=168;
+    function panel(col,row,title,tc,yn,xn,cap,body){
+      var x=col*W,y=row*H,ox=x+34,oy=y+122,s='';
+      s+=T(x+W/2,y+21,title,{a:'middle',fs:16,c:tc});
+      s+=NS.arrow(ox,oy,ox+128,oy,C.INK,2)+NS.arrow(ox,oy,ox,y+30,C.INK,2);
+      s+=T(ox+6,y+40,yn,{fs:15,c:C.MUT})+T(ox+128,oy+18,xn,{a:'end',fs:15,c:C.MUT});
+      s+=body(ox,oy);
+      s+=T(x+W/2,y+160,cap,{a:'middle',fs:15,c:'#fff'});
+      return s;
+    }
+    function two(c,hi,lo){return function(ox,oy){
+      return L(ox,oy,ox+62,oy-80,c,4)+L(ox,oy,ox+112,oy-34,c,3)+
+        T(ox+68,oy-66,hi,{fs:15,c:c})+T(ox+116,oy-38,lo,{fs:15,c:C.MUT,a:'end'}).replace('y="'+(oy-38)+'"','y="'+(oy-44)+'"');};}
+    var f='';
+    f+=panel(0,0,'位置–時間',C.BLU,'位置','時間','越陡 → 速度越大',two(C.BLU,'快','慢'));
+    f+=panel(1,0,'速度–時間',C.STAR,'速度','時間','越陡 → 加速度越大',two(C.STAR,'急','緩'));
+    f+=panel(0,1,'電流–電壓',C.PNK,'電流','電壓','越陡 → 電阻越小',two(C.PNK,'電阻小','電阻大'));
+    f+=panel(1,1,'質量–體積',C.GRN,'質量','體積','越陡 → 密度越大',two(C.GRN,'鐵','木頭'));
+    f+=L(W,8,W,2*H-8,'#3b434d',1)+L(8,H,2*W-8,H,'#3b434d',1);
+    if($('#family'))$('#family').innerHTML=f;
+
+    var g='';
+    g+=panel(0,0,'斜率',C.GRN,'y','x','兩點相減，再相除',function(ox,oy){
+      var x1=ox+24,y1=oy-34,x2=ox+100,y2=oy-76;
+      return L(ox,oy-21,ox+118,oy-86,C.BLU,3.5)+L(x1,y1,x2,y1,C.STAR,2.5)+L(x2,y1,x2,y2,C.STAR,2.5)+
+        '<circle cx="'+x1+'" cy="'+y1+'" r="5" fill="#fff"/><circle cx="'+x2+'" cy="'+y2+'" r="5" fill="#fff"/>'+
+        T((x1+x2)/2,y1+17,'往右',{a:'middle',fs:15,c:C.STAR})+T(x2+5,(y1+y2)/2+5,'往上',{fs:15,c:C.STAR});});
+    g+=panel(1,0,'單位',C.GRN,'公尺','秒','公尺 ÷ 秒 ＝ m/s',function(ox,oy){
+      var x1=ox+14,x2=ox+92,y2=oy-72;
+      return L(ox,oy,ox+108,oy-84,C.BLU,3.5)+'<polygon points="'+x1+','+oy+' '+x2+','+oy+' '+x2+','+y2+' '+x1+','+(oy-11)+'" fill="'+C.STAR+'" opacity=".0"/>'+
+        L(x2,oy,x2,y2,C.STAR,2.5)+L(ox,oy-1,x2,oy-1,C.STAR,2.5)+
+        T(x2+5,oy-30,'公尺',{fs:15,c:C.STAR})+T(ox+48,oy-8,'秒',{a:'middle',fs:15,c:C.STAR});});
+    g+=panel(0,1,'正比',C.GRN,'y','x','通過原點才是正比',function(ox,oy){
+      return L(ox,oy,ox+110,oy-80,C.BLU,4)+L(ox,oy-30,ox+110,oy-70,C.MUT,2.5,'5 5')+
+        '<circle cx="'+ox+'" cy="'+oy+'" r="6" fill="'+C.RED+'"/>'+T(ox+58,oy-14,'正比',{fs:15,c:C.BLU})+T(ox+8,oy-52,'不是',{fs:15,c:C.MUT});});
+    g+=panel(1,1,'面積',C.GRN,'速度','時間','m/s × 秒 ＝ 公尺',function(ox,oy){
+      return '<polygon points="'+ox+','+oy+' '+(ox+104)+','+oy+' '+(ox+104)+','+(oy-78)+'" fill="'+C.STAR+'" opacity=".35"/>'+
+        L(ox,oy,ox+104,oy-78,C.STAR,4)+T(ox+72,oy-16,'位移',{a:'middle',fs:15,c:'#fff'});});
+    g+=L(W,8,W,2*H-8,'#3b434d',1)+L(8,H,2*W-8,H,'#3b434d',1);
+    if($('#tools'))$('#tools').innerHTML=g;
+  })();
 
   /* ---------- v–t 圖面積：1、3、5、7 ---------- */
   (function(){

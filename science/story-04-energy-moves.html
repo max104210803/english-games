@@ -218,6 +218,7 @@
 
   <div class="card">
     <h2>能量搬家路線<small>每一站都在不同章節教，連起來是同一條路。</small></h2>
+    <div class="fig"><svg id="route" viewBox="0 0 360 284" aria-label="五條能量搬家路線：水落下、水撞水潭、水力發電、火力發電、檯燈"></svg></div>
     <table class="cmp">
       <thead><tr><th>場景</th><th>從</th><th>變成</th><th>哪一節</th></tr></thead>
       <tbody>
@@ -235,6 +236,7 @@
 
   <div class="card">
     <h2>數學工具箱：單位、乘法和百分率<small>能量的題目，算式都很短；錯的多半是單位。</small></h2>
+    <div class="fig"><svg id="tools4" viewBox="0 0 360 336" aria-label="四張小圖：位能和高度成正比、動能和速率平方成正比、功率乘時間是面積、效率"></svg></div>
     <table class="cmp">
       <thead><tr><th>要算</th><th>算式</th><th>數學上是</th></tr></thead>
       <tbody>
@@ -378,6 +380,18 @@ window.NS = (function () {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + c + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"/>' +
       '<polygon points="' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' + (bx - uy * 6).toFixed(1) + ',' + (by + ux * 6).toFixed(1) + ' ' + (bx + uy * 6).toFixed(1) + ',' + (by - ux * 6).toFixed(1) + '" fill="' + c + '"/>';
   }
+  // 2×2 小圖的一格：body(ox, oy, x, y) 回傳 SVG 字串；noAxes=true 不畫座標軸
+  function panel(col, row, title, tc, yn, xn, cap, body, noAxes) {
+    var W = 180, H = 168, x = col * W, y = row * H, ox = x + 34, oy = y + 122, s = '';
+    s += T(x + W / 2, y + 21, title, { a: 'middle', fs: 16, c: tc });
+    if (!noAxes) {
+      s += arrow(ox, oy, ox + 128, oy, C.INK, 2) + arrow(ox, oy, ox, y + 30, C.INK, 2);
+      s += T(ox + 6, y + 40, yn, { fs: 15, c: C.MUT }) + T(ox + 128, oy + 18, xn, { a: 'end', fs: 15, c: C.MUT });
+    }
+    s += body(ox, oy, x, y);
+    s += T(x + W / 2, y + 160, cap, { a: 'middle', fs: 15, c: '#fff' });
+    return s;
+  }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function num(v) { return String(+(+v).toFixed(2)); }
@@ -424,7 +438,7 @@ window.NS = (function () {
     }
     $('#drillNext').onclick = next; next();
   }
-  return { $: $, C: C, T: T, line: line, arrow: arrow, pick: pick, shuffle: shuffle, num: num, quiz: quiz, drill: drill };
+  return { $: $, C: C, T: T, line: line, arrow: arrow, panel: panel, pick: pick, shuffle: shuffle, num: num, quiz: quiz, drill: drill };
 })();
 </script>
 <script>
@@ -504,6 +518,46 @@ window.NS = (function () {
       $('#lampEff').textContent=eff<1?'改回全部變成電':'改成只有 80% 變成電';
     }
     $('#lampH').oninput=draw;$('#lampEff').onclick=function(){eff=eff<1?1:0.8;draw();};draw();
+  })();
+
+  /* ---------- 能量搬家路線圖（靜態圖） ---------- */
+  (function(){
+    var COL={'位能':C.GRN,'動能':C.BLU,'熱能':C.RED,'電能':C.STAR,'化學能':C.PNK,'光＋熱':'#ffffff'};
+    var R=[['水落下',['位能','動能']],['水撞水潭',['動能','熱能']],['水力發電',['位能','動能','電能']],['火力發電',['化學能','熱能','動能','電能']],['檯燈',['電能','光＋熱']]];
+    var s='';
+    R.forEach(function(r,i){
+      var y=14+i*54,x=84;
+      s+=T(8,y+25,r[0],{fs:15,c:C.MUT});
+      r[1].forEach(function(e,j){
+        var w=e.length>=3?60:46,c=COL[e];
+        if(j>0){s+=NS.arrow(x+2,y+20,x+15,y+20,'#fff',2.5);x+=18;}
+        s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="40" rx="8" fill="'+c+'" fill-opacity=".2" stroke="'+c+'" stroke-width="2"/>';
+        s+=T(x+w/2,y+26,e,{a:'middle',fs:15,c:'#fff'});
+        x+=w;
+      });
+      if(i<4)s+=L(8,y+47,352,y+47,'#3b434d',1);
+    });
+    $('#route').innerHTML=s;
+  })();
+
+  /* ---------- 數學工具箱小圖 ---------- */
+  (function(){
+    var P=NS.panel,g='';
+    g+=P(0,0,'位能',C.GRN,'位能','高度','高度 2 倍 → 位能 2 倍',function(ox,oy){return L(ox,oy,ox+108,oy-80,C.GRN,4)+'<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="'+C.RED+'"/>'+T(ox+60,oy-14,'正比',{fs:15,c:C.GRN});});
+    g+=P(1,0,'動能',C.GRN,'動能','速率','速率 2 倍 → 動能 4 倍',function(ox,oy){
+      var pts=[],x;for(x=0;x<=4.001;x+=0.1)pts.push((ox+x*27).toFixed(1)+','+(oy-x*x/16*84).toFixed(1));
+      return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+C.BLU+'" stroke-width="3.5" stroke-linecap="round"/>'+T(ox+30,oy-52,'平方',{fs:15,c:C.BLU});});
+    g+=P(0,1,'能量',C.GRN,'功率','時間','功率 × 時間 ＝ 面積',function(ox,oy){
+      return '<rect x="'+ox+'" y="'+(oy-52)+'" width="100" height="52" fill="'+C.STAR+'" opacity=".35"/>'+L(ox,oy-52,ox+100,oy-52,C.STAR,4)+T(ox+50,oy-20,'能量',{a:'middle',fs:15,c:'#fff'});});
+    g+=P(1,1,'效率',C.GRN,'','','有用 ÷ 投入 ＝ 80%',function(ox,oy,x,y){
+      var bx=x+25,w=130;
+      return T(x+90,y+52,'投入 100',{a:'middle',fs:15,c:C.MUT})+
+        '<rect x="'+bx+'" y="'+(y+62)+'" width="'+w*0.8+'" height="30" fill="'+C.GRN+'" opacity=".75"/>'+
+        '<rect x="'+(bx+w*0.8)+'" y="'+(y+62)+'" width="'+w*0.2+'" height="30" fill="'+C.RED+'" opacity=".75"/>'+
+        T(bx+w*0.4,y+83,'有用 80',{a:'middle',fs:15,c:'#10161c'})+
+        T(x+155,y+116,'散掉的熱 20',{a:'end',fs:15,c:C.RED});},true);
+    g+=L(180,8,180,328,'#3b434d',1)+L(8,168,352,168,'#3b434d',1);
+    $('#tools4').innerHTML=g;
   })();
 
   /* ---------- 換數字再練 ---------- */

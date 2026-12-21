@@ -131,6 +131,15 @@
       <div class="listen"><audio data-tts></audio></div>
       <p>頭上都是泡泡，水龍頭卻只剩細細一條水。我大喊，爸爸說：「樓上樓下都在用水，水塔的水位又低，你等一下。」</p>
       <p>我頂著泡泡想：水塔的水位低，為什麼水就變小？水明明還有啊。</p>
+
+      <div class="fig"><svg id="guess" viewBox="0 0 360 266" aria-label="兩個水桶：甲水多水面低，乙水少水面高，猜哪一個水龍頭的水比較強"></svg></div>
+      <div class="ctrl" id="guessBtns">
+        <button class="btn" data-k="A">甲比較強</button>
+        <button class="btn" data-k="B">乙比較強</button>
+        <button class="btn" data-k="S">一樣強</button>
+      </div>
+      <div class="read" id="guessRead">兩個水桶底下各有一個一樣的水龍頭。先猜，再按按鈕看結果。</div>
+
       <div class="tip">
         <p><b>先猜猜看</b>　水流的大小，是看水塔裡「有多少水」，還是看水面「比水龍頭高多少」？</p>
       </div>
@@ -206,6 +215,7 @@
 
   <div class="card">
     <h2>水路和電路對照<small>不懂電的時候，先換成水來想；想通了再換回來。</small></h2>
+    <div class="fig"><svg id="loops" viewBox="0 0 360 246" aria-label="水路和電路並排：抽水機對電池，水車對燈泡，落差對電壓"></svg></div>
     <table class="cmp">
       <thead><tr><th></th><th class="g">水路</th><th class="e">電路</th></tr></thead>
       <tbody>
@@ -225,6 +235,7 @@
 
   <div class="card">
     <h2>數學工具箱：正比、反比和「每秒多少」<small>電流 ＝ 電壓 ÷ 電阻。同一條式子裡，同時有正比和反比。</small></h2>
+    <div class="fig"><svg id="tools3" viewBox="0 0 360 336" aria-label="四張小圖：電阻固定、電壓固定、電流固定時的關係，以及每秒多少家族"></svg></div>
     <table class="cmp">
       <thead><tr><th>固定什麼</th><th>誰跟誰</th><th>關係</th></tr></thead>
       <tbody>
@@ -374,6 +385,18 @@ window.NS = (function () {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + c + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"/>' +
       '<polygon points="' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' + (bx - uy * 6).toFixed(1) + ',' + (by + ux * 6).toFixed(1) + ' ' + (bx + uy * 6).toFixed(1) + ',' + (by - ux * 6).toFixed(1) + '" fill="' + c + '"/>';
   }
+  // 2×2 小圖的一格：body(ox, oy, x, y) 回傳 SVG 字串；noAxes=true 不畫座標軸
+  function panel(col, row, title, tc, yn, xn, cap, body, noAxes) {
+    var W = 180, H = 168, x = col * W, y = row * H, ox = x + 34, oy = y + 122, s = '';
+    s += T(x + W / 2, y + 21, title, { a: 'middle', fs: 16, c: tc });
+    if (!noAxes) {
+      s += arrow(ox, oy, ox + 128, oy, C.INK, 2) + arrow(ox, oy, ox, y + 30, C.INK, 2);
+      s += T(ox + 6, y + 40, yn, { fs: 15, c: C.MUT }) + T(ox + 128, oy + 18, xn, { a: 'end', fs: 15, c: C.MUT });
+    }
+    s += body(ox, oy, x, y);
+    s += T(x + W / 2, y + 160, cap, { a: 'middle', fs: 15, c: '#fff' });
+    return s;
+  }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function num(v) { return String(+(+v).toFixed(2)); }
@@ -420,7 +443,7 @@ window.NS = (function () {
     }
     $('#drillNext').onclick = next; next();
   }
-  return { $: $, C: C, T: T, line: line, arrow: arrow, pick: pick, shuffle: shuffle, num: num, quiz: quiz, drill: drill };
+  return { $: $, C: C, T: T, line: line, arrow: arrow, panel: panel, pick: pick, shuffle: shuffle, num: num, quiz: quiz, drill: drill };
 })();
 </script>
 <script>
@@ -504,6 +527,78 @@ window.NS = (function () {
       $('#dropRead').innerHTML='燈泡甲 <span class="s">'+R1+' Ω</span>、燈泡乙 <span class="e">'+R2+' Ω</span>，總電阻 60 Ω，電流到處都是 <span class="g">0.1 A</span>。<br>電壓照電阻的比例分：甲 '+num(V1)+' V、乙 '+num(V2)+' V，加起來 6 V。';
     }
     $('#dropR').oninput=draw;draw();
+  })();
+
+  /* ---------- 猜猜看：水多的甲，還是水面高的乙 ---------- */
+  (function(){
+    var shown=false;
+    function tank(x,w,top,wt){   // 外框 top~190，水面 wt
+      return '<rect x="'+x+'" y="'+wt+'" width="'+w+'" height="'+(190-wt)+'" fill="'+WAT+'" opacity=".55"/>'+
+        '<path d="M'+x+' '+top+' V190 H'+(x+w)+' V'+top+'" fill="none" stroke="'+C.INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+        '<rect x="'+(x+w)+'" y="180" width="14" height="8" fill="'+C.MUT+'"/>';
+    }
+    function stream(x,reach,w){return '<path d="M'+x+' 186 Q'+(x+reach*0.6)+' 186 '+(x+reach)+' 234" fill="none" stroke="'+WAT+'" stroke-width="'+w+'" stroke-linecap="round"/>';}
+    function draw(){
+      var s='';
+      s+=L(8,236,352,236,C.MUT,2);
+      s+=tank(30,120,118,150)+tank(226,40,40,60);
+      s+=T(90,108,'甲',{a:'middle',fs:17,c:'#fff'})+T(246,30,'乙',{a:'middle',fs:17,c:'#fff'});
+      s+=T(90,258,'水多、水面低',{a:'middle',fs:15,c:C.MUT})+T(262,258,'水少、水面高',{a:'middle',fs:15,c:C.MUT});
+      if(shown){
+        s+=stream(164,26,3)+stream(280,66,6);
+        s+=L(16,150,16,186,C.STAR,2.5)+L(10,150,22,150,C.STAR,2.5)+L(10,186,22,186,C.STAR,2.5);
+        s+=L(212,60,212,186,C.STAR,2.5)+L(206,60,218,60,C.STAR,2.5)+L(206,186,218,186,C.STAR,2.5);
+        s+=T(90,174,'落差小',{a:'middle',fs:16,c:'#fff'})+T(204,128,'落差大',{a:'end',fs:16,c:C.STAR});
+      }else{
+        s+=T(182,214,'？',{a:'middle',fs:22,c:C.STAR})+T(310,214,'？',{a:'middle',fs:22,c:C.STAR});
+      }
+      $('#guess').innerHTML=s;
+    }
+    var bs=document.querySelectorAll('#guessBtns .btn');
+    Array.prototype.forEach.call(bs,function(b){b.onclick=function(){
+      var ok=b.dataset.k==='B';shown=true;
+      Array.prototype.forEach.call(bs,function(x){x.classList.toggle('on',x===b);});
+      if(window.SFX)SFX.judge(ok);
+      $('#guessRead').innerHTML=(ok?'✅ 對了。':'❌ 再看一次圖。')+'<span class="s">乙</span>的水比較強。<br>水流看的是水面比水龍頭<span class="m">高多少</span>（落差），不是桶子裡有多少水。<br>水塔水位一低，落差變小，水就變細。';
+      draw();};});
+    draw();
+  })();
+
+  /* ---------- 水路和電路並排（靜態圖） ---------- */
+  (function(){
+    var s='',PNK=C.PNK;
+    // 水路
+    s+=T(95,24,'水路',{a:'middle',fs:17,c:WAT});
+    s+='<rect x="40" y="62" width="110" height="118" rx="10" fill="none" stroke="'+WAT+'" stroke-width="7" opacity=".75"/>';
+    s+=NS.arrow(76,62,116,62,'#fff',3)+NS.arrow(116,180,76,180,'#fff',3);
+    s+='<circle cx="40" cy="121" r="17" fill="#1c2128" stroke="'+C.STAR+'" stroke-width="3"/>'+NS.arrow(40,131,40,110,C.STAR,3);
+    s+='<circle cx="150" cy="121" r="17" fill="#1c2128" stroke="'+C.GRN+'" stroke-width="3"/>'+L(138,121,162,121,C.GRN,2.5)+L(150,109,150,133,C.GRN,2.5)+L(141.5,112.5,158.5,129.5,C.GRN,2.5)+L(141.5,129.5,158.5,112.5,C.GRN,2.5);
+    s+=T(95,52,'高處',{a:'middle',fs:15,c:C.MUT})+T(95,204,'低處',{a:'middle',fs:15,c:C.MUT});
+    s+=T(62,104,'抽水機',{fs:15,c:C.STAR})+T(128,148,'水車',{a:'end',fs:15,c:C.GRN});
+    // 電路
+    s+=T(285,24,'電路',{a:'middle',fs:17,c:PNK});
+    s+='<rect x="230" y="62" width="110" height="118" rx="10" fill="none" stroke="'+PNK+'" stroke-width="3.5"/>';
+    s+=NS.arrow(266,62,306,62,'#fff',3)+NS.arrow(306,180,266,180,'#fff',3);
+    s+='<rect x="212" y="106" width="36" height="30" fill="#1c2128"/>'+L(214,114,246,114,C.STAR,3.5)+L(222,128,238,128,C.STAR,3.5);
+    s+='<circle cx="340" cy="121" r="17" fill="#1c2128" stroke="'+C.GRN+'" stroke-width="3"/>'+L(328,109,352,133,C.GRN,2.5)+L(328,133,352,109,C.GRN,2.5);
+    s+=T(285,52,'電位高',{a:'middle',fs:15,c:C.MUT})+T(285,204,'電位低',{a:'middle',fs:15,c:C.MUT});
+    s+=T(254,104,'電池',{fs:15,c:C.STAR})+T(318,148,'燈泡',{a:'end',fs:15,c:C.GRN});
+    s+=T(190,128,'↔',{a:'middle',fs:22,c:'#fff'});
+    s+=T(95,234,'落差推水流',{a:'middle',fs:16,c:'#fff'})+T(285,234,'電壓推電流',{a:'middle',fs:16,c:'#fff'});
+    $('#loops').innerHTML=s;
+  })();
+
+  /* ---------- 數學工具箱小圖 ---------- */
+  (function(){
+    var P=NS.panel,g='';
+    function curve(ox,oy,c){var pts=[],x;for(x=1.5;x<=4.001;x+=0.1)pts.push((ox+x*27).toFixed(1)+','+(oy-84/x).toFixed(1));return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>';}
+    g+=P(0,0,'電阻固定',C.GRN,'電流','電壓','電壓 2 倍 → 電流 2 倍',function(ox,oy){return L(ox,oy,ox+108,oy-80,C.PNK,4)+'<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="'+C.RED+'"/>'+T(ox+60,oy-14,'正比',{fs:15,c:C.PNK});});
+    g+=P(1,0,'電壓固定',C.GRN,'電流','電阻','電阻 2 倍 → 電流 1/2',function(ox,oy){return curve(ox,oy,C.PNK)+T(ox+62,oy-44,'反比',{fs:15,c:C.PNK});});
+    g+=P(0,1,'電流固定',C.GRN,'電壓','電阻','電阻 2 倍 → 電壓 2 倍',function(ox,oy){return L(ox,oy,ox+108,oy-80,C.STAR,4)+'<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="'+C.RED+'"/>'+T(ox+60,oy-14,'正比',{fs:15,c:C.STAR});});
+    g+=P(1,1,'每秒多少',C.GRN,'','','都是「÷ 時間」',function(ox,oy,x,y){
+      return T(x+90,y+58,'路徑長 ÷ 時間 ＝ 速率',{a:'middle',fs:15,c:C.BLU})+T(x+90,y+90,'功 ÷ 時間 ＝ 功率',{a:'middle',fs:15,c:C.STAR})+T(x+90,y+122,'電量 ÷ 時間 ＝ 電流',{a:'middle',fs:15,c:C.PNK});},true);
+    g+=L(180,8,180,328,'#3b434d',1)+L(8,168,352,168,'#3b434d',1);
+    $('#tools3').innerHTML=g;
   })();
 
   /* ---------- 換數字再練 ---------- */
