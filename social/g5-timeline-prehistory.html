@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五上社會 第三單元：會動的時間線</title>
+<style>
+:root{--bg:#e9edf2;--paper:#fbfcfe;--ink:#1f2937;--muted:#5b6675;--line:#cfd6e0;--sea:#b9d0e4;--land:#cfc8b2;--tw:#a9b69a;
+ --nl:#c2410c;--es:#6d28d9;--zh:#15803d;--qing:#1d4ed8;--sea2:#b45309;--ok:#15803d;--okb:#dcf3e3;--no:#b91c1c;--nob:#fbe3e1;--gold:#b7791f;--goldb:#fdf1d3}
+:root[data-theme=dark]{--bg:#131820;--paper:#1d2430;--ink:#e8edf4;--muted:#a3afbf;--line:#364152;--sea:#22384f;--land:#5a5645;--tw:#62705a;
+ --nl:#fb8a56;--es:#b79cff;--zh:#5fd08a;--qing:#82aaff;--sea2:#f0a657;--ok:#6fd896;--okb:#17352a;--no:#ff9a90;--nob:#43211f;--gold:#f2c14e;--goldb:#3b3017}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 70px}
+header{display:flex;align-items:flex-start;gap:10px}h1{font-size:25px;line-height:1.35;margin:0;flex:1}
+h2{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:15px;margin:4px 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--qing);outline-offset:2px}
+.ic,.btn,nav button,.opt,.seg,.ev,.pair{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+nav button{padding:8px 4px;font-weight:700;font-size:15px}nav button[aria-selected=true]{border-color:var(--qing);color:var(--qing)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}
+.map{padding:8px}.map svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);padding:6px 4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.rail{display:flex;gap:4px;overflow-x:auto;padding:6px 4px 10px;margin-bottom:10px;position:relative}
+.stop{flex:1 0 62px;background:none;border:0;padding:0 2px;text-align:center;font-size:13px;font-weight:700;position:relative;line-height:1.3}
+.stop::before{content:"";position:absolute;left:-4px;right:-4px;top:16px;height:4px;background:var(--line)}
+.stop b{position:relative;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 4px;border-radius:50%;background:var(--paper);border:3px solid var(--c,var(--line));font-size:17px}
+.stop.cur b{box-shadow:0 0 0 4px var(--goldb),0 0 0 6px var(--gold)}.stop small{display:block;color:var(--gold);height:15px;font-size:12px;letter-spacing:-1px}
+.ctl{display:flex;gap:8px;margin-bottom:12px}.ctl .btn{flex:1;font-weight:700}.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--qing);border-color:var(--qing);color:#fff}:root[data-theme=dark] .btn.pri{color:#101623}
+.yr{display:inline-block;font-weight:800;font-size:24px;color:var(--c)}.who{display:inline-block;margin-left:8px;font-size:14px;font-weight:700;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:0 10px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px}.opt.no{border-color:var(--no);background:var(--nob)}.opt.ok{border-color:var(--ok);background:var(--okb)}
+.chain{margin:10px 0;display:grid;gap:4px}.chain div{border-left:5px solid var(--c);background:var(--bg);border-radius:0 10px 10px 0;padding:6px 12px}.chain b:first-child{color:var(--c);margin-right:6px}
+.chain span{justify-self:center;color:var(--muted);line-height:1}
+.mem{background:var(--goldb);border-radius:10px;padding:6px 12px;margin:8px 0}
+.trap{border:2px dashed var(--no);border-radius:12px;padding:10px 12px;margin-top:12px}.trap h3{margin:0 0 6px;font-size:16px;color:var(--no)}
+.sen{display:flex;flex-wrap:wrap;gap:6px}.seg{padding:5px 9px;border-radius:9px}.seg.no{opacity:.45}.seg.hit{border-color:var(--ok);background:var(--okb)}.seg s{color:var(--no)}
+.msg{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:16px}.msg.ok{background:var(--okb)}.msg.no{background:var(--nob)}.msg:empty{display:none}
+.pool{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:12px}.ev{text-align:left}.shake{animation:sh .3s}
+.done{counter-reset:n;display:grid;gap:6px;margin-top:12px}.done div{border-left:6px solid var(--c);background:var(--bg);border-radius:0 10px 10px 0;padding:6px 12px}.done b{color:var(--c);margin-right:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cols>div{display:grid;gap:8px;align-content:start}.pair{text-align:left;font-size:16px;padding:8px 10px}
+.pair.sel{border-color:var(--qing);box-shadow:0 0 0 2px var(--qing)}.pair.ok{border-color:var(--ok);background:var(--okb)}
+.score{font-weight:700;color:var(--gold)}.fin{text-align:center;font-size:19px;font-weight:700;padding:14px 0 4px}
+.home{display:inline-block;padding:8px 0;color:var(--muted);font-size:15px}.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.more a{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none}
+footer{color:var(--muted);font-size:14px;margin-top:22px}
+[hidden]{display:none!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.castle{cursor:pointer}.castle.new .ico{animation:pop .5s;transform-box:fill-box;transform-origin:center}
+.zone{transition:fill .6s,opacity .6s}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.map{max-width:290px;margin:0 auto;width:100%}nav{grid-template-columns:1fr 1fr}h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.era{background:var(--paper);border:3px solid var(--c);border-radius:12px;padding:8px 6px;font-weight:700;color:var(--c)}
+.era small{display:block;color:var(--muted);font-weight:400}.item{font-size:20px;font-weight:700;text-align:center;background:var(--bg);border-radius:12px;padding:18px 10px;margin-top:10px}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:14px;line-height:1.5}.bins div{border-top:4px solid var(--c);padding-top:4px}.bins p{margin:0 0 4px}
+.tribe{cursor:pointer}.tribe rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}.tribe.no{opacity:.35;pointer-events:none}.tribe.ok rect{fill:var(--okb);stroke:var(--ok);stroke-width:3}
+#who .map{max-width:400px}
+@media(max-width:720px){#who .grid>.card:last-child{order:-1}nav button:last-child{grid-column:1/-1}}
+@media(min-width:721px){nav{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../index.html">← 回學習小站</a>
+<header><h1>🧭 會動的時間線：史前時代到原住民族</h1><button class="ic" id="theme" aria-label="切換深淺色">🌓</button></header>
+<p class="sub">五上社會第三單元。先猜一猜，再看地圖上的東西怎麼傳，最後點出考題偷換的地方。★＝第一次就答對，☆＝多試幾次才答對。</p>
+<nav role="tablist">
+ <button role="tab" data-t="walk">🚢 走時間線</button><button role="tab" data-t="sort">🗂️ 分時代</button>
+ <button role="tab" data-t="trap">🪤 抓陷阱</button><button role="tab" data-t="link">🔗 連因果</button>
+ <button role="tab" data-t="who">🏔️ 找族群</button>
+</nav>
+
+<section id="walk">
+ <div class="rail" id="rail" aria-label="時間線"></div>
+ <div class="grid">
+  <div class="card map"><svg id="map" viewBox="0 0 388 390" role="img" aria-label="臺灣地圖，顯示史前遺址和族群分布"></svg>
+   <div class="leg"><span><i style="background:var(--sea2)"></i>舊石器</span><span><i style="background:var(--zh)"></i>新石器</span><span><i style="background:var(--nl)"></i>金屬器</span><span><i style="background:var(--gold)"></i>平埔</span><span><i style="background:var(--es)"></i>高山</span></div>
+   <div class="leg">👆 點遺址，看它在哪裡、屬於哪個時代。每一站的間隔不代表真正的時間長短；路線和色塊都是示意。</div></div>
+  <div><div class="card" id="panel" aria-live="polite"></div>
+   <div class="ctl" style="margin-top:12px"><button class="btn" id="prev">◀ 上一站</button><button class="btn" id="replay">🔁 重看路線</button><button class="btn pri" id="next">下一站 ▶</button></div></div>
+ </div>
+</section>
+
+<section id="sort" hidden><div class="card"><h2>🗂️ 這屬於哪個時代？</h2><p class="sub">看一張卡，點它的時代。三個時代由左到右，就是先後順序。</p>
+ <div class="score" id="sScore"></div><div class="item" id="sItem"></div><div class="eras" id="sEras"></div><div class="msg" id="sMsg"></div><div class="bins" id="sBins"></div><div class="fin" id="sFin"></div><button class="btn pri" id="sNew">重新開始</button></div></section>
+
+<section id="trap" hidden><div class="card"><h2>🪤 哪裡被偷換了？點那一塊</h2><p class="sub">每句話都有一個地方是錯的，找出來，再說說看對的是什麼。先前點錯過的句子會優先出現。</p>
+ <div class="score" id="tScore"></div><div id="tBox"></div><div class="msg" id="tMsg"></div><div class="ctl" style="margin-top:12px"><button class="btn pri" id="tNext">下一句 ▶</button></div></div></section>
+
+<section id="link" hidden><div class="card"><h2>🔗 因為……所以……</h2><p class="sub">先點左邊的原因，再點右邊的結果。記得原因，就不用死背。</p>
+ <div class="cols"><div id="lA"></div><div id="lB"></div></div><div class="msg" id="lMsg"></div><div class="fin" id="lFin"></div><button class="btn pri" id="lNew">換一組</button></div></section>
+
+<section id="who" hidden><div class="grid"><div class="card map"><svg id="map2" viewBox="0 0 388 390" role="group" aria-label="原住民族位置示意圖"></svg><div class="leg">位置是本單元介紹的族群的大概位置，不是完整的分布圖。</div></div>
+ <div class="card"><h2>🏔️ 這是誰的故事？在地圖上點出來</h2><p class="sub">傳說是口耳相傳的，沒有確切年代，所以不在時間線上，改用地圖來記。</p><div class="score" id="wScore"></div><div class="item" id="wQ"></div><div class="msg" id="wMsg"></div><div class="ctl" style="margin-top:12px"><button class="btn pri" id="wNext">下一題 ▶</button></div></div></div></section>
+
+<div class="more"><a href="g5-timeline-voyages.html">⛵ 下一段：大航海時代的時間線</a><a href="g5-taiwan-history.html">🏯 臺灣的過去：故事與情境題</a></div>
+<footer>句子與題目皆為自編，依國小五年級社會課程的觀念整理。<br>進度存在這台裝置的瀏覽器。地圖為簡化示意圖。<button class="btn" id="reset" style="font-size:13px;padding:2px 10px">清除進度</button></footer>
+</div>
+<script>
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<script>
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)},KEY="soc51-03-timeline-site-v1",P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+P.g=P.g||{};P.t=P.t||{};P.miss=P.miss||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function ok(){if(window.SFX)SFX.ok()}function no(){if(window.SFX)SFX.no()}function win(){if(window.SFX)SFX.win()}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+var C={old:"var(--sea2)",neo:"var(--zh)",iron:"var(--nl)",con:"var(--es)",now:"var(--qing)"},
+    W={old:"舊石器時代的先民",neo:"新石器時代的先民",iron:"金屬器時代的先民",con:"平埔族群",now:"現代"};
+var EV=[
+{y:"舊石器時代",s:"舊石器",w:"old",i:"🪨",k:"先民住在八仙洞的天然岩洞",q:"還不會種田，也不會蓋房子的先民，會住在哪裡？",o:["山頂的石板屋","海邊的天然岩洞","平原上的大村莊"],a:1,
+ why:"岩洞能遮風避雨，附近取水方便，海邊也容易找食物。",what:"先民住進臺東長濱的岩洞，敲打石頭做工具，會用火，靠採集、打獵、捕魚生活。",so:"留下目前臺灣發現最早的史前遺址：八仙洞。",m:"「八舊」：八仙洞＝舊石器＝最早。",
+ t:"把三個代表遺址排隊，|八仙洞|*要排在十三行的後面",r:"要排在最前面",x:"舊石器是三個時代的第一個，所以八仙洞最早。"},
+{y:"新石器時代",s:"新石器①",w:"neo",i:"🌾",k:"卑南人種田、養動物，定居成聚落",q:"作物要好幾個月才能收成，種田的人會怎麼安排生活？",o:["每天換地方睡","把田背著走","在田邊長住下來"],a:2,
+ why:"田不能帶著走，食物來源也變穩定了。",what:"人們定居下來，會磨製石器、用泥土做陶器，也會織布。",so:"住在一起的人變多，形成聚落。代表遺址是臺東的卑南。",m:"「卑新」：卑南＝新石器。先種田，才定居。",
+ t:"新石器時代的人|煮東西時，|用的是|*鐵鍋",r:"泥土做的陶器",x:"陶器可以煮東西、裝食物，種田以後特別需要它。"},
+{y:"新石器時代",s:"新石器②",w:"neo",i:"💚",k:"花蓮豐田的玉，傳到各地和東南亞",q:"花蓮豐田的玉，後來在哪些地方被挖到？",o:["臺灣各地和東南亞","只有花蓮","只有歐洲"],a:0,
+ why:"豐田出產漂亮的玉，很多人都想要拿來做飾品。",what:"玉料和玉飾傳到臺灣各地，也跨海到了東南亞。",so:"我們知道史前時代就有島內、島外的交流。",m:"東西出現在很遠的地方＝有人帶過去＝有交流。",
+ t:"在東南亞挖到的臺灣玉，|老家|*在臺東長濱",r:"在花蓮豐田",x:"臺東長濱是八仙洞的位置。",path:"jade",mv:"💚"},
+{y:"金屬器時代",s:"金屬器①",w:"iron",i:"⚒️",k:"十三行人會煉鐵，住架高的房屋",q:"十三行人為什麼把房子架高？",o:["方便採野果","避開潮溼和野獸","讓房子更漂亮"],a:1,
+ why:"十三行靠近河口和海邊，地面潮溼，也怕野獸侵襲。",what:"他們住架高的房屋，會煉鐵、做鐵器，還會捕魚、農耕、製陶。",so:"鐵器讓生產和生活更方便。代表遺址在新北市八里。",m:"「十三金」：十三行＝金屬器＝煉鐵。",
+ t:"十三行人會煉鐵，|這項技術|*是向八仙洞人學來的",r:"可能是從島外傳進來的",x:"八仙洞的先民還在敲打石頭，並不會煉鐵。",path:"iron",mv:"🔥"},
+{y:"金屬器時代",s:"金屬器②",w:"iron",i:"📿",k:"十三行人和外地人交換玻璃飾品",q:"十三行挖到玻璃和瑪瑙飾品，最可能代表什麼？",o:["他們開了玻璃工廠","飾品是現代人掉的","他們和外地人有往來"],a:2,
+ why:"做玻璃飾品的材料和方法，很可能是從亞洲別的地方來的。",what:"他們拿獸皮和陶器當商品，換來各地的飾品。",so:"交流比新石器時代更多、更遠。",m:"生活排隊：採集 → 種植 → 交易。",
+ t:"十三行的人面陶罐|是從|*廚房的灶邊|挖出來的",r:"墓葬裡",x:"它和過世的人放在一起，所以推測可能和宗教有關。",path:"trade",mv:"⛵"},
+{y:"十七世紀",s:"17 世紀",w:"con",i:"🤝",k:"坐船來的人，先遇到平埔族群",q:"外來的人坐船到臺灣西部，誰會比較早遇到他們？",o:["住在西部平原的平埔族群","住在高山上的族群","住在蘭嶼的雅美族"],a:0,
+ why:"平埔族群住在西部平原和丘陵，船容易到，路也好走。",what:"他們從十七世紀起，較早和漢人等島外人群往來。",so:"說的話和生活習慣比較早改變。高山上外人不容易到，傳統留下比較多。",m:"平埔在平地：早接觸、早改變。高山在山上：晚接觸、保留多。",
+ t:"平埔族群|遇到外來的人，|*比高山族群晚|很多",r:"比高山族群早",x:"平原靠近海岸，船容易到。大約從十七世紀開始，正好接上第四單元。",Z:1,path:"con",mv:"⛵"},
+{y:"1980",w:"now",i:"🚉",k:"興建臺東火車站，挖出卑南遺址",q:"興建臺東火車站的時候，工地裡挖到了什麼？",o:["荷蘭人的城堡","鄭成功的大炮","史前人類的遺址"],a:2,
+ why:"時間久了，沙土慢慢蓋住遺址，從地面上看不出來。",what:"興建火車站開挖時，卑南遺址露了出來。",so:"考古學家搶救文物，後來設立史前文化博物館和卑南遺址公園。",m:"卑南＝火車站；十三行＝汙水處理廠；八仙洞＝拆廟宇。",
+ t:"工人在臺東|*拆除舊廟宇，|卑南遺址|才露了出來",r:"興建火車站，",x:"拆廟宇是八仙洞的保存故事。三個遺址的故事都不一樣。"},
+{y:"四十多年前",s:"40 多年前",w:"now",i:"📣",k:"「原住民族」的稱呼開始正式使用",q:"最早住在臺灣的族群，現在正式的稱呼是什麼？",o:["新住民","原住民族","外來族群"],a:1,
+ why:"他們從史前時代就住在這裡，希望有受到尊重的名稱。",what:"「原住民族」這個稱呼，在四十多年前開始正式使用。",so:"大家更重視他們的權利和文化。",m:"「原」是原來就在。新住民是近年因結婚等原因來臺灣的人。",
+ t:"「原住民族」|變成正式稱呼，|*比鄭成功來臺灣還早",r:"是四十多年前的事",x:"鄭成功來臺灣是三百多年前。正式稱呼大約是爸爸媽媽小時候才有的。"},
+{y:"今天",w:"now",i:"🎉",k:"政府認定 16 族，8 月 1 日是原住民族日",q:"哪一天是「原住民族日」？",o:["8 月 1 日","12 月 18 日","10 月 10 日"],a:0,
+ why:"要保障原住民族的權利，讓更多人認識他們的文化。",what:"政府把 8 月 1 日定為原住民族日，目前認定的共有 16 族。",so:"傳說、祭典和自然共存的智慧，繼續傳下去。",m:"數字三兄弟：16 族、8 月 1 日、四十多年前。",
+ t:"每年的|*12 月 18 日|是原住民族日",r:"8 月 1 日",x:"12 月 18 日是移民節，兩個節日別搞混。"}
+];
+var MORE=[
+{t:"我們認識史前時代，|主要是靠|*當時的文字紀錄",r:"遺址挖出的遺物和遺跡",y:"還沒有文字，才叫史前時代。"},
+{t:"住在卑南的先民，|平常大多使用|*鐵做的刀和鍋子",r:"磨製石器和陶器",y:"記法：八舊、卑新、十三金。"},
+{t:"舊石器時代的人|*還不會用火，|靠採集和打獵生活",r:"已經會用火，",y:"他們用火烤食物、照明和取暖。"},
+{t:"八仙洞|位在|*新北市八里",r:"臺東縣長濱",y:"新北市八里的是十三行。兩個臺東、一個新北。"},
+{t:"器物出現的順序是|*陶器、石器、|最後才有鐵器",r:"石器、陶器，",y:"石 → 陶 → 鐵：敲石頭最簡單，煉鐵最難。"},
+{t:"阿美族用巴拉告捕魚，|會先把|*大網撒進海裡，|再等魚上門",r:"竹木做的魚屋放進水裡，",y:"讓魚蝦在裡面長大，再捕來吃。"},
+{t:"賽德克族的獵人看到山豬，|*不管在誰的獵區，都可以抓",r:"要在自己的獵區裡才能抓",y:"而且獵物逃出自己的獵區，就不再追。"},
+{t:"賽德克族|在|*春季和夏季|打獵，|讓動物有時間繁殖",r:"春夏以外的季節",y:"春夏是動物繁殖的季節，所以不打獵。"},
+{t:"魯凱族的人|走到鬼湖旁邊，|*會比賽丟石頭打水漂",r:"會放輕聲音、保持尊敬",y:"他們相信那是神送的地方，所以也不打擾湖邊的動物。"},
+{t:"住在蘭嶼的|是|*阿美族",r:"雅美族（達悟族）",y:"雅美和阿美只差一個字；阿美族主要在花蓮、臺東。"},
+{t:"原住民族的傳說，|大多靠|*文字書本|流傳下來",r:"口耳相傳和歌謠",y:"用說的、用唱的，一代傳一代。"},
+{t:"參觀遺址時，|撿到陶片|*可以帶回家",r:"不可以帶走",y:"遺址和文物是大家的文化資產。"}
+];
+var CAUSE=[
+["史前時代沒有文字","要靠遺物和遺跡認識先民"],["田地不能帶著走","種田的人住下來，慢慢變成村子"],["十三行靠近河海，地面潮溼","房屋要架高"],["東南亞挖到豐田玉做的飾品","知道史前時代就有跨海交流"],
+["遺址挖到鐵器和煉鐵殘渣","知道十三行人會煉鐵"],["要在十三行蓋汙水處理廠","很多人站出來，要求保護遺址"],["平埔族群住在平原，外人容易到","語言和文化較早改變"],["高山和離島，外人不容易到","傳統的語言和生活方式留下較多"],
+["魯凱族把鬼湖看成神聖的地方","經過時放輕聲音，不打擾動物"],["春天、夏天是動物繁殖的季節","賽德克族這時候不打獵"],["把小魚抓光，以後就沒有魚","阿美族等魚蝦長大再捕"]
+];
+var ERA=[["🏞️ 住在海邊的天然岩洞","old"],["🔨 只會敲打石頭做工具","old"],["🥇 臺灣最早的史前人類","old"],["🍇 完全靠採集、打獵、捕魚","old"],["📍 八仙洞考古遺址","old"],
+["🌾 開始種田、養動物","neo"],["🏘️ 不再四處搬家，住成一個村子","neo"],["🏺 開始用泥土做陶器","neo"],["🪨 開始會磨製石器","neo"],["📍 卑南考古遺址","neo"],
+["🔥 會煉鐵，製作鐵器","iron"],["🛖 十三行人架高的房屋","iron"],["📿 用獸皮、陶器換玻璃飾品","iron"],["🗿 墓葬裡的人面陶罐","iron"],["📍 十三行考古遺址","iron"]];
+var TRIBE={ami:["阿美族",121.36,23.5],ruk:["魯凱族",120.8,22.75],thao:["邵族",120.85,23.78],sed:["賽德克族",121.27,24.12],yam:["雅美族",121.62,21.98],pin:["平埔族群",120.3,23.42],ata:["泰雅族",121.3,24.72]};
+var CLUE=[["獵人追著大白鹿，找到了日月潭，帶族人來定居。","thao","記法：邵族＋白鹿＋日月潭。"],["用竹子和樹木打造魚屋「巴拉告」，等魚蝦長大再捕。","ami","記法：阿美＋巴拉告，在花蓮的馬太鞍濕地看得到。"],
+["走到一座湖邊會放輕腳步，因為那是百步蛇神送的禮物。","ruk","記法：魯凱＋鬼湖＋百步蛇神。"],["流傳百步蛇神和巴冷公主的故事。","ruk","巴冷公主和鬼湖一樣，都是魯凱族的傳說。"],
+["只在自己的獵區打獵，獵物逃出去就不再追。","sed","記法：賽德克＋獵區。"],["春天和夏天不打獵，讓動物繁殖。","sed","這樣能維持生態平衡，明年才有獵物。"],
+["又稱「達悟族」，住在離島蘭嶼。","yam","雅美和阿美只差一個字，看到蘭嶼就是雅美。"],["造好一艘新船，要先辦儀式，才讓它出海。","yam","住在島上，船是最重要的夥伴。"],
+["家在西部的平地，比較早和坐船來的人打交道。","pin","平埔的「平」就是平地。"],["用捕來的鹿當食物、鹿皮做衣服，有些人後來學會種水稻。","pin","以前西部平原有很多鹿。這也會連到第四單元的鹿皮貿易。"],
+["主要住在北部的山區。","ata","記法：泰雅在北、阿美在東。"]];
+function parse(t){return t.split("|").map(function(s){return s[0]==="*"?[s.slice(1),1]:[s,0]})}
+var NS="http://www.w3.org/2000/svg",map=$("map");
+function xy(p){return [(p[0]-118.8)*91.6,(25.6-p[1])*100]}
+function pts(a){return a.map(function(p){return xy(p).map(function(v){return v.toFixed(1)}).join(",")}).join(" ")}
+var TW=[[121.55,25.3],[122,25],[121.85,24.6],[121.6,24],[121.4,23.2],[121,22.6],[120.88,21.9],[120.7,22],[120.6,22.35],[120.28,22.6],[120.05,23.05],[120.15,23.6],[120.4,24.1],[120.8,24.7],[121.05,25.05]],
+ WEST=[[119.8,25.5],[121.6,25.5],[121.25,24.95],[120.95,24.45],[120.68,23.9],[120.55,23.2],[120.55,22.6],[120.7,22.2],[119.8,22.2]];
+var PATH={jade:[[121.5,23.85],[121.75,23.3],[121.3,22.55],[121.25,21.8]],iron:[[119.0,22.3],[119.6,23.9],[120.5,25.05],[121.3,25.25]],trade:[[121.35,25.28],[120.7,25.45],[119.9,24.9],[119.2,23.6]],con:[[119.0,24.2],[119.6,23.9],[120.1,23.6]]};
+var CAS={ba:{p:[121.42,23.4],l:[14,5],an:"start",i:"🪨",o:"八仙洞",n:"臺東長濱・舊石器",w:"old",at:0},bei:{p:[121.06,22.8],l:[16,8],an:"start",i:"🏺",o:"卑南",n:"臺東市・新石器",w:"neo",at:1},
+ feng:{p:[121.46,23.85],l:[14,5],an:"start",i:"💚",o:"豐田玉",n:"花蓮壽豐・玉料",w:"neo",at:2},ssh:{p:[121.36,25.12],l:[-14,8],an:"end",i:"⚒️",o:"十三行",n:"新北八里・金屬器",w:"iron",at:3}};
+function base(id){return '<defs><clipPath id="'+id+'"><polygon points="'+pts(TW)+'"/></clipPath></defs><polygon points="'+pts(TW)+'" fill="var(--tw)"/>'}
+var EDGE='<polygon points="'+pts(TW)+'" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none"/><ellipse cx="252" cy="352" rx="7" ry="5" fill="var(--tw)" stroke="var(--ink)" stroke-width="1.5"/>';
+map.innerHTML=base("tw")+'<g clip-path="url(#tw)"><rect class="zone" id="zM" width="388" height="390" fill="var(--es)" opacity="0"/><g class="zone" id="zP" opacity="0"><polygon points="'+pts(WEST)+'" fill="var(--tw)"/><polygon points="'+pts(WEST)+'" fill="var(--gold)" opacity=".75"/></g></g>'+EDGE+
+ '<text x="264" y="357" font-size="12.5" fill="var(--ink)">蘭嶼</text><text x="292" y="120" font-size="13" fill="var(--muted)">太平洋</text><text x="30" y="150" font-size="13" fill="var(--muted)">臺灣海峽</text>'+
+ '<g id="zt" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle"><text x="143" y="190">平埔</text><text x="205" y="190">高山</text></g>'+
+ '<path id="route" fill="none" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><g id="cas"></g><text id="ship" font-size="24" text-anchor="middle" dominant-baseline="central" opacity="0">⛵</text>';
+var flip={},raf=0;
+function castles(n){var g=$("cas");g.innerHTML="";Object.keys(CAS).forEach(function(k){var c=CAS[k];if(c.at>n)return;var q=xy(c.p),x=q[0],y=q[1];
+ var e=document.createElementNS(NS,"g");e.setAttribute("class","castle"+(c.at===n?" new":""));e.setAttribute("tabindex","0");e.setAttribute("role","button");e.setAttribute("aria-label",c.o+"，"+c.n);
+ e.innerHTML='<text class="ico" x="'+x+'" y="'+y+'" font-size="20" text-anchor="middle" dominant-baseline="central">'+c.i+'</text><text x="'+(x+c.l[0])+'" y="'+(y+c.l[1])+'" text-anchor="'+c.an+'" font-size="13.5" font-weight="700" fill="'+C[c.w]+'" stroke="var(--sea)" stroke-width="4" paint-order="stroke">'+(flip[k]?c.n:c.o)+'</text>';
+ function f(){flip[k]=!flip[k];castles(n)}e.onclick=f;e.onkeydown=function(v){if(v.key==="Enter"||v.key===" "){v.preventDefault();f()}};g.appendChild(e)})}
+function draw(i,shown){var n=shown?i:i-1,z=n>=0&&EV[n].Z;$("zM").setAttribute("opacity",z?.55:0);$("zP").setAttribute("opacity",z?1:0);$("zt").setAttribute("opacity",z?1:0);castles(n);sail(shown?EV[i]:null)}
+function sail(e){cancelAnimationFrame(raf);var r=$("route"),s=$("ship");if(!e||!e.path){r.removeAttribute("d");s.setAttribute("opacity",0);return}
+ var a=PATH[e.path].map(xy),d="M"+a[0].join(" ");for(var i=1;i<a.length;i++)d+=" L"+a[i].join(" ");
+ r.setAttribute("d",d);r.setAttribute("stroke",C[e.w]);s.textContent=e.mv;s.setAttribute("opacity",1);
+ var L=r.getTotalLength(),t0=0;function put(f){var p=r.getPointAtLength(L*f);s.setAttribute("x",p.x);s.setAttribute("y",p.y)}
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||document.hidden){put(1);return}
+ put(0);raf=requestAnimationFrame(function step(t){t0=t0||t;var f=Math.min(1,(t-t0)/2200);put(f);if(f<1)raf=requestAnimationFrame(step)})}
+var cur=0;
+function stars(i){return (P.g[i]?(P.g[i]===2?"★":"☆"):"")+(P.t[i]?(P.t[i]===2?"★":"☆"):"")}
+function rail(){var r=$("rail");r.innerHTML="";EV.forEach(function(e,i){var b=el("button","stop"+(i===cur?" cur":""),'<b>'+(P.g[i]?e.i:"？")+'</b>'+(e.s||e.y)+'<small>'+stars(i)+'</small>');
+ b.style.setProperty("--c",P.g[i]?C[e.w]:"var(--line)");b.setAttribute("aria-label",e.y+(P.g[i]?" "+e.k:" 還沒猜"));b.onclick=function(){go(i)};r.appendChild(b)});
+ var c=r.children[cur];r.scrollLeft=c.offsetLeft-r.clientWidth/2+c.clientWidth/2}
+function go(i){cur=Math.max(0,Math.min(EV.length-1,i));rail();panel();draw(cur,!!P.g[cur]);$("prev").disabled=cur===0;$("next").disabled=cur===EV.length-1;$("replay").disabled=!(P.g[cur]&&EV[cur].path)}
+function panel(){var e=EV[cur],p=$("panel");p.style.setProperty("--c",C[e.w]);p.innerHTML="";
+ if(!P.g[cur]){p.appendChild(el("div","",'<span class="yr">'+e.y+(/\d$/.test(e.y)?" 年":"")+'</span>'));p.appendChild(el("h2","","🔮 猜一猜："+e.q));var first=true;
+  e.o.forEach(function(t,k){var b=el("button","opt",t);b.onclick=function(){if(k===e.a){ok();b.classList.add("ok");P.g[cur]=first?2:1;save();go(cur)}else{first=false;no();b.classList.add("no");b.disabled=true}};p.appendChild(b)});return}
+ p.appendChild(el("div","",'<span class="yr">'+e.y+(/\d$/.test(e.y)?" 年":"")+'</span><span class="who">'+W[e.w]+'</span>'));
+ p.appendChild(el("h2","",e.i+" "+e.k));
+ p.appendChild(el("div","chain",'<div><b>為什麼</b>'+e.why+'</div><span>▼</span><div><b>發生</b>'+e.what+'</div><span>▼</span><div><b>結果</b>'+e.so+'</div>'));
+ p.appendChild(el("div","mem","🧠 "+e.m));
+ var t=el("div","trap","<h3>🪤 考題陷阱：這句話有一塊被換掉了，點出來</h3>"),i=cur;
+ if(P.t[i])t.appendChild(sentence(e,true));
+ t.appendChild(P.t[i]?el("div","msg ok","✅ 正確是「<b>"+e.r+"</b>」。"+e.y0):sentence(e,false,function(f){P.t[i]=f?2:1;if(!f)P.miss[e.t]=1;save();rail();panel();if(EV.every(function(_,k){return P.g[k]&&P.t[k]}))win()}));
+ p.appendChild(t)}
+function sentence(e,solved,cb){var box=el("div","sen"),first=true;parse(e.t).forEach(function(s){var b=el("button","seg"+(solved&&s[1]?" hit":""),solved&&s[1]?"<s>"+s[0]+"</s> → "+e.r:s[0]);
+ if(solved)b.disabled=true;else b.onclick=function(){if(s[1]){ok();b.className="seg hit";b.innerHTML="<s>"+s[0]+"</s> → "+e.r;[].forEach.call(box.children,function(x){x.disabled=true});cb(first)}else{first=false;no();b.classList.add("no");b.disabled=true}};box.appendChild(b)});return box}
+$("prev").onclick=function(){go(cur-1)};$("next").onclick=function(){go(cur+1)};$("replay").onclick=function(){sail(EV[cur])};
+var EN=[["old","舊石器時代","最早"],["neo","新石器時代","中間"],["iron","金屬器時代","最晚"]],sq=[],sn=0,sok=0,sfirst=true;
+function newSort(){sq=shuf(ERA);sn=0;sok=0;$("sFin").textContent="";$("sMsg").className="msg";$("sMsg").innerHTML="";$("sEras").innerHTML="";$("sBins").innerHTML="";$("sItem").hidden=$("sEras").hidden=false;
+ EN.forEach(function(n){var b=el("button","era",n[1]+"<small>"+n[2]+"</small>");b.style.setProperty("--c",C[n[0]]);b.onclick=function(){pick(n[0],b)};$("sEras").appendChild(b);var d=el("div");d.id="bin-"+n[0];d.style.setProperty("--c",C[n[0]]);$("sBins").appendChild(d)});card()}
+function card(){sfirst=true;$("sScore").textContent="第 "+(sn+1)+" / "+sq.length+" 張　一次放對 "+sok+" 張";$("sItem").textContent=sq[sn][0]}
+var TIP={old:"這時候還不會種田，也沒有陶器。",neo:"關鍵字是「種田、定居、陶器、磨製」。",iron:"關鍵字是「鐵」和「和外地交易」。"};
+function pick(k,b){var c=sq[sn],m=$("sMsg");if(k!==c[1]){sfirst=false;no();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");m.className="msg no";m.textContent="再想想。"+TIP[c[1]];return}
+ ok();if(sfirst)sok++;m.className="msg ok";m.textContent="✅ "+c[0]+"："+EN.filter(function(n){return n[0]===k})[0][1];$("bin-"+k).appendChild(el("p","",c[0]));
+ if(++sn<sq.length)card();else{win();$("sItem").hidden=$("sEras").hidden=true;$("sScore").textContent="";$("sFin").textContent=(sok===sq.length?"🏆 全部一次放對！":"分好了！一次放對 "+sok+" 張。")+"由左到右念一遍，就是史前時代的順序。"}}
+$("sNew").onclick=newSort;
+var wq=[],wn=0,wok=0,wfirst=true,wopen=true;
+$("map2").innerHTML=base("tw2")+EDGE+'<g id="tri"></g>';
+Object.keys(TRIBE).forEach(function(k){var t=TRIBE[k],p=xy([t[1],t[2]]),w=t[0].length*15+12,g=document.createElementNS(NS,"g");g.setAttribute("class","tribe");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",t[0]);g.dataset.k=k;
+ g.innerHTML='<rect x="'+(p[0]-w/2)+'" y="'+(p[1]-15)+'" width="'+w+'" height="30" rx="15"/><text x="'+p[0]+'" y="'+(p[1]+1)+'" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="var(--ink)">'+t[0]+'</text>';
+ function f(){hit(k,g)}g.onclick=f;g.onkeydown=function(v){if(v.key==="Enter"||v.key===" "){v.preventDefault();f()}};$("tri").appendChild(g)});
+function clr(){[].forEach.call($("tri").children,function(g){g.setAttribute("class","tribe")})}
+function newWho(){wq=shuf(CLUE).slice(0,8);wn=0;wok=0;showWho()}
+function showWho(){clr();wfirst=true;wopen=true;$("wQ").textContent=wq[wn][0];$("wMsg").className="msg";$("wMsg").innerHTML="";$("wScore").textContent="第 "+(wn+1)+" / "+wq.length+" 題　一次點對 "+wok+" 題";$("wNext").disabled=true;$("wNext").textContent=wn===wq.length-1?"看結果":"下一題 ▶"}
+function hit(k,g){if(!wopen)return;var c=wq[wn],m=$("wMsg");if(k===c[1]){wopen=false;ok();if(wfirst)wok++;g.setAttribute("class","tribe ok");m.className="msg ok";m.innerHTML="✅ <b>"+TRIBE[k][0]+"</b>。"+c[2];$("wNext").disabled=false}
+ else{wfirst=false;no();g.setAttribute("class","tribe no");m.className="msg no";m.textContent="不是"+TRIBE[k][0]+"。看看線索裡有沒有地名、動物或方法。"}}
+$("wNext").onclick=function(){if(wn>=wq.length){newWho();return}wn++;if(wn<wq.length)showWho();else{win();clr();wopen=false;$("wQ").textContent="8 題裡一次點對 "+wok+" 題"+(wok===8?" 🏆":"");$("wMsg").innerHTML="";$("wMsg").className="msg";$("wScore").textContent="";this.textContent="再來 8 題"}};
+var tq=[],tn=0,tok=0,ALL=EV.concat(MORE);
+ALL.forEach(function(e){e.y0=e.x||e.y});
+function newTrap(){var m=shuf(ALL.filter(function(e){return P.miss[e.t]})),r=shuf(ALL.filter(function(e){return !P.miss[e.t]}));tq=shuf(m.slice(0,5).concat(r).slice(0,8));tn=0;tok=0;showTrap()}
+function showTrap(){var e=tq[tn],m=$("tMsg"),n=$("tNext");$("tBox").innerHTML="";m.innerHTML="";m.className="msg";$("tScore").textContent="第 "+(tn+1)+" / "+tq.length+" 句　一次點對 "+tok+" 句";n.disabled=true;n.textContent=tn===tq.length-1?"看結果":"下一句 ▶";
+ $("tBox").appendChild(sentence(e,false,function(f){if(f){tok++;delete P.miss[e.t]}else P.miss[e.t]=1;save();m.className="msg ok";m.innerHTML="✅ 正確是「<b>"+e.r+"</b>」。"+e.y0;n.disabled=false}))}
+$("tNext").onclick=function(){if(tn>=tq.length){newTrap();return}tn++;if(tn<tq.length)showTrap();else{win();$("tBox").innerHTML='<div class="fin">8 句裡一次點對 '+tok+' 句'+(tok===8?" 🏆":"。點錯的句子，下一輪會再出現。")+'</div>';$("tMsg").innerHTML="";$("tScore").textContent="";this.textContent="再來 8 句"}};
+var sel=null,lleft=0;
+function newLink(){var a=shuf(CAUSE).slice(0,5);lleft=5;sel=null;$("lA").innerHTML="";$("lB").innerHTML="";$("lMsg").innerHTML="";$("lMsg").className="msg";$("lFin").textContent="";
+ a.forEach(function(c){var b=el("button","pair","因為 "+c[0]);b.onclick=function(){[].forEach.call($("lA").children,function(x){x.classList.remove("sel")});b.classList.add("sel");sel=[c,b]};$("lA").appendChild(b)});
+ shuf(a).forEach(function(c){var b=el("button","pair","所以 "+c[1]);b.onclick=function(){var m=$("lMsg");if(!sel){m.className="msg no";m.textContent="先點左邊的一個原因。";return}
+  if(sel[0]===c){ok();[b,sel[1]].forEach(function(x){x.classList.remove("sel");x.classList.add("ok");x.disabled=true});m.className="msg ok";m.textContent="✅ 因為"+c[0]+"，所以"+c[1]+"。";sel=null;if(!--lleft){win();$("lFin").textContent="🏆 全部連起來了！試著用自己的話說一遍。"}}
+  else{no();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");m.className="msg no";m.textContent="這兩件事接不起來。想想：誰做的？為了解決什麼問題？"}};$("lB").appendChild(b)})}
+$("lNew").onclick=newLink;
+function tab(t){["walk","sort","trap","link","who"].forEach(function(k){$(k).hidden=k!==t});[].forEach.call(document.querySelectorAll("nav button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});if(t==="walk")go(cur)}
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
+function theme(v){document.documentElement.dataset.theme=v}
+theme(P.th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("theme").onclick=function(){P.th=document.documentElement.dataset.theme==="dark"?"light":"dark";theme(P.th);save()};
+$("reset").onclick=function(){if(confirm("確定要清除時間線的進度嗎？")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+newSort();newTrap();newLink();newWho();
+for(var f=0;f<EV.length&&P.g[f]&&P.t[f];f++);cur=Math.min(f,EV.length-1);tab("walk");
+})();
+</script>
+</body>
+</html>
