@@ -62,6 +62,12 @@
   .zh{margin-top:10px;padding:10px 14px;background:#1c2128;border-left:3px solid var(--accent);border-radius:6px;font-size:.95rem;color:var(--ink);display:none;}
   .zh.show{display:block;}
 
+  .tip{margin-top:12px;padding:12px 14px;background:#20303a;border-left:3px solid var(--star);border-radius:6px;font-size:.92rem;}
+  .tip p{margin:0 0 6px;}
+  .tip p:last-child{margin-bottom:0;}
+  .tip b{color:var(--star);}
+  .tip .ex{color:var(--muted);font-size:.88rem;}
+
   .vocab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:30px;}
   .vocab h2{margin-top:0;font-size:1.1rem;color:var(--accent-dark);}
   .vocab table{width:100%;border-collapse:collapse;font-size:.92rem;}
@@ -91,6 +97,31 @@
   .write .frame .ex{color:var(--muted);font-size:1.05rem;margin-top:4px;}
   .write textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:1.05rem;padding:10px 12px;resize:vertical;background:#1c2128;color:var(--ink);}
 
+  .translate h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .translate > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px;}
+  .tcard .dir{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px;}
+  .tcard .dir.zh2en{background:var(--good-bg);color:var(--good);}
+  .tcard .dir.en2zh{background:#2a2140;color:#c9a6f2;}
+  .tcard .tprompt{font-size:1.05rem;font-weight:600;margin:4px 0 10px;line-height:1.6;}
+  .tcard .thint{font-size:.85rem;color:var(--muted);margin:-4px 0 10px;}
+  .tcard .tans{width:100%;font:inherit;font-size:.96rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#1c2128;color:var(--ink);}
+  .tcard .tans:focus{outline:none;border-color:var(--accent);}
+  .trow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tbtn{border:none;background:var(--accent);color:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:.9rem;}
+  .tbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;}
+  .tfb{margin-top:10px;font-size:.88rem;border-radius:10px;padding:8px 12px;display:none;line-height:1.6;}
+  .tfb.show{display:block;}
+  .tfb.ok{background:var(--good-bg);color:var(--good);}
+  .tfb.no{background:var(--bad-bg);color:var(--bad);}
+  .tref{margin-top:8px;font-size:.88rem;background:rgba(255,255,255,.04);border-radius:8px;padding:8px 12px;}
+  .treveal{margin-top:10px;}
+  .tzh{font-size:1rem;font-weight:600;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;display:none;}
+  .tzh.show{display:block;}
+  .tselfbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tself{flex:1;min-width:84px;border:1px solid var(--line);background:#242a32;color:var(--ink);border-radius:10px;padding:7px 6px;font:inherit;font-size:.82rem;cursor:pointer;}
+  .tself.picked{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700;}
+
   footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:30px;}
   footer a{color:var(--accent);}
 
@@ -109,14 +140,20 @@
     <p>延伸閱讀（非課本原文）・Wonders U5 W3 César Chávez・★ 為課本單字</p>
     <nav class="chapter-nav" aria-label="同系列導覽">
       <a href="snow-diary.html">U3 冰屋日記</a>
+      <a href="park-concert-diary.html">U3 音樂會</a>
       <a href="power-out-diary.html">U3W3 停電夜</a>
+      <a href="thunder-night-diary.html">U3 雷雨夜</a>
       <a href="typhoon-diary.html">U3W4 颱風夜</a>
       <a href="where-is-buddy.html">U3W4 Buddy</a>
       <a href="chorus-diary.html">U3W5 合唱賽</a>
       <a href="bright-night-diary.html">U4W1 亮夜空</a>
       <a href="yehliu-diary.html">U4W2 女王頭</a>
+      <a href="rainy-morning-diary.html">U4 雨後小詩</a>
       <a href="lunar-new-year-diary.html">U4W3 農曆年</a>
+      <a href="mooncake-story-diary.html">U4 中秋傳說</a>
+      <a href="penghu-trip-diary.html">U4 澎湖遊記</a>
       <span class="cur">U5W3 校門英雄</span>
+      <a href="earth-day-robot-diary.html">U5 環保機器人</a>
     </nav>
   </header>
 
@@ -140,6 +177,12 @@
     <div class="text">
       <p class="en">Our teacher gave us a new project: find a hero in our own community.</p>
       <p class="en">At first, I had no <mark>interest</mark> in this boring homework.</p>
+      <div class="tip">
+        <p><b>句型｜give + 人 + 東西（雙受詞）</b></p>
+        <p class="ex">多一句：The coach gave us a new drill to practice.（教練給了我們一個新的練習動作。）</p>
+        <p><b>好用句｜at first</b><br>一開始。</p>
+        <p class="ex">多一句：At first, I didn't like broccoli, but now I do.（一開始我不喜歡花椰菜，但現在喜歡了。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">老師給了我們一個新作業：在自己的社區裡找一個英雄。<br>一開始，我對這個無聊的作業一點興趣都沒有。</div>
     </div>
@@ -151,6 +194,14 @@
       <p class="en">Then I started to <mark>discover</mark> something surprising about our school.</p>
       <p class="en">Every rainy morning, old Mrs. Lin stands outside to help us cross the street.</p>
       <p class="en">Her job looked <mark>challenging</mark>, especially in strong wind and cold rain.</p>
+      <div class="tip">
+        <p><b>句型｜start to discover + 名詞（開始發現……）</b></p>
+        <p class="ex">多一句：She started to discover a love for painting.（她開始發現自己喜歡畫畫。）</p>
+        <p><b>片語｜help + 人 + V（幫助某人做……）</b></p>
+        <p class="ex">多一句：He helped me carry the heavy box.（他幫我搬那個很重的箱子。）</p>
+        <p><b>好用句｜especially in + 情況</b><br>尤其是在……的時候。</p>
+        <p class="ex">多一句：It's hard to focus, especially in a noisy room.（很難專心，尤其是在吵雜的房間裡。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">後來，我開始發現學校裡一件令人驚訝的事。<br>每個下雨天的早上，林奶奶都會站在外面幫我們過馬路。<br>她的工作看起來很有挑戰性，尤其是在強風和冷雨中。</div>
     </div>
@@ -161,6 +212,12 @@
     <div class="text">
       <p class="en">I decided to <mark>study</mark> her daily schedule and ask her some questions.</p>
       <p class="en">"Many <mark>heroes</mark> do not wear capes," Mrs. Lin told me with a gentle smile.</p>
+      <div class="tip">
+        <p><b>句型｜decide to + V（決定……）</b></p>
+        <p class="ex">多一句：I decided to try out for the team.（我決定去試試看加入這個隊伍。）</p>
+        <p><b>片語｜with a gentle smile</b><br>帶著溫柔的微笑。</p>
+        <p class="ex">多一句：She answered my question with a gentle smile.（她帶著溫柔的微笑回答了我的問題。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">我決定研究她每天的時間表，並且問她一些問題。<br>「很多英雄都不穿披風，」林奶奶對我露出溫柔的微笑說。</div>
     </div>
@@ -173,6 +230,14 @@
       <p class="en">My hands were shaking, but I wanted to <mark>succeed</mark> and make her proud.</p>
       <p class="en">After my talk, my classmates clapped loudly for Mrs. Lin.</p>
       <p class="en">We all <mark>agree</mark> that she is a true hero of our school.</p>
+      <div class="tip">
+        <p><b>好用句｜in front of the whole class</b><br>在全班面前。</p>
+        <p class="ex">多一句：I had to read my essay in front of the whole class.（我必須在全班面前朗讀我的作文。）</p>
+        <p><b>句型｜make + 人 + proud（讓某人感到驕傲）</b></p>
+        <p class="ex">多一句：Doing my best makes my parents proud.（盡力做到最好讓我的父母感到驕傲。）</p>
+        <p><b>好用句｜We all agree that...</b><br>我們都同意……。</p>
+        <p class="ex">多一句：We all agree that recess is the best part of school.（我們都同意下課時間是上學最棒的部分。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">星期五，我必須在全班面前表演（報告）我的作業。<br>我的手一直在抖，但我想要成功，讓她為我感到驕傲。<br>報告結束後，我的同學們為林奶奶大聲鼓掌。<br>我們都同意，她是我們學校真正的英雄。</div>
     </div>
@@ -232,6 +297,13 @@
     </div>
 
     <div class="quiz-score" id="score"></div>
+  </div>
+
+  <div class="translate">
+    <h2>🔁 中英互譯</h2>
+    <p class="sub">先把中文翻成英文（打字，檢查關鍵字），再看英文翻成中文（自己評分）。</p>
+    <div id="tlist"></div>
+    <div class="quiz-score" id="tscore"></div>
   </div>
 
   <div class="write">
@@ -299,6 +371,95 @@ function toggleZh(btn){
   });
 })();
 
+</script>
+
+<script>
+function renderTranslate(items, storeKey){
+  var tlist = document.getElementById('tlist');
+  var scoreEl = document.getElementById('tscore');
+  var prog = {}; try{ prog = JSON.parse(localStorage.getItem(storeKey)||'{}')||{}; }catch(e){ prog={}; }
+  function save(){ try{ localStorage.setItem(storeKey, JSON.stringify(prog)); }catch(e){} }
+  function norm(s){ return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim(); }
+  function el(tag,cls,html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!==undefined)n.innerHTML=html; return n; }
+  function updateScore(){
+    var total = items.length*2, got=0;
+    items.forEach(function(_,idx){ if(prog['a'+idx])got++; if(prog['b'+idx])got++; });
+    if(got>=total){ scoreEl.textContent = '完成！'+items.length+' 句雙向練習都做過了'; scoreEl.classList.add('show'); }
+    else { scoreEl.classList.remove('show'); }
+  }
+  items.forEach(function(it, idx){
+    var cardA = el('div','tcard');
+    cardA.appendChild(el('span','dir zh2en','中譯英'));
+    cardA.appendChild(el('div','tprompt',it.zh));
+    cardA.appendChild(el('p','thint','打出完整的英文句子，大小寫與標點不用太緊張，重點是關鍵字要對。'));
+    var input = el('input','tans'); input.type='text'; input.placeholder='Type the English sentence…';
+    cardA.appendChild(input);
+    var row = el('div','trow');
+    var checkBtn = el('button','tbtn','檢查');
+    var showBtn = el('button','tbtn ghost','看答案');
+    row.appendChild(checkBtn); row.appendChild(showBtn);
+    cardA.appendChild(row);
+    var fb = el('div','tfb');
+    cardA.appendChild(fb);
+    var refBox = el('div','tref'); refBox.style.display='none';
+    refBox.innerHTML = '✅ 參考英文：<b>'+it.en+'</b>';
+    cardA.appendChild(refBox);
+    function markA(){ if(!prog['a'+idx]){ prog['a'+idx]=true; save(); updateScore(); } }
+    checkBtn.addEventListener('click', function(){
+      var n = norm(input.value);
+      var missed = it.need.filter(function(r){ return !r.re.test(n); });
+      fb.className = 'tfb show ' + (missed.length? 'no':'ok');
+      if(!missed.length){ fb.innerHTML = '🎯 關鍵字都對了！再看一下參考英文，順一下語順。'; refBox.style.display='block'; markA(); }
+      else { fb.innerHTML = '還差一點：<br>'+missed.map(function(r){return '・'+r.hint;}).join('<br>'); }
+    });
+    showBtn.addEventListener('click', function(){ refBox.style.display='block'; markA(); });
+    tlist.appendChild(cardA);
+
+    var cardB = el('div','tcard');
+    cardB.appendChild(el('span','dir en2zh','英譯中'));
+    cardB.appendChild(el('div','tprompt',it.en));
+    cardB.appendChild(el('p','thint','先在心裡翻成中文，再點下面「看中文」核對，然後誠實選一個自評。'));
+    var revBtn = el('button','tbtn ghost','看中文');
+    cardB.appendChild(revBtn);
+    var reveal = el('div','treveal');
+    var zhAns = el('div','tzh', it.zh);
+    reveal.appendChild(zhAns);
+    var selfBtns = el('div','tselfbtns');
+    ['👍 翻對了','🤔 差一點','❌ 不會'].forEach(function(label){
+      var b = el('button','tself',label);
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(selfBtns.children, function(x){x.classList.remove('picked');});
+        b.classList.add('picked');
+        if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); }
+      });
+      selfBtns.appendChild(b);
+    });
+    reveal.appendChild(selfBtns);
+    cardB.appendChild(reveal);
+    revBtn.addEventListener('click', function(){ zhAns.classList.add('show'); if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); } });
+    tlist.appendChild(cardB);
+  });
+  updateScore();
+}
+
+var TRANS = [
+  {zh:"一開始，我對這個無聊的作業一點興趣都沒有。", en:"At first, I had no interest in this boring homework.",
+   need:[{re:/\bat first\b/,hint:"一開始：At first"},
+         {re:/\bhad no interest in\b/,hint:"對…沒有興趣（have 的過去式 had）：had no interest in"}]},
+  {zh:"每個下雨天的早上，林奶奶都會站在外面幫我們過馬路。", en:"Every rainy morning, old Mrs. Lin stands outside to help us cross the street.",
+   need:[{re:/\bstands outside\b/,hint:"站在外面（現在簡單式描述習慣性動作）：stands outside"},
+         {re:/\bto help us cross\b/,hint:"「來幫我們過」表目的：to help us cross"}]},
+  {zh:"她的工作看起來很有挑戰性，尤其是在強風和冷雨中。", en:"Her job looked challenging, especially in strong wind and cold rain.",
+   need:[{re:/\blooked challenging\b/,hint:"看起來很有挑戰性：looked challenging"},
+         {re:/\bespecially in\b/,hint:"尤其是在……的時候：especially in"}]},
+  {zh:"「很多英雄都不穿披風，」林奶奶對我露出溫柔的微笑說。", en:"\"Many heroes do not wear capes,\" Mrs. Lin told me with a gentle smile.",
+   need:[{re:/\bdo not wear capes\b/,hint:"不穿披風：do not wear capes"},
+         {re:/\bwith a gentle smile\b/,hint:"帶著溫柔的微笑：with a gentle smile"}]},
+  {zh:"我的手一直在抖，但我想要成功，讓她為我感到驕傲。", en:"My hands were shaking, but I wanted to succeed and make her proud.",
+   need:[{re:/\bwere shaking\b/,hint:"一直在抖（過去進行式）：were shaking"},
+         {re:/\bmake her proud\b/,hint:"讓她感到驕傲：make her proud"}]}
+];
+renderTranslate(TRANS, 'diary-trans-crossingguard-v1');
 </script>
 <script>window.TTS_CFG={lang:"en-US",rate:0.9,text:function(){return document.querySelectorAll(".segment p.en")}};</script>
 <script src="../assets/tts.js"></script>

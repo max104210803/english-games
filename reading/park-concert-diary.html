@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim's Diary — 陪表姊聽公園音樂會</title>
+<style>
+
+  :root{
+    --paper:#1b1f24;
+    --surface:#242a32;
+    --ink:#e8e4da;
+    --muted:#9aa3ad;
+    --line:#39414b;
+    --accent:#6fb3e0;
+    --accent-dark:#9fd0f5;
+    --good:#5fcf87;
+    --good-bg:#1d3a28;
+    --bad:#ff8a80;
+    --bad-bg:#3d2224;
+    --star:#e0b84a;
+    --mark-bg:#4a3b14;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans TC","Segoe UI",system-ui,sans-serif;
+    line-height:1.7;
+    padding:0 16px 60px;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  header.top{padding:28px 0 16px;text-align:center;}
+  header.top h1{font-family:Georgia,"Noto Serif TC",serif;font-size:1.7rem;margin:0 0 6px;color:var(--accent-dark);}
+  header.top p{margin:0;color:var(--muted);font-size:.95rem;}
+  .chapter-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px;}
+  .chapter-nav a,.chapter-nav span.cur{
+    display:inline-block;padding:5px 13px;border-radius:999px;font-size:.85rem;text-decoration:none;
+    border:1px solid var(--line);
+  }
+  .chapter-nav a{background:var(--surface);color:var(--accent-dark);}
+  .chapter-nav a:hover{background:#2d3642;}
+  .chapter-nav span.cur{background:var(--accent);color:#111;font-weight:700;border-color:var(--accent);}
+
+  .howto{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-bottom:28px;font-size:.92rem;}
+  .howto ol{margin:6px 0 0;padding-left:1.3em;}
+
+  .segment{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+  .segment .text{padding:18px 20px 16px;}
+  .segment p.en{margin:0 0 10px;font-size:1.05rem;}
+  .segment p.en:last-child{margin-bottom:0;}
+  .segment mark{background:var(--mark-bg);color:var(--star);padding:0 2px;border-radius:3px;}
+  .toggle-zh{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--accent);color:#fff;border:none;padding:7px 14px;border-radius:999px;font-size:.88rem;cursor:pointer;}
+  .toggle-zh:hover{background:var(--accent-dark);}
+  .zh{margin-top:10px;padding:10px 14px;background:#1c2128;border-left:3px solid var(--accent);border-radius:6px;font-size:.95rem;color:var(--ink);display:none;}
+  .zh.show{display:block;}
+
+  .tip{margin-top:12px;padding:12px 14px;background:#20303a;border-left:3px solid var(--star);border-radius:6px;font-size:.92rem;}
+  .tip p{margin:0 0 6px;}
+  .tip p:last-child{margin-bottom:0;}
+  .tip b{color:var(--star);}
+  .tip .ex{color:var(--muted);font-size:.88rem;}
+
+  .vocab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:30px;}
+  .vocab h2{margin-top:0;font-size:1.1rem;color:var(--accent-dark);}
+  .vocab table{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .vocab td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .vocab td:first-child{color:var(--star);font-weight:700;white-space:nowrap;}
+
+  .quiz h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .quiz > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:16px;}
+  .q .stem{font-weight:600;margin-bottom:10px;}
+  .q .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{text-align:left;background:#2c333c;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:.96rem;transition:background .15s;}
+  .opt:hover{background:#363f4a;}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:700;}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  .opt[disabled]{cursor:default;}
+  .feedback{margin-top:10px;font-size:.9rem;display:none;}
+  .feedback.show{display:block;}
+  .feedback .evidence{color:var(--muted);}
+
+  .quiz-score{text-align:center;font-size:1.05rem;font-weight:700;color:var(--accent-dark);margin:18px 0 6px;display:none;}
+  .quiz-score.show{display:block;}
+
+  .write{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:26px 0;}
+  .write h2{margin-top:0;font-size:1.25rem;color:var(--accent-dark);}
+  .write .frame{margin:14px 0;padding:14px 16px;background:#2c333c;border-radius:10px;font-size:1.2rem;line-height:1.65;}
+  .write .frame .ex{color:var(--muted);font-size:1.05rem;margin-top:4px;}
+  .write textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:1.05rem;padding:10px 12px;resize:vertical;background:#1c2128;color:var(--ink);}
+
+  .translate h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .translate > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px;}
+  .tcard .dir{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px;}
+  .tcard .dir.zh2en{background:var(--good-bg);color:var(--good);}
+  .tcard .dir.en2zh{background:#2a2140;color:#c9a6f2;}
+  .tcard .tprompt{font-size:1.05rem;font-weight:600;margin:4px 0 10px;line-height:1.6;}
+  .tcard .thint{font-size:.85rem;color:var(--muted);margin:-4px 0 10px;}
+  .tcard .tans{width:100%;font:inherit;font-size:.96rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#1c2128;color:var(--ink);}
+  .tcard .tans:focus{outline:none;border-color:var(--accent);}
+  .trow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tbtn{border:none;background:var(--accent);color:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:.9rem;}
+  .tbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;}
+  .tfb{margin-top:10px;font-size:.88rem;border-radius:10px;padding:8px 12px;display:none;line-height:1.6;}
+  .tfb.show{display:block;}
+  .tfb.ok{background:var(--good-bg);color:var(--good);}
+  .tfb.no{background:var(--bad-bg);color:var(--bad);}
+  .tref{margin-top:8px;font-size:.88rem;background:rgba(255,255,255,.04);border-radius:8px;padding:8px 12px;}
+  .treveal{margin-top:10px;}
+  .tzh{font-size:1rem;font-weight:600;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;display:none;}
+  .tzh.show{display:block;}
+  .tselfbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tself{flex:1;min-width:84px;border:1px solid var(--line);background:#242a32;color:var(--ink);border-radius:10px;padding:7px 6px;font:inherit;font-size:.82rem;cursor:pointer;}
+  .tself.picked{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700;}
+
+  footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:30px;}
+  footer a{color:var(--accent);}
+
+  @media (max-width:480px){
+    header.top h1{font-size:1.4rem;}
+    .segment .text{padding:14px 16px;}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Tim's Diary — 陪表姊聽公園音樂會</h1>
+    <p>延伸閱讀（非課本原文）・Wonders LA-U3 W5 Many Ways to Enjoy Music・★ 為課本單字</p>
+    <nav class="chapter-nav" aria-label="同系列導覽">
+      <a href="snow-diary.html">U3 冰屋日記</a>
+      <span class="cur">U3 音樂會</span>
+      <a href="power-out-diary.html">U3W3 停電夜</a>
+      <a href="thunder-night-diary.html">U3 雷雨夜</a>
+      <a href="typhoon-diary.html">U3W4 颱風夜</a>
+      <a href="where-is-buddy.html">U3W4 Buddy</a>
+      <a href="chorus-diary.html">U3W5 合唱賽</a>
+      <a href="bright-night-diary.html">U4W1 亮夜空</a>
+      <a href="yehliu-diary.html">U4W2 女王頭</a>
+      <a href="rainy-morning-diary.html">U4 雨後小詩</a>
+      <a href="lunar-new-year-diary.html">U4W3 農曆年</a>
+      <a href="mooncake-story-diary.html">U4 中秋傳說</a>
+      <a href="penghu-trip-diary.html">U4 澎湖遊記</a>
+      <a href="crossing-guard-diary.html">U5W3 校門英雄</a>
+      <a href="earth-day-robot-diary.html">U5 環保機器人</a>
+    </nav>
+  </header>
+
+  <audio data-tts></audio>
+
+  <div class="howto">
+    <p><b>怎麼玩</b></p>
+    <ol>
+      <li>讀一小段英文，看不懂可以點「看中文」；段落後的方塊會拆解剛出現的好用句／片語／句型。</li>
+      <li>讀完整篇後，做最下面的 3 題閱讀理解，答對答錯會馬上告訴你。</li>
+      <li>做「中英互譯」練習：中譯英自己打打看，英譯中自己心裡想一遍再核對。</li>
+      <li>最後用「換你寫」的句框，寫 3 行自己的日記。</li>
+    </ol>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">Today we went to an outdoor <mark>concert</mark> in the park. My cousin Ann came with us.</p>
+      <p class="en">Ann is deaf. She can't hear <mark>sounds</mark>, but she loves <mark>music</mark>!</p>
+      <div class="tip">
+        <p><b>好用句｜came with us</b><br>跟我們一起來。come with + 受詞 表示「跟……一起去」。</p>
+        <p class="ex">多一句：Do you want to come with me to the library?（你要跟我一起去圖書館嗎？）</p>
+        <p><b>句型｜can't..., but...（不能……，但是……）</b><br>用來表達「雖然有限制，但仍然……」的轉折語氣。</p>
+        <p class="ex">多一句：He can't swim, but he loves the beach.（他不會游泳，但他很喜歡海邊。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">今天我們去公園聽戶外音樂會。我的表姊 Ann 也和我們一起去。<br>Ann 是聽障者。她聽不到聲音，但她很愛音樂！</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">Suddenly, the speakers broke. We could see the singer's <mark>movements</mark>, but we couldn't hear her voice.</p>
+      <p class="en">People started to leave. Ann laughed. "Now you <mark>understand</mark> my world!" she signed.</p>
+      <div class="tip">
+        <p><b>句型｜could..., but couldn't...（能……，卻不能……）</b><br>couldn't 是 could not，說的是過去做不到的事。</p>
+        <p class="ex">多一句：I could smell the cake, but I couldn't find it.（我聞得到蛋糕，卻找不到它。）</p>
+        <p><b>句型｜start to + V（開始……）</b></p>
+        <p class="ex">多一句：The dog started to bark at the door.（狗開始對著門叫。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">突然，喇叭壞了。我們看得到歌手的動作，卻聽不到她的歌聲。<br>大家開始離開。Ann 笑了。「現在你們懂我的世界了！」她用手語說。</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">She took some balloons out of her backpack and gave me one. "Hold it close and feel," she signed.</p>
+      <p class="en">The drummer kept playing. I could feel the <mark>rhythm</mark> on the balloon!</p>
+      <div class="tip">
+        <p><b>句型｜give + 人 + 東西（雙受詞）</b><br>gave me one 表示「給我一顆」，one 代替前面說過的 balloon。</p>
+        <p class="ex">多一句：Dad gave me a new backpack for my birthday.（爸爸送我一個新書包當生日禮物。）</p>
+        <p><b>好用句｜feel the rhythm</b><br>感覺到節奏。feel + 名詞 表示用身體感覺到某種感受。</p>
+        <p class="ex">多一句：I could feel the music through the floor.（我可以透過地板感覺到音樂。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">她從背包裡拿出幾顆氣球，給了我一顆。「抱緊它，用心感覺，」她用手語說。<br>鼓手繼續打鼓。我在氣球上感覺到了節奏！</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">Soon everyone wanted a balloon! The band played drums and other loud <mark>instruments</mark> without the speakers.</p>
+      <p class="en">At the end, we all <mark>cheered</mark> and waved our hands high in the air. That is how deaf fans clap!</p>
+      <div class="tip">
+        <p><b>片語｜without + 名詞</b><br>沒有……、不用……。</p>
+        <p class="ex">多一句：I can't read this without my glasses.（我沒戴眼鏡就看不清楚這個。）</p>
+        <p><b>好用句｜That is how deaf fans clap!</b><br>That is how... 用來說明「這就是……的方法」。</p>
+        <p class="ex">多一句：That is how we solved the problem.（這就是我們解決問題的方法。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">很快地，每個人都想要一顆氣球！樂團不用喇叭，演奏起鼓和其他很大聲的樂器。<br>最後，我們全都歡呼起來，把雙手高高舉在空中揮動。聽障樂迷就是這樣拍手的！</div>
+    </div>
+  </div>
+
+  <div class="vocab">
+    <h2>本篇用到的單字</h2>
+    <table>
+      <tr><td>★ concert</td><td>音樂會</td><td>The school concert starts at seven.</td></tr>
+      <tr><td>★ sounds</td><td>聲音</td><td>I love the sounds of the sea at night.</td></tr>
+      <tr><td>★ music</td><td>音樂</td><td>Dad plays soft music when he cooks.</td></tr>
+      <tr><td>★ movements</td><td>動作</td><td>The cat watched the bird's movements.</td></tr>
+      <tr><td>★ understand</td><td>了解；懂</td><td>I don't understand this math question.</td></tr>
+      <tr><td>★ rhythm</td><td>節奏</td><td>Tap the rhythm on your desk.</td></tr>
+      <tr><td>★ instruments</td><td>樂器</td><td>The violin and the flute are instruments.</td></tr>
+      <tr><td>★ cheered</td><td>歡呼</td><td>We cheered when our team scored.</td></tr>
+      <tr><td>deaf</td><td>聽不見的</td><td>補充</td></tr>
+      <tr><td>speaker</td><td>喇叭；揚聲器</td><td>補充</td></tr>
+    </table>
+  </div>
+
+  <div class="quiz">
+    <h2>📋 閱讀理解</h2>
+    <p class="sub">點一個答案，馬上看對不對。</p>
+
+    <div class="q" data-qid="1">
+      <div class="stem">1. Why couldn't people hear the singer?</div>
+      <div class="opts">
+        <button class="opt">(A) They were too far away.</button>
+        <button class="opt" data-correct="true">(B) The speakers broke.</button>
+        <button class="opt">(C) She forgot the words.</button>
+        <button class="opt">(D) It was raining.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>Suddenly, the speakers broke.</em></span></div>
+    </div>
+
+    <div class="q" data-qid="2">
+      <div class="stem">2. Why did Tim hold a balloon close?</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">(A) To feel the rhythm of the drums.</button>
+        <button class="opt">(B) To give it to a fan.</button>
+        <button class="opt">(C) To play a game.</button>
+        <button class="opt">(D) To keep it from flying away.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>The drummer kept playing. I could feel the rhythm on the balloon!</em></span></div>
+    </div>
+
+    <div class="q" data-qid="3">
+      <div class="stem">3. How do deaf fans clap at the end of a concert?</div>
+      <div class="opts">
+        <button class="opt">(A) They stand on their chairs.</button>
+        <button class="opt">(B) They sing loudly.</button>
+        <button class="opt" data-correct="true">(C) They wave their hands high in the air.</button>
+        <button class="opt">(D) They hit the drums.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>We all cheered and waved our hands high in the air. That is how deaf fans clap!</em></span></div>
+    </div>
+
+    <div class="quiz-score" id="score"></div>
+  </div>
+
+  <div class="translate">
+    <h2>🔁 中英互譯</h2>
+    <p class="sub">先把中文翻成英文（打字，檢查關鍵字），再看英文翻成中文（自己評分）。</p>
+    <div id="tlist"></div>
+    <div class="quiz-score" id="tscore"></div>
+  </div>
+
+  <div class="write">
+    <h2>✍️ 換你寫：3 行自己的日記</h2>
+    <div class="frame">
+      1. ______ gave me ______.
+      <div class="ex">例：Dad gave me a new bike.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+    <div class="frame">
+      2. I could feel the ______.
+      <div class="ex">例：I could feel the wind on my face.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+    <div class="frame">
+      3. That is how ______.
+      <div class="ex">例：That is how we won the game.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+  </div>
+
+  <footer>
+    故事、例句與練習皆為原創，由 Claude 撰寫。<br>
+    <a href="../index.html" style="color:inherit">← 回學習小站</a>
+  </footer>
+
+</div>
+
+<script>
+
+function toggleZh(btn){
+  var zh = btn.nextElementSibling;
+  var open = zh.classList.toggle('show');
+  btn.textContent = open ? '收起中文 ▴' : '看中文 ▾';
+}
+
+(function(){
+  var questions = document.querySelectorAll('.q');
+  var answered = 0;
+  var correctCount = 0;
+  var scoreEl = document.getElementById('score');
+
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.opt');
+    var feedback = q.querySelector('.feedback');
+    opts.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        answered++;
+        var isCorrect = opt.dataset.correct === 'true';
+        if (isCorrect) correctCount++;
+        opts.forEach(function(o){
+          o.disabled = true;
+          if (o.dataset.correct === 'true') o.classList.add('correct');
+          else if (o === opt) o.classList.add('wrong');
+        });
+        feedback.classList.add('show');
+        if (answered === questions.length){
+          scoreEl.textContent = '完成！答對 ' + correctCount + ' / ' + questions.length + ' 題';
+          scoreEl.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+
+</script>
+
+<script>
+function renderTranslate(items, storeKey){
+  var tlist = document.getElementById('tlist');
+  var scoreEl = document.getElementById('tscore');
+  var prog = {}; try{ prog = JSON.parse(localStorage.getItem(storeKey)||'{}')||{}; }catch(e){ prog={}; }
+  function save(){ try{ localStorage.setItem(storeKey, JSON.stringify(prog)); }catch(e){} }
+  function norm(s){ return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim(); }
+  function el(tag,cls,html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!==undefined)n.innerHTML=html; return n; }
+  function updateScore(){
+    var total = items.length*2, got=0;
+    items.forEach(function(_,idx){ if(prog['a'+idx])got++; if(prog['b'+idx])got++; });
+    if(got>=total){ scoreEl.textContent = '完成！'+items.length+' 句雙向練習都做過了'; scoreEl.classList.add('show'); }
+    else { scoreEl.classList.remove('show'); }
+  }
+  items.forEach(function(it, idx){
+    var cardA = el('div','tcard');
+    cardA.appendChild(el('span','dir zh2en','中譯英'));
+    cardA.appendChild(el('div','tprompt',it.zh));
+    cardA.appendChild(el('p','thint','打出完整的英文句子，大小寫與標點不用太緊張，重點是關鍵字要對。'));
+    var input = el('input','tans'); input.type='text'; input.placeholder='Type the English sentence…';
+    cardA.appendChild(input);
+    var row = el('div','trow');
+    var checkBtn = el('button','tbtn','檢查');
+    var showBtn = el('button','tbtn ghost','看答案');
+    row.appendChild(checkBtn); row.appendChild(showBtn);
+    cardA.appendChild(row);
+    var fb = el('div','tfb');
+    cardA.appendChild(fb);
+    var refBox = el('div','tref'); refBox.style.display='none';
+    refBox.innerHTML = '✅ 參考英文：<b>'+it.en+'</b>';
+    cardA.appendChild(refBox);
+    function markA(){ if(!prog['a'+idx]){ prog['a'+idx]=true; save(); updateScore(); } }
+    checkBtn.addEventListener('click', function(){
+      var n = norm(input.value);
+      var missed = it.need.filter(function(r){ return !r.re.test(n); });
+      fb.className = 'tfb show ' + (missed.length? 'no':'ok');
+      if(!missed.length){ fb.innerHTML = '🎯 關鍵字都對了！再看一下參考英文，順一下語順。'; refBox.style.display='block'; markA(); }
+      else { fb.innerHTML = '還差一點：<br>'+missed.map(function(r){return '・'+r.hint;}).join('<br>'); }
+    });
+    showBtn.addEventListener('click', function(){ refBox.style.display='block'; markA(); });
+    tlist.appendChild(cardA);
+
+    var cardB = el('div','tcard');
+    cardB.appendChild(el('span','dir en2zh','英譯中'));
+    cardB.appendChild(el('div','tprompt',it.en));
+    cardB.appendChild(el('p','thint','先在心裡翻成中文，再點下面「看中文」核對，然後誠實選一個自評。'));
+    var revBtn = el('button','tbtn ghost','看中文');
+    cardB.appendChild(revBtn);
+    var reveal = el('div','treveal');
+    var zhAns = el('div','tzh', it.zh);
+    reveal.appendChild(zhAns);
+    var selfBtns = el('div','tselfbtns');
+    ['👍 翻對了','🤔 差一點','❌ 不會'].forEach(function(label){
+      var b = el('button','tself',label);
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(selfBtns.children, function(x){x.classList.remove('picked');});
+        b.classList.add('picked');
+        if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); }
+      });
+      selfBtns.appendChild(b);
+    });
+    reveal.appendChild(selfBtns);
+    cardB.appendChild(reveal);
+    revBtn.addEventListener('click', function(){ zhAns.classList.add('show'); if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); } });
+    tlist.appendChild(cardB);
+  });
+  updateScore();
+}
+
+var TRANS = [
+  {zh:"我的表姊 Ann 跟我們一起來。", en:"My cousin Ann came with us.",
+   need:[{re:/\bcame with\b/,hint:"跟……一起來：came with"},
+         {re:/\bcousin\b/,hint:"表姊：cousin"}]},
+  {zh:"她聽不到聲音，但她很愛音樂。", en:"She can't hear sounds, but she loves music.",
+   need:[{re:/\bcan.?t hear\b/,hint:"聽不到：can't hear"},
+         {re:/\bbut she loves\b/,hint:"轉折：but she loves"}]},
+  {zh:"突然，喇叭壞了。", en:"Suddenly, the speakers broke.",
+   need:[{re:/\bspeakers\b/,hint:"喇叭：speakers"},
+         {re:/\bbroke\b/,hint:"壞了（過去式）：broke"}]},
+  {zh:"我可以在氣球上感覺到節奏。", en:"I could feel the rhythm on the balloon.",
+   need:[{re:/\bcould feel\b/,hint:"可以感覺到：could feel"},
+         {re:/\brhythm\b/,hint:"節奏：rhythm"}]},
+  {zh:"這就是聽障樂迷拍手的方法！", en:"That is how deaf fans clap!",
+   need:[{re:/\bthat is how\b/,hint:"這就是……的方法：That is how"},
+         {re:/\bclap\b/,hint:"拍手：clap"}]}
+];
+renderTranslate(TRANS, 'diary-trans-park-concert-v2');
+</script>
+
+<script>window.TTS_CFG={lang:"en-US",rate:0.9,text:function(){return document.querySelectorAll(".segment p.en")}};</script>
+<script src="../assets/tts.js"></script>
+</body>
+</html>

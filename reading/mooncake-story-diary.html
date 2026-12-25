@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim's Diary — 中秋夜聽奶奶說嫦娥奔月</title>
+<style>
+
+  :root{
+    --paper:#1b1f24;
+    --surface:#242a32;
+    --ink:#e8e4da;
+    --muted:#9aa3ad;
+    --line:#39414b;
+    --accent:#6fb3e0;
+    --accent-dark:#9fd0f5;
+    --good:#5fcf87;
+    --good-bg:#1d3a28;
+    --bad:#ff8a80;
+    --bad-bg:#3d2224;
+    --star:#e0b84a;
+    --mark-bg:#4a3b14;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans TC","Segoe UI",system-ui,sans-serif;
+    line-height:1.7;
+    padding:0 16px 60px;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  header.top{padding:28px 0 16px;text-align:center;}
+  header.top h1{font-family:Georgia,"Noto Serif TC",serif;font-size:1.7rem;margin:0 0 6px;color:var(--accent-dark);}
+  header.top p{margin:0;color:var(--muted);font-size:.95rem;}
+  .chapter-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px;}
+  .chapter-nav a,.chapter-nav span.cur{
+    display:inline-block;padding:5px 13px;border-radius:999px;font-size:.85rem;text-decoration:none;
+    border:1px solid var(--line);
+  }
+  .chapter-nav a{background:var(--surface);color:var(--accent-dark);}
+  .chapter-nav a:hover{background:#2d3642;}
+  .chapter-nav span.cur{background:var(--accent);color:#111;font-weight:700;border-color:var(--accent);}
+
+  .game-link{display:block;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:.92rem;color:var(--accent-dark);text-decoration:none;}
+  .game-link:hover{background:#2d3642;}
+
+  .howto{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-bottom:28px;font-size:.92rem;}
+  .howto ol{margin:6px 0 0;padding-left:1.3em;}
+
+  .segment{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+  .segment .text{padding:18px 20px 16px;}
+  .segment p.en{margin:0 0 10px;font-size:1.05rem;}
+  .segment p.en:last-child{margin-bottom:0;}
+  .segment mark{background:var(--mark-bg);color:var(--star);padding:0 2px;border-radius:3px;}
+  .toggle-zh{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--accent);color:#fff;border:none;padding:7px 14px;border-radius:999px;font-size:.88rem;cursor:pointer;}
+  .toggle-zh:hover{background:var(--accent-dark);}
+  .zh{margin-top:10px;padding:10px 14px;background:#1c2128;border-left:3px solid var(--accent);border-radius:6px;font-size:.95rem;color:var(--ink);display:none;}
+  .zh.show{display:block;}
+
+  .tip{margin-top:12px;padding:12px 14px;background:#20303a;border-left:3px solid var(--star);border-radius:6px;font-size:.92rem;}
+  .tip p{margin:0 0 6px;}
+  .tip p:last-child{margin-bottom:0;}
+  .tip b{color:var(--star);}
+  .tip .ex{color:var(--muted);font-size:.88rem;}
+
+  .vocab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:30px;}
+  .vocab h2{margin-top:0;font-size:1.1rem;color:var(--accent-dark);}
+  .vocab table{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .vocab td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .vocab td:first-child{color:var(--star);font-weight:700;white-space:nowrap;}
+
+  .quiz h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .quiz > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:16px;}
+  .q .stem{font-weight:600;margin-bottom:10px;}
+  .q .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{text-align:left;background:#2c333c;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:.96rem;transition:background .15s;}
+  .opt:hover{background:#363f4a;}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:700;}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  .opt[disabled]{cursor:default;}
+  .feedback{margin-top:10px;font-size:.9rem;display:none;}
+  .feedback.show{display:block;}
+  .feedback .evidence{color:var(--muted);}
+
+  .quiz-score{text-align:center;font-size:1.05rem;font-weight:700;color:var(--accent-dark);margin:18px 0 6px;display:none;}
+  .quiz-score.show{display:block;}
+
+  .write{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:26px 0;}
+  .write h2{margin-top:0;font-size:1.25rem;color:var(--accent-dark);}
+  .write .frame{margin:14px 0;padding:14px 16px;background:#2c333c;border-radius:10px;font-size:1.2rem;line-height:1.65;}
+  .write .frame .ex{color:var(--muted);font-size:1.05rem;margin-top:4px;}
+  .write textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:1.05rem;padding:10px 12px;resize:vertical;background:#1c2128;color:var(--ink);}
+
+  .translate h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .translate > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px;}
+  .tcard .dir{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px;}
+  .tcard .dir.zh2en{background:var(--good-bg);color:var(--good);}
+  .tcard .dir.en2zh{background:#2a2140;color:#c9a6f2;}
+  .tcard .tprompt{font-size:1.05rem;font-weight:600;margin:4px 0 10px;line-height:1.6;}
+  .tcard .thint{font-size:.85rem;color:var(--muted);margin:-4px 0 10px;}
+  .tcard .tans{width:100%;font:inherit;font-size:.96rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#1c2128;color:var(--ink);}
+  .tcard .tans:focus{outline:none;border-color:var(--accent);}
+  .trow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tbtn{border:none;background:var(--accent);color:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:.9rem;}
+  .tbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;}
+  .tfb{margin-top:10px;font-size:.88rem;border-radius:10px;padding:8px 12px;display:none;line-height:1.6;}
+  .tfb.show{display:block;}
+  .tfb.ok{background:var(--good-bg);color:var(--good);}
+  .tfb.no{background:var(--bad-bg);color:var(--bad);}
+  .tref{margin-top:8px;font-size:.88rem;background:rgba(255,255,255,.04);border-radius:8px;padding:8px 12px;}
+  .treveal{margin-top:10px;}
+  .tzh{font-size:1rem;font-weight:600;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;display:none;}
+  .tzh.show{display:block;}
+  .tselfbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tself{flex:1;min-width:84px;border:1px solid var(--line);background:#242a32;color:var(--ink);border-radius:10px;padding:7px 6px;font:inherit;font-size:.82rem;cursor:pointer;}
+  .tself.picked{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700;}
+
+  footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:30px;}
+  footer a{color:var(--accent);}
+
+  @media (max-width:480px){
+    header.top h1{font-size:1.4rem;}
+    .segment .text{padding:14px 16px;}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Tim's Diary — 中秋夜聽奶奶說嫦娥奔月</h1>
+    <p>延伸閱讀（非課本原文）・Wonders U4 W4 Why the Sun and Moon Live in the Sky・★ 為課本單字</p>
+    <nav class="chapter-nav" aria-label="同系列導覽">
+      <a href="snow-diary.html">U3 冰屋日記</a>
+      <a href="park-concert-diary.html">U3 音樂會</a>
+      <a href="power-out-diary.html">U3W3 停電夜</a>
+      <a href="thunder-night-diary.html">U3 雷雨夜</a>
+      <a href="typhoon-diary.html">U3W4 颱風夜</a>
+      <a href="where-is-buddy.html">U3W4 Buddy</a>
+      <a href="chorus-diary.html">U3W5 合唱賽</a>
+      <a href="bright-night-diary.html">U4W1 亮夜空</a>
+      <a href="yehliu-diary.html">U4W2 女王頭</a>
+      <a href="rainy-morning-diary.html">U4 雨後小詩</a>
+      <a href="lunar-new-year-diary.html">U4W3 農曆年</a>
+      <span class="cur">U4 中秋傳說</span>
+      <a href="penghu-trip-diary.html">U4 澎湖遊記</a>
+      <a href="crossing-guard-diary.html">U5W3 校門英雄</a>
+      <a href="earth-day-robot-diary.html">U5 環保機器人</a>
+    </nav>
+  </header>
+
+  <audio data-tts></audio>
+
+  <a class="game-link" href="../games/moon-rabbit-grill.html">🎮 另外還有單字小遊戲：幫月兔圓圓烤肉，練本篇 8 個單字 →</a>
+
+  <div class="howto">
+    <p><b>怎麼玩</b></p>
+    <ol>
+      <li>讀一小段英文，看不懂可以點「看中文」；段落後的方塊會拆解剛出現的好用句／片語／句型。</li>
+      <li>讀完整篇後，做最下面的 3 題閱讀理解，答對答錯會馬上告訴你。</li>
+      <li>做「中英互譯」練習：中譯英自己打打看，英譯中自己心裡想一遍再核對。</li>
+      <li>最後用「換你寫」的句框，寫 3 行自己的日記。</li>
+    </ol>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">On Mid-Autumn Festival, we visited Grandma. She always tells us a story about the moon.</p>
+      <p class="en">This year, she told us an old story about why the moon has dark spots.</p>
+      <div class="tip">
+        <p><b>好用句｜always + V（總是……）</b><br>現在簡單式表示習慣。</p>
+        <p class="ex">多一句：Grandma always bakes cookies on Sundays.（奶奶總是在星期天烤餅乾。）</p>
+        <p><b>句型｜a story about why...（一個解釋為什麼……的故事）</b></p>
+        <p class="ex">多一句：He told me a story about why the sky is blue.（他跟我說了一個解釋天空為什麼是藍色的故事。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">中秋節，我們去了奶奶家。她總是會跟我們說一個關於月亮的故事。<br>今年，她說了一個古老的故事，講月亮上為什麼有黑斑。</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">Long ago, a girl named Chang'e flew to the moon. She still lives there today, Grandma said.</p>
+      <p class="en">I asked, "Grandma, is that true?" She smiled. "A story does not need to be true. It needs <mark>wisdom</mark>."</p>
+      <div class="tip">
+        <p><b>句型｜a girl named + 名字（一個叫……的女孩）</b><br>named 後面接名字，用來補充說明這個人是誰。</p>
+        <p class="ex">多一句：I met a boy named Jason at camp.（我在營隊認識了一個叫 Jason 的男孩。）</p>
+        <p><b>好用句｜does not need to be true</b><br>不需要是真的。need to be + 形容詞 表示「需要是……的狀態」。</p>
+        <p class="ex">多一句：A good friend does not need to be perfect.（一個好朋友不需要是完美的。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">很久以前，一個叫嫦娥的女孩飛到了月亮上。奶奶說，她到今天還住在那裡。<br>我問：「奶奶，這是真的嗎？」她笑了笑：「故事不需要是真的，但需要有智慧。」</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">After the story, Dad brought out a plate with <mark>plenty</mark> of mooncakes.</p>
+      <p class="en">My cousin Wei began to <mark>boast</mark> that he could eat the most. I felt <mark>ashamed</mark>. I could only eat one!</p>
+      <div class="tip">
+        <p><b>片語｜plenty of</b><br>許多。</p>
+        <p class="ex">多一句：We have plenty of time before the movie starts.（電影開始前我們還有很多時間。）</p>
+        <p><b>句型｜begin to + V（開始……）</b></p>
+        <p class="ex">多一句：The baby began to cry when the music stopped.（音樂停下來的時候，那個嬰兒開始哭了。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">說完故事，爸爸端出一盤滿滿的月餅。<br>我表哥 Wei 開始誇耀自己能吃最多。我覺得很羞愧，因為我只能吃一個！</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">We had a race. Everyone had to <mark>dash</mark> to the table and grab a mooncake first.</p>
+      <p class="en">Mei won! She held up her mooncake like a <mark>victory</mark> trophy and let out a big <mark>holler</mark>.</p>
+      <div class="tip">
+        <p><b>片語｜dash to + 地方</b><br>飛奔到……。</p>
+        <p class="ex">多一句：The kids dashed to the ice cream truck.（孩子們飛奔到冰淇淋車那裡。）</p>
+        <p><b>好用句｜let out a holler</b><br>大聲喊叫。let out + 聲音 表示「發出……的聲音」。</p>
+        <p class="ex">多一句：She let out a laugh when she saw the surprise.（她看到驚喜時大笑了出來。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">我們比賽搶月餅，大家都要衝到桌子前搶第一個。<br>Mei 贏了！她像舉著勝利獎盃一樣舉起月餅，還大聲歡呼。</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">Grandma laughed and said our race and the moon story have some <mark>similarities</mark>: both are about family.</p>
+      <p class="en">I looked up at the bright full moon and thought about Chang'e. Maybe she misses her family too.</p>
+      <div class="tip">
+        <p><b>好用句｜have some similarities</b><br>有一些相似之處。</p>
+        <p class="ex">多一句：Cats and tigers have some similarities.（貓和老虎有一些相似之處。）</p>
+        <p><b>片語｜look up at（抬頭看）</b></p>
+        <p class="ex">多一句：We looked up at the stars last night.（我們昨晚抬頭看星星。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">奶奶笑著說，我們的比賽和月亮的故事有一個相似之處：兩個都和家人有關。<br>我抬頭看著又亮又圓的月亮，想著嫦娥。也許她也想念自己的家人吧。</div>
+    </div>
+  </div>
+
+  <div class="vocab">
+    <h2>本篇用到的單字</h2>
+    <table>
+      <tr><td>★ ashamed</td><td>羞愧的</td><td>I felt ashamed after I told a lie.</td></tr>
+      <tr><td>★ boast</td><td>誇耀</td><td>Don't boast about your score.</td></tr>
+      <tr><td>★ dash</td><td>飛奔</td><td>I had to dash to the bus stop this morning.</td></tr>
+      <tr><td>★ holler</td><td>大聲喊叫</td><td>The coach had to holler over the noise.</td></tr>
+      <tr><td>★ plenty</td><td>許多</td><td>We have plenty of rice for everyone.</td></tr>
+      <tr><td>★ similarities</td><td>相似之處</td><td>Frogs and toads have many similarities.</td></tr>
+      <tr><td>★ victory</td><td>勝利</td><td>The whole town celebrated the team's victory.</td></tr>
+      <tr><td>★ wisdom</td><td>智慧</td><td>People visit the old fisherman to hear his wisdom.</td></tr>
+      <tr><td>Mid-Autumn Festival</td><td>中秋節</td><td>補充</td></tr>
+      <tr><td>mooncakes</td><td>月餅</td><td>補充</td></tr>
+    </table>
+  </div>
+
+  <div class="quiz">
+    <h2>📋 閱讀理解</h2>
+    <p class="sub">點一個答案，馬上看對不對。</p>
+
+    <div class="q" data-qid="1">
+      <div class="stem">1. Why did Tim feel ashamed?</div>
+      <div class="opts">
+        <button class="opt">(A) He broke a mooncake.</button>
+        <button class="opt" data-correct="true">(B) He could only eat one mooncake.</button>
+        <button class="opt">(C) He lost his lantern.</button>
+        <button class="opt">(D) He forgot Grandma's story.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>My cousin Wei began to boast that he could eat the most. I felt ashamed. I could only eat one!</em></span></div>
+    </div>
+
+    <div class="q" data-qid="2">
+      <div class="stem">2. What does Grandma say a story needs instead of being true?</div>
+      <div class="opts">
+        <button class="opt">(A) Pictures.</button>
+        <button class="opt" data-correct="true">(B) Wisdom.</button>
+        <button class="opt">(C) Music.</button>
+        <button class="opt">(D) A long ending.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>"A story does not need to be true. It needs wisdom."</em></span></div>
+    </div>
+
+    <div class="q" data-qid="3">
+      <div class="stem">3. What do the mooncake race and the moon story have in common, according to Grandma?</div>
+      <div class="opts">
+        <button class="opt">(A) They are both about food.</button>
+        <button class="opt">(B) They both happen at night.</button>
+        <button class="opt" data-correct="true">(C) They are both about family.</button>
+        <button class="opt">(D) They both have a dragon.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>Grandma laughed and said our race and the moon story have some similarities: both are about family.</em></span></div>
+    </div>
+
+    <div class="quiz-score" id="score"></div>
+  </div>
+
+  <div class="translate">
+    <h2>🔁 中英互譯</h2>
+    <p class="sub">先把中文翻成英文（打字，檢查關鍵字），再看英文翻成中文（自己評分）。</p>
+    <div id="tlist"></div>
+    <div class="quiz-score" id="tscore"></div>
+  </div>
+
+  <div class="write">
+    <h2>✍️ 換你寫：3 行自己的日記</h2>
+    <div class="frame">
+      1. Grandma always ______.
+      <div class="ex">例：Grandma always bakes cookies on Sundays.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+    <div class="frame">
+      2. We have plenty of ______.
+      <div class="ex">例：We have plenty of time before the movie starts.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+    <div class="frame">
+      3. I looked up at ______.
+      <div class="ex">例：We looked up at the stars last night.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+  </div>
+
+  <footer>
+    故事、例句與練習皆為原創，由 Claude 撰寫。<br>
+    <a href="../index.html" style="color:inherit">← 回學習小站</a>
+  </footer>
+
+</div>
+
+<script>
+
+function toggleZh(btn){
+  var zh = btn.nextElementSibling;
+  var open = zh.classList.toggle('show');
+  btn.textContent = open ? '收起中文 ▴' : '看中文 ▾';
+}
+
+(function(){
+  var questions = document.querySelectorAll('.q');
+  var answered = 0;
+  var correctCount = 0;
+  var scoreEl = document.getElementById('score');
+
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.opt');
+    var feedback = q.querySelector('.feedback');
+    opts.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        answered++;
+        var isCorrect = opt.dataset.correct === 'true';
+        if (isCorrect) correctCount++;
+        opts.forEach(function(o){
+          o.disabled = true;
+          if (o.dataset.correct === 'true') o.classList.add('correct');
+          else if (o === opt) o.classList.add('wrong');
+        });
+        feedback.classList.add('show');
+        if (answered === questions.length){
+          scoreEl.textContent = '完成！答對 ' + correctCount + ' / ' + questions.length + ' 題';
+          scoreEl.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+
+</script>
+
+<script>
+function renderTranslate(items, storeKey){
+  var tlist = document.getElementById('tlist');
+  var scoreEl = document.getElementById('tscore');
+  var prog = {}; try{ prog = JSON.parse(localStorage.getItem(storeKey)||'{}')||{}; }catch(e){ prog={}; }
+  function save(){ try{ localStorage.setItem(storeKey, JSON.stringify(prog)); }catch(e){} }
+  function norm(s){ return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim(); }
+  function el(tag,cls,html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!==undefined)n.innerHTML=html; return n; }
+  function updateScore(){
+    var total = items.length*2, got=0;
+    items.forEach(function(_,idx){ if(prog['a'+idx])got++; if(prog['b'+idx])got++; });
+    if(got>=total){ scoreEl.textContent = '完成！'+items.length+' 句雙向練習都做過了'; scoreEl.classList.add('show'); }
+    else { scoreEl.classList.remove('show'); }
+  }
+  items.forEach(function(it, idx){
+    var cardA = el('div','tcard');
+    cardA.appendChild(el('span','dir zh2en','中譯英'));
+    cardA.appendChild(el('div','tprompt',it.zh));
+    cardA.appendChild(el('p','thint','打出完整的英文句子，大小寫與標點不用太緊張，重點是關鍵字要對。'));
+    var input = el('input','tans'); input.type='text'; input.placeholder='Type the English sentence…';
+    cardA.appendChild(input);
+    var row = el('div','trow');
+    var checkBtn = el('button','tbtn','檢查');
+    var showBtn = el('button','tbtn ghost','看答案');
+    row.appendChild(checkBtn); row.appendChild(showBtn);
+    cardA.appendChild(row);
+    var fb = el('div','tfb');
+    cardA.appendChild(fb);
+    var refBox = el('div','tref'); refBox.style.display='none';
+    refBox.innerHTML = '✅ 參考英文：<b>'+it.en+'</b>';
+    cardA.appendChild(refBox);
+    function markA(){ if(!prog['a'+idx]){ prog['a'+idx]=true; save(); updateScore(); } }
+    checkBtn.addEventListener('click', function(){
+      var n = norm(input.value);
+      var missed = it.need.filter(function(r){ return !r.re.test(n); });
+      fb.className = 'tfb show ' + (missed.length? 'no':'ok');
+      if(!missed.length){ fb.innerHTML = '🎯 關鍵字都對了！再看一下參考英文，順一下語順。'; refBox.style.display='block'; markA(); }
+      else { fb.innerHTML = '還差一點：<br>'+missed.map(function(r){return '・'+r.hint;}).join('<br>'); }
+    });
+    showBtn.addEventListener('click', function(){ refBox.style.display='block'; markA(); });
+    tlist.appendChild(cardA);
+
+    var cardB = el('div','tcard');
+    cardB.appendChild(el('span','dir en2zh','英譯中'));
+    cardB.appendChild(el('div','tprompt',it.en));
+    cardB.appendChild(el('p','thint','先在心裡翻成中文，再點下面「看中文」核對，然後誠實選一個自評。'));
+    var revBtn = el('button','tbtn ghost','看中文');
+    cardB.appendChild(revBtn);
+    var reveal = el('div','treveal');
+    var zhAns = el('div','tzh', it.zh);
+    reveal.appendChild(zhAns);
+    var selfBtns = el('div','tselfbtns');
+    ['👍 翻對了','🤔 差一點','❌ 不會'].forEach(function(label){
+      var b = el('button','tself',label);
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(selfBtns.children, function(x){x.classList.remove('picked');});
+        b.classList.add('picked');
+        if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); }
+      });
+      selfBtns.appendChild(b);
+    });
+    reveal.appendChild(selfBtns);
+    cardB.appendChild(reveal);
+    revBtn.addEventListener('click', function(){ zhAns.classList.add('show'); if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); } });
+    tlist.appendChild(cardB);
+  });
+  updateScore();
+}
+
+var TRANS = [
+  {zh:"她總是會跟我們說一個故事。", en:"She always tells us a story.",
+   need:[{re:/\balways tells\b/,hint:"總是說（現在簡單式表習慣）：always tells"},
+         {re:/\bstory\b/,hint:"故事：story"}]},
+  {zh:"故事不需要是真的。", en:"A story does not need to be true.",
+   need:[{re:/\bdoes not need to be\b/,hint:"不需要是……：does not need to be"},
+         {re:/\btrue\b/,hint:"真的：true"}]},
+  {zh:"爸爸端出一盤滿滿的月餅。", en:"Dad brought out a plate with plenty of mooncakes.",
+   need:[{re:/\bbrought out\b/,hint:"拿出來：brought out"},
+         {re:/\bplenty of\b/,hint:"許多：plenty of"}]},
+  {zh:"大家都飛奔到桌子前。", en:"Everyone dashed to the table.",
+   need:[{re:/\bdashed to\b/,hint:"飛奔到：dashed to"},
+         {re:/\btable\b/,hint:"桌子：table"}]},
+  {zh:"我們的比賽和那個故事有一些相似之處。", en:"Our race and the story have some similarities.",
+   need:[{re:/\bhave some similarities\b/,hint:"有一些相似之處：have some similarities"},
+         {re:/\brace\b/,hint:"比賽：race"}]}
+];
+renderTranslate(TRANS, 'diary-trans-mooncake-story-v1');
+</script>
+
+<script>window.TTS_CFG={lang:"en-US",rate:0.9,text:function(){return document.querySelectorAll(".segment p.en")}};</script>
+<script src="../assets/tts.js"></script>
+</body>
+</html>

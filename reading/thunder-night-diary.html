@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim's Diary — 颱風夜的雷雨與防災包</title>
+<style>
+
+  :root{
+    --paper:#1b1f24;
+    --surface:#242a32;
+    --ink:#e8e4da;
+    --muted:#9aa3ad;
+    --line:#39414b;
+    --accent:#6fb3e0;
+    --accent-dark:#9fd0f5;
+    --good:#5fcf87;
+    --good-bg:#1d3a28;
+    --bad:#ff8a80;
+    --bad-bg:#3d2224;
+    --star:#e0b84a;
+    --mark-bg:#4a3b14;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans TC","Segoe UI",system-ui,sans-serif;
+    line-height:1.7;
+    padding:0 16px 60px;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  header.top{padding:28px 0 16px;text-align:center;}
+  header.top h1{font-family:Georgia,"Noto Serif TC",serif;font-size:1.7rem;margin:0 0 6px;color:var(--accent-dark);}
+  header.top p{margin:0;color:var(--muted);font-size:.95rem;}
+  .chapter-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px;}
+  .chapter-nav a,.chapter-nav span.cur{
+    display:inline-block;padding:5px 13px;border-radius:999px;font-size:.85rem;text-decoration:none;
+    border:1px solid var(--line);
+  }
+  .chapter-nav a{background:var(--surface);color:var(--accent-dark);}
+  .chapter-nav a:hover{background:#2d3642;}
+  .chapter-nav span.cur{background:var(--accent);color:#111;font-weight:700;border-color:var(--accent);}
+
+  .howto{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-bottom:28px;font-size:.92rem;}
+  .howto ol{margin:6px 0 0;padding-left:1.3em;}
+
+  .segment{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+  .segment .text{padding:18px 20px 16px;}
+  .segment p.en{margin:0 0 10px;font-size:1.05rem;}
+  .segment p.en:last-child{margin-bottom:0;}
+  .segment mark{background:var(--mark-bg);color:var(--star);padding:0 2px;border-radius:3px;}
+  .toggle-zh{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--accent);color:#fff;border:none;padding:7px 14px;border-radius:999px;font-size:.88rem;cursor:pointer;}
+  .toggle-zh:hover{background:var(--accent-dark);}
+  .zh{margin-top:10px;padding:10px 14px;background:#1c2128;border-left:3px solid var(--accent);border-radius:6px;font-size:.95rem;color:var(--ink);display:none;}
+  .zh.show{display:block;}
+
+  .tip{margin-top:12px;padding:12px 14px;background:#20303a;border-left:3px solid var(--star);border-radius:6px;font-size:.92rem;}
+  .tip p{margin:0 0 6px;}
+  .tip p:last-child{margin-bottom:0;}
+  .tip b{color:var(--star);}
+  .tip .ex{color:var(--muted);font-size:.88rem;}
+
+  .vocab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:30px;}
+  .vocab h2{margin-top:0;font-size:1.1rem;color:var(--accent-dark);}
+  .vocab table{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .vocab td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .vocab td:first-child{color:var(--star);font-weight:700;white-space:nowrap;}
+
+  .quiz h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .quiz > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:16px;}
+  .q .stem{font-weight:600;margin-bottom:10px;}
+  .q .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{text-align:left;background:#2c333c;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:.96rem;transition:background .15s;}
+  .opt:hover{background:#363f4a;}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:700;}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  .opt[disabled]{cursor:default;}
+  .feedback{margin-top:10px;font-size:.9rem;display:none;}
+  .feedback.show{display:block;}
+  .feedback .evidence{color:var(--muted);}
+
+  .quiz-score{text-align:center;font-size:1.05rem;font-weight:700;color:var(--accent-dark);margin:18px 0 6px;display:none;}
+  .quiz-score.show{display:block;}
+
+  .write{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:26px 0;}
+  .write h2{margin-top:0;font-size:1.25rem;color:var(--accent-dark);}
+  .write .frame{margin:14px 0;padding:14px 16px;background:#2c333c;border-radius:10px;font-size:1.2rem;line-height:1.65;}
+  .write .frame .ex{color:var(--muted);font-size:1.05rem;margin-top:4px;}
+  .write textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:1.05rem;padding:10px 12px;resize:vertical;background:#1c2128;color:var(--ink);}
+
+  .translate h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .translate > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px;}
+  .tcard .dir{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px;}
+  .tcard .dir.zh2en{background:var(--good-bg);color:var(--good);}
+  .tcard .dir.en2zh{background:#2a2140;color:#c9a6f2;}
+  .tcard .tprompt{font-size:1.05rem;font-weight:600;margin:4px 0 10px;line-height:1.6;}
+  .tcard .thint{font-size:.85rem;color:var(--muted);margin:-4px 0 10px;}
+  .tcard .tans{width:100%;font:inherit;font-size:.96rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#1c2128;color:var(--ink);}
+  .tcard .tans:focus{outline:none;border-color:var(--accent);}
+  .trow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tbtn{border:none;background:var(--accent);color:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:.9rem;}
+  .tbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;}
+  .tfb{margin-top:10px;font-size:.88rem;border-radius:10px;padding:8px 12px;display:none;line-height:1.6;}
+  .tfb.show{display:block;}
+  .tfb.ok{background:var(--good-bg);color:var(--good);}
+  .tfb.no{background:var(--bad-bg);color:var(--bad);}
+  .tref{margin-top:8px;font-size:.88rem;background:rgba(255,255,255,.04);border-radius:8px;padding:8px 12px;}
+  .treveal{margin-top:10px;}
+  .tzh{font-size:1rem;font-weight:600;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;display:none;}
+  .tzh.show{display:block;}
+  .tselfbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tself{flex:1;min-width:84px;border:1px solid var(--line);background:#242a32;color:var(--ink);border-radius:10px;padding:7px 6px;font:inherit;font-size:.82rem;cursor:pointer;}
+  .tself.picked{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700;}
+
+  footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:30px;}
+  footer a{color:var(--accent);}
+
+  @media (max-width:480px){
+    header.top h1{font-size:1.4rem;}
+    .segment .text{padding:14px 16px;}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Tim's Diary — 颱風夜的雷雨與防災包</h1>
+    <p>延伸閱讀（非課本原文）・Wonders LA-U3 W4 Wild Weather・★ 為課本單字</p>
+    <nav class="chapter-nav" aria-label="同系列導覽">
+      <a href="snow-diary.html">U3 冰屋日記</a>
+      <a href="park-concert-diary.html">U3 音樂會</a>
+      <a href="power-out-diary.html">U3W3 停電夜</a>
+      <span class="cur">U3 雷雨夜</span>
+      <a href="typhoon-diary.html">U3W4 颱風夜</a>
+      <a href="where-is-buddy.html">U3W4 Buddy</a>
+      <a href="chorus-diary.html">U3W5 合唱賽</a>
+      <a href="bright-night-diary.html">U4W1 亮夜空</a>
+      <a href="yehliu-diary.html">U4W2 女王頭</a>
+      <a href="rainy-morning-diary.html">U4 雨後小詩</a>
+      <a href="lunar-new-year-diary.html">U4W3 農曆年</a>
+      <a href="mooncake-story-diary.html">U4 中秋傳說</a>
+      <a href="penghu-trip-diary.html">U4 澎湖遊記</a>
+      <a href="crossing-guard-diary.html">U5W3 校門英雄</a>
+      <a href="earth-day-robot-diary.html">U5 環保機器人</a>
+    </nav>
+  </header>
+
+  <audio data-tts></audio>
+
+  <div class="howto">
+    <p><b>怎麼玩</b></p>
+    <ol>
+      <li>讀一小段英文，看不懂可以點「看中文」；段落後的方塊會拆解剛出現的好用句／片語／句型。</li>
+      <li>讀完整篇後，做最下面的 3 題閱讀理解，答對答錯會馬上告訴你。</li>
+      <li>做「中英互譯」練習：中譯英自己打打看，英譯中自己心裡想一遍再核對。</li>
+      <li>最後用「換你寫」的句框，寫 3 行自己的日記。</li>
+    </ol>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">Last night, the <mark>weather</mark> turned <mark>harsh</mark> very quickly. Dark clouds filled the sky.</p>
+      <p class="en">Dad checked his phone. "There is a thunderstorm <mark>warning</mark>," he said. "Stay away from the windows."</p>
+      <div class="tip">
+        <p><b>句型｜turn + adj.（變得……）</b><br>turned harsh 表示天氣變得猛烈；turn 後面接形容詞，表示「變成某種狀態」。</p>
+        <p class="ex">多一句：The sky turned dark before the rain.（下雨前天空變暗了。）</p>
+        <p><b>片語｜stay away from</b><br>遠離。</p>
+        <p class="ex">多一句：Stay away from the stove when it's hot.（爐子很燙的時候要遠離它。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">昨天晚上，天氣很快就變得猛烈起來。烏雲佈滿了天空。<br>爸爸查看手機：「有雷雨警報，」他說，「要遠離窗戶。」</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">Mei counted the seconds between the flash and the boom. "Only three seconds! That means it's close and <mark>dangerous</mark>!"</p>
+      <p class="en">Dad brought out our storm kit. It had a flashlight, bottled water, and bandages.</p>
+      <div class="tip">
+        <p><b>好用句｜That means it's close and dangerous!</b><br>That means... 用來說明「這表示……」，常用在解釋觀察到的現象。</p>
+        <p class="ex">多一句：The light is red. That means we have to stop.（燈是紅的，這表示我們必須停下來。）</p>
+        <p><b>片語｜bring out</b><br>拿出來。</p>
+        <p class="ex">多一句：Mom brought out a cake for my birthday.（媽媽拿出一個蛋糕慶祝我的生日。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">Mei 數著閃電和雷聲之間的秒數：「只有三秒！這表示很近，很危險！」<br>爸爸拿出我們的防災包，裡面有手電筒、瓶裝水和繃帶。</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">I asked, "Dad, can we <mark>prevent</mark> a storm like this?" He shook his head. "No, but we can get ready."</p>
+      <p class="en">We looked at a weather radar on his laptop. A swirling storm <mark>event</mark> was moving over the island.</p>
+      <div class="tip">
+        <p><b>片語｜shake one's head</b><br>搖頭。</p>
+        <p class="ex">多一句：She shook her head and said no.（她搖搖頭說不要。）</p>
+        <p><b>好用句｜A storm event was moving over the island.</b><br>move over + 地方 表示「經過某個地方的上空／移動經過」，常用來描述天氣系統。</p>
+        <p class="ex">多一句：The clouds were moving over the mountains.（雲正經過那些山的上空。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">我問：「爸，我們能阻止這樣的暴風嗎？」他搖搖頭：「不能，但我們可以做好準備。」<br>我們一起看爸爸筆電上的氣象雷達，一個旋轉的暴風事件正經過這座島。</div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="text">
+      <p class="en">The next morning, the sky was calm and bright. We checked the yard for <mark>damage</mark>.</p>
+      <p class="en">A small branch had fallen, but the storm did not <mark>destroy</mark> anything. We were lucky.</p>
+      <div class="tip">
+        <p><b>片語｜check ... for damage</b><br>檢查……有沒有損壞。</p>
+        <p class="ex">多一句：We checked the car for damage after the accident.（事故後我們檢查車子有沒有損壞。）</p>
+        <p><b>句型｜had + p.p.（過去完成式）</b><br>had fallen 表示在過去某個時間點「之前」就已經發生的事，這裡是「我們去檢查之前，樹枝已經掉了」。</p>
+        <p class="ex">多一句：When we got home, the rain had already stopped.（我們到家時，雨已經停了。）</p>
+      </div>
+      <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
+      <div class="zh">隔天早上，天空平靜又晴朗。我們去院子檢查有沒有損害。<br>有一根小樹枝掉了下來，但暴風沒有毀壞任何東西。我們很幸運。</div>
+    </div>
+  </div>
+
+  <div class="vocab">
+    <h2>本篇用到的單字</h2>
+    <table>
+      <tr><td>★ weather</td><td>天氣</td><td>Check the weather before you go hiking.</td></tr>
+      <tr><td>★ harsh</td><td>猛烈的</td><td>The harsh wind hurt my face.</td></tr>
+      <tr><td>★ warning</td><td>警報</td><td>The sign gives a warning about falling rocks.</td></tr>
+      <tr><td>★ dangerous</td><td>危險的</td><td>It is dangerous to swim in this river.</td></tr>
+      <tr><td>★ damage</td><td>損害</td><td>The flood caused damage to the bridge.</td></tr>
+      <tr><td>★ destroy</td><td>毀壞</td><td>A small fire can destroy a forest.</td></tr>
+      <tr><td>★ event</td><td>事件</td><td>The flower show is a big event in our town.</td></tr>
+      <tr><td>★ prevent</td><td>預防</td><td>Seat belts prevent many injuries.</td></tr>
+      <tr><td>radar</td><td>雷達</td><td>補充</td></tr>
+    </table>
+  </div>
+
+  <div class="quiz">
+    <h2>📋 閱讀理解</h2>
+    <p class="sub">點一個答案，馬上看對不對。</p>
+
+    <div class="q" data-qid="1">
+      <div class="stem">1. How did Mei know the storm was close?</div>
+      <div class="opts">
+        <button class="opt">(A) She saw the radar.</button>
+        <button class="opt" data-correct="true">(B) Only three seconds passed between the flash and the boom.</button>
+        <button class="opt">(C) Dad told her.</button>
+        <button class="opt">(D) The power went out.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>Mei counted the seconds between the flash and the boom. "Only three seconds!"</em></span></div>
+    </div>
+
+    <div class="q" data-qid="2">
+      <div class="stem">2. What was inside the family's storm kit?</div>
+      <div class="opts">
+        <button class="opt">(A) A radio and candy.</button>
+        <button class="opt" data-correct="true">(B) A flashlight, bottled water, and bandages.</button>
+        <button class="opt">(C) A map and a phone.</button>
+        <button class="opt">(D) Boots and a coat.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>Dad brought out our storm kit. It had a flashlight, bottled water, and bandages.</em></span></div>
+    </div>
+
+    <div class="q" data-qid="3">
+      <div class="stem">3. What did the family find in the yard the next morning?</div>
+      <div class="opts">
+        <button class="opt">(A) A broken window.</button>
+        <button class="opt" data-correct="true">(B) A fallen branch.</button>
+        <button class="opt">(C) A flooded garden.</button>
+        <button class="opt">(D) Nothing at all.</button>
+      </div>
+      <div class="feedback"><span class="evidence">依據：<em>A small branch had fallen, but the storm did not destroy anything.</em></span></div>
+    </div>
+
+    <div class="quiz-score" id="score"></div>
+  </div>
+
+  <div class="translate">
+    <h2>🔁 中英互譯</h2>
+    <p class="sub">先把中文翻成英文（打字，檢查關鍵字），再看英文翻成中文（自己評分）。</p>
+    <div id="tlist"></div>
+    <div class="quiz-score" id="tscore"></div>
+  </div>
+
+  <div class="write">
+    <h2>✍️ 換你寫：3 行自己的日記</h2>
+    <div class="frame">
+      1. The sky turned ______.
+      <div class="ex">例：The sky turned dark before the rain.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+    <div class="frame">
+      2. That means ______.
+      <div class="ex">例：That means we have to stop.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+    <div class="frame">
+      3. We checked the ______ for damage.
+      <div class="ex">例：We checked the car for damage after the accident.</div>
+      <textarea rows="1" placeholder="寫你自己的句子…"></textarea>
+    </div>
+  </div>
+
+  <footer>
+    故事、例句與練習皆為原創，由 Claude 撰寫。<br>
+    <a href="../index.html" style="color:inherit">← 回學習小站</a>
+  </footer>
+
+</div>
+
+<script>
+
+function toggleZh(btn){
+  var zh = btn.nextElementSibling;
+  var open = zh.classList.toggle('show');
+  btn.textContent = open ? '收起中文 ▴' : '看中文 ▾';
+}
+
+(function(){
+  var questions = document.querySelectorAll('.q');
+  var answered = 0;
+  var correctCount = 0;
+  var scoreEl = document.getElementById('score');
+
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.opt');
+    var feedback = q.querySelector('.feedback');
+    opts.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        answered++;
+        var isCorrect = opt.dataset.correct === 'true';
+        if (isCorrect) correctCount++;
+        opts.forEach(function(o){
+          o.disabled = true;
+          if (o.dataset.correct === 'true') o.classList.add('correct');
+          else if (o === opt) o.classList.add('wrong');
+        });
+        feedback.classList.add('show');
+        if (answered === questions.length){
+          scoreEl.textContent = '完成！答對 ' + correctCount + ' / ' + questions.length + ' 題';
+          scoreEl.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+
+</script>
+
+<script>
+function renderTranslate(items, storeKey){
+  var tlist = document.getElementById('tlist');
+  var scoreEl = document.getElementById('tscore');
+  var prog = {}; try{ prog = JSON.parse(localStorage.getItem(storeKey)||'{}')||{}; }catch(e){ prog={}; }
+  function save(){ try{ localStorage.setItem(storeKey, JSON.stringify(prog)); }catch(e){} }
+  function norm(s){ return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim(); }
+  function el(tag,cls,html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!==undefined)n.innerHTML=html; return n; }
+  function updateScore(){
+    var total = items.length*2, got=0;
+    items.forEach(function(_,idx){ if(prog['a'+idx])got++; if(prog['b'+idx])got++; });
+    if(got>=total){ scoreEl.textContent = '完成！'+items.length+' 句雙向練習都做過了'; scoreEl.classList.add('show'); }
+    else { scoreEl.classList.remove('show'); }
+  }
+  items.forEach(function(it, idx){
+    var cardA = el('div','tcard');
+    cardA.appendChild(el('span','dir zh2en','中譯英'));
+    cardA.appendChild(el('div','tprompt',it.zh));
+    cardA.appendChild(el('p','thint','打出完整的英文句子，大小寫與標點不用太緊張，重點是關鍵字要對。'));
+    var input = el('input','tans'); input.type='text'; input.placeholder='Type the English sentence…';
+    cardA.appendChild(input);
+    var row = el('div','trow');
+    var checkBtn = el('button','tbtn','檢查');
+    var showBtn = el('button','tbtn ghost','看答案');
+    row.appendChild(checkBtn); row.appendChild(showBtn);
+    cardA.appendChild(row);
+    var fb = el('div','tfb');
+    cardA.appendChild(fb);
+    var refBox = el('div','tref'); refBox.style.display='none';
+    refBox.innerHTML = '✅ 參考英文：<b>'+it.en+'</b>';
+    cardA.appendChild(refBox);
+    function markA(){ if(!prog['a'+idx]){ prog['a'+idx]=true; save(); updateScore(); } }
+    checkBtn.addEventListener('click', function(){
+      var n = norm(input.value);
+      var missed = it.need.filter(function(r){ return !r.re.test(n); });
+      fb.className = 'tfb show ' + (missed.length? 'no':'ok');
+      if(!missed.length){ fb.innerHTML = '🎯 關鍵字都對了！再看一下參考英文，順一下語順。'; refBox.style.display='block'; markA(); }
+      else { fb.innerHTML = '還差一點：<br>'+missed.map(function(r){return '・'+r.hint;}).join('<br>'); }
+    });
+    showBtn.addEventListener('click', function(){ refBox.style.display='block'; markA(); });
+    tlist.appendChild(cardA);
+
+    var cardB = el('div','tcard');
+    cardB.appendChild(el('span','dir en2zh','英譯中'));
+    cardB.appendChild(el('div','tprompt',it.en));
+    cardB.appendChild(el('p','thint','先在心裡翻成中文，再點下面「看中文」核對，然後誠實選一個自評。'));
+    var revBtn = el('button','tbtn ghost','看中文');
+    cardB.appendChild(revBtn);
+    var reveal = el('div','treveal');
+    var zhAns = el('div','tzh', it.zh);
+    reveal.appendChild(zhAns);
+    var selfBtns = el('div','tselfbtns');
+    ['👍 翻對了','🤔 差一點','❌ 不會'].forEach(function(label){
+      var b = el('button','tself',label);
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(selfBtns.children, function(x){x.classList.remove('picked');});
+        b.classList.add('picked');
+        if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); }
+      });
+      selfBtns.appendChild(b);
+    });
+    reveal.appendChild(selfBtns);
+    cardB.appendChild(reveal);
+    revBtn.addEventListener('click', function(){ zhAns.classList.add('show'); if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); } });
+    tlist.appendChild(cardB);
+  });
+  updateScore();
+}
+
+var TRANS = [
+  {zh:"烏雲佈滿了天空。", en:"Dark clouds filled the sky.",
+   need:[{re:/\bfilled the sky\b/,hint:"佈滿天空：filled the sky"},
+         {re:/\bdark clouds\b/,hint:"烏雲：dark clouds"}]},
+  {zh:"要遠離窗戶。", en:"Stay away from the windows.",
+   need:[{re:/\bstay away from\b/,hint:"遠離：stay away from"},
+         {re:/\bwindows\b/,hint:"窗戶：windows"}]},
+  {zh:"爸爸拿出我們的防災包。", en:"Dad brought out our storm kit.",
+   need:[{re:/\bbrought out\b/,hint:"拿出來：brought out"},
+         {re:/\bstorm kit\b/,hint:"防災包：storm kit"}]},
+  {zh:"他搖搖頭，說他沒辦法阻止暴風。", en:"He shook his head and said he couldn't prevent the storm.",
+   need:[{re:/\bshook his head\b/,hint:"搖頭：shook his head"},
+         {re:/\bprevent\b/,hint:"預防/阻止：prevent"}]},
+  {zh:"有一根小樹枝掉了下來。", en:"A small branch had fallen.",
+   need:[{re:/\bhad fallen\b/,hint:"已經掉落（過去完成式）：had fallen"},
+         {re:/\bbranch\b/,hint:"樹枝：branch"}]}
+];
+renderTranslate(TRANS, 'diary-trans-thunder-night-v1');
+</script>
+
+<script>window.TTS_CFG={lang:"en-US",rate:0.9,text:function(){return document.querySelectorAll(".segment p.en")}};</script>
+<script src="../assets/tts.js"></script>
+</body>
+</html>

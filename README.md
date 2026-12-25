@@ -34,14 +34,20 @@
 | 短文 | 檔案 | 內容 |
 | :--- | :--- | :--- |
 | Tim's Diary：合歡山蓋冰屋 | `reading/snow-diary.html` | 五上 Wonders U3 Ice Hotels 單字 |
+| Tim's Diary：陪表姊聽公園音樂會 | `reading/park-concert-diary.html` | 五上 Wonders U3 Many Ways to Enjoy Music 單字；故事與例句原創 |
 | Tim's Diary：奶奶家的停電夜 | `reading/power-out-diary.html` | 五上 Wonders U3 W3 Lighting Lives 單字 |
+| Tim's Diary：颱風夜的雷雨與防災包 | `reading/thunder-night-diary.html` | 五上 Wonders U3 Wild Weather 單字；故事與例句原創 |
 | Tim's Diary：颱風夜搶救桂花 | `reading/typhoon-diary.html` | 五上 Wonders U3 W4 Tornado! 單字 |
 | Where Is Buddy? | `reading/where-is-buddy.html` | 五上 Wonders U3 W4 Tornado! 單字 |
 | Tim's Diary：合唱比賽 | `reading/chorus-diary.html` | 五上 Wonders U3 W5 They've Got the Beat! 單字 |
 | Tim's Diary：晚上十點還亮著的天空 | `reading/bright-night-diary.html` | 五上 Wonders U4 W1 Alaska 單字 |
 | Tim's Diary：野柳女王頭的脖子 | `reading/yehliu-diary.html` | 五上 Wonders U4 W2 Into the Sea 單字 |
+| Tim's Diary：雨後散步與自己的小詩 | `reading/rainy-morning-diary.html` | 五上 Wonders U4 Snow Shape 單字；故事與例句原創 |
 | Tim's Diary：回台南阿嬤家過農曆年 | `reading/lunar-new-year-diary.html` | 五上 Wonders U4 W3 Happy New Year! 單字 |
+| Tim's Diary：中秋夜聽奶奶說嫦娥奔月 | `reading/mooncake-story-diary.html` | 五上 Wonders U4 Why the Sun and Moon Live in the Sky 單字；故事與例句原創 |
+| Tim's Diary：澎湖夏日旅行 | `reading/penghu-trip-diary.html` | 五上 Wonders U4 練習本 單字；故事與例句原創 |
 | Tim's Diary：校門口的英雄 | `reading/crossing-guard-diary.html` | 五上 Wonders U5 W3 César Chávez 單字 |
+| Tim's Diary：地球日回收機器人 | `reading/earth-day-robot-diary.html` | 五上 Wonders U5 The Art Project 單字；故事與例句原創 |
 | 福爾摩沙時光偵探（連載 8 章） | `reading/formosa-detectives-ch01.html`～`ch08.html` | 搭配五上社會的臺灣歷史：大航海時代、荷蘭人、郭懷一事件、鄭成功、西班牙人到全單元時間線；朗讀音檔在 `reading/audio/` |
 | Sports Day: The Five-Dollar Eco-Challenge | `reading/sports-day.html` | 國三會考第 1–2 冊複習語塊與素養題 |
 | Tim's Diary 連載：開口說英語（第 1～4 章） | `reading/tim-talks-ch01.html`～`ch04.html` | 英聽與口說：先聽故事、看圖排順序、換你說、句型換詞、聽音辨句；故事與題目原創，插圖為 AI 生成，朗讀用瀏覽器語音 |

@@ -62,6 +62,12 @@
   .zh{margin-top:10px;padding:10px 14px;background:#1c2128;border-left:3px solid var(--accent);border-radius:6px;font-size:.95rem;color:var(--ink);display:none;}
   .zh.show{display:block;}
 
+  .tip{margin-top:12px;padding:12px 14px;background:#20303a;border-left:3px solid var(--star);border-radius:6px;font-size:.92rem;}
+  .tip p{margin:0 0 6px;}
+  .tip p:last-child{margin-bottom:0;}
+  .tip b{color:var(--star);}
+  .tip .ex{color:var(--muted);font-size:.88rem;}
+
   .vocab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:30px;}
   .vocab h2{margin-top:0;font-size:1.1rem;color:var(--accent-dark);}
   .vocab table{width:100%;border-collapse:collapse;font-size:.92rem;}
@@ -91,6 +97,31 @@
   .write .frame .ex{color:var(--muted);font-size:1.05rem;margin-top:4px;}
   .write textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:1.05rem;padding:10px 12px;resize:vertical;background:#1c2128;color:var(--ink);}
 
+  .translate h2{font-size:1.2rem;color:var(--accent-dark);margin-bottom:4px;}
+  .translate > p.sub{margin-top:0;color:var(--muted);font-size:.9rem;margin-bottom:18px;}
+  .tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px;}
+  .tcard .dir{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px;}
+  .tcard .dir.zh2en{background:var(--good-bg);color:var(--good);}
+  .tcard .dir.en2zh{background:#2a2140;color:#c9a6f2;}
+  .tcard .tprompt{font-size:1.05rem;font-weight:600;margin:4px 0 10px;line-height:1.6;}
+  .tcard .thint{font-size:.85rem;color:var(--muted);margin:-4px 0 10px;}
+  .tcard .tans{width:100%;font:inherit;font-size:.96rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#1c2128;color:var(--ink);}
+  .tcard .tans:focus{outline:none;border-color:var(--accent);}
+  .trow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tbtn{border:none;background:var(--accent);color:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:.9rem;}
+  .tbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;}
+  .tfb{margin-top:10px;font-size:.88rem;border-radius:10px;padding:8px 12px;display:none;line-height:1.6;}
+  .tfb.show{display:block;}
+  .tfb.ok{background:var(--good-bg);color:var(--good);}
+  .tfb.no{background:var(--bad-bg);color:var(--bad);}
+  .tref{margin-top:8px;font-size:.88rem;background:rgba(255,255,255,.04);border-radius:8px;padding:8px 12px;}
+  .treveal{margin-top:10px;}
+  .tzh{font-size:1rem;font-weight:600;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;display:none;}
+  .tzh.show{display:block;}
+  .tselfbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tself{flex:1;min-width:84px;border:1px solid var(--line);background:#242a32;color:var(--ink);border-radius:10px;padding:7px 6px;font:inherit;font-size:.82rem;cursor:pointer;}
+  .tself.picked{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700;}
+
   footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:30px;}
   footer a{color:var(--accent);}
 
@@ -109,14 +140,20 @@
     <p>延伸閱讀（非課本原文）・Wonders U4 W1 Alaska: A Special Place・★ 為課本單字</p>
     <nav class="chapter-nav" aria-label="同系列導覽">
       <a href="snow-diary.html">U3 冰屋日記</a>
+      <a href="park-concert-diary.html">U3 音樂會</a>
       <a href="power-out-diary.html">U3W3 停電夜</a>
+      <a href="thunder-night-diary.html">U3 雷雨夜</a>
       <a href="typhoon-diary.html">U3W4 颱風夜</a>
       <a href="where-is-buddy.html">U3W4 Buddy</a>
       <a href="chorus-diary.html">U3W5 合唱賽</a>
       <span class="cur">U4W1 亮夜空</span>
       <a href="yehliu-diary.html">U4W2 女王頭</a>
+      <a href="rainy-morning-diary.html">U4 雨後小詩</a>
       <a href="lunar-new-year-diary.html">U4W3 農曆年</a>
+      <a href="mooncake-story-diary.html">U4 中秋傳說</a>
+      <a href="penghu-trip-diary.html">U4 澎湖遊記</a>
       <a href="crossing-guard-diary.html">U5W3 校門英雄</a>
+      <a href="earth-day-robot-diary.html">U5 環保機器人</a>
     </nav>
   </header>
 
@@ -140,6 +177,12 @@
     <div class="text">
       <p class="en">Today we read about Alaska in English class. Mr. Lin asked me to find its <mark>location</mark> on the globe.</p>
       <p class="en">It is far from Taiwan. Northern Alaska is in the cold Arctic <mark>region</mark>.</p>
+      <div class="tip">
+        <p><b>句型｜ask + 人 + to + V（叫某人做……）</b><br>asked me to find 表示「叫我去找」。</p>
+        <p class="ex">多一句：Mom asked me to clean my room.（媽媽叫我整理房間。）</p>
+        <p><b>好用句｜far from</b><br>離……很遠。</p>
+        <p class="ex">多一句：My house is far from the train station.（我家離火車站很遠。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">今天英文課讀了阿拉斯加。林老師叫我在地球儀上找出它的位置。<br>它離台灣很遠。阿拉斯加北部在寒冷的北極地區。</div>
     </div>
@@ -151,6 +194,14 @@
       <p class="en">After dinner, Mei and I had a video call with Uncle Wei. He works in Alaska this summer.</p>
       <p class="en">It was ten at night there, but the sky was still bright! It felt a little <mark>eerie</mark>.</p>
       <p class="en">Uncle Wei laughed. He said the Sun does not set for many days in summer.</p>
+      <div class="tip">
+        <p><b>片語｜have a video call</b><br>視訊通話。</p>
+        <p class="ex">多一句：We had a video call with Grandma last night.（我們昨晚跟奶奶視訊了。）</p>
+        <p><b>好用句｜feel a little + adj.</b><br>覺得有點……。</p>
+        <p class="ex">多一句：The old house felt a little scary at night.（那間老房子晚上感覺有點恐怖。）</p>
+        <p><b>句型｜does not + V（現在簡單式表示一直如此的事實）</b><br>does not set 用現在簡單式描述一個長期、持續的自然現象。</p>
+        <p class="ex">多一句：The Sun rises in the east every day.（太陽每天都從東邊升起。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">晚餐後，我和 Mei 跟偉叔叔視訊。他今年夏天在阿拉斯加工作。<br>那邊已經晚上十點了，天空卻還是亮的！感覺有點毛毛的。<br>偉叔叔笑了。他說夏天的時候，太陽很多天都不會下山。</div>
     </div>
@@ -161,6 +212,12 @@
     <div class="text">
       <p class="en">He wore three <mark>layers</mark> of clothes, even in summer. Behind him was a thick <mark>growth</mark> of ferns.</p>
       <p class="en">His <mark>lively</mark> dog jumped up and barked at us. Mei waved at the dog.</p>
+      <div class="tip">
+        <p><b>片語｜even in + 時間（即使在……時候也……）</b></p>
+        <p class="ex">多一句：He wears a jacket even in summer.（他就算夏天也穿外套。）</p>
+        <p><b>片語｜bark at</b><br>對著……叫。</p>
+        <p class="ex">多一句：The dog barked at the mailman.（那隻狗對著郵差叫。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">他穿了三層衣服，就算是夏天也一樣。他後面有一大叢長得很密的蕨類。<br>他那隻活潑的狗跳起來對著我們叫。Mei 對著狗揮手。</div>
     </div>
@@ -172,6 +229,14 @@
       <p class="en">Uncle Wei said summer in Alaska is <mark>temperate</mark>, not too hot or too cold.</p>
       <p class="en">Summer in Taiwan is very hot! Our <mark>seasons</mark> are so different.</p>
       <p class="en">In winter, his town will be dark almost all day. I still want to visit him someday!</p>
+      <div class="tip">
+        <p><b>好用句｜not too hot or too cold</b><br>不會太熱也不會太冷。not too... or too... 用來描述「剛剛好、適中」的狀態。</p>
+        <p class="ex">多一句：The water was not too hot or too cold—it was just right.（水不會太熱也不會太冷，剛剛好。）</p>
+        <p><b>好用句｜so different</b><br>差好多。</p>
+        <p class="ex">多一句：Our schools are so different from each other.（我們的學校彼此差好多。）</p>
+        <p><b>片語｜want to visit someday</b><br>想找一天去拜訪。</p>
+        <p class="ex">多一句：I want to visit Japan someday.（我想找一天去日本玩。）</p>
+      </div>
       <button class="toggle-zh" onclick="toggleZh(this)">看中文 ▾</button>
       <div class="zh">偉叔叔說，阿拉斯加的夏天很溫和，不會太熱也不會太冷。<br>台灣的夏天超熱的！我們的季節差好多。<br>到了冬天，他住的小鎮幾乎整天都是黑的。我還是想找一天去看他！</div>
     </div>
@@ -231,6 +296,13 @@
     </div>
 
     <div class="quiz-score" id="score"></div>
+  </div>
+
+  <div class="translate">
+    <h2>🔁 中英互譯</h2>
+    <p class="sub">先把中文翻成英文（打字，檢查關鍵字），再看英文翻成中文（自己評分）。</p>
+    <div id="tlist"></div>
+    <div class="quiz-score" id="tscore"></div>
   </div>
 
   <div class="write">
@@ -298,6 +370,95 @@ function toggleZh(btn){
   });
 })();
 
+</script>
+
+<script>
+function renderTranslate(items, storeKey){
+  var tlist = document.getElementById('tlist');
+  var scoreEl = document.getElementById('tscore');
+  var prog = {}; try{ prog = JSON.parse(localStorage.getItem(storeKey)||'{}')||{}; }catch(e){ prog={}; }
+  function save(){ try{ localStorage.setItem(storeKey, JSON.stringify(prog)); }catch(e){} }
+  function norm(s){ return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim(); }
+  function el(tag,cls,html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!==undefined)n.innerHTML=html; return n; }
+  function updateScore(){
+    var total = items.length*2, got=0;
+    items.forEach(function(_,idx){ if(prog['a'+idx])got++; if(prog['b'+idx])got++; });
+    if(got>=total){ scoreEl.textContent = '完成！'+items.length+' 句雙向練習都做過了'; scoreEl.classList.add('show'); }
+    else { scoreEl.classList.remove('show'); }
+  }
+  items.forEach(function(it, idx){
+    var cardA = el('div','tcard');
+    cardA.appendChild(el('span','dir zh2en','中譯英'));
+    cardA.appendChild(el('div','tprompt',it.zh));
+    cardA.appendChild(el('p','thint','打出完整的英文句子，大小寫與標點不用太緊張，重點是關鍵字要對。'));
+    var input = el('input','tans'); input.type='text'; input.placeholder='Type the English sentence…';
+    cardA.appendChild(input);
+    var row = el('div','trow');
+    var checkBtn = el('button','tbtn','檢查');
+    var showBtn = el('button','tbtn ghost','看答案');
+    row.appendChild(checkBtn); row.appendChild(showBtn);
+    cardA.appendChild(row);
+    var fb = el('div','tfb');
+    cardA.appendChild(fb);
+    var refBox = el('div','tref'); refBox.style.display='none';
+    refBox.innerHTML = '✅ 參考英文：<b>'+it.en+'</b>';
+    cardA.appendChild(refBox);
+    function markA(){ if(!prog['a'+idx]){ prog['a'+idx]=true; save(); updateScore(); } }
+    checkBtn.addEventListener('click', function(){
+      var n = norm(input.value);
+      var missed = it.need.filter(function(r){ return !r.re.test(n); });
+      fb.className = 'tfb show ' + (missed.length? 'no':'ok');
+      if(!missed.length){ fb.innerHTML = '🎯 關鍵字都對了！再看一下參考英文，順一下語順。'; refBox.style.display='block'; markA(); }
+      else { fb.innerHTML = '還差一點：<br>'+missed.map(function(r){return '・'+r.hint;}).join('<br>'); }
+    });
+    showBtn.addEventListener('click', function(){ refBox.style.display='block'; markA(); });
+    tlist.appendChild(cardA);
+
+    var cardB = el('div','tcard');
+    cardB.appendChild(el('span','dir en2zh','英譯中'));
+    cardB.appendChild(el('div','tprompt',it.en));
+    cardB.appendChild(el('p','thint','先在心裡翻成中文，再點下面「看中文」核對，然後誠實選一個自評。'));
+    var revBtn = el('button','tbtn ghost','看中文');
+    cardB.appendChild(revBtn);
+    var reveal = el('div','treveal');
+    var zhAns = el('div','tzh', it.zh);
+    reveal.appendChild(zhAns);
+    var selfBtns = el('div','tselfbtns');
+    ['👍 翻對了','🤔 差一點','❌ 不會'].forEach(function(label){
+      var b = el('button','tself',label);
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(selfBtns.children, function(x){x.classList.remove('picked');});
+        b.classList.add('picked');
+        if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); }
+      });
+      selfBtns.appendChild(b);
+    });
+    reveal.appendChild(selfBtns);
+    cardB.appendChild(reveal);
+    revBtn.addEventListener('click', function(){ zhAns.classList.add('show'); if(!prog['b'+idx]){ prog['b'+idx]=true; save(); updateScore(); } });
+    tlist.appendChild(cardB);
+  });
+  updateScore();
+}
+
+var TRANS = [
+  {zh:"阿拉斯加北部在寒冷的北極地區。", en:"Northern Alaska is in the cold Arctic region.",
+   need:[{re:/\bnorthern alaska\b/,hint:"阿拉斯加北部：Northern Alaska（兩個字都大寫）"},
+         {re:/\bthe arctic region\b/,hint:"北極地區的固定說法：the Arctic region"}]},
+  {zh:"那邊已經晚上十點了，天空卻還是亮的！", en:"It was ten at night there, but the sky was still bright!",
+   need:[{re:/\bten at night\b/,hint:"晚上十點：ten at night"},
+         {re:/\bwas still bright\b/,hint:"卻還是亮的：was still bright"}]},
+  {zh:"他說夏天的時候，太陽很多天都不會下山。", en:"He said the Sun does not set for many days in summer.",
+   need:[{re:/\bdoes not set\b/,hint:"現在簡單式描述自然現象：does not set"},
+         {re:/\bfor many days\b/,hint:"「很多天」：for many days"}]},
+  {zh:"他後面有一大叢長得很密的蕨類。", en:"Behind him was a thick growth of ferns.",
+   need:[{re:/\bbehind him\b/,hint:"「他後面」句首倒裝：Behind him"},
+         {re:/\ba thick growth of ferns\b/,hint:"一大叢蕨類：a thick growth of ferns"}]},
+  {zh:"偉叔叔說，阿拉斯加的夏天很溫和，不會太熱也不會太冷。", en:"Uncle Wei said summer in Alaska is temperate, not too hot or too cold.",
+   need:[{re:/\bis temperate\b/,hint:"溫和的：is temperate"},
+         {re:/\bnot too hot or too cold\b/,hint:"「不會太熱也不會太冷」固定句型：not too hot or too cold"}]}
+];
+renderTranslate(TRANS, 'diary-trans-alaska-v1');
 </script>
 <script>window.TTS_CFG={lang:"en-US",rate:0.9,text:function(){return document.querySelectorAll(".segment p.en")}};</script>
 <script src="../assets/tts.js"></script>
