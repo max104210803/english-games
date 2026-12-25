@@ -235,6 +235,36 @@
   </div>
 
   <div class="card">
+    <h2>自然和數學在哪裡交會<small>能量守恆寫成算式，就是數學課的一條等式。</small></h2>
+    <p><b>等號兩邊同除以一個數</b>　球從高處落下，位能全部變成動能。把這句話寫成等式，再用數學課的方法整理，會發現一件事：質量被消掉了。拖拖看（g 取 10 m/s²，不計空氣阻力）。</p>
+    <div class="fig"><svg id="bal" viewBox="0 0 360 300" aria-label="球從高處落下，位能和動能兩根長條一樣高；改變質量，落地速率不變"></svg></div>
+    <div class="ctrl">
+      <label for="balM">球的質量 <span id="balMV">2</span> 公斤</label>
+      <input type="range" id="balM" min="1" max="5" step="1" value="2">
+    </div>
+    <div class="ctrl">
+      <label for="balH">高度 <span id="balHV">20</span> 公尺</label>
+      <input type="range" id="balH" min="0" max="3" step="1" value="1">
+    </div>
+    <div class="read" id="balRead"></div>
+
+    <table class="cmp" style="margin-top:16px">
+      <thead><tr><th>數學課學的</th><th>自然課變成</th><th>在哪一節</th></tr></thead>
+      <tbody>
+        <tr><th style="color:var(--math)">等量公理</th><td>位能 ＝ 動能，兩邊同除以質量：落地速率和質量無關</td><td>3-2、1-4</td></tr>
+        <tr><th style="color:var(--math)">平方根</th><td>高度變 4 倍，落地速率只變 √4 ＝ 2 倍</td><td>3-2</td></tr>
+        <tr><th style="color:var(--math)">二次函數 y ＝ ax²</th><td>動能和速率的平方成正比：速率 2 倍，動能 4 倍</td><td>3-2（數學在國三下，先預告）</td></tr>
+        <tr><th style="color:var(--math)">長方形面積</th><td>功率 × 時間 ＝ 能量，是功率–時間圖底下的面積</td><td>3-1</td></tr>
+        <tr><th style="color:var(--math)">百分率</th><td>效率 ＝ 有用的能量 ÷ 投入的能量 × 100%</td><td>3-5</td></tr>
+        <tr><th style="color:var(--math)">單位換算</th><td>1 度電 ＝ 1000 瓦 × 3600 秒 ＝ 3,600,000 焦耳</td><td>國三下（先預告）</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      <p><b>守恆就是等號</b>　「能量守恆」寫成算式，就是「前面有的 ＝ 後面有的」。會列等式、會解方程式，能量題就會算；剩下要小心的只有單位。</p>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>數學工具箱：單位、乘法和百分率<small>能量的題目，算式都很短；錯的多半是單位。</small></h2>
     <div class="fig"><svg id="tools4" viewBox="0 0 360 336" aria-label="四張小圖：位能和高度成正比、動能和速率平方成正比、功率乘時間是面積、效率"></svg></div>
     <table class="cmp">
@@ -558,6 +588,33 @@ window.NS = (function () {
         T(x+155,y+116,'散掉的熱 20',{a:'end',fs:15,c:C.RED});},true);
     g+=L(180,8,180,328,'#3b434d',1)+L(8,168,352,168,'#3b434d',1);
     $('#tools4').innerHTML=g;
+  })();
+
+  /* ---------- 自然和數學的交會：能量守恆是一條等式，質量被消掉 ---------- */
+  (function(){
+    var HS=[5,20,45,80];
+    function draw(){
+      var m=+$('#balM').value||1,h=HS[+$('#balH').value||0],v=Math.sqrt(20*h),E=m*10*h,s='';
+      $('#balMV').textContent=m;$('#balHV').textContent=h;
+      var top=250-h*2.3,r=6+m*1.6,bh=E/4000*165;
+      s+=L(8,250,352,250,C.MUT,2);
+      s+=L(40,250,40,top,C.MUT,3)+L(26,top,54,top,C.MUT,3);
+      s+='<circle cx="40" cy="'+(top-r).toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+C.PNK+'" stroke="#fff" stroke-width="2"/>';
+      s+=T(62,top-4,'高 '+h+' 公尺',{fs:16,c:C.INK});
+      s+='<rect x="170" y="'+(250-bh).toFixed(1)+'" width="56" height="'+bh.toFixed(1)+'" fill="'+C.STAR+'"/>';
+      s+='<rect x="280" y="'+(250-bh).toFixed(1)+'" width="56" height="'+bh.toFixed(1)+'" fill="'+C.BLU+'"/>';
+      s+=T(198,250-bh-8,E,{a:'middle',fs:16,c:C.STAR})+T(308,250-bh-8,E,{a:'middle',fs:16,c:C.BLU});
+      s+=T(253,Math.min(250-bh/2+7,236),'＝',{a:'middle',fs:22,c:'#fff'});
+      s+=T(198,271,'位能',{a:'middle',fs:16,c:C.STAR})+T(308,271,'動能',{a:'middle',fs:16,c:C.BLU});
+      s+=T(198,292,'m×10×h',{a:'middle',fs:15,c:C.MUT})+T(308,292,'½×m×v²',{a:'middle',fs:15,c:C.MUT});
+      s+=T(170,26,'落地速率 '+num(v)+' m/s',{fs:17,c:C.GRN});
+      $('#bal').innerHTML=s;
+      $('#balRead').innerHTML='位能 ＝ '+m+' × 10 × '+h+' ＝ <span class="s">'+E+' 焦耳</span>，落地時全部變成動能。<br>'+
+        '列等式：<span class="e">'+m+'</span> × 10 × '+h+' ＝ ½ × <span class="e">'+m+'</span> × v²<br>'+
+        '兩邊同除以 <span class="e">'+m+'</span>：v² ＝ 20 × '+h+' ＝ '+(20*h)+'，v ＝ <span class="m">'+num(v)+' m/s</span>。<br>'+
+        '質量被消掉了：球換多重，落地速率都一樣。高度變 4 倍，速率只變 2 倍。';
+    }
+    $('#balM').oninput=draw;$('#balH').oninput=draw;draw();
   })();
 
   /* ---------- 換數字再練 ---------- */

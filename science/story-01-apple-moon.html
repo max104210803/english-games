@@ -246,6 +246,32 @@
 
   <!-- ===== 數學工具箱 ===== -->
   <div class="card">
+    <h2>自然和數學在哪裡交會<small>平方反比的「平方」是哪裡來的？答案在數學課的相似形。</small></h2>
+    <p><b>相似三角形</b>　光走直線，所以光源、光斑的上緣和下緣會圍成三角形。牆離得越遠，三角形越大，可是形狀一樣，這就是數學課說的相似。拖一下，看邊長和面積各變幾倍。</p>
+    <div class="fig"><svg id="sim" viewBox="0 0 360 292" aria-label="從側面看手電筒的光：距離變成幾倍，光斑的寬就變成幾倍，面積變成平方倍"></svg></div>
+    <div class="ctrl">
+      <label for="simN">牆的距離變成 <span id="simV">2</span> 倍</label>
+      <input type="range" id="simN" min="1" max="4" step="1" value="2">
+    </div>
+    <div class="read" id="simRead"></div>
+
+    <table class="cmp" style="margin-top:16px">
+      <thead><tr><th>數學課學的</th><th>自然課變成</th><th>在哪裡</th></tr></thead>
+      <tbody>
+        <tr><th style="color:var(--math)">相似形：對應邊成比例</th><td>離光源 n 倍遠，光斑的寬也是 n 倍</td><td>國二 光的直進</td></tr>
+        <tr><th style="color:var(--math)">面積比 ＝ 邊長比的平方</th><td>光斑面積變 n × n 倍，每一格的亮度剩 1/n²</td><td>第四則日記</td></tr>
+        <tr><th style="color:var(--math)">反比再多一個平方</th><td>萬有引力、靜電力：距離 n 倍，力剩 1/n²</td><td>2-4、4-1</td></tr>
+        <tr><th style="color:var(--math)">平方根</th><td>倒過來問：力剩 1/9，距離是 √9 ＝ 3 倍</td><td>2-4、4-1</td></tr>
+        <tr><th style="color:var(--math)">比與比值</th><td>月球的距離是地球半徑的 60 倍，引力剩 1/60² ＝ 1/3600</td><td>第二、三則日記</td></tr>
+        <tr><th style="color:var(--math)">圓和切線</th><td>月球繞地球：速度沿切線，引力指向圓心</td><td>2-4（第 02 篇有圖）</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      <p><b>為什麼是平方</b>　距離是「長度」，光斑是「面積」。長度放大 n 倍，面積就放大 n × n 倍。看到題目問「距離變幾倍，力變幾倍」，先想這張光斑圖。</p>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>數學工具箱：四種「跟著變」<small>自然科的公式，大多是這四種關係。先分清楚是哪一種，再算倍數。</small></h2>
     <div class="fig"><svg id="four" viewBox="0 0 360 336" aria-label="正比、反比、平方正比、平方反比四條線，拖動看各變幾倍"></svg></div>
     <div class="ctrl">
@@ -560,6 +586,33 @@
         '<span class="s">平方正比</span> '+n*n+' 倍（速率和動能）；<span class="m">平方反比</span> '+frac(n*n)+' 倍（距離和引力、靜電力）。';
     }
     $('#fourN').oninput=draw;draw();
+  })();
+
+  /* ---------- 自然和數學的交會：相似三角形 → 平方反比 ---------- */
+  (function(){
+    function LL(x1,y1,x2,y2,c,w,d){return '<line x1="'+(+x1).toFixed(1)+'" y1="'+(+y1).toFixed(1)+'" x2="'+(+x2).toFixed(1)+'" y2="'+(+y2).toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||2)+'"'+(d?' stroke-dasharray="'+d+'"':'')+' stroke-linecap="round"/>';}
+    var sx=30,sy=150,u=70,k=0.3;
+    function draw(){
+      var n=+$('#simN').value||1,i,j,s='';$('#simV').textContent=n;
+      var wx=sx+u*n,hw=u*n*k,nx=sx+u,nh=u*k;
+      s+='<polygon points="'+sx+','+sy+' '+wx+','+(sy-hw).toFixed(1)+' '+wx+','+(sy+hw).toFixed(1)+'" fill="rgba(232,192,90,.16)"/>';
+      s+=LL(sx,sy,sx+290,sy-290*k,STAR,1.5,'5 5')+LL(sx,sy,sx+290,sy+290*k,STAR,1.5,'5 5');
+      s+=LL(sx,262,sx+290,262,MUT,1.5);
+      for(i=1;i<=4;i++)s+=LL(sx+u*i,258,sx+u*i,266,MUT,1.5)+T(sx+u*i,284,i,{a:'middle',fs:15,c:i===n?MATH:MUT});
+      s+=T(8,284,'距離',{fs:15,c:MUT});
+      s+=LL(nx,sy-nh,nx,sy+nh,'#fff',5);
+      s+=T(nx,sy+nh+27,'寬 1',{a:'middle',fs:15,c:'#fff'});
+      if(n>1){s+=LL(wx,sy-hw,wx,sy+hw,MATH,5)+T(wx,sy-hw-9,'寬 '+n,{a:'middle',fs:16,c:MATH});}
+      s+='<circle cx="'+sx+'" cy="'+sy+'" r="8" fill="'+STAR+'"/>'+T(8,sy+36,'光源',{fs:15,c:STAR});
+      for(i=0;i<n;i++)for(j=0;j<n;j++)s+='<rect x="'+(10+j*15)+'" y="'+(10+i*15)+'" width="14" height="14" fill="rgba(232,192,90,'+(0.95/(n*n)+0.05).toFixed(2)+')" stroke="'+STAR+'" stroke-width="1"/>';
+      s+=T(18+n*15,28,'光斑 '+n+' × '+n+' ＝ '+(n*n)+' 格',{fs:16,c:STAR});
+      $('#sim').innerHTML=s;
+      $('#simRead').innerHTML='相似三角形：距離 1 : '+n+'，光斑的寬也是 <span class="m">1 : '+n+'</span>（對應邊成比例）。<br>'+
+        '面積比 ＝ 邊長比的平方 ＝ <span class="m">1 : '+(n*n)+'</span>。<br>'+
+        '同樣多的光分給 '+(n*n)+' 格，每格的亮度剩 <span class="s">'+frac(n*n)+'</span>。<br>'+
+        '萬有引力和靜電力隨距離變弱的倍數，和這裡一樣：距離 '+n+' 倍，力剩 <span class="s">'+frac(n*n)+'</span>。';
+    }
+    $('#simN').oninput=draw;draw();
   })();
 
   /* ---------- 換數字再練 ---------- */

@@ -234,6 +234,36 @@
   </div>
 
   <div class="card">
+    <h2>自然和數學在哪裡交會<small>歐姆定律只有一條式子，數學課的正比和反比都在裡面。</small></h2>
+    <p><b>先問「誰固定」</b>　電流 ＝ 電壓 ÷ 電阻。把電壓固定，電流和電阻就是數學課的反比；把電阻固定，電流和電壓就是正比。切換看看，兩張圖長得很不一樣。</p>
+    <div class="fig"><svg id="inv" viewBox="0 0 360 300" aria-label="電壓固定時電流和電阻成反比，長方形面積不變；電阻固定時電流和電壓成正比，是通過原點的直線"></svg></div>
+    <div class="ctrl" id="invBtns">
+      <button class="btn on" data-m="r">電壓固定（反比）</button>
+      <button class="btn" data-m="v">電阻固定（正比）</button>
+    </div>
+    <div class="ctrl">
+      <label for="invS"><span id="invLab">電阻</span> ＝ <span id="invV">2 歐姆</span></label>
+      <input type="range" id="invS" min="0" max="5" step="1" value="1">
+    </div>
+    <div class="read" id="invRead"></div>
+
+    <table class="cmp" style="margin-top:16px">
+      <thead><tr><th>數學課學的</th><th>自然課變成</th><th>在哪一節</th></tr></thead>
+      <tbody>
+        <tr><th style="color:var(--math)">正比 y ＝ ax</th><td>電阻固定：電壓幾倍，電流就幾倍；線通過原點</td><td>4-4</td></tr>
+        <tr><th style="color:var(--math)">反比 x × y ＝ k</th><td>電壓固定：電阻幾倍，電流就剩幾分之一</td><td>4-4</td></tr>
+        <tr><th style="color:var(--math)">比例分配</th><td>串聯時電流一樣大，電壓照電阻的比去分</td><td>4-3、4-4</td></tr>
+        <tr><th style="color:var(--math)">一元一次方程式</th><td>電壓 ＝ 電流 × 電阻：三個量知道兩個，就能解出第三個</td><td>4-4</td></tr>
+        <tr><th style="color:var(--math)">比率：每 1 單位有多少</th><td>電流是每秒通過的電量，和速率、功率是同一種除法</td><td>4-2</td></tr>
+        <tr><th style="color:var(--math)">斜率</th><td>電流–電壓圖越陡，電阻越小</td><td>4-4（第 02 篇有圖）</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      <p><b>怎麼分正比和反比</b>　兩個量<b>相除</b>的結果不變，是正比；<b>相乘</b>的結果不變，是反比。電壓 ÷ 電流不變，那個值就是電阻；電阻 × 電流不變，那個值就是電壓。</p>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>數學工具箱：正比、反比和「每秒多少」<small>電流 ＝ 電壓 ÷ 電阻。同一條式子裡，同時有正比和反比。</small></h2>
     <div class="fig"><svg id="tools3" viewBox="0 0 360 336" aria-label="四張小圖：電阻固定、電壓固定、電流固定時的關係，以及每秒多少家族"></svg></div>
     <table class="cmp">
@@ -599,6 +629,45 @@ window.NS = (function () {
       return T(x+90,y+58,'路徑長 ÷ 時間 ＝ 速率',{a:'middle',fs:15,c:C.BLU})+T(x+90,y+90,'功 ÷ 時間 ＝ 功率',{a:'middle',fs:15,c:C.STAR})+T(x+90,y+122,'電量 ÷ 時間 ＝ 電流',{a:'middle',fs:15,c:C.PNK});},true);
     g+=L(180,8,180,328,'#3b434d',1)+L(8,168,352,168,'#3b434d',1);
     $('#tools3').innerHTML=g;
+  })();
+
+  /* ---------- 自然和數學的交會：反比是面積不變的長方形，正比是通過原點的直線 ---------- */
+  (function(){
+    var ox=52,oy=250,ux=22,mode='r',RS=[1,2,3,4,6,12],VS=[3,6,9,12];
+    function draw(){
+      var sl=$('#invS'),isR=mode==='r',arr=isR?RS:VS,uy=isR?18:54,i,s='';
+      sl.max=arr.length-1;if(+sl.value>arr.length-1)sl.value=arr.length-1;
+      var x=arr[+sl.value],y=isR?12/x:x/3;
+      $('#invLab').textContent=isR?'電阻':'電壓';$('#invV').textContent=x+(isR?' 歐姆':' 伏特');
+      var X=function(v){return ox+v*ux;},Y=function(v){return oy-v*uy;};
+      for(i=3;i<=12;i+=3)s+=L(X(i),oy,X(i),oy+4,C.INK,1.5)+T(X(i),oy+21,i,{a:'middle',fs:15,c:C.MUT});
+      for(i=1;i<=4;i++){var yv=isR?i*3:i;s+=L(ox,Y(yv),X(12),Y(yv),'#3b434d',1)+T(ox-8,Y(yv)+5,yv,{a:'end',fs:15,c:C.MUT});}
+      s+=NS.arrow(ox,oy,X(12)+26,oy,C.INK,2)+NS.arrow(ox,oy,ox,22,C.INK,2);
+      s+=T(X(12)+30,oy+42,isR?'電阻（歐姆）':'電壓（伏特）',{a:'end',fs:15,c:C.MUT})+T(ox+8,18,'電流（安培）',{fs:15,c:C.MUT});
+      if(isR){
+        var pts=[],t;for(t=1;t<=12.001;t+=0.25)pts.push(X(t).toFixed(1)+','+Y(12/t).toFixed(1));
+        s+='<rect x="'+ox+'" y="'+Y(y).toFixed(1)+'" width="'+(x*ux)+'" height="'+(y*uy).toFixed(1)+'" fill="rgba(111,179,224,.28)" stroke="'+C.BLU+'" stroke-width="2"/>';
+        s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+C.PNK+'" stroke-width="3.5" stroke-linecap="round"/>';
+        s+=T(150,62,'長方形面積 ＝ 電阻 × 電流',{fs:16,c:C.BLU})+T(150,88,'＝ '+x+' × '+num(y)+' ＝ 12',{fs:17,c:'#fff'});
+      }else{
+        s+=L(X(0),Y(0),X(12),Y(4),C.PNK,4);
+        s+=L(X(x),oy,X(x),Y(y),C.GRN,2,'4 4')+L(ox,Y(y),X(x),Y(y),C.GRN,2,'4 4');
+        s+='<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="'+C.RED+'"/>';
+        s+=T(ox+14,52,'電壓 ÷ 電流',{fs:16,c:C.GRN})+T(ox+14,78,'＝ '+x+' ÷ '+num(y)+' ＝ 3',{fs:17,c:'#fff'});
+      }
+      s+='<circle cx="'+X(x)+'" cy="'+Y(y).toFixed(1)+'" r="7" fill="'+C.STAR+'" stroke="#fff" stroke-width="2"/>';
+      $('#inv').innerHTML=s;
+      $('#invRead').innerHTML=isR?
+        '電壓固定 12 伏特。電阻 <span class="s">'+x+' 歐姆</span> → 電流 <span class="s">'+num(y)+' 安培</span>。<br>'+
+        '數學課：x × y ＝ 12，乘積不變，是<span class="m">反比</span>。<br>'+
+        '圖上的藍色長方形，形狀一直變，面積都是 12。':
+        '電阻固定 3 歐姆。電壓 <span class="s">'+x+' 伏特</span> → 電流 <span class="s">'+num(y)+' 安培</span>。<br>'+
+        '數學課：y ＝ x ÷ 3，y 和 x 的比值不變，是<span class="m">正比</span>，線通過原點。<br>'+
+        '電壓 ÷ 電流永遠是 3，這個不變的值就是電阻。';
+    }
+    var bs=document.querySelectorAll('#invBtns .btn');
+    Array.prototype.forEach.call(bs,function(b){b.onclick=function(){mode=b.dataset.m;Array.prototype.forEach.call(bs,function(q){q.classList.toggle('on',q===b);});$('#invS').value=1;draw();};});
+    $('#invS').oninput=draw;draw();
   })();
 
   /* ---------- 換數字再練 ---------- */
