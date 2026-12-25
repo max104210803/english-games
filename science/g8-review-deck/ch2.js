@@ -146,6 +146,102 @@ window.DECK = window.DECK || [];
         }
       },
 
+      /* ---------- 汞柱與水柱 ---------- */
+      {
+        sec: '2-2', secName: '大氣與氣體壓力',
+        title: '同一個大氣壓：水銀撐 76 公分，水撐 10 公尺',
+        points: [
+          '液柱壓力 ＝ <span class="k">深度 × 密度</span>，和管子粗細無關。',
+          '水銀密度是水的 13.6 倍 → 同樣壓力，<b>水柱高是水銀柱的 13.6 倍</b>。',
+          '\\(76\\times13.6=1033.6\\) → 約 1033 cm 高的水，大約三層樓多。',
+          '拖滑桿換液體：密度越小，柱子越高。'
+        ],
+        formula: { label: '1 大氣壓', tex: '76\\text{ cm-Hg}\\approx1033\\text{ cm-H}_2\\text{O}' },
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
+            <div class="ictrl"><label>液體 <span class="ival" id="lv">水銀</span></label>
+            <input type="range" id="lq" min="0" max="3" step="1" value="0"></div></div>`;
+          const L = [ ['水銀', 13.6, '#94a3b8'], ['濃食鹽水', 1.2, '#38bdf8'], ['水', 1, '#3b82f6'], ['酒精', 0.8, '#c084fc'] ];
+          const G = 250, S = 17;   // 每公尺 17 px，按比例
+          const draw = () => {
+            const [n, d, c] = L[+h.querySelector('#lq').value || 0];
+            h.querySelector('#lv').textContent = n;
+            const H = 1033.6 / d, top = G - H / 100 * S;
+            let s = SV.seg(10, G, 430, G, '#334155', 3);
+            // 四層樓，每層 3 公尺
+            for (let f = 0; f < 4; f++) {
+              const y = G - (f + 1) * 3 * S;
+              s += `<rect x="24" y="${y}" width="92" height="${3 * S}" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="40" y="${y + 14}" width="20" height="20" fill="#bae6fd"/><rect x="80" y="${y + 14}" width="20" height="20" fill="#bae6fd"/>`;
+              s += TX(70, y + 47, (f + 1) + ' 樓', { fs: 11, c: '#64748b', anchor: 'middle' });
+            }
+            s += `<rect x="168" y="18" width="20" height="${G - 26}" rx="8" fill="#fff" stroke="#334155" stroke-width="2.5"/>`;
+            s += `<rect x="170" y="${top}" width="16" height="${G - 6 - top}" fill="${c}"/>`;
+            s += `<path d="M144 ${G - 22} V${G - 2} H212 V${G - 22}" fill="none" stroke="#334155" stroke-width="3"/><rect x="146" y="${G - 14}" width="64" height="11" fill="${c}"/>`;
+            s += ARW(152, G - 52, 152, G - 18, RED, 3) + ARW(204, G - 52, 204, G - 18, RED, 3) + TX(214, G - 38, '大氣往下壓', { fs: 12, c: RED });
+            s += SV.seg(190, top, 236, top, C, 2) + TX(242, top + 5, '高 ' + (H < 100 ? H.toFixed(0) + ' cm' : (H / 100).toFixed(1) + ' 公尺'), { fs: 19, c: C });
+            s += BOX(262, 126, 168, 72, { stroke: C }) + TX(346, 152, n + '：密度 ' + d, { fs: 15, anchor: 'middle' }) + TX(346, 180, '1033.6 ÷ ' + d + ' ≈ ' + Math.floor(H + 0.01) + ' cm', { fs: 13, c: C, anchor: 'middle' });
+            h.querySelector('#fig').innerHTML = svg('0 0 440 258', s);
+          };
+          h.querySelector('#lq').oninput = draw; draw();
+        },
+        caption: '高度按比例畫，每層樓 3 公尺。管內液面上方假設是真空，不計液體蒸氣。',
+        example: {
+          q: '高山上的大氣壓是 \\(60\\) cm-Hg。改用水做實驗，管頂真空時，水柱約多高？',
+          steps: ['水柱高是水銀柱的 13.6 倍。', '\\(60\\times13.6=816\\) cm。'],
+          ans: '\\(816\\) cm（約 8.2 公尺）'
+        }
+      },
+
+      /* ---------- 房間裡的水為什麼不會衝上天花板 ---------- */
+      {
+        sec: '2-2', secName: '大氣與氣體壓力',
+        title: '水為什麼不衝上天花板？上面也有空氣壓',
+        points: [
+          '1033 cm 是「<b>另一頭是真空</b>」時，大氣能撐起的高度。',
+          '房間裡的水面到處都被<span class="k">同樣大的大氣壓</span>壓著，互相抵消，水就不動。',
+          '把管子裡的空氣抽掉一些，兩邊<b>壓力有差</b>，水才被推上去。',
+          '用吸管喝飲料也是這樣：不是嘴巴拉水，是大氣推水。'
+        ],
+        formula: { label: '水上升的高度', tex: 'P_{\\text{水柱}}=P_{\\text{大氣}}-P_{\\text{管內}}' },
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
+            <div class="ictrl"><label>抽掉管內空氣 <span class="ival" id="av">0</span>%</label>
+            <input type="range" id="ar" min="0" max="100" step="5" value="0"></div></div>`;
+          const G = 250, S = 20;   // 每公尺 20 px
+          const draw = () => {
+            const p = +h.querySelector('#ar').value || 0;
+            h.querySelector('#av').textContent = p;
+            const H = 1033.6 * p / 100, lv = G - 12, top = lv - H / 100 * S;
+            let s = SV.seg(10, G, 430, G, '#334155', 3);
+            for (let f = 1; f <= 3; f++) {
+              const y = lv - f * 3 * S;
+              s += SV.seg(20, y, 206, y, '#94a3b8', 5) + TX(24, y + 17, f + ' 樓天花板', { fs: 11.5, c: '#64748b' });
+            }
+            s += `<path d="M70 ${G - 24} V${G - 2} H190 V${G - 24}" fill="none" stroke="#334155" stroke-width="3"/><rect x="72" y="${lv}" width="116" height="10" fill="#3b82f6"/>`;
+            s += `<rect x="120" y="14" width="20" height="${lv - 8}" fill="#fff" stroke="#334155" stroke-width="2.5"/>`;
+            if (H > 0) s += `<rect x="122" y="${top}" width="16" height="${lv + 6 - top}" fill="#3b82f6"/>`;
+            // 管外大氣（固定）與管內殘餘空氣（變短）
+            s += ARW(92, lv - 42, 92, lv - 3, RED, 4) + ARW(168, lv - 42, 168, lv - 3, RED, 4);
+            const a = 39 * (1 - p / 100);
+            if (a > 4) s += ARW(130, top - 3 - a, 130, top - 3, AMB, 4);
+            s += BOX(222, 40, 210, 176, { stroke: C });
+            s += TX(327, 66, '管外大氣：1033 cm 水柱', { fs: 13.5, c: RED, anchor: 'middle' });
+            s += TX(327, 92, '管內空氣：' + Math.floor(1033.6 - H) + ' cm 水柱', { fs: 13.5, c: AMB, anchor: 'middle' });
+            s += TX(327, 126, '水上升 ' + (H / 100).toFixed(1) + ' 公尺', { fs: 21, c: C, anchor: 'middle' });
+            const msg = p === 0 ? ['兩邊一樣大 → 水不動', '這就是平常的房間'] : p < 30 ? ['壓力有差 → 水上升', '還碰不到 1 樓天花板'] : p < 100 ? ['水已經超過 1 樓天花板', '抽掉越多，升得越高'] : ['管內真空：最高就到這裡', '再怎麼抽也不會更高'];
+            s += TX(327, 164, msg[0], { fs: 14.5, anchor: 'middle' }) + TX(327, 190, msg[1], { fs: 13.5, c: '#64748b', anchor: 'middle' });
+            h.querySelector('#fig').innerHTML = svg('0 0 440 258', s);
+          };
+          h.querySelector('#ar').oninput = draw; draw();
+        },
+        caption: '高度按比例，每層 3 公尺；不計水蒸氣。約抽掉 29% 的空氣，水就到 1 樓天花板。',
+        example: {
+          q: '抽水機放在頂樓，用長水管從 \\(12\\) 公尺下的水池「吸」水。抽得上來嗎？（1 大氣壓）',
+          steps: ['管內抽成真空，大氣最多把水推高約 10.3 公尺。', '\\(12＞10.3\\)，水到不了頂樓。'],
+          ans: '抽不上來；要把抽水機放在下面，往上推'
+        }
+      },
+
       /* ---------- 波以耳互動 ---------- */
       {
         sec: '2-2', secName: '大氣與氣體壓力',

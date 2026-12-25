@@ -1,7 +1,8 @@
 /* ============ 第 7 章　看不見的電：靜電與電路 ============
    節次：課本第 4 章 4-1 靜電現象、4-2 電流、4-3 電壓、4-4 電阻與歐姆定律
    內容：觀念整理與例題皆為自編，數字以程式驗算。
-   課綱邊界（本章刻意不放）：並聯 1/R 公式（課外補充）、基本電荷的精確計數題、電功率與電能（下一章）。
+   課綱邊界（本章刻意不放）：並聯 1/R 公式（課外補充）、基本電荷的精確計數題、電功率與電能的計算練習（九下）。
+   延伸 3 頁：九下電學總覽、金屬／水銀／水的導電、莫耳與電子；標「課外」的不列入會考範圍。
    動畫：requestAnimationFrame 迴圈，元素離開頁面（isConnected 為 false）就自動停止；
          verify_deck 的 stub 沒有 requestAnimationFrame，loop() 會只畫一格。
    ============================================================ */
@@ -104,7 +105,7 @@ window.DECK = window.DECK || [];
     ch: 7,
     title: '看不見的電：靜電與電路',
     color: C,
-    sections: ['4-1 靜電現象', '4-2 電流', '4-3 電壓', '4-4 電阻與歐姆定律'],
+    sections: ['4-1 靜電現象', '4-2 電流', '4-3 電壓', '4-4 電阻與歐姆定律', '延伸 三個好問題'],
     slides: [
       /* ---------------- 4-1 摩擦起電 ---------------- */
       {
@@ -830,6 +831,206 @@ window.DECK = window.DECK || [];
           q: '某電阻器接 6 V 電壓時，電流是 300 mA。它的電阻是多少？',
           steps: ['300 mA ＝ 0.3 A。', '\\(R=V\\div I=6\\div0.3=20\\) Ω。'],
           ans: '20 Ω'
+        }
+      },
+
+      /* ---------------- 延伸：歐姆定律之後 ---------------- */
+      {
+        sec: '延伸', secName: '三個好問題',
+        title: '歐姆定律之後還有什麼：電能發熱、起化學變化、生磁場',
+        points: [
+          '九上學完靜電、電流、電壓、電阻；九下接著學電的<b>用途</b>。',
+          '電流有<span class="k">三種效應</span>：熱效應、化學效應、磁效應。',
+          '反過來也行：化學能變電能是<b>電池</b>，磁場變化生電是<b>發電機</b>。',
+          '拖滑桿看六個主題。各版本課本的章節順序略有不同。'
+        ],
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
+            <div class="ictrl"><label>主題 <span class="ival" id="tv">1</span>/6</label>
+            <input type="range" id="tr" min="1" max="6" step="1" value="1"></div></div>`;
+          const T = [
+            { n: '熱效應', c: RED, l: ['電流通過電阻會發熱', '電功率 P ＝ I × V（瓦）', '電能 E ＝ P × t（焦耳）', '例：電熱水壺、吹風機'] },
+            { n: '生活用電', c: AMB, l: ['1 度 ＝ 1000 瓦用 1 小時', '1 度 ＝ 3,600,000 焦耳', '短路、過載 → 電流太大', '保險絲、無熔絲開關會斷電'] },
+            { n: '電池', c: GRN, l: ['化學能 → 電能', '鋅銅電池：鋅片放出電子', '電子由鋅片經導線到銅片', '鋅是負極，銅是正極'] },
+            { n: '化學效應', c: VIO, l: ['電能 → 化學能', '電解水：正極氧、負極氫', '體積比 氫：氧 ＝ 2：1', '例：電解、電鍍'] },
+            { n: '磁效應', c: BLU, l: ['導線通電，周圍有磁場', '電流越大，磁場越強', '例：電磁鐵', '在磁場中受力 → 馬達'] },
+            { n: '電磁感應', c: C, l: ['線圈內磁場「有變化」', '才會產生感應電流', '磁鐵停著不動 → 沒有電', '例：發電機'] }
+          ];
+          const icon = (k) => {
+            let s = '';
+            if (k === 1) {
+              s += `<path d="M52 110 L60 200 L132 200 L140 110 Z" fill="#e2e8f0" stroke="${INK}" stroke-width="3"/><path d="M140 125 q34 8 6 52" fill="none" stroke="${INK}" stroke-width="5"/>`;
+              s += `<polyline points="66,184 76,168 86,184 96,168 106,184 116,168 126,184" fill="none" stroke="${RED}" stroke-width="4"/>`;
+              [74, 96, 118].forEach(x => { s += `<path d="M${x} 100 q-7 -9 0 -18 q7 -9 0 -16" fill="none" stroke="#94a3b8" stroke-width="3"/>`; });
+            } else if (k === 2) {
+              s += BOX(36, 84, 56, 104, { fill: '#f8fafc', stroke: INK, sw: 2.5 }) + LN(54, 106, 54, 124, INK, 5) + LN(74, 106, 74, 124, INK, 5) + LN(54, 148, 54, 166, INK, 5) + LN(74, 148, 74, 166, INK, 5);
+              s += BOX(112, 84, 46, 104, { fill: '#fef3c7', stroke: AMB, sw: 2.5 }) + BOX(125, 100, 20, 40, { r: 4, fill: INK, stroke: INK }) + TX(135, 168, '斷電', { fs: 12, anchor: 'middle', c: AMB });
+              s += TX(64, 208, '插座', { fs: 12, anchor: 'middle', c: GRY }) + TX(135, 208, '開關', { fs: 12, anchor: 'middle', c: GRY });
+            } else if (k === 3) {
+              s += `<path d="M34 120 V206 H160 V120" fill="none" stroke="${INK}" stroke-width="3"/><rect x="36" y="138" width="122" height="66" fill="#dbeafe"/>`;
+              s += BOX(54, 106, 16, 84, { r: 2, fill: '#cbd5e1', stroke: INK }) + BOX(124, 106, 16, 84, { r: 2, fill: '#fdba74', stroke: INK });
+              s += LN(62, 106, 62, 84, INK, 2.5) + LN(132, 106, 132, 84, INK, 2.5) + LN(62, 84, 132, 84, INK, 2.5) + ARW(78, 74, 118, 74, BLU, 3) + TX(97, 67, '電子', { fs: 12, c: BLU, anchor: 'middle' });
+              s += TX(62, 224, '鋅 −', { fs: 13, anchor: 'middle' }) + TX(132, 224, '銅 ＋', { fs: 13, anchor: 'middle' });
+            } else if (k === 4) {
+              s += BOX(56, 84, 28, 112, { r: 8, fill: '#dbeafe', stroke: INK }) + BOX(112, 84, 28, 112, { r: 8, fill: '#dbeafe', stroke: INK });
+              s += `<rect x="58" y="86" width="24" height="60" rx="6" fill="#fff"/><rect x="114" y="86" width="24" height="30" rx="6" fill="#fff"/>`;
+              s += TX(70, 120, '氫', { fs: 14, anchor: 'middle', c: VIO }) + TX(126, 106, '氧', { fs: 14, anchor: 'middle', c: VIO }) + LN(70, 180, 70, 206, INK, 4) + LN(126, 180, 126, 206, INK, 4);
+              s += TX(70, 224, '負極', { fs: 13, anchor: 'middle' }) + TX(126, 224, '正極', { fs: 13, anchor: 'middle' });
+            } else if (k === 5) {
+              [52, 36, 20].forEach(r => { s += `<ellipse cx="97" cy="146" rx="${r}" ry="${r * 0.36}" fill="none" stroke="${BLU}" stroke-width="2.5"/>`; });
+              s += LN(97, 204, 97, 90, AMB, 6) + ARW(97, 110, 97, 74, RED, 4) + TX(108, 86, '電流', { fs: 12, c: RED }) + TX(97, 224, '一圈圈的磁場', { fs: 13, c: BLU, anchor: 'middle' });
+            } else {
+              for (let i = 0; i < 5; i++) s += `<ellipse cx="${100 + i * 12}" cy="140" rx="9" ry="30" fill="none" stroke="${AMB}" stroke-width="3.5"/>`;
+              s += BOX(26, 128, 28, 24, { r: 2, fill: '#fecaca', stroke: RED }) + BOX(54, 128, 28, 24, { r: 2, fill: '#bfdbfe', stroke: BLU }) + TX(40, 145, 'N', { fs: 13, anchor: 'middle', c: RED }) + TX(68, 145, 'S', { fs: 13, anchor: 'middle', c: BLU });
+              s += ARW(48, 108, 80, 108, INK, 3) + ARW(60, 172, 28, 172, INK, 3) + TX(97, 206, '磁鐵來回動 → 有電', { fs: 13, anchor: 'middle' });
+            }
+            return s;
+          };
+          const draw = () => {
+            const k = Math.max(1, Math.min(6, +h.querySelector('#tr').value || 1)), t = T[k - 1];
+            h.querySelector('#tv').textContent = k;
+            let s = '';
+            T.forEach((x, i) => {
+              const on = i === k - 1;
+              s += BOX(8 + i * 71.5, 8, 67, 34, { r: 9, fill: on ? x.c : '#f1f5f9', stroke: on ? x.c : '#cbd5e1' });
+              s += TX(41.5 + i * 71.5, 30, x.n, { fs: 13, anchor: 'middle', c: on ? '#fff' : GRY });
+            });
+            s += BOX(10, 54, 178, 180, { fill: '#fff', stroke: t.c }) + icon(k);
+            s += TX(204, 84, t.n, { fs: 20, c: t.c });
+            t.l.forEach((x, i) => { s += TX(204, 118 + i * 32, x, { fs: 15.5, fw: 700 }); });
+            h.querySelector('#fig').innerHTML = svg('0 -28 440 272', s);
+          };
+          h.querySelector('#tr').oninput = draw; draw();
+        },
+        caption: '口訣：電能生熱、起化學、生磁；化學和磁的變化，也能生電。',
+        example: {
+          q: '電熱水壺接 110 V，電流 10 A，燒水 6 分鐘。電功率多少？用掉幾度電？',
+          steps: ['\\(P=IV=10\\times110=1100\\) 瓦 ＝ 1.1 千瓦。', '6 分鐘 ＝ 0.1 小時，\\(1.1\\times0.1=0.11\\) 度。'],
+          ans: '1100 瓦，0.11 度'
+        }
+      },
+
+      /* ---------------- 延伸：金屬、水銀、水的導電 ---------------- */
+      {
+        sec: '延伸', secName: '三個好問題',
+        title: '水銀是液體也導電：金屬靠電子，鹽水靠離子',
+        points: [
+          '導電的條件：有<span class="k">能自由移動的帶電粒子</span>，和固體、液體無關。',
+          '水銀是金屬，熔化後<b>自由電子還在</b>，所以照樣導電，只是比銅差。',
+          '<b>純水</b>幾乎不導電；溶了食鹽等電解質，才靠<b>離子</b>導電。',
+          '傳熱也不同：金屬主要靠自由電子，傳得快；靜止的水傳熱很慢。'
+        ],
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
+            <div class="ictrl"><label>換材料 <span class="ival" id="mv">銅</span></label>
+            <input type="range" id="mr" min="0" max="4" step="1" value="0"></div></div>`;
+          const M = [
+            { n: '銅（固體）', bg: '#fed7aa', k: 'metal', b: 1, who: '自由電子', d: '原子排整齊，電子到處跑', c: BLU },
+            { n: '水銀（液體）', bg: '#cbd5e1', k: 'liq', b: 0.85, who: '自由電子', d: '原子會流動，電子照樣跑', c: BLU },
+            { n: '純水', bg: '#e0f2fe', k: 'none', b: 0, who: '幾乎沒有', d: '離子極少，燈不亮', c: GRY },
+            { n: '糖水', bg: '#fef9c3', k: 'none', b: 0, who: '幾乎沒有', d: '糖溶了仍是分子，不帶電', c: GRY },
+            { n: '食鹽水', bg: '#bae6fd', k: 'ion', b: 0.6, who: '離子', d: '鈉離子往負極，氯離子往正極', c: VIO }
+          ];
+          const X0 = 52, X1 = 272, Y0 = 104, Y1 = 206;
+          let m = 0;
+          const draw = () => {
+            m = Math.max(0, Math.min(4, +h.querySelector('#mr').value || 0));
+            const t = M[m];
+            h.querySelector('#mv').textContent = t.n;
+            let s = LN(X0 - 6, 150, X0 - 6, 40, INK, 3) + LN(X0 - 6, 40, 118, 40, INK, 3) + LN(132, 40, 196, 40, INK, 3) + LN(228, 40, X1 + 6, 40, INK, 3) + LN(X1 + 6, 40, X1 + 6, 150, INK, 3);
+            s += LN(118, 26, 118, 54, RED, 4) + LN(132, 32, 132, 48, INK, 6) + TX(108, 24, '＋', { fs: 14, c: RED, anchor: 'middle' }) + TX(142, 24, '−', { fs: 14, anchor: 'middle' });
+            if (t.b > 0) s += `<circle cx="212" cy="40" r="${20 + 12 * t.b}" fill="#fde047" opacity="${(0.55 * t.b).toFixed(2)}"/>`;
+            s += `<circle cx="212" cy="40" r="16" fill="${t.b > 0 ? '#fde047' : '#e2e8f0'}" stroke="${INK}" stroke-width="2.5"/>`;
+            s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" rx="8" fill="${t.bg}" stroke="${INK}" stroke-width="2"/>`;
+            s += BOX(X0 - 12, Y0 - 6, 12, Y1 - Y0 + 12, { r: 2, fill: '#64748b', stroke: INK }) + BOX(X1, Y0 - 6, 12, Y1 - Y0 + 12, { r: 2, fill: '#64748b', stroke: INK });
+            s += TX(X0 - 6, 230, '＋ 極', { fs: 13, c: RED, anchor: 'middle' }) + TX(X1 + 6, 230, '− 極', { fs: 13, anchor: 'middle' });
+            s += TX(162, 230, t.n, { fs: 15, anchor: 'middle' });
+            s += BOX(300, 74, 134, 132, { fill: '#fff', stroke: t.c });
+            s += TX(367, 98, '誰在運電？', { fs: 13, anchor: 'middle', c: GRY }) + TX(367, 126, t.who, { fs: 19, anchor: 'middle', c: t.c });
+            const a = t.d.split('，');
+            s += TX(367, 158, a[0], { fs: 12.5, anchor: 'middle', fw: 700 }) + TX(367, 180, a[1], { fs: 12.5, anchor: 'middle', fw: 700 });
+            s += TX(367, 46, t.b > 0 ? '燈亮：導電' : '燈不亮', { fs: 15, anchor: 'middle', c: t.b > 0 ? GRN : GRY });
+            h.querySelector('#fig').innerHTML = svg('0 0 440 242', s + '<g class="dyn"></g>');
+            paint(clock());
+          };
+          const paint = (now) => {
+            const g = h.querySelector('#fig .dyn'); if (!g) return;
+            const t = M[m], W = X1 - X0 - 28;
+            let s = '';
+            if (t.k === 'metal' || t.k === 'liq') {
+              for (let r = 0; r < 3; r++) for (let i = 0; i < 7; i++) {
+                const q = r * 7 + i, j = t.k === 'liq' ? 1 : 0;
+                s += ION(X0 + 20 + i * 30 + j * 8 * Math.sin(now / 700 + q * 2.1), Y0 + 20 + r * 31 + j * 6 * Math.cos(now / 800 + q * 1.3), 9);
+              }
+              for (let i = 0; i < 12; i++) {
+                const u = (now / 5200 + i / 12) % 1;   // 電子往正極（左）
+                s += ELE(X1 - 14 - u * W, Y0 + 35 + (i % 2) * 31 + 4 * Math.sin(now / 240 + i), 6);
+              }
+            } else {
+              for (let i = 0; i < 10; i++) {
+                const x = X0 + 24 + (i % 5) * 43, y = Y0 + 26 + Math.floor(i / 5) * 50;
+                s += t.n === '糖水' && i % 3 === 0 ? BOX(x - 9, y - 7, 18, 14, { r: 4, fill: '#fbbf24', stroke: '#92400e', sw: 1.4 }) : DOT(x, y, '#7dd3fc', 5);
+              }
+              if (t.k === 'ion') for (let i = 0; i < 5; i++) {
+                const u = (now / 9000 + i / 5) % 1;
+                s += ION(X0 + 14 + u * W, Y0 + 14 + (i % 3) * 36, 10);          // 鈉離子往負極（右）
+                s += `<g><circle cx="${(X1 - 14 - u * W).toFixed(1)}" cy="${Y0 + 34 + (i % 2) * 46}" r="12" fill="#ddd6fe" stroke="${VIO}" stroke-width="1.6"/>` +
+                  TX((X1 - 14 - u * W).toFixed(1), Y0 + 38.5 + (i % 2) * 46, '−', { fs: 14, c: VIO, anchor: 'middle' }) + '</g>';
+              }
+            }
+            g.innerHTML = s;
+          };
+          h.querySelector('#mr').oninput = draw;
+          draw();
+          loop(h.querySelector('#fig'), paint);
+        },
+        caption: '示意圖。自來水含有少量離子，會導電，所以手濕時不可以碰插座。',
+        example: {
+          q: '水銀、糖水、食鹽水、純水四種液體，哪些能讓燈泡發亮？靠什麼導電？',
+          steps: ['水銀是金屬 → 自由電子。', '食鹽是電解質，溶於水有離子 → 離子。', '糖不是電解質，純水離子極少 → 不亮。'],
+          ans: '水銀（自由電子）、食鹽水（離子）'
+        }
+      },
+
+      /* ---------------- 延伸：莫耳與電子 ---------------- */
+      {
+        sec: '延伸', secName: '三個好問題',
+        title: '莫耳是「一大包」：能數原子，也能數電子',
+        points: [
+          '一打是 12 個，<span class="k">1 莫耳約 6×10²³ 個</span>；是「數量」，不是電量或質量。',
+          '1 個鋅原子放出 2 個電子 → 1 莫耳鋅放出 <b>2 莫耳電子</b>。',
+          '所以電池、電解可以從電子的莫耳數，算出用掉或產生多少金屬。',
+          '課外補充：1 莫耳電子約帶 96000 庫侖的電量。'
+        ],
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
+            <div class="ictrl"><label>金屬 <span class="ival" id="kv">鋅</span></label>
+            <input type="range" id="kr" min="1" max="3" step="1" value="2">
+            <label>原子 <span class="ival" id="nv">1</span> 莫耳</label>
+            <input type="range" id="nr" min="1" max="3" step="1" value="1"></div></div>`;
+          const K = { 1: ['鈉', 'Na⁺'], 2: ['鋅', 'Zn²⁺'], 3: ['鋁', 'Al³⁺'] };
+          const draw = () => {
+            const k = +h.querySelector('#kr').value || 1, n = +h.querySelector('#nr').value || 1, e = n * k;
+            h.querySelector('#kv').textContent = K[k][0]; h.querySelector('#nv').textContent = n;
+            const bag = (x, y, w, c, f, a, b) => BOX(x, y, w, 46, { r: 10, fill: f, stroke: c, sw: 2.2 }) +
+              TX(x + w / 2, y + 20, a, { fs: 13, anchor: 'middle', c }) + TX(x + w / 2, y + 37, b, { fs: 11, anchor: 'middle', c });
+            let s = TX(220, 22, `每個${K[k][0]}原子放出 ${k} 個電子，變成 ${K[k][1]}`, { fs: 16, anchor: 'middle' });
+            const wa = 96, xa = 220 - (n * (wa + 8) - 8) / 2;
+            for (let i = 0; i < n; i++) s += bag(xa + i * (wa + 8), 38, wa, RED, '#fde2e7', `1 莫耳${K[k][0]}`, '6×10²³ 個');
+            s += ARW(220, 90, 220, 116, INK, 3) + TX(236, 108, `× ${k}`, { fs: 16, c: C });
+            const we = 42, xe = 220 - (e * (we + 5) - 5) / 2;
+            for (let i = 0; i < e; i++) s += bag(xe + i * (we + 5), 124, we, BLU, '#dbeafe', 'e⁻', '1 莫耳');
+            s += TX(220, 200, `${n} 莫耳${K[k][0]} → ${e} 莫耳電子`, { fs: 20, anchor: 'middle', c: BLU });
+            s += TX(220, 226, `電量約 ${e} × 96000 ＝ ${e * 96000} 庫侖（課外）`, { fs: 13, anchor: 'middle', c: GRY });
+            h.querySelector('#fig').innerHTML = svg('0 0 440 238', s);
+          };
+          h.querySelector('#kr').oninput = draw; h.querySelector('#nr').oninput = draw; draw();
+        },
+        caption: '96000 ＝ 6×10²³ × 1.6×10⁻¹⁹（一個電子的電量）；更精確是約 96500。',
+        example: {
+          q: '電鍍時，1 個銅離子要得到 2 個電子才變成銅。3 莫耳電子能鍍出多少克銅？（銅原子量 64）',
+          steps: ['2 莫耳電子 → 1 莫耳銅，\\(3\\div2=1.5\\) 莫耳。', '\\(1.5\\times64=96\\) 克。'],
+          ans: '96 克'
         }
       }
     ]
