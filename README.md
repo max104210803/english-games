@@ -44,6 +44,7 @@
 | Tim's Diary：校門口的英雄 | `reading/crossing-guard-diary.html` | 五上 Wonders U5 W3 César Chávez 單字 |
 | 福爾摩沙時光偵探（連載 8 章） | `reading/formosa-detectives-ch01.html`～`ch08.html` | 搭配五上社會的臺灣歷史：大航海時代、荷蘭人、郭懷一事件、鄭成功、西班牙人到全單元時間線；朗讀音檔在 `reading/audio/` |
 | Sports Day: The Five-Dollar Eco-Challenge | `reading/sports-day.html` | 國三會考第 1–2 冊複習語塊與素養題 |
+| Tim's Diary 連載：開口說英語（第 1～4 章） | `reading/tim-talks-ch01.html`～`ch04.html` | 英聽與口說：先聽故事、看圖排順序、換你說、句型換詞、聽音辨句；故事與題目原創，插圖為 AI 生成，朗讀用瀏覽器語音 |
 
 短文皆為原創（非課本原文），附中文對照、AI 朗讀與閱讀理解題。
 
