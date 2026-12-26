@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國中自然：地球與天空總整理</title>
+<!--
+  國中自然「地球與天空」總整理（國三上第 5 章 水與陸地、第 6 章 板塊運動與地球歷史、第 7 章 運動中的天體）
+  版型沿用「國中自然-各種力總整理.html」；樣式與共用函式和「國中自然-電學總整理.html」相同。
+  說明、圖、測驗全部自編，數字以 Python 驗算（2026-12-26）。單一檔案、無外部資源，手機可直接開。
+  只做本機版；要上架須先做風險評估並經使用者確認。
+-->
+<script>try{const b=localStorage.getItem('sum-bg')||'dark';if(b!=='light')document.documentElement.dataset.bg=b}catch(e){document.documentElement.dataset.bg='dark'}</script>
+<!--CSS:BEGIN-->
+<style>
+:root{--bg:#e9edf2;--panel:#f7f9fb;--ink:#1e293b;--muted:#64748b;--line:#d5dce6;--c:#2563eb;--card:#fff;--cardink:#1e293b;--nav:rgba(233,237,242,.95);--pink:#fdeef2;--pinkb:#f3c4d0;--mint:#eef7f2;--mintb:#bfe0d1}
+:root[data-bg=white]{--bg:#ffffff;--panel:#f8fafc;--line:#e2e8f0;--nav:rgba(255,255,255,.95)}
+:root[data-bg=mid]{--bg:#c3ccd7;--panel:#d9e0e8;--line:#b3becc;--card:#edf1f5;--muted:#4b5767;--nav:rgba(195,204,215,.95)}
+:root[data-bg=dark]{--bg:#161d29;--panel:#222c3b;--ink:#e6eaf0;--muted:#a7b1c0;--line:#3a4659;--card:#cfd6df;--nav:rgba(22,29,41,.95);--pink:#e9c9d2;--pinkb:#c98d9f;--mint:#c4ded1;--mintb:#8dbca5}
+:root[data-bg=dark] section.f>.two>div>ul .k,:root[data-bg=dark] .panel>ul .k,:root[data-bg=dark] .one .k{filter:brightness(1.6)}
+.bgsw{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:800;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 5px 3px 11px;margin-top:4px}
+.bgsw button{border:1.5px solid transparent;border-radius:999px;padding:3px 10px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink);background:transparent;display:inline-flex;align-items:center;gap:5px}
+.bgsw button i{width:13px;height:13px;border-radius:50%;border:1.5px solid #94a3b8;display:inline-block}
+.bgsw button.on{border-color:#2563eb;background:var(--card);color:var(--cardink)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ux{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:820px){.ux{grid-template-columns:1fr}}
+.card{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.card h3{margin:0 0 6px;font-size:18.5px}
+.conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}
+.conv input,.conv select{font:inherit;font-weight:800;border:2px solid #2563eb;border-radius:10px;padding:3px 8px;background:#fff;color:#1e293b}
+.conv input{width:110px}
+.cv3{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px;text-align:center}
+.cv3 div{border-radius:10px;background:#eef2ff;padding:6px 4px;font-weight:900;color:#1e293b}
+.cv3 small{display:block;font-weight:700;color:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:17px}
+header{max-width:1120px;margin:0 auto;padding:22px 18px 6px}
+h1{margin:0;font-size:29px}
+.sub{color:var(--muted);font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{border:1.5px solid var(--line);border-radius:999px;padding:3px 13px;font-size:15px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{scrollbar-width:thin;max-width:1120px;margin:0 auto;padding:8px 18px;display:flex;gap:7px;overflow-x:auto}
+.chip{flex:none;border-radius:999px;padding:5px 13px;font-size:15px;font-weight:800;color:#fff;text-decoration:none;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:8px 18px 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:18px;scroll-margin-top:56px}
+.panel>h2{margin:0 0 6px;font-size:22px}
+.zone{margin:30px 0 0;padding:8px 16px;border-radius:14px;font-size:22px;font-weight:900;color:#fff;scroll-margin-top:56px}
+section.f{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:16px 18px;margin-top:22px;scroll-margin-top:56px}
+.fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fh h2{margin:0;font-size:24px}
+.badge{border-radius:8px;padding:1px 9px;font-size:14.5px;font-weight:900;color:#fff;background:var(--c)}
+.badge.gray{background:#64748b}
+.one{font-size:19px;font-weight:900;margin:8px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.fx{display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:20px;font-weight:700;background:var(--card);color:var(--cardink);border:2px solid var(--c);border-radius:12px;padding:4px 14px;margin:4px 6px 4px 0}
+ul.pt{margin:6px 0;padding-left:22px}
+ul.pt li{margin:4px 0}
+.k{color:var(--c);font-weight:900}
+.card .k,.trap .k,.read .k,details .k{filter:none}
+.trap{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb);border-radius:12px;padding:7px 12px;font-size:16px;margin-top:8px}
+.trap b{color:#be123c}
+.vis{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:8px}
+.vis svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:6px 4px 2px;font-size:15.5px;font-weight:800;color:#475569}
+.ctl input[type=range]{width:170px;accent-color:var(--c)}
+.ctl .v{color:var(--c);font-size:17px;min-width:30px;display:inline-block;text-align:center}
+.tg{border:1.5px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.tg.on,.tg:hover{background:var(--c);color:#fff}
+.read{text-align:center;font-size:16.5px;font-weight:800;padding:4px 6px 6px;min-height:2.2em}
+details.ex{margin-top:10px;background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+details.ex summary{cursor:pointer;font-weight:900;color:var(--c)}
+details.ex p{margin:6px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);color:var(--cardink);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.cmp th{background:#334155;color:#fff;white-space:nowrap}
+table.cmp td:first-child{font-weight:900;white-space:nowrap}
+.scroll{overflow-x:auto}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xo div{border-radius:12px;padding:7px 11px;font-size:16px}
+.bad{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb)}.good{background:var(--mint);color:var(--cardink);border:1.5px solid var(--mintb)}
+.bad:before{content:"✗ ";color:#e11d48;font-weight:900}.good:before{content:"✓ ";color:#059669;font-weight:900}
+@media(max-width:600px){.xo{grid-template-columns:1fr}.ctl input[type=range]{width:130px}}
+.quiz .q{font-size:19px;font-weight:900;margin:8px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid #94a3b8;background:var(--card);color:var(--cardink);border-radius:12px;padding:8px 15px;font:inherit;font-weight:800;cursor:pointer}
+.opts button.ok{border-color:#059669;background:#dcfce7;color:#1e293b}
+.opts button.no{border-color:#e11d48;background:#ffe4e6;color:#1e293b}
+.opts button.pick{border-color:#2563eb;background:#dbeafe;color:#1e293b}
+.fb{margin-top:8px;font-size:16.5px;min-height:1.6em}
+.score{font-weight:900;color:#60a5fa}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:28px}
+</style>
+<!--CSS:END-->
+</head>
+<body>
+<header>
+  <div class="hrow"><h1>🌏 國中自然：地球與天空總整理</h1>
+  <div class="bgsw" id="bgsw">背景
+    <button data-bgv="white"><i style="background:#fff"></i>白</button>
+    <button data-bgv="light"><i style="background:#e9edf2"></i>淺灰</button>
+    <button data-bgv="mid"><i style="background:#c3ccd7"></i>中灰</button>
+    <button data-bgv="dark"><i style="background:#161d29"></i>深色</button>
+  </div></div>
+  <div class="sub">國三上地科三章放在一頁：腳下的水和岩石 → 會動的板塊 → 天上的太陽和月亮。每一節記一句話，再動手拖一拖、按一按。</div>
+  <div class="links"><a href="../index.html">← 回學習小站</a><a href="g9-electricity.html">⚡ 電學總整理</a><a href="g9-forces.html">🧲 各種力總整理</a></div>
+</header>
+<nav><div class="in" id="chips"></div></nav>
+<main>
+
+<div class="panel" id="family">
+  <h2>🧭 三章在講什麼</h2>
+  <div class="ux" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+    <div class="card"><h3 style="color:#0e7490">第 5 章　水與陸地</h3>水在哪裡、地下水怎麼來；風化、侵蝕、搬運、沉積怎麼改變地貌；三大岩類怎麼互相變來變去。<br><a href="#a1">① 地下水</a>・<a href="#a2">② 河流與海岸</a>・<a href="#a3">③ 岩石循環</a></div>
+    <div class="card"><h3 style="color:#b45309">第 6 章　板塊運動與地球歷史</h3>地球內部分層、板塊的三種交界；褶皺和斷層；從岩層讀出先後順序；臺灣為什麼地震多。<br><a href="#b1">④ 板塊交界</a>・<a href="#b2">⑤ 斷層</a>・<a href="#b3">⑥ 事件順序</a>・<a href="#b4">⑦ 臺灣與地震</a></div>
+    <div class="card"><h3 style="color:#4338ca">第 7 章　運動中的天體</h3>宇宙和太陽系的大小；自轉和公轉造成晝夜與四季；日、地、月的位置決定月相、日月食和潮汐。<br><a href="#c1">⑧ 太陽系</a>・<a href="#c2">⑨ 晝夜與四季</a>・<a href="#c3">⑩ 月相與潮汐</a></div>
+  </div>
+</div>
+
+<div class="zone" id="z5" style="background:#0e7490">第 5 章　水與陸地</div>
+
+<!-- ============ ① 地下水 ============ -->
+<section class="f" id="a1" style="--c:#0891b2">
+  <div class="fh"><span class="badge">5-1</span><h2>① 水的分布與地下水</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">地球的水約 97% 是海水；淡水裡最多的是冰川，其次是地下水。</div>
+      <ul class="pt">
+        <li><span class="k">地下水</span>：雨水滲進地下，把岩石和土壤的孔隙填滿。</li>
+        <li><span class="k">地下水面</span>：填滿水的那一層的頂面。雨季上升、乾季下降。</li>
+        <li>井要挖到地下水面<b>以下</b>才有水；地面比地下水面低的地方，水會自己流出來（泉水、湖泊）。</li>
+        <li><span class="k">超抽地下水</span>：地下水面下降 → 井乾掉、<b>地層下陷</b>；沿海還會<b>海水入侵</b>，土壤鹽化。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>地層下陷之後，就算停止抽水、地下水面回升，地面也<b>回不到</b>原來的高度。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="ga1"></div>
+        <div class="ctl"><label>抽水量 <span class="v" id="ga1v">0</span> <input type="range" id="ga1s" min="0" max="10" step="1" value="0"></label></div>
+        <div class="read" id="ga1r"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ② 河流與海岸 ============ -->
+<section class="f" id="a2" style="--c:#059669">
+  <div class="fh"><span class="badge">5-2</span><h2>② 風化、侵蝕、搬運、沉積</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">風化把岩石<b>原地弄碎</b>；侵蝕把碎屑<b>帶走</b>；搬運到流速變慢的地方就<b>沉積</b>。</div>
+      <ul class="pt">
+        <li>動手的是：流水、風、冰川、海浪（外營力），能量來自太陽和重力。</li>
+        <li><span class="k">河流上游</span>：坡陡、流速快，以<b>侵蝕</b>為主；石頭大、有稜角。</li>
+        <li><span class="k">河流下游</span>：坡緩、流速慢，以<b>沉積</b>為主；顆粒小而圓（沖積平原、三角洲）。</li>
+        <li><span class="k">曲流</span>：<b>凹岸</b>（彎道外側）流速快 → 侵蝕；<b>凸岸</b>（彎道內側）流速慢 → 堆積。</li>
+        <li><span class="k">海岸</span>：河流帶來的沙變少（例如上游蓋水庫）→ 海岸線後退。</li>
+        <li><span class="k">突堤效應</span>：海堤擋住沿岸流，沙在<b>迎流的那一側</b>堆積，另一側被侵蝕。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>風化 ≠ 侵蝕。岩石在原地裂開、變質是風化；被水或風搬離原地才是侵蝕。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="ga2"></div>
+        <div class="ctl"><label>上游 <input type="range" id="ga2s" min="0" max="10" step="1" value="1"> 下游</label></div>
+        <div class="read" id="ga2r"></div></div>
+      <div class="vis" style="margin-top:10px"><div id="ga2b"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ③ 岩石 ============ -->
+<section class="f" id="a3" style="--c:#b45309">
+  <div class="fh"><span class="badge">5-3</span><h2>③ 三大岩類與岩石循環</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">岩石依「怎麼形成」分三類，而且會互相轉變。</div>
+      <div class="scroll"><table class="cmp">
+        <tr><th>種類</th><th>怎麼形成</th><th>特徵</th><th>例子</th></tr>
+        <tr><td>火成岩</td><td>岩漿冷卻凝固</td><td>火山岩：地表冷卻快、顆粒細、常有氣孔<br>深成岩：地下冷卻慢、顆粒粗</td><td>玄武岩、安山岩<br>花岡岩</td></tr>
+        <tr><td>沉積岩</td><td>碎屑沉積後壓密、膠結</td><td>有<b>層理</b>，可能有<b>化石</b></td><td>礫岩、砂岩、頁岩（顆粒大→小）、石灰岩</td></tr>
+        <tr><td>變質岩</td><td>原來的岩石受高溫高壓</td><td>礦物重新排列，常呈片狀</td><td>板岩、片岩、片麻岩、大理岩</td></tr>
+      </table></div>
+      <ul class="pt">
+        <li><span class="k">礦物</span>：石英硬度大、不怕酸；方解石硬度小、<b>遇稀鹽酸會冒泡</b>。</li>
+        <li>花岡岩主要由石英、長石、雲母組成；石灰岩、大理岩主要是方解石。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>石灰岩和大理岩遇酸<b>都會冒泡</b>（成分一樣）。差別是：石灰岩是沉積岩，大理岩是它變質後的變質岩。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="ga3"></div>
+        <div class="ctl"><button class="tg on" data-rk="cool">冷卻凝固</button><button class="tg" data-rk="sed">風化→沉積→壓密膠結</button><button class="tg" data-rk="meta">高溫高壓</button><button class="tg" data-rk="melt">熔融</button></div>
+        <div class="read" id="ga3r"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="zone" id="z6" style="background:#b45309">第 6 章　板塊運動與地球歷史</div>
+
+<!-- ============ ④ 板塊 ============ -->
+<section class="f" id="b1" style="--c:#e11d48">
+  <div class="fh"><span class="badge">6-1</span><h2>④ 地球分層與板塊的三種交界</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">板塊 ＝ 岩石圈的碎塊，浮在軟流圈上慢慢移動。</div>
+      <ul class="pt">
+        <li>由外到內：<span class="k">地殼</span>（最薄）→ <span class="k">地函</span>（體積最大）→ <span class="k">地核</span>（外核液態、內核固態）。</li>
+        <li><span class="k">岩石圈</span> ＝ 地殼 ＋ 地函最上面堅硬的部分；下面是可以緩慢流動的<span class="k">軟流圈</span>。</li>
+        <li>地球內部是靠<b>地震波</b>的變化推測出來的，不是直接鑽進去看。</li>
+        <li>海洋地殼薄、密度大；大陸地殼厚、密度小。</li>
+        <li>新的海洋地殼在<b>中洋脊</b>生成，離中洋脊越遠越老；老的在<b>海溝</b>隱沒回地函。</li>
+        <li>火山和地震大多集中在<b>板塊交界</b>。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>板塊不等於地殼。板塊是岩石圈，包含地殼和一部分地函。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="gb1"></div>
+        <div class="ctl"><button class="tg on" data-pb="div">互相分離（張裂）</button><button class="tg" data-pb="con">互相推擠（聚合）</button><button class="tg" data-pb="tra">互相錯動</button></div>
+        <div class="read" id="gb1r"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑤ 斷層 ============ -->
+<section class="f" id="b2" style="--c:#7c3aed">
+  <div class="fh"><span class="badge">6-2</span><h2>⑤ 褶皺與斷層：先找上盤</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">岩層受力：彎了叫褶皺，斷了又錯開叫斷層。</div>
+      <ul class="pt">
+        <li><span class="k">褶皺</span>（擠壓）：向上拱的是<b>背斜</b>，向下凹的是<b>向斜</b>。</li>
+        <li><span class="k">判斷斷層三步驟</span>：①找出斜的斷層面 → ②<b>壓在斷層面上方</b>的那一塊是<b>上盤</b> → ③看上盤往哪裡動。</li>
+        <li><span class="k">正斷層</span>：上盤相對<b>下滑</b> ← <b>拉張</b>力 ← 板塊互相分離的地方。</li>
+        <li><span class="k">逆斷層</span>：上盤相對<b>上移</b> ← <b>擠壓</b>力 ← 板塊互相推擠的地方（臺灣大多是這種）。</li>
+        <li><span class="k">平移斷層</span>：兩側水平錯開，沒有誰上誰下。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>上盤不是「看起來比較高的那一塊」，是「在斷層面上方的那一塊」。斷層面換邊傾斜，上盤就換邊。按右邊的「換邊傾斜」試試。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="gb2"></div>
+        <div class="ctl"><button class="tg on" data-ff="pull">拉張力</button><button class="tg" data-ff="push">擠壓力</button><button class="tg" id="gb2d" style="--c:#475569">斷層面換邊傾斜</button></div>
+        <div class="ctl"><label>錯動量 <input type="range" id="gb2s" min="0" max="34" step="2" value="20"></label></div>
+        <div class="read" id="gb2r"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑥ 事件順序 ============ -->
+<section class="f" id="b3" style="--c:#0f766e">
+  <div class="fh"><span class="badge">6-2</span><h2>⑥ 從岩層讀出先後順序</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">三條規則就夠用：下老上新、切人的比較晚、被削平的比較早。</div>
+      <ul class="pt">
+        <li><span class="k">疊置</span>：岩層沒有倒轉時，<b>下面的先沉積</b>，上面的後沉積。</li>
+        <li><span class="k">截切</span>：岩脈、斷層<b>切過</b>哪些岩層，就比那些岩層<b>晚</b>。</li>
+        <li><span class="k">侵蝕面</span>：被侵蝕面<b>削平</b>的東西比侵蝕早；<b>蓋在</b>侵蝕面上的比侵蝕晚。</li>
+        <li><span class="k">化石</span>：三葉蟲 → 古生代；恐龍、菊石 → 中生代；哺乳類（如長毛象）→ 新生代。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>岩脈往上碰到某一層就停住、頂端被削平 → 那一層是<b>後來才蓋上去的</b>，岩脈比它早，不是比它晚。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="gb3"></div>
+        <div class="read" id="gb3q" style="min-height:0">依發生的先後，<b>從最早的開始</b>一個一個點：</div>
+        <div class="opts" id="gb3o" style="justify-content:center;padding:4px"></div>
+        <div class="read" id="gb3r"></div>
+        <div class="ctl"><button class="tg" id="gb3n">重新排一次</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑦ 臺灣與地震 ============ -->
+<section class="f" id="b4" style="--c:#dc2626">
+  <div class="fh"><span class="badge">6-3</span><h2>⑦ 臺灣的板塊與地震</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">臺灣在歐亞板塊和菲律賓海板塊互相推擠的地方，交界在<span class="k">花東縱谷</span>。</div>
+      <ul class="pt">
+        <li>花東縱谷以西（中央山脈、西部平原）屬<b>歐亞板塊</b>；以東的<b>海岸山脈</b>屬菲律賓海板塊。</li>
+        <li>推擠 → 山脈隆起、岩層褶皺、逆斷層多、地震頻繁；臺灣到現在還在慢慢上升。</li>
+        <li><span class="k">震源</span>：地下開始破裂的地方；<span class="k">震央</span>：震源正上方的地面。</li>
+        <li><span class="k">規模</span>：這次地震放出多少能量。一次地震<b>只有一個</b>規模，沒有單位。</li>
+        <li><span class="k">震度</span>：某個地方搖得多厲害。<b>每個地方不一樣</b>，分 0～7 級（5、6 級再分弱、強）。</li>
+        <li>地震時：<b>趴下、掩護、穩住</b>。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>板塊交界不是中央山脈，也不是東部海岸線。<br><b>坑：</b>震度比較大，不代表規模比較大；可能只是離震央比較近。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="gb4"></div>
+        <div class="ctl"><label>規模 <span class="v" id="gb4v">6</span> <input type="range" id="gb4s" min="4" max="8" step="0.5" value="6"></label></div>
+        <div class="read" id="gb4r"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="zone" id="z7" style="background:#4338ca">第 7 章　運動中的天體</div>
+
+<!-- ============ ⑧ 太陽系 ============ -->
+<section class="f" id="c1" style="--c:#4f46e5">
+  <div class="fh"><span class="badge">7-1</span><h2>⑧ 宇宙與太陽系</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">宇宙 ＞ 星系（我們在銀河系）＞ 太陽系 ＞ 地球和月球。</div>
+      <ul class="pt">
+        <li><span class="k">恆星</span>自己發光（太陽是離我們最近的恆星）；<span class="k">行星、衛星</span>靠反射陽光。</li>
+        <li><span class="k">光年</span>：光走一年的<b>距離</b>，用來量星星之間有多遠。</li>
+        <li>八大行星由內到外：水、金、地、火、木、土、天王、海王。</li>
+        <li><span class="k">類地行星</span>（水金地火）：體積小、密度大、岩石表面、衛星少或沒有。</li>
+        <li><span class="k">類木行星</span>（木土天海）：體積大、密度小、主要是氣體、有環、衛星多。</li>
+        <li>彗星的尾巴永遠<b>背向太陽</b>。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>光年是距離，不是時間。「距離 4 光年」表示現在看到的光是 4 年前發出的。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="gc1"></div>
+        <div class="ctl"><button class="tg on" data-pl="t">類地行星</button><button class="tg" data-pl="j">類木行星</button></div>
+        <div class="read" id="gc1r"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑨ 晝夜與四季 ============ -->
+<section class="f" id="c2" style="--c:#d97706">
+  <div class="fh"><span class="badge">7-2</span><h2>⑨ 晝夜與四季</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">自轉造成晝夜；公轉加上<span class="k">地軸傾斜 23.5°</span>造成四季。</div>
+      <ul class="pt">
+        <li><span class="k">自轉</span>：由西向東，一天一圈 → 晝夜交替，太陽、月亮、星星都<b>東升西落</b>。</li>
+        <li><span class="k">公轉</span>：一年一圈。地軸一直斜向同一邊 → 陽光直射的緯度在南、北回歸線之間來回。</li>
+        <li><b>夏至</b>（約 6/21）：直射北回歸線，北半球白天最長、中午竿影最短。</li>
+        <li><b>冬至</b>（約 12/22）：直射南回歸線，北半球白天最短、中午竿影最長。</li>
+        <li><b>春分、秋分</b>：直射赤道，全球晝夜等長；太陽從正東升起、正西落下。</li>
+        <li>南半球的季節和北半球相反。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>四季不是因為地球離太陽遠近。北半球夏天時，地球離太陽反而比較遠；重點是陽光直射還是斜射、白天長還是短。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="gc2"></div>
+        <div class="ctl"><button class="tg" data-sd="80">春分</button><button class="tg on" data-sd="172">夏至</button><button class="tg" data-sd="266">秋分</button><button class="tg" data-sd="356">冬至</button></div>
+        <div class="ctl"><label>日期 <span class="v" id="gc2v" style="min-width:74px"></span> <input type="range" id="gc2s" min="1" max="365" step="1" value="172"></label></div>
+        <div class="read" id="gc2r"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑩ 月相 ============ -->
+<section class="f" id="c3" style="--c:#6366f1">
+  <div class="fh"><span class="badge">7-3</span><h2>⑩ 月相、日食月食、潮汐</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">月球永遠有一半被太陽照亮；月相是我們<b>從地球看到</b>亮面的多少。</div>
+      <ul class="pt">
+        <li>週期約 29.5 天：<b>朔</b>（初一，看不到）→ <b>上弦</b>（初七、初八，右半亮）→ <b>望</b>（十五、十六，滿月）→ <b>下弦</b>（廿二、廿三，左半亮）。</li>
+        <li>滿月在傍晚從東方升起；上弦月大約中午升起，傍晚時掛在南方天空。</li>
+        <li><span class="k">日食</span>：太陽－<b>月球</b>－地球排成一線，只會在<b>朔</b>。</li>
+        <li><span class="k">月食</span>：太陽－<b>地球</b>－月球排成一線，只會在<b>望</b>。</li>
+        <li>月球繞地球的軌道和地球繞太陽的軌道有夾角，所以不是每個月都有日、月食。</li>
+        <li><span class="k">潮汐</span>：主要是月球的引力。一天大約 2 次滿潮、2 次乾潮，每天晚約 50 分鐘。</li>
+        <li><b>朔、望</b>前後潮差最大（大潮）；<b>上弦、下弦</b>前後潮差最小（小潮）。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>月相<b>不是</b>地球的影子遮出來的；地球影子遮住月球是「月食」，只在望的時候可能發生。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="gc3"></div>
+        <div class="ctl"><label>農曆 <span class="v" id="gc3v" style="min-width:46px"></span> <input type="range" id="gc3s" min="1" max="30" step="1" value="8"></label></div>
+        <div class="read" id="gc3r"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 比較表 ============ -->
+<div class="panel" id="cmp">
+  <h2>📋 四張表比完</h2>
+  <div class="scroll"><table class="cmp">
+    <tr><th>板塊交界</th><th>受力</th><th>地形</th><th>斷層</th><th>例子</th></tr>
+    <tr><td>互相分離</td><td>拉張</td><td>中洋脊、裂谷</td><td>正斷層</td><td>大西洋中洋脊、東非大裂谷</td></tr>
+    <tr><td>互相推擠</td><td>擠壓</td><td>海溝、山脈、火山</td><td>逆斷層、褶皺</td><td>馬里亞納海溝、安地斯山脈、喜馬拉雅山脈、臺灣</td></tr>
+    <tr><td>互相錯動</td><td>水平錯動</td><td>地面被錯開</td><td>平移斷層</td><td>美國聖安地列斯斷層</td></tr>
+  </table></div>
+  <div class="scroll" style="margin-top:10px"><table class="cmp">
+    <tr><th></th><th>規模</th><th>震度</th></tr>
+    <tr><td>代表什麼</td><td>地震放出的能量</td><td>某地搖晃的程度</td></tr>
+    <tr><td>一次地震</td><td>只有一個數值</td><td>每個地方不同</td></tr>
+    <tr><td>跟距離</td><td>無關</td><td>通常離震央越近越大（也受地質影響）</td></tr>
+    <tr><td>寫法</td><td>沒有單位，例如 6.1</td><td>幾「級」，0～7 級</td></tr>
+  </table></div>
+  <div class="scroll" style="margin-top:10px"><table class="cmp">
+    <tr><th></th><th>日食</th><th>月食</th></tr>
+    <tr><td>排列</td><td>太陽－月球－地球</td><td>太陽－地球－月球</td></tr>
+    <tr><td>月相</td><td>朔（初一）</td><td>望（十五、十六）</td></tr>
+    <tr><td>誰擋誰</td><td>月球擋住太陽</td><td>月球走進地球的影子</td></tr>
+    <tr><td>誰看得到</td><td>只有月影掃過的一小塊地區</td><td>當時是夜晚的地方都看得到</td></tr>
+  </table></div>
+  <div class="scroll" style="margin-top:10px"><table class="cmp">
+    <tr><th></th><th>春分</th><th>夏至</th><th>秋分</th><th>冬至</th></tr>
+    <tr><td>直射</td><td>赤道</td><td>北回歸線</td><td>赤道</td><td>南回歸線</td></tr>
+    <tr><td>北半球白天</td><td>和夜晚等長</td><td>最長</td><td>和夜晚等長</td><td>最短</td></tr>
+    <tr><td>中午竿影（北回歸線上）</td><td>中等</td><td>幾乎沒有</td><td>中等</td><td>最長</td></tr>
+    <tr><td>日出方位</td><td>正東</td><td>東偏北</td><td>正東</td><td>東偏南</td></tr>
+  </table></div>
+</div>
+
+<div class="panel" id="mix">
+  <h2>⚠️ 最容易混在一起的地方</h2>
+  <div class="xo">
+    <div class="bad">臺灣的板塊交界在中央山脈（或東部海岸線）</div><div class="good">交界在<b>花東縱谷</b></div>
+    <div class="bad">比較高的那一塊就是上盤</div><div class="good"><b>在斷層面上方</b>的是上盤；上盤下滑是正斷層</div>
+    <div class="bad">拉張造成逆斷層</div><div class="good">拉張 → 正斷層；擠壓 → 逆斷層、褶皺</div>
+    <div class="bad">岩脈碰到上面那層就停，所以岩脈最晚</div><div class="good">被削平的比較早；上面那層是後來蓋的</div>
+    <div class="bad">震度大的地震，規模一定大</div><div class="good">震度看地點；規模才代表能量</div>
+    <div class="bad">板塊就是地殼</div><div class="good">板塊是岩石圈 ＝ 地殼 ＋ 地函頂部</div>
+    <div class="bad">風化就是侵蝕</div><div class="good">風化在原地弄碎；侵蝕是帶走</div>
+    <div class="bad">曲流凸岸被沖刷得最厲害</div><div class="good"><b>凹岸</b>侵蝕、凸岸堆積</div>
+    <div class="bad">夏天比較熱是因為地球離太陽近</div><div class="good">是地軸傾斜，陽光直射、白天長</div>
+    <div class="bad">月相是地球影子遮住月亮</div><div class="good">是看到亮面的多少；影子遮住叫月食</div>
+    <div class="bad">日食發生在滿月</div><div class="good">日食在朔、月食在望</div>
+    <div class="bad">滿月時潮差最小</div><div class="good">朔、望都是大潮；上、下弦是小潮</div>
+  </div>
+</div>
+
+<div class="panel quiz" id="quiz">
+  <h2>🎯 小測驗</h2>
+  <div class="sub">三章混在一起出題。選一個答案，答完會告訴你為什麼。</div>
+  <div class="q" id="qq"></div>
+  <div class="opts" id="qo"></div>
+  <div class="fb" id="qf"></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="tg" id="qn" style="--c:#2563eb">下一題 ›</button><span class="score" id="qs"></span></div>
+</div>
+
+<footer>說明、圖、測驗全部自編；圖都是示意圖，不按比例。震度、晝長等數字是簡化模型算出來的近似值。<br>對應：國三上第 5 章〈水與陸地〉、第 6 章〈板塊運動與地球歷史〉、第 7 章〈運動中的天體〉。</footer>
+</main>
+
+<script>
+/*HELPERS:BEGIN*/
+const $ = s => document.querySelector(s);
+const INK = '#1e293b', GRY = '#94a3b8', MUT = '#64748b';
+const FK = window.innerWidth < 600 ? 1.25 : 1;   // 手機上圖會縮小，字放大一點
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${(o.fs || 14) * FK}" font-weight="${o.fw || 800}" fill="${o.c || INK}"${o.a ? ` text-anchor="${o.a}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, c = INK, w = 2, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+const AR = (x1, y1, x2, y2, c, w = 3) => {
+  const Ln = Math.hypot(x2 - x1, y2 - y1); if (Ln < 2) return '';
+  const ux = (x2 - x1) / Ln, uy = (y2 - y1) / Ln, h = Math.min(10, Ln), bx = x2 - ux * h, by = y2 - uy * h;
+  return L(x1, y1, bx, by, c, w) + `<polygon points="${x2},${y2} ${bx - uy * 5.5},${by + ux * 5.5} ${bx + uy * 5.5},${by - ux * 5.5}" fill="${c}"/>`;
+};
+const DOT = (x, y, c, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+const RECT = (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx || 0}" fill="${f}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 2}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
+const svg = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`;
+const f1 = v => String(+(+v).toFixed(2));
+function axes(o) {
+  const { l, t, r, b, x0 = 0, x1, y0 = 0, y1, xs, ys, xl, yl } = o;
+  const X = v => l + (v - x0) / (x1 - x0) * (r - l), Y = v => b - (v - y0) / (y1 - y0) * (b - t);
+  let s = '';
+  xs.forEach(v => { s += L(X(v), t, X(v), b, '#e2e8f0', 1) + T(X(v), b + 16, v, { fs: 12, c: MUT, a: 'middle', fw: 700 }); });
+  ys.forEach(v => { s += L(l, Y(v), r, Y(v), '#e2e8f0', 1) + T(l - 6, Y(v) + 4, v, { fs: 12, c: MUT, a: 'end', fw: 700 }); });
+  s += AR(l, b, r + 12, b, INK, 1.8) + AR(l, b, l, t - 12, INK, 1.8);
+  s += T(r + 10, b + 32, xl, { fs: 13, c: MUT, a: 'end' }) + T(l + 6, t - 4, yl, { fs: 13, c: MUT });
+  return { X, Y, s };
+}
+function bindTg(sel, cb) {
+  const bs = [...document.querySelectorAll(sel)];
+  bs.forEach(b => b.onclick = () => { bs.forEach(x => x.classList.remove('on')); b.classList.add('on'); cb(b); });
+}
+(function () {
+  const btns = [...document.querySelectorAll('#bgsw button')];
+  const set = (v, save) => {
+    if (v === 'light') delete document.documentElement.dataset.bg; else document.documentElement.dataset.bg = v;
+    btns.forEach(b => b.classList.toggle('on', b.dataset.bgv === v));
+    if (save) try { localStorage.setItem('sum-bg', v); } catch (e) {}
+  };
+  btns.forEach(b => b.onclick = () => set(b.dataset.bgv, true));
+  set(document.documentElement.dataset.bg || 'light', false);
+})();
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+// 小測驗：QS ＝ [題目, [選項…], 正解索引, 說明]
+function startQuiz(QS) {
+  let order = [], qi = -1, ok = 0, tot = 0, answered = false;
+  function nextQ() {
+    if (!order.length) order = shuffle(QS.map((_, i) => i));
+    qi = order.pop(); answered = false;
+    const [q, opts, ai] = QS[qi];
+    $('#qq').textContent = q;
+    $('#qo').innerHTML = shuffle(opts.map((o, i) => [o, i])).map(([o, i]) => `<button data-i="${i}">${o}</button>`).join('');
+    $('#qf').textContent = '';
+  }
+  $('#qo').onclick = e => {
+    const b = e.target.closest('button'); if (!b || answered) return;
+    answered = true; tot++;
+    const [, opts, ai, why] = QS[qi], right = +b.dataset.i === ai;
+    [...$('#qo').children].forEach(x => { if (+x.dataset.i === ai) x.classList.add('ok'); });
+    if (right) { ok++; $('#qf').innerHTML = '✓ 答對！' + why; }
+    else { b.classList.add('no'); $('#qf').innerHTML = `✗ 答案是「${opts[ai]}」。` + why; }
+    window.SFX && SFX.judge(right);
+    $('#qs').textContent = `答對 ${ok} / ${tot}`;
+  };
+  $('#qn').onclick = nextQ; nextQ();
+}
+/*HELPERS:END*/
+
+// ---------- 導覽列 ----------
+const SECS = [ ['family', '三章總覽', '#334155'], ['a1', '① 地下水', '#0891b2'], ['a2', '② 河流海岸', '#059669'], ['a3', '③ 岩石', '#b45309'], ['b1', '④ 板塊', '#e11d48'], ['b2', '⑤ 斷層', '#7c3aed'], ['b3', '⑥ 順序', '#0f766e'], ['b4', '⑦ 地震', '#dc2626'],
+  ['c1', '⑧ 太陽系', '#4f46e5'], ['c2', '⑨ 四季', '#d97706'], ['c3', '⑩ 月相', '#6366f1'], ['cmp', '比較表', '#334155'], ['mix', '易混淆', '#334155'], ['quiz', '小測驗', '#334155']];
+$('#chips').innerHTML = SECS.map(([id, n, c]) => `<a class="chip" href="#${id}" style="background:${c}">${n}</a>`).join('');
+const POLY = (pts, f, o = {}) => `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${f}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 2}" stroke-linejoin="round"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
+const CIR = (x, y, r, f, o = {}) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 2}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
+
+// ---------- ① 地下水 ----------
+function dA1() {
+  const p = +$('#ga1s').value; $('#ga1v').textContent = p;
+  const W = 112 + p * 11, gnd = x => x <= 180 ? 90 : x >= 300 ? 170 : 90 + (x - 180) / 120 * 80, wt = x => W + 40 * (x - 20) / 460;
+  let s = '', g = [], w = [], pond = [];
+  for (let x = 20; x <= 480; x += 10) { g.push([x, gnd(x)]); w.push([x, Math.max(wt(x), gnd(x))]); if (wt(x) < gnd(x)) pond.push(x); }
+  s += POLY([...g, [480, 300], [20, 300]], '#e7d3b1', { s: '#92400e' });
+  s += POLY([...w, [480, 300], [20, 300]], '#60a5fa', { op: .55 });
+  if (pond.length) s += POLY([...pond.map(x => [x, wt(x)]), ...pond.slice().reverse().map(x => [x, gnd(x)])], '#2563eb', { op: .8 }) + T(400, wt(400) - 8, '水流出地面（泉水、湖）', { fs: 13, c: '#1d4ed8', a: 'middle' });
+  else s += T(400, 160, '地面是乾的', { fs: 13, c: '#92400e', a: 'middle' });
+  s += L(20, wt(20), 480, wt(480), '#1d4ed8', 2.5, '8 5') + T(236, wt(236) + 20, '地下水面', { fs: 13, c: '#1d4ed8' });
+  const well = (x, bot, n) => {
+    const top = gnd(x), y = Math.max(wt(x), top), has = wt(x) < bot;
+    return RECT(x - 7, top - 8, 14, bot - top + 8, '#fff', { s: INK }) + (has ? RECT(x - 5, y, 10, bot - y, '#2563eb') : '') + T(x, top - 32, `${n}井`, { fs: 13, a: 'middle' }) + T(x, top - 14, has ? '有水' : '乾了', { fs: 13, c: has ? '#1d4ed8' : '#be123c', a: 'middle' });
+  };
+  s += well(70, 200, '深') + well(150, 150, '淺');
+  $('#ga1').innerHTML = svg(500, 310, s);
+  const d = wt(150) < 150, dd = wt(70) < 200;
+  $('#ga1r').innerHTML = p === 0 ? '沒有超抽：地下水面高，低窪處有水流出來，兩口井都有水。'
+    : pond.length ? '開始抽水：地下水面下降，流出地面的水變少。'
+    : d ? '地下水面降到低窪地面以下 → <span class="k">泉水、湖乾了</span>；井還有水。'
+    : dd ? '<span class="k">淺井乾了</span>，只剩挖得深的井有水。抽越多要挖越深。'
+    : '<span class="k">兩口井都乾了</span>。孔隙裡的水被抽走，土層被壓實 → 地層下陷；沿海還會有海水滲進來。';
+}
+$('#ga1s').oninput = dA1; dA1();
+
+// ---------- ② 河流 ----------
+function dA2() {
+  const t = +$('#ga2s').value / 10;
+  const py = u => 50 + 190 * (1 - Math.exp(-3 * u)) / (1 - Math.exp(-3)), px = u => 40 + 400 * u;
+  let pts = []; for (let u = 0; u <= 1.001; u += .05) pts.push([px(u), py(u)]);
+  let s = POLY([...pts, [470, py(1)], [470, 290], [40, 290]], '#d6c3a0', { s: '#92400e' });
+  s += POLY([[440, py(1)], [490, py(1)], [490, 290], [440, 290]], '#60a5fa', { op: .7 }) + T(466, py(1) - 8, '海', { fs: 14, c: '#1d4ed8', a: 'middle' });
+  s += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>`;
+  s += T(52, 40, '上游（坡陡）', { fs: 13, c: MUT }) + T(430, py(1) + 28, '下游（坡緩）', { fs: 13, c: MUT, a: 'end' });
+  const x = px(t), y = py(t), sz = 15 * (1 - t) + 3;
+  s += L(x, y - 6, x, 96, '#059669', 1.5, '4 4') + DOT(x, y, '#059669', 7);
+  // 放大鏡：這一段河床的石頭
+  s += RECT(250, 30, 220, 96, '#fff', { rx: 12, s: '#059669' }) + T(360, 48, '這裡的河床顆粒', { fs: 13, c: '#059669', a: 'middle' });
+  for (let i = 0; i < 6; i++) {
+    const cx = 278 + i * 33, cy = 88 + (i % 2 ? 6 : -4);
+    if (t < .35) { const a = i * 1.3; s += POLY([0, 1, 2, 3, 4].map(k => [cx + sz * Math.cos(a + k * 1.257) * (k % 2 ? .75 : 1.1), cy + sz * Math.sin(a + k * 1.257) * (k % 2 ? 1.1 : .8)]), '#a8a29e', { s: '#57534e', sw: 1.5 }); }
+    else s += CIR(cx, cy, sz, '#a8a29e', { s: '#57534e', sw: 1.5 });
+  }
+  $('#ga2').innerHTML = svg(500, 300, s);
+  $('#ga2r').innerHTML = t < .35 ? '<span class="k">上游</span>：坡陡、流速快，<b>侵蝕</b>為主；河谷窄而深，石頭大、有稜角。'
+    : t < .7 ? '<span class="k">中游</span>：坡度變緩，邊<b>搬運</b>邊磨，石頭變小、變圓；河道開始彎曲（曲流）。'
+    : '<span class="k">下游</span>：坡緩、流速慢，<b>沉積</b>為主；顆粒細小，堆成沖積平原或三角洲。';
+}
+$('#ga2s').oninput = dA2; dA2();
+(function () {
+  let s = `<path d="M 30 60 Q 250 300 470 60" fill="none" stroke="#93c5fd" stroke-width="48" stroke-linecap="round"/>`;
+  s += `<path d="M 60 78 Q 250 250 440 78" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="7 6"/>`;
+  s += `<ellipse cx="250" cy="140" rx="70" ry="16" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>`;
+  s += T(250, 118, '凸岸（內側）：水流慢 → 堆積', { fs: 14, c: '#b45309', a: 'middle' });
+  s += `<path d="M 190 208 Q 250 228 310 208" fill="none" stroke="#be123c" stroke-width="4" stroke-dasharray="3 5"/>`;
+  s += T(250, 248, '凹岸（外側）：水流快 → 侵蝕', { fs: 14, c: '#be123c', a: 'middle' });
+  s += AR(70, 60, 120, 108, '#1d4ed8', 3) + T(24, 30, '曲流：彎道外側被沖刷，內側堆沙', { fs: 14 });
+  $('#ga2b').innerHTML = svg(500, 262, s);
+})();
+
+// ---------- ③ 岩石循環 ----------
+function dA3(k) {
+  const N = { M: [250, 46, '岩漿', '#dc2626'], I: [410, 150, '火成岩', '#7c2d12'], S: [250, 262, '沉積岩', '#b45309'], T: [90, 150, '變質岩', '#4338ca'] };
+  const ARR = { cool: [['M', 'I']], sed: [['I', 'S'], ['T', 'S']], meta: [['S', 'T'], ['I', 'T']], melt: [['T', 'M'], ['I', 'M'], ['S', 'M']] };
+  const all = [['M', 'I'], ['I', 'S'], ['S', 'T'], ['T', 'M'], ['T', 'S'], ['I', 'T'], ['I', 'M'], ['S', 'M']];
+  const on = ARR[k].map(a => a.join(''));
+  let s = '';
+  const seg = (a, b, hot) => {
+    let [x1, y1] = N[a], [x2, y2] = N[b]; const dx = x2 - x1, dy = y2 - y1, Ln = Math.hypot(dx, dy), ox = -dy / Ln * 9, oy = dx / Ln * 9;
+    const f = 52 / Ln; x1 += dx * f + ox; y1 += dy * f * .8 + oy; x2 -= dx * f - ox; y2 -= dy * f * .8 - oy;
+    return AR(x1, y1, x2, y2, hot ? '#e11d48' : '#94a3b8', hot ? 4.5 : 2);
+  };
+  all.forEach(([a, b]) => { if (!on.includes(a + b)) s += seg(a, b, false); });
+  all.forEach(([a, b]) => { if (on.includes(a + b)) s += seg(a, b, true); });
+  for (const id in N) { const [x, y, n, c] = N[id]; s += RECT(x - 50, y - 22, 100, 44, '#fff', { rx: 14, s: c, sw: 3 }) + T(x, y + 6, n, { fs: 17, c, a: 'middle' }); }
+  $('#ga3').innerHTML = svg(500, 300, s);
+  $('#ga3r').innerHTML = {
+    cool: '<span class="k">冷卻凝固</span>：岩漿 → 火成岩。噴出地表冷得快（玄武岩、安山岩），留在地下冷得慢（花岡岩）。',
+    sed: '<span class="k">風化、侵蝕、搬運、沉積，再壓密膠結</span>：任何露出地表的岩石 → 沉積岩。',
+    meta: '<span class="k">高溫高壓</span>（但還沒熔化）：沉積岩或火成岩 → 變質岩。例：頁岩 → 板岩，石灰岩 → 大理岩。',
+    melt: '<span class="k">熔融</span>：任何岩石被帶到地下深處熔化 → 又變回岩漿，循環重新開始。'
+  }[k];
+}
+bindTg('[data-rk]', b => dA3(b.dataset.rk)); dA3('cool');
+
+// ---------- ④ 板塊交界 ----------
+function dB1(k) {
+  let s = '', LT = '#d6c3a0', OC = '#78716c', AS = '#fdba74';
+  if (k !== 'tra') s += RECT(20, 190, 460, 90, AS) + T(30, 270, '軟流圈（可緩慢流動）', { fs: 13, c: '#9a3412' });
+  if (k === 'div') {
+    s += POLY([[20, 130], [215, 130], [235, 190], [20, 190]], OC, { s: INK }) + POLY([[285, 130], [480, 130], [480, 190], [265, 190]], OC, { s: INK });
+    s += POLY([[235, 190], [265, 190], [285, 130], [250, 104], [215, 130]], '#ef4444', { s: '#991b1b' }) + AR(250, 250, 250, 200, '#b91c1c', 4);
+    s += AR(170, 160, 70, 160, '#fff', 4) + AR(330, 160, 430, 160, '#fff', 4);
+    s += T(250, 92, '中洋脊：岩漿湧出，生成新地殼', { fs: 14, c: '#b91c1c', a: 'middle' });
+    s += T(110, 120, '較老', { fs: 13, c: MUT, a: 'middle' }) + T(390, 120, '較老', { fs: 13, c: MUT, a: 'middle' }) + T(250, 40, '離中洋脊越遠，海洋地殼越老', { fs: 14, a: 'middle' });
+  } else if (k === 'con') {
+    s += POLY([[20, 140], [230, 140], [330, 250], [300, 270], [215, 180], [20, 180]], OC, { s: INK });
+    s += POLY([[230, 110], [480, 110], [480, 190], [262, 190], [230, 152]], LT, { s: INK });
+    s += POLY([[300, 110], [335, 62], [370, 110]], '#a8a29e', { s: INK }) + POLY([[327, 74], [335, 62], [343, 74]], '#ef4444') + T(336, 52, '火山、山脈', { fs: 14, c: '#b91c1c', a: 'middle' });
+    s += AR(60, 160, 160, 160, '#fff', 4) + AR(450, 150, 380, 150, INK, 4);
+    s += T(226, 100, '海溝', { fs: 14, c: '#1d4ed8', a: 'end' }) + AR(210, 104, 228, 134, '#1d4ed8', 2.5);
+    [[250, 172], [276, 200], [300, 228], [318, 250]].forEach(([x, y]) => s += CIR(x, y, 5, '#facc15', { s: '#854d0e', sw: 1.5 }));
+    s += T(360, 240, '地震由淺到深', { fs: 13, c: '#854d0e' }) + T(100, 130, '海洋板塊（密度大）', { fs: 13, c: MUT, a: 'middle' }) + T(425, 100, '大陸板塊', { fs: 13, c: MUT, a: 'middle' });
+    s += T(250, 30, '密度大的海洋板塊隱沒到下面', { fs: 14, a: 'middle' });
+  } else {
+    s += RECT(20, 60, 460, 100, LT, { s: INK }) + RECT(20, 160, 460, 100, '#c4b598', { s: INK });
+    s += L(20, 160, 480, 160, '#be123c', 4) + T(250, 44, '從上往下看（俯視圖）', { fs: 14, a: 'middle' });
+    s += AR(150, 110, 330, 110, INK, 4) + AR(350, 210, 170, 210, INK, 4);
+    s += L(215, 60, 215, 160, '#57534e', 6) + L(285, 160, 285, 260, '#57534e', 6) + T(215, 280, '原本連在一起的道路被錯開', { fs: 13, c: MUT, a: 'middle' });
+    s += T(470, 152, '轉形斷層', { fs: 14, c: '#be123c', a: 'end' });
+  }
+  $('#gb1').innerHTML = svg(500, 290, s);
+  $('#gb1r').innerHTML = {
+    div: '<span class="k">互相分離</span>：拉張力 → 中洋脊、裂谷、<b>正斷層</b>；有火山，地震淺。例：大西洋中洋脊、東非大裂谷。',
+    con: '<span class="k">互相推擠</span>：擠壓力 → 海溝、山脈、火山、<b>逆斷層和褶皺</b>；地震又多又深。例：馬里亞納海溝、安地斯山脈、喜馬拉雅山脈、臺灣。',
+    tra: '<span class="k">互相錯動</span>：兩邊水平擦過 → <b>平移斷層</b>；地震多，通常沒有火山。例：美國聖安地列斯斷層。'
+  }[k];
+}
+bindTg('[data-pb]', b => dB1(b.dataset.pb)); dB1('div');
+
+// ---------- ⑤ 斷層 ----------
+// 兩塊岩層：blocks(xt, xb, top, bot, bands, shiftRight[dx,dy], shiftLeft[dx,dy]) 回傳 svg 字串
+function blocks(xt, xb, top, bot, bands, mvL, mvR, x0 = 40, x1 = 460) {
+  const fx = y => xt + (xb - xt) * (y - top) / (bot - top);
+  let Ls = '', Rs = '';
+  bands.forEach(([y1, y2, c]) => {
+    Ls += POLY([[x0, y1], [fx(y1), y1], [fx(y2), y2], [x0, y2]], c, { s: '#57534e', sw: 1.2 });
+    Rs += POLY([[fx(y1), y1], [x1, y1], [x1, y2], [fx(y2), y2]], c, { s: '#57534e', sw: 1.2 });
+  });
+  return `<g transform="translate(${mvL[0]},${mvL[1]})">${Ls}</g><g transform="translate(${mvR[0]},${mvR[1]})">${Rs}</g>`;
+}
+let gb2f = 'pull', gb2dip = 1;
+function dB2() {
+  const d = +$('#gb2s').value, top = 100, bot = 290, xt = gb2dip > 0 ? 215 : 285, xb = gb2dip > 0 ? 285 : 215;
+  const Ln = Math.hypot(xb - xt, bot - top), ux = (xb - xt) / Ln, uy = (bot - top) / Ln;      // 沿斷層面往下的方向
+  const sg = gb2f === 'pull' ? 1 : -1, mv = [ux * d * sg, uy * d * sg];                        // 上盤的位移
+  const hangRight = gb2dip > 0, BANDS = [[100, 150, '#fde68a'], [150, 200, '#d6a15f'], [200, 250, '#a8a29e'], [250, 290, '#78716c']];
+  let s = blocks(xt, xb, top, bot, BANDS, hangRight ? [0, 0] : mv, hangRight ? mv : [0, 0]);
+  s += L(xt - ux * 30, top - uy * 30, xb + ux * 26, bot + uy * 26, '#be123c', 3, '7 5');
+  const hx = hangRight ? 380 : 120, fxx = hangRight ? 120 : 380;
+  s += T(hx + mv[0], 190 + mv[1], '上盤', { fs: 20, c: '#be123c', a: 'middle' }) + T(fxx, 190, '下盤', { fs: 20, c: '#334155', a: 'middle' });
+  if (d > 0) s += AR(hx + mv[0] + 44, 185 + mv[1] - sg * 18, hx + mv[0] + 44, 185 + mv[1] + sg * 18, '#be123c', 4);
+  const pull = gb2f === 'pull';
+  s += pull ? AR(60, 60, 14, 60, '#2563eb', 5) + AR(440, 60, 486, 60, '#2563eb', 5) : AR(14, 60, 60, 60, '#2563eb', 5) + AR(486, 60, 440, 60, '#2563eb', 5);
+  s += T(250, 34, pull ? '← 拉張力 →' : '→ 擠壓力 ←', { fs: 17, c: '#2563eb', a: 'middle' });
+  s += T(xt - ux * 30 + (hangRight ? -6 : 6), top - uy * 30 - 4, '斷層面', { fs: 13, c: '#be123c', a: hangRight ? 'end' : 'start' });
+  $('#gb2').innerHTML = svg(500, 340, s);
+  $('#gb2r').innerHTML = `斷層面往${hangRight ? '右' : '左'}下斜 → 壓在它上方的是<span class="k">${hangRight ? '右' : '左'}邊那塊（上盤）</span>。` +
+    (d === 0 ? '還沒錯動。' : pull ? '拉張 → 上盤<b>下滑</b> → <span class="k">正斷層</span>' : '擠壓 → 上盤<b>上移</b> → <span class="k">逆斷層</span>');
+}
+$('#gb2s').oninput = dB2; bindTg('[data-ff]', b => { gb2f = b.dataset.ff; dB2(); });
+$('#gb2d').onclick = () => { gb2dip = -gb2dip; dB2(); }; dB2();
+
+// ---------- ⑥ 事件順序 ----------
+(function () {
+  const EV = ['頁岩沉積', '砂岩沉積', '岩脈甲侵入', '侵蝕面形成', '礫岩沉積', '斷層乙錯動'];
+  const WHY = ['頁岩在最下面，最早。', '砂岩疊在頁岩上面。', '岩脈切過頁岩和砂岩，所以比這兩層晚；頂端被削平，所以比侵蝕早。', '侵蝕面削平了砂岩和岩脈的頂端。', '礫岩蓋在侵蝕面上面。', '斷層把礫岩也錯開了，所以最晚。'];
+  const top = 80, bot = 290, xt = 300, xb = 360, Ln = Math.hypot(xb - xt, bot - top), mv = [(xb - xt) / Ln * 22, (bot - top) / Ln * 22];
+  const BANDS = [[80, 150, '#e7d3b1'], [150, 220, '#d6a15f'], [220, 290, '#78716c']];
+  let s = blocks(xt, xb, top, bot, BANDS, [0, 0], mv);
+  const wav = (x1, x2, y) => { let d = `M ${x1} ${y}`; for (let x = x1; x < x2; x += 20) d += ` q 5 -6 10 0 t 10 0`; return `<path d="${d}" fill="none" stroke="#166534" stroke-width="3"/>`; };
+  s += RECT(120, 150, 22, 140, '#ef4444', { s: '#991b1b', sw: 1.5 }) + T(131, 240, '甲', { fs: 15, c: '#fff', a: 'middle' });
+  s += wav(40, 318, 150) + `<g transform="translate(${mv[0]},${mv[1]})">${wav(322, 460, 150)}</g>`;
+  s += L(xt - 12, top - 40, xb + 8, bot + 22, '#1d4ed8', 3.5) + T(xt - 16, top - 44, '斷層乙', { fs: 14, c: '#1d4ed8', a: 'end' });
+  s += T(60, 122, '礫岩', { fs: 15 }) + T(60, 192, '砂岩', { fs: 15 }) + T(60, 262, '頁岩', { fs: 15, c: '#fff' }) + T(200, 143, '侵蝕面（波浪線）', { fs: 13, c: '#166534' }) + T(176, 250, '岩脈', { fs: 14, c: '#991b1b' });
+  $('#gb3').innerHTML = svg(500, 325, s);
+  let next = 0;
+  function reset() {
+    next = 0; $('#gb3r').innerHTML = '';
+    $('#gb3o').innerHTML = shuffle(EV.map((e, i) => [e, i])).map(([e, i]) => `<button data-i="${i}">${e}</button>`).join('');
+  }
+  $('#gb3o').onclick = e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('ok')) return;
+    const i = +b.dataset.i;
+    if (i === next) {
+      b.classList.add('ok'); b.textContent = `${next + 1}. ${EV[i]}`; next++;
+      const done = next === EV.length;
+      $('#gb3r').innerHTML = '✓ ' + WHY[i] + (done ? '<br><span class="k">全部排對了！</span>' : '');
+      window.SFX && (done ? SFX.win() : SFX.ok());
+    } else {
+      b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 600);
+      $('#gb3r').innerHTML = '✗ 還有更早發生的事。提示：' + ['先找最下面的岩層。', '下老上新：頁岩上面是哪一層？', '什麼東西切過頁岩和砂岩，頂端又被削平？', '是什麼把砂岩和岩脈的頂端削平？', '什麼蓋在侵蝕面上面？', '什麼把所有岩層都錯開？'][next];
+      window.SFX && SFX.no();
+    }
+  };
+  $('#gb3n').onclick = reset; reset();
+})();
+
+// ---------- ⑦ 地震 ----------
+function dB4() {
+  const M = +$('#gb4s').value; $('#gb4v').textContent = M;
+  const lvl = d => Math.max(0, Math.min(7, Math.round(1.5 * M - 2.5 * Math.log10(d) - 1.5)));
+  const COL = ['#e2e8f0', '#dbeafe', '#bbf7d0', '#fef08a', '#fdba74', '#fb923c', '#f87171', '#c084fc'];
+  const ex = 95, ey = 165, ST = [['甲', 20, 150], ['乙', 80, 285], ['丙', 160, 425]];
+  let s = RECT(0, 0, 500, 320, '#f8fafc');
+  [[160, 330], [80, 190], [20, 55]].forEach(([d, r]) => s += CIR(ex, ey, r, COL[lvl(d)], { s: '#94a3b8', sw: 1.5, op: .9 }));
+  s += `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const a = k * Math.PI / 5 - Math.PI / 2, r = k % 2 ? 7 : 16; return (ex + r * Math.cos(a)) + ',' + (ey + r * Math.sin(a)); }).join(' ')}" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>` + T(ex, ey + 36, '震央', { fs: 14, c: '#dc2626', a: 'middle' });
+  ST.forEach(([n, d, x]) => { const v = lvl(d); s += RECT(x - 46, ey - 64, 92, 54, '#fff', { rx: 10, s: INK }) + T(x, ey - 42, `${n}（${d} km）`, { fs: 12, a: 'middle', c: MUT }) + T(x, ey - 20, `震度 ${v} 級`, { fs: 14, a: 'middle', c: '#b91c1c' }) + L(x, ey - 12, x, ey - 2, INK, 2) + CIR(x, ey + 4, 6, INK); });
+  s += RECT(150, 252, 330, 44, '#1e293b', { rx: 12 }) + T(315, 280, `這次地震的規模：${M}（只有一個）`, { fs: 16, c: '#fff', a: 'middle' });
+  s += T(490, 24, '俯視圖・顏色越深搖得越厲害', { fs: 12, c: MUT, a: 'end' });
+  $('#gb4').innerHTML = svg(500, 310, s);
+  $('#gb4r').innerHTML = `規模 <span class="k">${M}</span>：甲 ${lvl(20)} 級、乙 ${lvl(80)} 級、丙 ${lvl(160)} 級。同一次地震，離震央越遠通常搖得越小。<br><small>（震度是用簡化的式子估的，只是示意。）</small>`;
+}
+$('#gb4s').oninput = dB4; dB4();
+
+// ---------- ⑧ 太陽系 ----------
+function dC1(k) {
+  const P = [['水星', 7, '#a8a29e'], ['金星', 10, '#fbbf24'], ['地球', 11, '#3b82f6'], ['火星', 8, '#ef4444'], ['木星', 30, '#d6a15f'], ['土星', 25, '#eab308'], ['天王星', 17, '#67e8f9'], ['海王星', 16, '#6366f1']];
+  const X = [70, 110, 152, 194, 268, 346, 412, 464];
+  let s = RECT(0, 0, 500, 240, '#0f172a', { rx: 10 }) + CIR(-40, 120, 78, '#fde047') + T(8, 126, '太陽', { fs: 14, c: '#713f12' });
+  for (let y = 60; y <= 180; y += 12) s += CIR(226 + (y % 24 ? 3 : -3), y, 1.6, '#94a3b8');
+  s += T(226, 200, '小行星帶', { fs: 12, c: '#94a3b8', a: 'middle' });
+  P.forEach(([n, r, c], i) => {
+    const hot = (k === 't') === (i < 4);
+    if (i === 5) s += `<ellipse cx="${X[i]}" cy="120" rx="${r + 13}" ry="6" fill="none" stroke="#fde68a" stroke-width="3" opacity="${hot ? 1 : .3}"/>`;
+    s += CIR(X[i], 120, r, c, { op: hot ? 1 : .28, s: hot ? '#fff' : null, sw: 2 });
+    s += T(X[i], (i % 2 ? 52 : 70) - (i > 3 ? 14 : 0), n, { fs: 13, c: hot ? '#fff' : '#64748b', a: 'middle' });
+  });
+  $('#gc1').innerHTML = svg(500, 240, s);
+  $('#gc1r').innerHTML = k === 't' ? '<span class="k">類地行星</span>：水星、金星、地球、火星。靠近太陽、體積小、密度大、表面是岩石；水星和金星沒有衛星。'
+    : '<span class="k">類木行星</span>：木星、土星、天王星、海王星。離太陽遠、體積大、密度小、主要是氣體，都有環、衛星多。';
+}
+bindTg('[data-pl]', b => dC1(b.dataset.pl)); dC1('t');
+
+// ---------- ⑨ 晝夜與四季（觀測地點：北緯 23.5°） ----------
+// 太陽直射緯度：四個節氣取準，中間用正弦平滑
+function decl(d) {
+  const A = [[80, 172], [172, 266], [266, 356], [356, 445]], dd = d < 80 ? d + 365 : d, h = Math.PI / 2;
+  if (dd < 172) return 23.5 * Math.sin(h * (dd - 80) / 92);
+  if (dd < 266) return 23.5 * Math.cos(h * (dd - 172) / 94);
+  if (dd < 356) return -23.5 * Math.sin(h * (dd - 266) / 90);
+  return -23.5 * Math.cos(h * (dd - 356) / 89);
+}
+const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+function dateOf(d) { let m = 0; while (d > MD[m]) { d -= MD[m]; m++; } return `${m + 1} 月 ${d} 日`; }
+function dC2() {
+  const d = +$('#gc2s').value, de = decl(d), phi = 23.5, rad = Math.PI / 180;
+  $('#gc2v').textContent = dateOf(d);
+  document.querySelectorAll('[data-sd]').forEach(b => b.classList.toggle('on', +b.dataset.sd === d));
+  const alt = 90 - (phi - de), day = 2 * Math.acos(-Math.tan(phi * rad) * Math.tan(de * rad)) / rad / 15;
+  const gx = 250, gy = 250, H = 90, sh = alt > 89.5 ? 0 : H / Math.tan(alt * rad);
+  let s = RECT(0, 0, 500, 300, '#e0f2fe') + RECT(0, gy, 500, 50, '#d6c3a0');
+  s += `<path d="M 60 ${gy} A 190 190 0 0 1 440 ${gy}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  const sx = gx - 190 * Math.cos(alt * rad), sy = gy - 190 * Math.sin(alt * rad);
+  s += L(sx, sy, gx + sh, gy, '#f59e0b', 2, '6 5') + CIR(sx, sy, 17, '#fbbf24', { s: '#f59e0b', sw: 3 });
+  s += L(gx, gy, gx, gy - H, '#57534e', 7) + (sh > 0 ? L(gx, gy, gx + sh, gy, '#1e293b', 7) : '');
+  s += T(40, gy + 24, '南', { fs: 16, c: '#57534e' }) + T(448, gy + 24, '北', { fs: 16, c: '#57534e' }) + T(gx, gy + 24, sh > 1 ? '← 竿　影子 →' : '竿（幾乎沒有影子）', { fs: 13, c: '#57534e', a: 'middle' });
+  s += T(250, 30, `正午太陽仰角 ${Math.round(alt)}°`, { fs: 16, a: 'middle', c: '#b45309' });
+  s += T(12, 56, `直射：${Math.abs(de) < .5 ? '赤道' : (de > 0 ? '北緯 ' : '南緯 ') + (Math.round(Math.abs(de) * 2) / 2) + '°'}`, { fs: 14 }) + T(12, 78, `白天約 ${day.toFixed(1)} 小時`, { fs: 14 });
+  $('#gc2').innerHTML = svg(500, 300, s);
+  const out = Math.abs(de) < .5 ? '正東' : de > 0 ? '東偏北' : '東偏南';
+  $('#gc2r').innerHTML = `在北回歸線上看：${dateOf(d)}，太陽直射<span class="k">${Math.abs(de) < .5 ? '赤道' : (de > 0 ? '北緯 ' : '南緯 ') + (Math.round(Math.abs(de) * 2) / 2) + '°'}</span>，白天 ${day.toFixed(1)} 小時，太陽從<b>${out}</b>升起。` +
+    (de > 23 ? '竿影最短、白天最長（夏至）。' : de < -23 ? '竿影最長、白天最短（冬至）。' : Math.abs(de) < .5 ? '晝夜等長（春分或秋分）。' : '');
+}
+$('#gc2s').oninput = dC2; bindTg('[data-sd]', b => { $('#gc2s').value = b.dataset.sd; dC2(); }); dC2();
+
+// ---------- ⑩ 月相 ----------
+function moonFace(cx, cy, r, th) {       // th：0 朔、90 上弦、180 望、270 下弦
+  const wax = th <= 180, t = wax ? th : 360 - th, rx = Math.max(.01, r * Math.abs(Math.cos(t * Math.PI / 180)));
+  const lit = `<path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} A ${rx} ${r} 0 0 ${t < 90 ? 0 : 1} ${cx} ${cy - r} Z" fill="#fef9c3"${wax ? '' : ` transform="translate(${2 * cx},0) scale(-1,1)"`}/>`;
+  return CIR(cx, cy, r, '#334155') + (t < 1 ? '' : lit) + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>`;
+}
+function dC3() {
+  const day = +$('#gc3s').value, th = (day - 1) / 29.5 * 360, a = th * Math.PI / 180;
+  $('#gc3v').textContent = '第 ' + day + ' 天';
+  const ex = 150, ey = 160, R = 92, mx = ex + R * Math.cos(a), my = ey - R * Math.sin(a);
+  let s = RECT(0, 0, 500, 320, '#0f172a', { rx: 10 });
+  [100, 140, 180, 220].forEach(y => s += AR(296, y, 262, y, '#fde047', 2.5));
+  s += T(300, 86, '陽光', { fs: 14, c: '#fde047', a: 'end' });
+  s += CIR(ex, ey, R, 'none', { s: '#475569', sw: 1.5 }) + CIR(ex, ey, 20, '#3b82f6', { s: '#bfdbfe' }) + T(ex, ey + 5, '地', { fs: 14, c: '#fff', a: 'middle' });
+  // 月球：朝太陽（右）的一半亮
+  s += CIR(mx, my, 12, '#334155') + `<path d="M ${mx} ${my - 12} A 12 12 0 0 1 ${mx} ${my + 12} Z" fill="#fef9c3"/>` + `<circle cx="${mx}" cy="${my}" r="12" fill="none" stroke="#94a3b8" stroke-width="1.5"/>`;
+  s += T(ex, 304, '從北極上方往下看（月球逆時針繞）', { fs: 12, c: '#94a3b8', a: 'middle' });
+  s += L(318, 20, 318, 300, '#334155', 1.5);
+  s += moonFace(410, 130, 58, th) + T(410, 40, '從臺灣看到的月亮', { fs: 14, c: '#e2e8f0', a: 'middle' });
+  const name = day === 1 || day === 30 ? '朔（新月）' : day <= 6 ? '眉月' : day <= 8 ? '上弦月' : day <= 14 ? '盈凸月' : day <= 16 ? '望（滿月）' : day <= 21 ? '虧凸月' : day <= 23 ? '下弦月' : '殘月';
+  const rise = (6 + th / 360 * 24) % 24, hh = Math.round(rise) % 24;
+  const tide = [29, 30, 1, 2, 3, 14, 15, 16, 17, 18].includes(day) ? '大潮（潮差大）' : [7, 8, 9, 22, 23, 24].includes(day) ? '小潮（潮差小）' : '大潮和小潮之間';
+  s += T(410, 222, name, { fs: 18, c: '#fde047', a: 'middle' }) + T(410, 248, `月出約 ${hh} 時`, { fs: 14, c: '#e2e8f0', a: 'middle' }) + T(410, 272, tide, { fs: 14, c: '#93c5fd', a: 'middle' });
+  $('#gc3').innerHTML = svg(500, 320, s);
+  $('#gc3r').innerHTML = `農曆第 ${day} 天：<span class="k">${name}</span>，${tide}。` +
+    (day === 1 || day === 30 ? '月球在太陽和地球之間 → 這時才可能發生<b>日食</b>。' : day === 15 || day === 16 ? '地球在太陽和月球之間 → 這時才可能發生<b>月食</b>。'
+      : day <= 14 ? '亮的部分在<b>右邊</b>，一天比一天大。' : '亮的部分在<b>左邊</b>，一天比一天小。');
+}
+$('#gc3s').oninput = dC3; dC3();
+
+// ---------- 小測驗 ----------
+startQuiz([
+  ['地球上的淡水，最多是以哪一種形式存在？', ['冰川（冰層）', '地下水', '河流和湖泊', '大氣中的水氣'], 0, '淡水中冰川最多，其次是地下水；河流、湖泊只占很少。'],
+  ['長期超抽地下水，最不可能出現下列哪一種情形？', ['地下水面上升', '地層下陷', '沿海海水入侵', '井水乾枯'], 0, '抽得比補得快，地下水面會下降，不會上升。'],
+  ['河流彎道的哪一側比較容易被沖刷、河岸後退？', ['凹岸（外側）', '凸岸（內側）', '兩側一樣', '要看季節'], 0, '外側流速快，侵蝕；內側流速慢，堆積成沙洲。'],
+  ['和上游比起來，河流下游河床的石頭通常是？', ['比較小、比較圓', '比較大、有稜角', '比較大、比較圓', '大小形狀都一樣'], 0, '一路搬運、互相碰撞磨損，越到下游越小越圓。'],
+  ['岩石在原地因為溫度變化而裂開，還沒有被搬走，這是？', ['風化', '侵蝕', '搬運', '沉積'], 0, '原地崩解、分解是風化；被帶離原地才是侵蝕。'],
+  ['有明顯層理、裡面可能找到化石的，最可能是哪一類岩石？', ['沉積岩', '火成岩', '變質岩', '三種都一樣'], 0, '沉積岩一層一層堆積而成，生物遺骸可能一起被埋進去。'],
+  ['石灰岩受到高溫高壓，會變成哪一種岩石？', ['大理岩', '花岡岩', '玄武岩', '砂岩'], 0, '石灰岩（沉積岩）變質後是大理岩（變質岩），兩者遇酸都會冒泡。'],
+  ['岩漿在地下深處慢慢冷卻形成的岩石，特徵是？', ['礦物顆粒粗大', '有很多氣孔', '有層理', '有化石'], 0, '冷卻慢，礦物有時間長大，例如花岡岩；氣孔是噴出地表的火山岩才有。'],
+  ['「板塊」指的是哪一個部分的碎塊？', ['岩石圈', '地殼', '軟流圈', '地核'], 0, '岩石圈 ＝ 地殼 ＋ 地函最上部；它浮在軟流圈上移動。'],
+  ['離中洋脊越遠的海洋地殼，年齡通常？', ['越老', '越年輕', '都一樣', '沒有規律'], 0, '新的海洋地殼在中洋脊生成，再被往兩側推開。'],
+  ['板塊互相分離的拉張力，最容易形成哪一種構造？', ['正斷層', '逆斷層', '背斜', '向斜'], 0, '拉張 → 上盤下滑 → 正斷層；逆斷層、背斜、向斜都是擠壓造成。'],
+  ['斷層面往右下方傾斜，哪一塊是上盤？', ['右邊那塊', '左邊那塊', '位置比較高的那塊', '比較厚的那塊'], 0, '壓在斷層面上方的是上盤；斷層面往右下斜，在它上方的是右邊那塊。'],
+  ['擠壓力讓上盤相對往上移動，這是哪一種斷層？', ['逆斷層', '正斷層', '平移斷層', '轉形斷層'], 0, '上盤上移是逆斷層，臺灣的斷層大多屬於這一種。'],
+  ['一條岩脈切過甲、乙兩層岩石，頂端被一個侵蝕面削平，侵蝕面上面蓋著丙層。先後順序是？', ['甲乙沉積 → 岩脈 → 侵蝕 → 丙', '甲乙沉積 → 侵蝕 → 丙 → 岩脈', '岩脈 → 甲乙沉積 → 侵蝕 → 丙', '甲乙沉積 → 丙 → 岩脈 → 侵蝕'], 0, '岩脈切過甲乙所以比它們晚；被削平所以比侵蝕早；丙蓋在侵蝕面上所以最晚。'],
+  ['臺灣島上，歐亞板塊和菲律賓海板塊的交界大約在哪裡？', ['花東縱谷', '中央山脈', '東部海岸線', '西部海岸線'], 0, '花東縱谷以東的海岸山脈屬於菲律賓海板塊。'],
+  ['同一次地震，臺北震度 2 級、花蓮震度 5 弱。下列哪一個說法正確？', ['規模只有一個，兩地震度不同', '花蓮的規模比較大', '臺北的規模比較小', '這是兩次不同的地震'], 0, '規模代表能量，一次地震只有一個；震度是各地搖晃程度。'],
+  ['「光年」是什麼的單位？', ['距離', '時間', '速度', '亮度'], 0, '光走一年的距離。'],
+  ['下列哪一顆是類木行星？', ['土星', '火星', '金星', '水星'], 0, '類木行星是木星、土星、天王星、海王星。'],
+  ['造成四季變化的主要原因是？', ['地軸傾斜著繞太陽公轉', '地球離太陽時遠時近', '地球自轉速度改變', '太陽發出的能量改變'], 0, '地軸傾斜讓直射的緯度在南北回歸線之間移動，改變了日照角度和白天長短。'],
+  ['北半球夏至那天，太陽直射哪裡？', ['北回歸線', '赤道', '南回歸線', '北極圈'], 0, '夏至直射北回歸線（北緯 23.5°），北半球白天最長。'],
+  ['春分那天，太陽從哪個方向升起？', ['正東方', '東偏北', '東偏南', '正南方'], 0, '春分、秋分直射赤道，全球各地都是正東升、正西落。'],
+  ['日食只可能發生在農曆的哪個時候？', ['初一（朔）', '初七、初八（上弦）', '十五、十六（望）', '廿二、廿三（下弦）'], 0, '日食是月球擋在太陽和地球之間，那時是朔。'],
+  ['在臺灣看上弦月，亮的是哪一邊？', ['右半邊', '左半邊', '上半邊', '整個都亮'], 0, '上弦月右半亮、下弦月左半亮。'],
+  ['一個月之中，哪些時候潮差最大（大潮）？', ['朔和望前後', '上弦和下弦前後', '只有望', '每天都一樣'], 0, '朔、望時太陽、地球、月球大約成一直線，引力效果相加，潮差最大。'],
+  ['滿月大約在什麼時候從東方升起？', ['傍晚', '中午', '半夜', '清晨'], 0, '滿月和太陽在地球的兩側，太陽下山時它剛好升起。']
+]);
+</script>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+</body>
+</html>

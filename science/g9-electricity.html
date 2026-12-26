@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國中自然：電學總整理</title>
+<!--
+  國中自然「電學」總整理（國三上第 4 章：4-1 靜電、4-2 電流、4-3 電壓、4-4 電阻與歐姆定律）
+  版型沿用「國中自然-各種力總整理.html」。說明、例題、測驗全部自編，數字以 Python 驗算（2026-12-26）。
+  單一檔案、無外部資源，手機可直接開。只做本機版；要上架須先做風險評估並經使用者確認。
+-->
+<script>try{const b=localStorage.getItem('sum-bg')||'dark';if(b!=='light')document.documentElement.dataset.bg=b}catch(e){document.documentElement.dataset.bg='dark'}</script>
+<!--CSS:BEGIN-->
+<style>
+:root{--bg:#e9edf2;--panel:#f7f9fb;--ink:#1e293b;--muted:#64748b;--line:#d5dce6;--c:#2563eb;--card:#fff;--cardink:#1e293b;--nav:rgba(233,237,242,.95);--pink:#fdeef2;--pinkb:#f3c4d0;--mint:#eef7f2;--mintb:#bfe0d1}
+:root[data-bg=white]{--bg:#ffffff;--panel:#f8fafc;--line:#e2e8f0;--nav:rgba(255,255,255,.95)}
+:root[data-bg=mid]{--bg:#c3ccd7;--panel:#d9e0e8;--line:#b3becc;--card:#edf1f5;--muted:#4b5767;--nav:rgba(195,204,215,.95)}
+:root[data-bg=dark]{--bg:#161d29;--panel:#222c3b;--ink:#e6eaf0;--muted:#a7b1c0;--line:#3a4659;--card:#cfd6df;--nav:rgba(22,29,41,.95);--pink:#e9c9d2;--pinkb:#c98d9f;--mint:#c4ded1;--mintb:#8dbca5}
+:root[data-bg=dark] section.f>.two>div>ul .k,:root[data-bg=dark] .panel>ul .k,:root[data-bg=dark] .one .k{filter:brightness(1.6)}
+.bgsw{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:800;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 5px 3px 11px;margin-top:4px}
+.bgsw button{border:1.5px solid transparent;border-radius:999px;padding:3px 10px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink);background:transparent;display:inline-flex;align-items:center;gap:5px}
+.bgsw button i{width:13px;height:13px;border-radius:50%;border:1.5px solid #94a3b8;display:inline-block}
+.bgsw button.on{border-color:#2563eb;background:var(--card);color:var(--cardink)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ux{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:820px){.ux{grid-template-columns:1fr}}
+.card{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.card h3{margin:0 0 6px;font-size:18.5px}
+.conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}
+.conv input,.conv select{font:inherit;font-weight:800;border:2px solid #2563eb;border-radius:10px;padding:3px 8px;background:#fff;color:#1e293b}
+.conv input{width:110px}
+.cv3{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px;text-align:center}
+.cv3 div{border-radius:10px;background:#eef2ff;padding:6px 4px;font-weight:900;color:#1e293b}
+.cv3 small{display:block;font-weight:700;color:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:17px}
+header{max-width:1120px;margin:0 auto;padding:22px 18px 6px}
+h1{margin:0;font-size:29px}
+.sub{color:var(--muted);font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{border:1.5px solid var(--line);border-radius:999px;padding:3px 13px;font-size:15px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{scrollbar-width:thin;max-width:1120px;margin:0 auto;padding:8px 18px;display:flex;gap:7px;overflow-x:auto}
+.chip{flex:none;border-radius:999px;padding:5px 13px;font-size:15px;font-weight:800;color:#fff;text-decoration:none;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:8px 18px 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:18px;scroll-margin-top:56px}
+.panel>h2{margin:0 0 6px;font-size:22px}
+.zone{margin:30px 0 0;padding:8px 16px;border-radius:14px;font-size:22px;font-weight:900;color:#fff;scroll-margin-top:56px}
+section.f{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:16px 18px;margin-top:22px;scroll-margin-top:56px}
+.fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fh h2{margin:0;font-size:24px}
+.badge{border-radius:8px;padding:1px 9px;font-size:14.5px;font-weight:900;color:#fff;background:var(--c)}
+.badge.gray{background:#64748b}
+.one{font-size:19px;font-weight:900;margin:8px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.fx{display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:20px;font-weight:700;background:var(--card);color:var(--cardink);border:2px solid var(--c);border-radius:12px;padding:4px 14px;margin:4px 6px 4px 0}
+ul.pt{margin:6px 0;padding-left:22px}
+ul.pt li{margin:4px 0}
+.k{color:var(--c);font-weight:900}
+.card .k,.trap .k,.read .k,details .k{filter:none}
+.trap{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb);border-radius:12px;padding:7px 12px;font-size:16px;margin-top:8px}
+.trap b{color:#be123c}
+.vis{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:8px}
+.vis svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:6px 4px 2px;font-size:15.5px;font-weight:800;color:#475569}
+.ctl input[type=range]{width:170px;accent-color:var(--c)}
+.ctl .v{color:var(--c);font-size:17px;min-width:30px;display:inline-block;text-align:center}
+.tg{border:1.5px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.tg.on,.tg:hover{background:var(--c);color:#fff}
+.read{text-align:center;font-size:16.5px;font-weight:800;padding:4px 6px 6px;min-height:2.2em}
+details.ex{margin-top:10px;background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+details.ex summary{cursor:pointer;font-weight:900;color:var(--c)}
+details.ex p{margin:6px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);color:var(--cardink);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.cmp th{background:#334155;color:#fff;white-space:nowrap}
+table.cmp td:first-child{font-weight:900;white-space:nowrap}
+.scroll{overflow-x:auto}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xo div{border-radius:12px;padding:7px 11px;font-size:16px}
+.bad{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb)}.good{background:var(--mint);color:var(--cardink);border:1.5px solid var(--mintb)}
+.bad:before{content:"✗ ";color:#e11d48;font-weight:900}.good:before{content:"✓ ";color:#059669;font-weight:900}
+@media(max-width:600px){.xo{grid-template-columns:1fr}.ctl input[type=range]{width:130px}}
+.quiz .q{font-size:19px;font-weight:900;margin:8px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid #94a3b8;background:var(--card);color:var(--cardink);border-radius:12px;padding:8px 15px;font:inherit;font-weight:800;cursor:pointer}
+.opts button.ok{border-color:#059669;background:#dcfce7;color:#1e293b}
+.opts button.no{border-color:#e11d48;background:#ffe4e6;color:#1e293b}
+.opts button.pick{border-color:#2563eb;background:#dbeafe;color:#1e293b}
+.fb{margin-top:8px;font-size:16.5px;min-height:1.6em}
+.score{font-weight:900;color:#60a5fa}
+#famSvg{overflow-x:auto}#famSvg svg{min-width:640px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:28px}
+</style>
+<!--CSS:END-->
+</head>
+<body>
+<header>
+  <div class="hrow"><h1>⚡ 國中自然：電學總整理</h1>
+  <div class="bgsw" id="bgsw">背景
+    <button data-bgv="white"><i style="background:#fff"></i>白</button>
+    <button data-bgv="light"><i style="background:#e9edf2"></i>淺灰</button>
+    <button data-bgv="mid"><i style="background:#c3ccd7"></i>中灰</button>
+    <button data-bgv="dark"><i style="background:#161d29"></i>深色</button>
+  </div></div>
+  <div class="sub">先看「電的四個量」怎麼串在一起 → 每一節記一句話＋一條公式 → 拖滑桿、按按鈕看圖怎麼變 → 最後做小測驗。</div>
+  <div class="links"><a href="../index.html">← 回學習小站</a><a href="g9-forces.html">🧲 各種力總整理</a><a href="g9-earth-sky.html">🌏 地球與天空總整理</a></div>
+</header>
+<nav><div class="in" id="chips"></div></nav>
+<main>
+
+<!-- ============ 四個量 ============ -->
+<div class="panel" id="family">
+  <h2>🔗 電的四個量：電量 → 電流 → 電壓 → 電阻</h2>
+  <div class="sub">用水來想：電量像「有多少水」、電流像「每秒流過多少水」、電壓像「水位差」、電阻像「水管有多窄」。點方塊可以跳到那一節。</div>
+  <div class="vis" style="margin-top:8px"><div id="famSvg"></div></div>
+  <div class="scroll" style="margin-top:10px"><table class="cmp">
+    <tr><th>量</th><th>符號</th><th>單位</th><th>怎麼來</th><th>用什麼量、怎麼接</th></tr>
+    <tr><td>電量</td><td>Q</td><td>庫侖 C</td><td>帶了多少電荷</td><td>—</td></tr>
+    <tr><td>電流</td><td>I</td><td>安培 A、毫安培 mA</td><td>I ＝ Q ÷ t；1 A ＝ 每秒 1 庫侖</td><td><b>安培計</b>，和待測元件<b>串聯</b></td></tr>
+    <tr><td>電壓</td><td>V</td><td>伏特 V</td><td>推動電荷流動的「電位差」</td><td><b>伏特計</b>，和待測元件<b>並聯</b></td></tr>
+    <tr><td>電阻</td><td>R</td><td>歐姆 Ω</td><td>R ＝ V ÷ I</td><td>量出 V 和 I 再相除</td></tr>
+  </table></div>
+  <div class="ux">
+    <div class="card">
+      <h3>🔁 電流單位換算器</h3>
+      <div class="conv">輸入 <input type="number" id="uv" value="300" step="any"> <select id="uu"><option value="mA">mA</option><option value="A">A</option></select></div>
+      <div class="cv3"><div id="cm">-<small>mA</small></div><div id="ca">-<small>A</small></div></div>
+      <div style="font-size:15px;margin-top:6px">1 A ＝ 1000 mA。mA 換 A：÷ 1000；A 換 mA：× 1000。</div>
+    </div>
+    <div class="card">
+      <h3>⚠️ 代公式前先換單位</h3>
+      <ul class="pt" style="margin:0">
+        <li>V ＝ I × R 裡的 I 要用<b>安培</b>：200 mA 要先寫成 0.2 A。</li>
+        <li>I ＝ Q ÷ t 裡的 t 要用<b>秒</b>：1 分鐘要先寫成 60 秒。</li>
+        <li>例：3 V、200 mA → R ＝ 3 ÷ 0.2 ＝ <b>15 Ω</b>（不是 3 ÷ 200）。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 靜電 ============ -->
+<section class="f" id="e1" style="--c:#db2777">
+  <div class="fh"><span class="badge">4-1</span><h2>① 靜電：會搬家的只有電子</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">物體帶電 ＝ 電子變多（帶負電）或變少（帶正電）。</div>
+      <ul class="pt">
+        <li><span class="k">同性電相斥、異性電相吸</span>；帶電體也會吸引不帶電的輕小物體。</li>
+        <li><span class="k">摩擦起電</span>：兩個物體互相摩擦，電子從一個跑到另一個 → 帶<b>等量、異性</b>電。</li>
+        <li><span class="k">接觸起電</span>：帶電體碰到導體，電分一些過去 → 帶<b>同性</b>電。</li>
+        <li><span class="k">感應起電</span>：帶電體只靠近、不接觸，再接地 → 帶<b>異性</b>電。</li>
+        <li>導體（金屬）裡的電子可以自由移動；絕緣體（塑膠、玻璃）不行。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>「正電荷跑過去了」→ 錯。原子核裡的正電荷不會動，移動的永遠是<b>電子</b>。帶正電是因為電子<b>跑掉了</b>。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g1"></div>
+        <div class="ctl">帶電棒：<button class="tg on" data-rod="-1">帶負電</button><button class="tg" data-rod="1">帶正電</button></div>
+        <div class="ctl"><label>步驟 <span class="v" id="g1v">0</span> <input type="range" id="g1s" min="0" max="4" step="1" value="0"></label></div>
+        <div class="read" id="g1r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>帶正電的玻璃棒靠近不帶電的金屬球，用手碰一下金屬球，先移開手、再移開玻璃棒。金屬球最後帶什麼電？</p>
+    <p>玻璃棒帶正電，會把電子吸過來；手一碰，更多電子從手流進金屬球。移開手後電子回不去 → 金屬球電子變多，帶<b>負電</b>（和玻璃棒相反）。</p>
+  </details>
+</section>
+
+<!-- ============ 電流 ============ -->
+<section class="f" id="e2" style="--c:#2563eb">
+  <div class="fh"><span class="badge">4-2</span><h2>② 電流：每秒流過多少電量</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">電流 ＝ 每 1 秒通過導線截面的電量。</div>
+      <div class="fx">I ＝ Q ÷ t</div>
+      <ul class="pt">
+        <li>單位：安培 A；1 A ＝ 1 秒流過 1 庫侖。</li>
+        <li><span class="k">電流方向</span>：從電池正極出發，經過電路回到負極。</li>
+        <li><span class="k">電子流方向</span>：和電流<b>相反</b>，從負極流向正極。</li>
+        <li>要有電流，電路必須是<b>通路</b>（接成一圈）；斷了一處就是斷路。</li>
+        <li><span class="k">安培計</span>：和待測元件<b>串聯</b>；電流從＋端進、－端出；先用大的檔位試。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>安培計<b>不可以</b>直接接在電池兩端（它的電阻很小，電流太大會燒壞）。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g2"></div>
+        <div class="ctl"><label>電量 Q <span class="v" id="g2qv">12</span> C <input type="range" id="g2q" min="2" max="40" step="2" value="12"></label>
+          <label>時間 t <span class="v" id="g2tv">6</span> 秒 <input type="range" id="g2t" min="1" max="20" step="1" value="6"></label></div>
+        <div class="read" id="g2r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>某導線 1 分鐘內通過 30 庫侖的電量，電流是多少？</p>
+    <p>1 分鐘 ＝ 60 秒 → I ＝ 30 ÷ 60 ＝ <b>0.5 A</b> ＝ 500 mA。</p>
+  </details>
+</section>
+
+<!-- ============ 電壓 ============ -->
+<section class="f" id="e3" style="--c:#d97706">
+  <div class="fh"><span class="badge">4-3</span><h2>③ 電壓：推動電流的「水位差」</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">有電壓（電位差）才推得動電荷；電池就是提供電壓的幫浦。</div>
+      <ul class="pt">
+        <li>單位：伏特 V；一顆乾電池約 1.5 V。</li>
+        <li><span class="k">電池串聯</span>（正極接負極，排成一列）：總電壓<b>相加</b>。</li>
+        <li><span class="k">電池並聯</span>（正接正、負接負）：總電壓和一顆<b>一樣</b>，但可以用比較久。</li>
+        <li><span class="k">伏特計</span>：和待測元件<b>並聯</b>；＋端接靠近電池正極的那一側。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>「電池越多電壓越大」只對<b>串聯</b>成立。並聯再多顆，電壓還是一顆的大小。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g3"></div>
+        <div class="ctl"><button class="tg on" data-bat="s">電池串聯</button><button class="tg" data-bat="p">電池並聯</button>
+          <label>電池 <span class="v" id="g3v">2</span> 顆 <input type="range" id="g3s" min="1" max="4" step="1" value="2"></label></div>
+        <div class="read" id="g3r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>4 顆 1.5 V 的電池，全部串聯和全部並聯，總電壓各是多少？</p>
+    <p>串聯：1.5 × 4 ＝ <b>6 V</b>。並聯：還是 <b>1.5 V</b>。</p>
+  </details>
+</section>
+
+<!-- ============ 歐姆定律 ============ -->
+<section class="f" id="e4" style="--c:#059669">
+  <div class="fh"><span class="badge">4-4</span><h2>④ 電阻與歐姆定律</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">電阻 ＝ 導體「擋住電流」的程度；同一個電阻器，電壓和電流成正比。</div>
+      <div class="fx">V ＝ I × R</div><div class="fx">R ＝ V ÷ I</div>
+      <ul class="pt">
+        <li>I–V 圖（橫軸電壓、縱軸電流）：<b>通過原點的直線</b> ＝ 符合歐姆定律。</li>
+        <li>這張圖上直線<span class="k">越陡，電阻越小</span>（同樣電壓，電流比較大）。橫軸、縱軸對調時要反過來看。</li>
+        <li><span class="k">電阻由導體本身決定</span>：同材質時，越<b>長</b>電阻越大；越<b>粗</b>（截面積大）電阻越小。</li>
+        <li>長度變 2 倍 → 電阻 2 倍；截面積變 2 倍 → 電阻變 1/2。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>多接幾顆電池，電壓、電流都變大，但<b>電阻器的電阻不變</b>。R ＝ V ÷ I 是「量出來」的方法，不是說電壓會改變電阻。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g4"></div>
+        <div class="ctl"><label>電阻 R <span class="v" id="g4rv">3</span> Ω <input type="range" id="g4rs" min="2" max="12" step="1" value="3"></label>
+          <label>電壓 V <span class="v" id="g4vv">6</span> V <input type="range" id="g4vs" min="0" max="12" step="1.5" value="6"></label></div>
+        <div class="read" id="g4r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>一個電阻器接 1 顆 1.5 V 電池時電流 0.5 A。改接 3 顆串聯，電流和電阻各是多少？</p>
+    <p>R ＝ 1.5 ÷ 0.5 ＝ 3 Ω。3 顆串聯是 4.5 V → I ＝ 4.5 ÷ 3 ＝ <b>1.5 A</b>；電阻還是 <b>3 Ω</b>。</p>
+  </details>
+</section>
+
+<!-- ============ 串並聯 ============ -->
+<section class="f" id="e5" style="--c:#7c3aed">
+  <div class="fh"><span class="badge">綜合</span><h2>⑤ 串聯 vs 並聯：電流和電壓怎麼分</h2></div>
+  <div class="two">
+    <div>
+      <div class="one">串聯：一條路，<span class="k">電流處處相同</span>。並聯：分岔路，<span class="k">每條分支電壓相同</span>。</div>
+      <ul class="pt">
+        <li><b>串聯</b>：I 相同；V總 ＝ V₁ ＋ V₂；R總 ＝ R₁ ＋ R₂（越串越大）。</li>
+        <li><b>並聯</b>：V 相同；<b>I總 ＝ I₁ ＋ I₂</b>；總電阻比任何一個都小。</li>
+        <li>並聯的每條分支各自用 I ＝ V ÷ R 算；電阻小的那條電流大。</li>
+        <li>串聯壞一個全部不亮；並聯壞一個其他照亮（家裡的電器是並聯）。</li>
+      </ul>
+      <div class="trap"><b>坑：</b>安培計接在<b>主線</b>量到的是<b>總電流</b>，不是某一條分支的電流。分支電流 ＝ 總電流 − 另一條分支。右圖按「並聯」看 P、Q 兩個位置。</div>
+    </div>
+    <div>
+      <div class="vis"><div id="g5"></div>
+        <div class="ctl"><button class="tg on" data-cir="s">串聯</button><button class="tg" data-cir="p">並聯</button></div>
+        <div class="ctl"><label>R₁ <span class="v" id="g5av">2</span> Ω <input type="range" id="g5a" min="1" max="6" step="1" value="2"></label>
+          <label>R₂ <span class="v" id="g5bv">4</span> Ω <input type="range" id="g5b" min="1" max="6" step="1" value="4"></label></div>
+        <div class="read" id="g5r"></div></div>
+    </div>
+  </div>
+  <details class="ex"><summary>例題（點開）</summary>
+    <p>12 V 電池接兩個並聯的電阻器甲、乙。安培計在主線讀到 5 A，在甲的分支讀到 3 A。乙的電阻是多少？</p>
+    <p>乙的電流 ＝ 5 − 3 ＝ 2 A。並聯電壓都是 12 V → R乙 ＝ 12 ÷ 2 ＝ <b>6 Ω</b>（R甲 ＝ 12 ÷ 3 ＝ 4 Ω）。直接拿 12 ÷ 5 是錯的。</p>
+  </details>
+</section>
+
+<!-- ============ 比較表 ============ -->
+<div class="panel" id="cmp">
+  <h2>📋 兩張表比完</h2>
+  <div class="scroll"><table class="cmp">
+    <tr><th></th><th>串聯</th><th>並聯</th></tr>
+    <tr><td>路徑</td><td>只有一條路</td><td>有分岔，各走各的</td></tr>
+    <tr><td>電流</td><td>處處相同</td><td>主線 ＝ 各分支相加</td></tr>
+    <tr><td>電壓</td><td>總電壓 ＝ 各元件相加</td><td>每條分支都等於電源電壓</td></tr>
+    <tr><td>總電阻</td><td>R₁ ＋ R₂（變大）</td><td>比最小的那個還小</td></tr>
+    <tr><td>一個壞掉</td><td>全部不通</td><td>其他照常</td></tr>
+    <tr><td>電池這樣接</td><td>電壓相加</td><td>電壓不變，比較耐用</td></tr>
+  </table></div>
+  <div class="scroll" style="margin-top:10px"><table class="cmp">
+    <tr><th></th><th>安培計</th><th>伏特計</th></tr>
+    <tr><td>量什麼</td><td>電流（A、mA）</td><td>電壓（V）</td></tr>
+    <tr><td>怎麼接</td><td>和待測元件<b>串聯</b></td><td>和待測元件<b>並聯</b></td></tr>
+    <tr><td>正負</td><td colspan="2">＋端接靠近電池正極的那一側，－端接靠近負極的那一側</td></tr>
+    <tr><td>檔位</td><td colspan="2">不知道大小時先用最大檔位，再往小的換</td></tr>
+    <tr><td>直接接電池</td><td><b>不可以</b>（會燒壞）</td><td>可以（量電池電壓）</td></tr>
+  </table></div>
+</div>
+
+<div class="panel" id="mix">
+  <h2>⚠️ 最容易混在一起的地方</h2>
+  <div class="xo">
+    <div class="bad">帶正電是因為得到正電荷</div><div class="good">是<b>失去電子</b>；會移動的只有電子</div>
+    <div class="bad">感應起電後，和帶電棒帶同一種電</div><div class="good">感應起電帶<b>異性</b>電；接觸起電才帶同性電</div>
+    <div class="bad">電流方向就是電子跑的方向</div><div class="good">電流：正極 → 負極；電子流相反</div>
+    <div class="bad">電池並聯，電壓也會相加</div><div class="good">並聯電壓不變；串聯才相加</div>
+    <div class="bad">電壓加倍，電阻也跟著加倍</div><div class="good">電阻器的電阻不變；加倍的是<b>電流</b></div>
+    <div class="bad">主線上的安培計量到其中一條分支的電流</div><div class="good">主線 ＝ <b>總電流</b> ＝ 各分支相加</div>
+    <div class="bad">並聯越多電阻，總電阻越大</div><div class="good">多一條路更好走，總電阻<b>變小</b>、總電流變大</div>
+    <div class="bad">安培計並聯、伏特計串聯</div><div class="good">安培計<b>串</b>聯、伏特計<b>並</b>聯</div>
+  </div>
+</div>
+
+<!-- ============ 小測驗 ============ -->
+<div class="panel quiz" id="quiz">
+  <h2>🎯 小測驗</h2>
+  <div class="sub">選一個答案，答完會告訴你為什麼。</div>
+  <div class="q" id="qq"></div>
+  <div class="opts" id="qo"></div>
+  <div class="fb" id="qf"></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="tg" id="qn" style="--c:#2563eb">下一題 ›</button><span class="score" id="qs"></span></div>
+</div>
+
+<footer>說明、例題、測驗全部自編；數字經 Python 驗算。圖都是示意圖，不按比例。<br>對應：國三上第 4 章〈靜電現象〉〈電流〉〈電壓〉〈電阻與歐姆定律〉。</footer>
+</main>
+
+<script>
+/*HELPERS:BEGIN*/
+const $ = s => document.querySelector(s);
+const INK = '#1e293b', GRY = '#94a3b8', MUT = '#64748b';
+const FK = window.innerWidth < 600 ? 1.25 : 1;   // 手機上圖會縮小，字放大一點
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${(o.fs || 14) * FK}" font-weight="${o.fw || 800}" fill="${o.c || INK}"${o.a ? ` text-anchor="${o.a}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, c = INK, w = 2, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+const AR = (x1, y1, x2, y2, c, w = 3) => {
+  const Ln = Math.hypot(x2 - x1, y2 - y1); if (Ln < 2) return '';
+  const ux = (x2 - x1) / Ln, uy = (y2 - y1) / Ln, h = Math.min(10, Ln), bx = x2 - ux * h, by = y2 - uy * h;
+  return L(x1, y1, bx, by, c, w) + `<polygon points="${x2},${y2} ${bx - uy * 5.5},${by + ux * 5.5} ${bx + uy * 5.5},${by - ux * 5.5}" fill="${c}"/>`;
+};
+const DOT = (x, y, c, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+const RECT = (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx || 0}" fill="${f}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 2}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
+const svg = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`;
+const f1 = v => String(+(+v).toFixed(2));
+function axes(o) {
+  const { l, t, r, b, x0 = 0, x1, y0 = 0, y1, xs, ys, xl, yl } = o;
+  const X = v => l + (v - x0) / (x1 - x0) * (r - l), Y = v => b - (v - y0) / (y1 - y0) * (b - t);
+  let s = '';
+  xs.forEach(v => { s += L(X(v), t, X(v), b, '#e2e8f0', 1) + T(X(v), b + 16, v, { fs: 12, c: MUT, a: 'middle', fw: 700 }); });
+  ys.forEach(v => { s += L(l, Y(v), r, Y(v), '#e2e8f0', 1) + T(l - 6, Y(v) + 4, v, { fs: 12, c: MUT, a: 'end', fw: 700 }); });
+  s += AR(l, b, r + 12, b, INK, 1.8) + AR(l, b, l, t - 12, INK, 1.8);
+  s += T(r + 10, b + 32, xl, { fs: 13, c: MUT, a: 'end' }) + T(l + 6, t - 4, yl, { fs: 13, c: MUT });
+  return { X, Y, s };
+}
+function bindTg(sel, cb) {
+  const bs = [...document.querySelectorAll(sel)];
+  bs.forEach(b => b.onclick = () => { bs.forEach(x => x.classList.remove('on')); b.classList.add('on'); cb(b); });
+}
+(function () {
+  const btns = [...document.querySelectorAll('#bgsw button')];
+  const set = (v, save) => {
+    if (v === 'light') delete document.documentElement.dataset.bg; else document.documentElement.dataset.bg = v;
+    btns.forEach(b => b.classList.toggle('on', b.dataset.bgv === v));
+    if (save) try { localStorage.setItem('sum-bg', v); } catch (e) {}
+  };
+  btns.forEach(b => b.onclick = () => set(b.dataset.bgv, true));
+  set(document.documentElement.dataset.bg || 'light', false);
+})();
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+// 小測驗：QS ＝ [題目, [選項…], 正解索引, 說明]
+function startQuiz(QS) {
+  let order = [], qi = -1, ok = 0, tot = 0, answered = false;
+  function nextQ() {
+    if (!order.length) order = shuffle(QS.map((_, i) => i));
+    qi = order.pop(); answered = false;
+    const [q, opts, ai] = QS[qi];
+    $('#qq').textContent = q;
+    $('#qo').innerHTML = shuffle(opts.map((o, i) => [o, i])).map(([o, i]) => `<button data-i="${i}">${o}</button>`).join('');
+    $('#qf').textContent = '';
+  }
+  $('#qo').onclick = e => {
+    const b = e.target.closest('button'); if (!b || answered) return;
+    answered = true; tot++;
+    const [, opts, ai, why] = QS[qi], right = +b.dataset.i === ai;
+    [...$('#qo').children].forEach(x => { if (+x.dataset.i === ai) x.classList.add('ok'); });
+    if (right) { ok++; $('#qf').innerHTML = '✓ 答對！' + why; }
+    else { b.classList.add('no'); $('#qf').innerHTML = `✗ 答案是「${opts[ai]}」。` + why; }
+    window.SFX && SFX.judge(right);
+    $('#qs').textContent = `答對 ${ok} / ${tot}`;
+  };
+  $('#qn').onclick = nextQ; nextQ();
+}
+/*HELPERS:END*/
+
+// ---------- 導覽列與四個量 ----------
+const SECS = [ ['family', '四個量', '#334155'], ['e1', '① 靜電', '#db2777'], ['e2', '② 電流', '#2563eb'], ['e3', '③ 電壓', '#d97706'], ['e4', '④ 歐姆定律', '#059669'], ['e5', '⑤ 串並聯', '#7c3aed'], ['cmp', '比較表', '#334155'], ['mix', '易混淆', '#334155'], ['quiz', '小測驗', '#334155']];
+$('#chips').innerHTML = SECS.map(([id, n, c]) => `<a class="chip" href="#${id}" style="background:${c}">${n}</a>`).join('');
+(function () {
+  const node = (x, n, sub, w, c, go) => `<g onclick="location.hash='${go}'" style="cursor:pointer">` + RECT(x - 80, 30, 160, 96, '#fff', { rx: 14, s: c, sw: 3 }) +
+    T(x, 60, n, { fs: 20, c, a: 'middle' }) + T(x, 84, sub, { fs: 14, c: MUT, a: 'middle', fw: 700 }) + T(x, 108, w, { fs: 14, c: INK, a: 'middle' }) + `</g>`;
+  let s = node(100, '電量 Q', '庫侖 C', '有多少水', '#db2777', '#e1') + node(320, '電流 I', '安培 A', '每秒流多少', '#2563eb', '#e2') + node(540, '電壓 V', '伏特 V', '水位差', '#d97706', '#e3') + node(760, '電阻 R', '歐姆 Ω', '水管多窄', '#059669', '#e4');
+  s += AR(184, 78, 236, 78, GRY, 3) + T(210, 68, '÷ 時間', { fs: 13, c: MUT, a: 'middle' });
+  s += L(404, 78, 456, 78, GRY, 3) + L(624, 78, 676, 78, GRY, 3);
+  s += RECT(300, 148, 480, 40, '#334155', { rx: 20 }) + T(540, 175, 'V ＝ I × R　把三個量綁在一起', { fs: 17, c: '#fff', a: 'middle' });
+  s += L(320, 126, 320, 148, GRY, 2) + L(540, 126, 540, 148, GRY, 2) + L(760, 126, 760, 148, GRY, 2);
+  $('#famSvg').innerHTML = svg(860, 200, s);
+})();
+(function () {
+  const fmt = x => (Math.round(x * 10000) / 10000).toString();
+  const run = () => {
+    const v = parseFloat($('#uv').value), u = $('#uu').value, box = { cm: '-', ca: '-' };
+    if (isFinite(v)) { const mA = u === 'mA' ? v : v * 1000; box.cm = fmt(mA); box.ca = fmt(mA / 1000); }
+    for (const id in box) document.getElementById(id).firstChild.nodeValue = box[id];
+  };
+  $('#uv').oninput = run; $('#uu').onchange = run; run();
+})();
+
+// ---------- ① 靜電：感應起電 ----------
+let g1rod = -1;
+function d1() {
+  const st = +$('#g1s').value; $('#g1v').textContent = st;
+  const neg = g1rod < 0, RC = neg ? '#2563eb' : '#e11d48', cx = 280, cy = 135, R = 70;
+  let s = '';
+  // 絕緣架
+  s += L(cx, cy + R, cx, 262, GRY, 6) + L(cx - 40, 264, cx + 40, 264, INK, 4) + T(cx, 284, '絕緣架', { fs: 13, c: MUT, a: 'middle' });
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f1f5f9" stroke="${INK}" stroke-width="2.5"/>`;
+  // 帶電棒（步驟 1–3 在旁邊）
+  if (st >= 1 && st <= 3) {
+    s += RECT(40, cy - 16, 140, 32, RC, { rx: 8, op: .9 });
+    for (let i = 0; i < 5; i++) s += T(62 + i * 26, cy + 6, neg ? '−' : '＋', { fs: 18, c: '#fff', a: 'middle' });
+    s += T(110, cy - 26, neg ? '帶負電的棒' : '帶正電的棒', { fs: 14, c: RC, a: 'middle' });
+  } else s += T(110, cy + 5, st === 0 ? '（棒還沒靠近）' : '（棒已移開）', { fs: 14, c: MUT, a: 'middle' });
+  // 正電荷：固定不動
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + .5; s += T(cx + 36 * Math.cos(a), cy + 36 * Math.sin(a) + 6, '＋', { fs: 17, c: '#e11d48', a: 'middle' }); }
+  // 電子位置
+  const uni = n => [...Array(n)].map((_, k) => { const a = k * 2 * Math.PI / n; return [54 * Math.cos(a), 54 * Math.sin(a)]; });
+  const side = (n, sg) => [...Array(n)].map((_, k) => { const a = (k - (n - 1) / 2) * (n > 6 ? .34 : .42); return [sg * 55 * Math.cos(a), 55 * Math.sin(a)]; });
+  let el;
+  if (st === 0) el = uni(6);
+  else if (st === 1) el = side(6, neg ? 1 : -1);
+  else if (st === 4) el = uni(neg ? 3 : 9);
+  else el = side(neg ? 3 : 9, neg ? 1 : -1);
+  el.forEach(([dx, dy]) => { s += `<circle cx="${cx + dx}" cy="${cy + dy}" r="9" fill="#2563eb"/>` + T(cx + dx, cy + dy + 5, '−', { fs: 15, c: '#fff', a: 'middle' }); });
+  // 手指
+  if (st === 2) {
+    s += L(cx + R + 4, cy, 470, cy, '#f59e0b', 12) + T(440, cy - 14, '手指', { fs: 14, c: '#b45309', a: 'middle' });
+    s += neg ? AR(cx + R + 12, cy + 22, 450, cy + 22, '#2563eb', 3) : AR(450, cy + 22, cx + R + 12, cy + 22, '#2563eb', 3);
+    s += T(412, cy + 44, neg ? '電子流走' : '電子流進來', { fs: 14, c: '#2563eb', a: 'middle' });
+  }
+  const net = st < 2 ? 0 : (neg ? 3 : -3);
+  s += T(cx, 24, net === 0 ? '金屬球：整體不帶電（＋6、−6）' : (neg ? '金屬球：＋6、−3 → 帶正電' : '金屬球：＋6、−9 → 帶負電'), { fs: 15, a: 'middle', c: net === 0 ? INK : (neg ? '#e11d48' : '#2563eb') });
+  $('#g1').innerHTML = svg(500, 295, s);
+  const msg = [
+    '步驟 0：金屬球不帶電，正、負電荷一樣多，均勻分布。',
+    neg ? '步驟 1：負電棒靠近（不接觸）→ 電子被<span class="k">排斥到遠端</span>；靠近棒的一端剩下正電。' : '步驟 1：正電棒靠近（不接觸）→ 電子被<span class="k">吸到近端</span>；遠端剩下正電。',
+    neg ? '步驟 2：手指碰金屬球 → 被排斥的電子<span class="k">經手流走</span>。' : '步驟 2：手指碰金屬球 → 更多電子<span class="k">從手流進來</span>。',
+    '步驟 3：<span class="k">先移開手指</span>，電子就回不來（或出不去）了。',
+    neg ? '步驟 4：再移開棒 → 電子變少，金屬球帶<span class="k">正電</span>（和棒相反）。' : '步驟 4：再移開棒 → 電子變多，金屬球帶<span class="k">負電</span>（和棒相反）。'
+  ];
+  $('#g1r').innerHTML = msg[st];
+}
+$('#g1s').oninput = d1; bindTg('[data-rod]', b => { g1rod = +b.dataset.rod; d1(); }); d1();
+
+// ---------- ② 電流 ----------
+function d2() {
+  const Q = +$('#g2q').value, t = +$('#g2t').value, I = Q / t;
+  $('#g2qv').textContent = Q; $('#g2tv').textContent = t;
+  let s = RECT(40, 90, 420, 70, '#fde68a', { rx: 10, s: '#b45309' });
+  s += L(250, 80, 250, 170, '#b45309', 2, '6 5') + T(250, 72, '導線截面', { fs: 13, c: '#b45309', a: 'middle' });
+  const n = Math.max(1, Math.min(14, Math.round(I * 2)));
+  for (let i = 0; i < n; i++) { const x = 60 + (i % 7) * 56 + (i >= 7 ? 28 : 0), y = i >= 7 ? 142 : 112; s += `<circle cx="${x}" cy="${y}" r="9" fill="#2563eb"/>` + T(x, y + 5, '−', { fs: 15, c: '#fff', a: 'middle' }); }
+  s += AR(60, 40, 440, 40, '#e11d48', 4) + T(250, 30, '電流方向（正極 → 負極）', { fs: 14, c: '#e11d48', a: 'middle' });
+  s += AR(440, 200, 60, 200, '#2563eb', 4) + T(250, 222, '電子流方向（相反）', { fs: 14, c: '#2563eb', a: 'middle' });
+  s += T(22, 130, '＋', { fs: 22, c: '#e11d48', a: 'middle' }) + T(478, 130, '−', { fs: 24, c: '#2563eb', a: 'middle' });
+  s += T(250, 262, `I ＝ ${Q} ÷ ${t} ＝ ${f1(I)} A`, { fs: 19, a: 'middle', c: '#2563eb' });
+  $('#g2').innerHTML = svg(500, 280, s);
+  $('#g2r').innerHTML = `${t} 秒內通過 ${Q} 庫侖 → 電流 <span class="k">${f1(I)} A</span> ＝ ${f1(I * 1000)} mA（電子越擠，代表電流越大）`;
+}
+$('#g2q').oninput = d2; $('#g2t').oninput = d2; d2();
+
+// ---------- ③ 電壓 ----------
+let g3mode = 's';
+function d3() {
+  const n = +$('#g3s').value, ser = g3mode === 's', V = ser ? 1.5 * n : 1.5, I = V / 3;
+  $('#g3v').textContent = n;
+  let s = '';
+  const cell = (x, y) => RECT(x, y, 64, 30, '#fbbf24', { rx: 5, s: INK }) + RECT(x + 64, y + 9, 7, 12, INK) + T(x + 32, y + 21, '1.5 V', { fs: 14, a: 'middle' });
+  if (ser) {
+    const x0 = 250 - (n * 84) / 2;
+    for (let i = 0; i < n; i++) s += cell(x0 + i * 84 + 6, 215) + (i ? L(x0 + i * 84 - 7, 230, x0 + i * 84 + 6, 230, INK, 2.5) : '');
+    s += T(x0 - 2, 212, '−', { fs: 16, c: '#2563eb', a: 'end' }) + T(x0 + n * 84 - 2, 212, '＋', { fs: 15, c: '#e11d48' });
+    s += L(x0 + 6, 230, 50, 230, INK, 2.5) + L(50, 230, 50, 80, INK, 2.5) + L(x0 + n * 84 - 7, 230, 450, 230, INK, 2.5) + L(450, 230, 450, 80, INK, 2.5);
+  } else {
+    for (let i = 0; i < n; i++) { const y = 262 - i * 40 - 30; s += cell(215, y) + L(215, y + 15, 150, y + 15, INK, 2.5) + L(286, y + 15, 350, y + 15, INK, 2.5); }
+    const yt = 262 - (n - 1) * 40 - 15;
+    s += T(196, yt - 12, '−', { fs: 16, c: '#2563eb', a: 'end' }) + T(300, yt - 12, '＋', { fs: 15, c: '#e11d48' });
+    s += L(150, 247, 150, yt, INK, 2.5) + L(350, 247, 350, yt, INK, 2.5) + L(150, 247, 50, 247, INK, 2.5) + L(50, 247, 50, 80, INK, 2.5) + L(350, 247, 450, 247, INK, 2.5) + L(450, 247, 450, 80, INK, 2.5);
+  }
+  s += L(50, 80, 215, 80, INK, 2.5) + L(285, 80, 450, 80, INK, 2.5);
+  const glow = Math.min(1, V / 6);
+  s += `<circle cx="250" cy="80" r="${38 + glow * 22}" fill="#fde047" opacity="${.15 + glow * .5}"/><circle cx="250" cy="80" r="35" fill="#fff7c2" stroke="${INK}" stroke-width="2.5"/>` + T(250, 86, '燈泡 3 Ω', { fs: 13, a: 'middle' });
+  s += T(250, 24, `總電壓 ${f1(V)} V`, { fs: 19, a: 'middle', c: '#b45309' });
+  $('#g3').innerHTML = svg(500, 285, s);
+  $('#g3r').innerHTML = ser ? `${n} 顆串聯：1.5 × ${n} ＝ <span class="k">${f1(V)} V</span> → 燈泡電流 ${f1(V)} ÷ 3 ＝ ${f1(I)} A，${n > 1 ? '比較亮' : '這是一顆的亮度'}`
+    : `${n} 顆並聯：總電壓還是 <span class="k">1.5 V</span> → 燈泡電流 0.5 A，亮度和一顆一樣${n > 1 ? '，但可以亮比較久' : ''}`;
+}
+$('#g3s').oninput = d3; bindTg('[data-bat]', b => { g3mode = b.dataset.bat; d3(); }); d3();
+
+// ---------- ④ 歐姆定律 ----------
+function d4() {
+  const R = +$('#g4rs').value, V = +$('#g4vs').value, I = V / R;
+  $('#g4rv').textContent = R; $('#g4vv').textContent = V;
+  const A = axes({ l: 60, t: 34, r: 440, b: 250, x1: 12, y1: 6, xs: [0, 3, 6, 9, 12], ys: [0, 1, 2, 3, 4, 5, 6], xl: '電壓 V（伏特）', yl: '電流 I（安培）' });
+  let s = A.s;
+  [2, 12].forEach(r => { if (r !== R) s += L(A.X(0), A.Y(0), A.X(12), A.Y(12 / r), '#cbd5e1', 2.5, '6 5') + T(A.X(12) - 4, A.Y(12 / r) - 7, `${r} Ω`, { fs: 13, c: MUT, a: 'end' }); });
+  s += L(A.X(0), A.Y(0), A.X(12), A.Y(12 / R), '#059669', 4) + T(A.X(9), A.Y(9 / R) - 12, `R ＝ ${R} Ω`, { fs: 15, c: '#059669', a: 'end' });
+  s += L(A.X(V), A.Y(0), A.X(V), A.Y(I), '#059669', 1.5, '4 4') + L(A.X(0), A.Y(I), A.X(V), A.Y(I), '#059669', 1.5, '4 4') + DOT(A.X(V), A.Y(I), '#059669', 7);
+  $('#g4').innerHTML = svg(470, 292, s);
+  $('#g4r').innerHTML = V === 0 ? `沒有電壓就沒有電流；但電阻器的電阻還是 <span class="k">${R} Ω</span>` : `V ＝ ${f1(V)} V、R ＝ ${R} Ω → I ＝ ${f1(V)} ÷ ${R} ＝ <span class="k">${f1(I)} A</span>。拖電壓：點沿著同一條線走，<b>R 不變</b>`;
+}
+$('#g4rs').oninput = d4; $('#g4vs').oninput = d4; d4();
+
+// ---------- ⑤ 串並聯 ----------
+let g5mode = 's';
+function d5() {
+  const R1 = +$('#g5a').value, R2 = +$('#g5b').value, V = 6, ser = g5mode === 's';
+  $('#g5av').textContent = R1; $('#g5bv').textContent = R2;
+  const RD = '#e11d48', BL = '#2563eb', PU = '#7c3aed';
+  const res = (x, y, n, r, c) => RECT(x - 45, y - 16, 90, 32, '#fff', { rx: 6, s: c, sw: 3 }) + T(x, y + 5, `${n} ${r} Ω`, { fs: 15, c, a: 'middle' });
+  const bat = RECT(215, 244, 70, 30, '#fbbf24', { rx: 5, s: INK }) + T(250, 265, '6 V', { fs: 15, a: 'middle' }) + T(292, 240, '＋', { fs: 14, c: RD }) + T(208, 240, '−', { fs: 15, c: BL, a: 'end' });
+  let s = bat, msg;
+  if (ser) {
+    const I = V / (R1 + R2);
+    s += L(285, 259, 450, 259, INK, 2.5) + L(450, 259, 450, 70, INK, 2.5) + L(450, 70, 385, 70, INK, 2.5) + L(295, 70, 205, 70, INK, 2.5) + L(115, 70, 50, 70, INK, 2.5) + L(50, 70, 50, 259, INK, 2.5) + L(50, 259, 215, 259, INK, 2.5);
+    s += res(340, 70, 'R₁', R1, BL) + res(160, 70, 'R₂', R2, PU);
+    s += AR(450, 190, 450, 120, RD, 3) + T(444, 160, `${f1(I)} A`, { fs: 14, c: RD, a: 'end' }) + AR(275, 52, 225, 52, RD, 3) + T(250, 42, `${f1(I)} A`, { fs: 14, c: RD, a: 'middle' }) + AR(50, 120, 50, 190, RD, 3) + T(58, 160, `${f1(I)} A`, { fs: 14, c: RD });
+    s += T(340, 108, `V₁ ＝ ${f1(I * R1)} V`, { fs: 14, c: BL, a: 'middle' }) + T(160, 108, `V₂ ＝ ${f1(I * R2)} V`, { fs: 14, c: PU, a: 'middle' });
+    s += T(250, 200, `R總 ＝ ${R1} ＋ ${R2} ＝ ${R1 + R2} Ω`, { fs: 15, a: 'middle' });
+    msg = `串聯：電流處處 <span class="k">${f1(I)} A</span>（6 ÷ ${R1 + R2}）；電壓分成 ${f1(I * R1)} V ＋ ${f1(I * R2)} V ＝ 6 V，電阻大的分到比較多`;
+  } else {
+    const I1 = V / R1, I2 = V / R2, It = I1 + I2;
+    s += L(285, 259, 450, 259, INK, 2.5) + L(450, 259, 450, 60, INK, 2.5) + L(50, 60, 50, 259, INK, 2.5) + L(50, 259, 215, 259, INK, 2.5);
+    s += L(450, 60, 295, 60, INK, 2.5) + L(205, 60, 50, 60, INK, 2.5) + L(400, 60, 400, 150, INK, 2.5) + L(400, 150, 295, 150, INK, 2.5) + L(205, 150, 100, 150, INK, 2.5) + L(100, 150, 100, 60, INK, 2.5);
+    s += res(250, 60, 'R₁', R1, BL) + res(250, 150, 'R₂', R2, PU);
+    s += DOT(345, 60, BL, 8) + T(345, 44, `P：${f1(I1)} A`, { fs: 14, c: BL, a: 'middle' });
+    s += T(345, 172, `${f1(I2)} A`, { fs: 14, c: PU, a: 'middle' }) + AR(375, 150, 310, 150, PU, 3);
+    s += DOT(50, 196, RD, 8) + T(62, 201, `Q：${f1(It)} A`, { fs: 14, c: RD });
+    s += T(250, 108, '兩條分支電壓都是 6 V', { fs: 14, a: 'middle', c: MUT });
+    s += T(440, 201, `R總 ＝ 6 ÷ ${f1(It)} ＝ ${f1(V / It)} Ω`, { fs: 14, a: 'end' });
+    msg = `並聯：P（R₁ 分支）${f1(I1)} A、R₂ 分支 ${f1(I2)} A → Q（主線）<span class="k">${f1(I1)} ＋ ${f1(I2)} ＝ ${f1(It)} A</span>；總電阻 ${f1(V / It)} Ω，比 ${Math.min(R1, R2)} Ω 還小`;
+  }
+  $('#g5').innerHTML = svg(500, 285, s);
+  $('#g5r').innerHTML = msg;
+}
+$('#g5a').oninput = d5; $('#g5b').oninput = d5; bindTg('[data-cir]', b => { g5mode = b.dataset.cir; d5(); }); d5();
+
+// ---------- 小測驗 ----------
+startQuiz([
+  ['10 秒內有 5 庫侖的電量通過導線截面，電流是多少？', ['0.5 A', '2 A', '5 A', '50 A'], 0, 'I ＝ Q ÷ t ＝ 5 ÷ 10 ＝ 0.5 A。'],
+  ['300 mA 等於多少 A？', ['0.3 A', '3 A', '30 A', '0.03 A'], 0, '1 A ＝ 1000 mA，300 ÷ 1000 ＝ 0.3 A。'],
+  ['3 顆 1.5 V 的電池串聯，總電壓是多少？', ['4.5 V', '1.5 V', '0.5 V', '3 V'], 0, '串聯相加：1.5 × 3 ＝ 4.5 V。'],
+  ['3 顆 1.5 V 的電池並聯，總電壓是多少？', ['1.5 V', '4.5 V', '0.5 V', '3 V'], 0, '並聯電壓不變，還是 1.5 V，只是比較耐用。'],
+  ['電阻器兩端電壓 6 V 時電流 2 A，它的電阻是多少？', ['3 Ω', '12 Ω', '8 Ω', '4 Ω'], 0, 'R ＝ V ÷ I ＝ 6 ÷ 2 ＝ 3 Ω。'],
+  ['一個 3 Ω 的電阻器，電壓從 6 V 換成 12 V，它的電阻變成多少？', ['還是 3 Ω', '6 Ω', '1.5 Ω', '12 Ω'], 0, '電阻由導體本身決定，不隨電壓改變；變成 2 倍的是電流。'],
+  ['2 Ω 和 4 Ω 的電阻器串聯，接 6 V 電池，電流是多少？', ['1 A', '3 A', '1.5 A', '4.5 A'], 0, '串聯總電阻 2 ＋ 4 ＝ 6 Ω，I ＝ 6 ÷ 6 ＝ 1 A。'],
+  ['兩個電阻器並聯，主線電流 0.9 A，甲分支電流 0.6 A。乙分支電流是多少？', ['0.3 A', '0.9 A', '1.5 A', '0.6 A'], 0, '主線 ＝ 各分支相加，所以乙 ＝ 0.9 − 0.6 ＝ 0.3 A。'],
+  ['12 V 電池接兩個並聯的電阻器，主線 5 A、甲分支 3 A。乙的電阻是多少？', ['6 Ω', '2.4 Ω', '4 Ω', '1.5 Ω'], 0, '乙的電流 5 − 3 ＝ 2 A，電壓 12 V → 12 ÷ 2 ＝ 6 Ω。'],
+  ['帶負電的棒靠近不帶電的金屬球（沒有碰到），金屬球靠近棒的那一端帶什麼電？', ['正電', '負電', '不帶電', '正負都有可能'], 0, '電子被負電棒排斥到遠端，近端電子變少，所以帶正電。'],
+  ['用帶負電的棒對金屬球做感應起電，完成後金屬球帶什麼電？', ['正電', '負電', '不帶電', '和棒一樣'], 0, '感應起電得到和帶電體相反的電。'],
+  ['要量通過燈泡的電流，安培計要怎麼接？', ['和燈泡串聯', '和燈泡並聯', '直接接電池兩端', '接在開關兩端'], 0, '安培計要讓電流流過它，所以串聯；直接接電池會燒壞。'],
+  ['要量燈泡兩端的電壓，伏特計要怎麼接？', ['和燈泡並聯', '和燈泡串聯', '串在主線上', '拆掉燈泡再接'], 0, '伏特計量的是兩端的電位差，要跨接在兩端（並聯）。'],
+  ['同材質、同粗細的導線，長度變成 2 倍，電阻變成幾倍？', ['2 倍', '1/2 倍', '4 倍', '不變'], 0, '電阻和長度成正比。'],
+  ['同材質、同長度的導線，換成截面積 2 倍的粗線，電阻變成幾倍？', ['1/2 倍', '2 倍', '4 倍', '不變'], 0, '電阻和截面積成反比：越粗越好走。'],
+  ['家裡的電燈和冰箱是怎麼連接的？', ['並聯', '串聯', '有時串聯有時並聯', '沒有連在一起'], 0, '並聯才能各自開關，一個壞掉其他照常，而且每個電器都得到相同的電壓。'],
+  ['摩擦起電時，兩個物體帶電的情形是？', ['等量的異性電', '等量的同性電', '只有一個帶電', '都帶正電'], 0, '電子從一個跑到另一個：一個多了電子帶負電，另一個少了同樣多的電子帶正電。'],
+  ['電路中電子流的方向是？', ['從電池負極經電路到正極', '從電池正極經電路到負極', '兩個方向都有', '不會移動'], 0, '電子帶負電，被正極吸引；電流方向則規定為正極到負極，兩者相反。']
+]);
+</script>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+</body>
+</html>
