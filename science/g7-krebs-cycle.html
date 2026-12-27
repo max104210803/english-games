@@ -175,11 +175,11 @@ QS.forEach(([q,opts,ans,why],i)=>{
 #ov .zoomb{display:none}
 #ov .hint{color:var(--mut);font-size:13px;margin:4px 0 0;text-align:center}
 </style>
-<div id="ov" hidden role="dialog" aria-label="放大查看">
+<div id="ov" hidden role="dialog" aria-modal="true" aria-label="放大查看">
 <div class="top"><button data-z="in">放大 +</button><button data-z="out">縮小 −</button><button data-z="re">還原</button><button data-z="x" style="margin-left:auto">關閉</button></div>
 <div id="stage"><div id="zw"></div></div>
 <div id="octl"></div>
-<p class="hint">雙指或滾輪縮放，單指拖動移動</p>
+<p class="hint">雙指或滾輪縮放，單指拖動移動；鍵盤用 +、− 和方向鍵，Esc 關閉</p>
 </div>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -328,19 +328,25 @@ if(!run2)$('p2').textContent='播放';
 setO2(true);
 
 let last=performance.now();
-function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;draw1(run1?dt:0);draw2(dt);requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(!$('s1')._off)draw1(run1?dt:0);if(!$('s2')._off)draw2(dt);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._off=!e.isIntersecting}),{rootMargin:'80px'});document.querySelectorAll('.box svg').forEach(e=>io.observe(e))}
+document.addEventListener('click',e=>{const c=e.target.closest('.ctl');if(!c)return;const f=cur?cur.fig:c.closest('.fig'),t=f&&f.querySelector('.say,.panel,#st2');if(!t)return;t.setAttribute('aria-live','polite');t.setAttribute('aria-atomic','true');clearTimeout(t._q);t._q=setTimeout(()=>t.setAttribute('aria-live','off'),1500)},true);
 
 /* ===== zoom ===== */
 const ov=$('ov'),stage=$('stage'),zw=$('zw'),octl=$('octl');
+const BG=document.querySelectorAll('body>header,body>nav,body>section');
 let cur=null,s=1,tx=0,ty=0;
 const apply=()=>{zw.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
 const clamp=v=>Math.min(6,Math.max(1,v));
-function open(fig){const box=fig.querySelector('.box'),ctl=fig.querySelector('.ctl');cur={fig,box,ctl,svg:box.querySelector('svg')};zw.appendChild(cur.svg);octl.appendChild(ctl);s=1;tx=0;ty=0;apply();ov.hidden=false;document.body.style.overflow='hidden'}
-function close(){if(!cur)return;cur.box.appendChild(cur.svg);cur.fig.insertBefore(cur.ctl,cur.fig.children[1]||null);cur=null;ov.hidden=true;document.body.style.overflow=''}
+function open(fig){const box=fig.querySelector('.box'),ctl=fig.querySelector('.ctl');cur={fig,box,ctl,svg:box.querySelector('svg')};zw.appendChild(cur.svg);octl.appendChild(ctl);s=1;tx=0;ty=0;apply();ov.hidden=false;document.body.style.overflow='hidden';BG.forEach(e=>e.inert=true);ov.querySelector('[data-z=x]').focus({preventScroll:true})}
+function close(){if(!cur)return;cur.box.appendChild(cur.svg);cur.fig.insertBefore(cur.ctl,cur.fig.children[1]||null);const b=cur.ctl.querySelector('.zoomb');cur=null;ov.hidden=true;document.body.style.overflow='';BG.forEach(e=>e.inert=false);b.focus({preventScroll:true})}
 document.querySelectorAll('.fig').forEach(f=>{f.querySelector('.box').addEventListener('click',()=>open(f));f.querySelector('.zoomb').addEventListener('click',()=>open(f))});
 ov.querySelector('.top').addEventListener('click',e=>{const z=e.target.dataset&&e.target.dataset.z;if(!z)return;if(z==='x')return close();if(z==='re'){s=1;tx=0;ty=0}else s=clamp(s*(z==='in'?1.4:1/1.4));if(s===1){tx=0;ty=0}apply()});
-addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('keydown',e=>{if(!cur||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,D={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[k];
+ if(k==='Escape')return close();
+ if(k==='+'||k==='=')s=clamp(s*1.4);else if(k==='-')s=clamp(s/1.4);else if(k==='0')s=1;else if(D&&s>1){tx+=D[0];ty+=D[1]}else return;
+ if(s===1){tx=0;ty=0}e.preventDefault();apply()});
 const pts=new Map();let d0=0,s0=1;
 const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();s0=s}});
