@@ -22,6 +22,7 @@
 | Wonders of the Sea 海洋闖關 | `practice/wonders-of-the-sea-quest.html` | 五上 Our World Level 5 U1：海洋分層與珊瑚生態科普閱讀、情態助動詞、線索推論、自然發音，6 關 |
 | The Red Watch 閱讀闖關 | `practice/red-watch-quest.html` | 搭配五上 Wonders U5 W1 單字的原創故事（用裝置內建語音朗讀）；故事、題目、插圖皆原創，不含課本原文與圖片 |
 | The New Kid 閱讀闖關 | `practice/new-kid-quest.html` | 搭配五上 Wonders U5 W2 單字的原創故事（用裝置內建語音朗讀）；故事、題目、插圖皆原創 |
+| 國三英文四大題型互動複習 | `practice/g9-grammar-quest.html` | 國三：附加問句、名詞子句、被動語態、慣用語與單字，火柴人圖解＋125 題＋小考；題目與插圖皆原創，用裝置內建語音朗讀 |
 
 ## 📚 學習方法（`guide/`）
 
