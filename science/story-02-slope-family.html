@@ -275,6 +275,37 @@
     <div class="tip">
       <p><b>曲線怎麼辦</b>　位置–時間圖如果是彎的，每一點的陡度都不同。那一點的速度，就是在那一點畫切線，再算切線的斜率。直線和圓的切線，在這裡接起來。</p>
     </div>
+    <div class="q" style="margin:16px 0 0;background:#1c2128">
+      <div class="drill-top">
+        <strong style="color:var(--math);font-size:1.1rem">翻成數學再算</strong>
+        <span id="mdScore" style="color:var(--star);font-weight:700">答對 0 題</span>
+      </div>
+      <div class="drill-q" id="mdQ"></div>
+      <div class="opts row" id="mdOpts"></div>
+      <div class="feedback" id="mdFb"></div>
+      <div style="margin-top:12px;text-align:right"><button class="btn" id="mdNext">下一題 →</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>數學地圖：四篇用到哪些數學<small>哪一張圖看不懂，先找它用的是哪一年的數學，回去翻那一課。</small></h2>
+    <table class="cmp">
+      <thead><tr><th style="width:5.4em">數學單元</th><th>自然課用在哪裡</th><th style="width:4.2em">哪一篇</th></tr></thead>
+      <tbody>
+        <tr><th style="color:var(--math)">國一<br>科學記號</th><td>很大的數字：1 度電 ＝ 3,600,000 焦耳 ＝ 3.6 × 10⁶ 焦耳</td><td>04</td></tr>
+        <tr><th style="color:var(--math)">國一<br>一元一次方程式</th><td>電壓 ＝ 電流 × 電阻，知道兩個求第三個；位能 ＝ 動能，兩邊同除以質量</td><td>03、04</td></tr>
+        <tr><th style="color:var(--math)">國一<br>比、正比和反比</th><td>電流和電壓成正比、和電阻成反比；串聯時電壓照電阻的比去分</td><td>03</td></tr>
+        <tr><th style="color:var(--math)">國一<br>直角坐標</th><td>每一張關係圖：兩個量各放一個軸</td><td>02</td></tr>
+        <tr><th style="color:var(--math)">國二<br>平方根</th><td>力剩 1/9，距離是 3 倍；高度 4 倍，落地速率 2 倍</td><td>01、04</td></tr>
+        <tr><th style="color:var(--math)">國二<br>線型函數</th><td>y ＝ ax ＋ b：位置–時間圖、速度–時間圖、電流–電壓圖</td><td>02、03</td></tr>
+        <tr><th style="color:var(--math)">國三上<br>相似形</th><td>手電筒的光斑：距離 n 倍，面積 n² 倍，所以是平方反比</td><td>01</td></tr>
+        <tr><th style="color:var(--math)">國三上<br>圓和切線</th><td>圓周運動：速度沿切線，向心力指向圓心</td><td>01、02</td></tr>
+        <tr><th style="color:var(--math)">國三下<br>二次函數</th><td>動能和速率的平方成正比（數學還沒教，先預告）</td><td>04</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      <p><b>怎麼用這張表</b>　自然題算錯，不一定是自然沒懂，常常是數學那一步卡住。對照這張表，就知道該回頭補哪一課。</p>
+    </div>
   </div>
 
   <div class="card">
@@ -693,6 +724,52 @@ window.NS = (function () {
     var bs=document.querySelectorAll('#axesBtns .btn');
     for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');b.classList.add('on');mode=b.getAttribute('data-m');draw();};})(bs[i]);
     $('#axesK').oninput=draw;draw();
+  })();
+
+  /* ---------- 翻成數學再算（交會卡片的隨機題；t 可指定題型，檢查用） ---------- */
+  (function(){
+    var right=0,ansd=false;
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+    function n2(v){return String(+(+v).toFixed(2));}
+    function make(t){
+      if(t===undefined)t=pick([0,1,2,3,4]);
+      var q,o,a=0,why;
+      if(t===0){var v=pick([2,3,4,5]),b=pick([10,20,30]);
+        q='阿川出發時已經離家 '+b+' 公尺，之後每秒前進 '+v+' 公尺。x 是時間（秒），y 是離家的距離（公尺），寫成數學式是哪一個？';
+        o=['y ＝ '+v+'x ＋ '+b,'y ＝ '+b+'x ＋ '+v,'y ＝ '+v+'x','y ＝ '+b+'x'];
+        why='每秒多 '+v+' 公尺是斜率 a；一開始就有的 '+b+' 公尺是 b。';}
+      else if(t===1){var ac=pick([2,3,4]),v0=pick([5,6,10]);
+        q='速度–時間圖是直線 y ＝ '+ac+'x ＋ '+v0+'（x 是秒，y 是 m/s）。加速度是多少？';
+        o=[ac+' m/s²',v0+' m/s²',(ac+v0)+' m/s²',(ac*v0)+' m/s²'];
+        why='加速度是斜率 a ＝ '+ac+'；'+v0+' 是一開始的速度。';}
+      else if(t===2){var d=pick([2,3]),V=pick([10,20]),c=pick([50,70,90]);
+        q='空量筒放在秤上是 '+c+' 公克；倒進 '+V+' cm³ 的某種液體後，總質量是 '+(c+d*V)+' 公克。這種液體的密度是多少？';
+        o=[d+' g/cm³',n2((c+d*V)/V)+' g/cm³',n2(1/d)+' g/cm³',n2(c/V)+' g/cm³'];
+        why='斜率 ＝ 質量的變化 ÷ 體積的變化 ＝ '+(d*V)+' ÷ '+V+' ＝ '+d+'。空量筒的 '+c+' 公克是起點 b，要先扣掉。';}
+      else if(t===3){var R=pick([2,4,5]),I=pick([2,3]),U=R*I;
+        q='某條電線的電流–電壓圖是通過原點的直線。電壓 '+U+' 伏特時，電流是 '+I+' 安培。電阻是多少？';
+        o=[R+' 歐姆',n2(I/U)+' 歐姆',(U*I)+' 歐姆',U+' 歐姆'];
+        why='電阻 ＝ 電壓 ÷ 電流 ＝ '+U+' ÷ '+I+' ＝ '+R+'。圖上的斜率是電流 ÷ 電壓，要倒過來。';}
+      else{var b2=pick([2,5,10]);
+        q='一條直線 y ＝ 3x ＋ '+b2+'，沒有通過原點。y 和 x 成正比嗎？';
+        o=['不成正比','成正比','成反比','成平方正比'];
+        why='正比的線一定通過原點（b ＝ 0）。這條線 x 變成 2 倍時，y 不會剛好變成 2 倍。';}
+      return {q:q,o:o,a:a,why:why};
+    }
+    function next(){
+      var Q=make(),correct=Q.o[Q.a];
+      $('#mdQ').textContent=Q.q;ansd=false;$('#mdFb').className='feedback';
+      var box=$('#mdOpts');box.innerHTML='';
+      shuffle(Q.o.slice()).forEach(function(txt){var b=document.createElement('button');b.className='opt';b.textContent=txt;
+        b.onclick=function(){if(ansd)return;ansd=true;var ok=txt===correct;if(window.SFX)SFX.judge(ok);
+          Array.prototype.forEach.call(box.children,function(c){c.disabled=true;if(c.textContent===correct)c.classList.add('correct');});
+          if(!ok)b.classList.add('wrong');else{right++;$('#mdScore').textContent='答對 '+right+' 題';}
+          $('#mdFb').innerHTML=(ok?'✅ 對了。':'❌ 再想一下。')+Q.why;$('#mdFb').className='feedback show';};
+        box.appendChild(b);});
+    }
+    window.__mdMake=make;
+    $('#mdNext').onclick=next;next();
   })();
 
   /* ---------- 換數字再練 ---------- */

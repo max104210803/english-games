@@ -261,6 +261,37 @@
     <div class="tip">
       <p><b>怎麼分正比和反比</b>　兩個量<b>相除</b>的結果不變，是正比；<b>相乘</b>的結果不變，是反比。電壓 ÷ 電流不變，那個值就是電阻；電阻 × 電流不變，那個值就是電壓。</p>
     </div>
+    <div class="q" style="margin:16px 0 0;background:#1c2128">
+      <div class="drill-top">
+        <strong style="color:var(--math);font-size:1.1rem">翻成數學再算</strong>
+        <span id="mdScore" style="color:var(--star);font-weight:700">答對 0 題</span>
+      </div>
+      <div class="drill-q" id="mdQ"></div>
+      <div class="opts row" id="mdOpts"></div>
+      <div class="feedback" id="mdFb"></div>
+      <div style="margin-top:12px;text-align:right"><button class="btn" id="mdNext">下一題 →</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>數學地圖：四篇用到哪些數學<small>哪一張圖看不懂，先找它用的是哪一年的數學，回去翻那一課。</small></h2>
+    <table class="cmp">
+      <thead><tr><th style="width:5.4em">數學單元</th><th>自然課用在哪裡</th><th style="width:4.2em">哪一篇</th></tr></thead>
+      <tbody>
+        <tr><th style="color:var(--math)">國一<br>科學記號</th><td>很大的數字：1 度電 ＝ 3,600,000 焦耳 ＝ 3.6 × 10⁶ 焦耳</td><td>04</td></tr>
+        <tr><th style="color:var(--math)">國一<br>一元一次方程式</th><td>電壓 ＝ 電流 × 電阻，知道兩個求第三個；位能 ＝ 動能，兩邊同除以質量</td><td>03、04</td></tr>
+        <tr><th style="color:var(--math)">國一<br>比、正比和反比</th><td>電流和電壓成正比、和電阻成反比；串聯時電壓照電阻的比去分</td><td>03</td></tr>
+        <tr><th style="color:var(--math)">國一<br>直角坐標</th><td>每一張關係圖：兩個量各放一個軸</td><td>02</td></tr>
+        <tr><th style="color:var(--math)">國二<br>平方根</th><td>力剩 1/9，距離是 3 倍；高度 4 倍，落地速率 2 倍</td><td>01、04</td></tr>
+        <tr><th style="color:var(--math)">國二<br>線型函數</th><td>y ＝ ax ＋ b：位置–時間圖、速度–時間圖、電流–電壓圖</td><td>02、03</td></tr>
+        <tr><th style="color:var(--math)">國三上<br>相似形</th><td>手電筒的光斑：距離 n 倍，面積 n² 倍，所以是平方反比</td><td>01</td></tr>
+        <tr><th style="color:var(--math)">國三上<br>圓和切線</th><td>圓周運動：速度沿切線，向心力指向圓心</td><td>01、02</td></tr>
+        <tr><th style="color:var(--math)">國三下<br>二次函數</th><td>動能和速率的平方成正比（數學還沒教，先預告）</td><td>04</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      <p><b>怎麼用這張表</b>　自然題算錯，不一定是自然沒懂，常常是數學那一步卡住。對照這張表，就知道該回頭補哪一課。</p>
+    </div>
   </div>
 
   <div class="card">
@@ -668,6 +699,52 @@ window.NS = (function () {
     var bs=document.querySelectorAll('#invBtns .btn');
     Array.prototype.forEach.call(bs,function(b){b.onclick=function(){mode=b.dataset.m;Array.prototype.forEach.call(bs,function(q){q.classList.toggle('on',q===b);});$('#invS').value=1;draw();};});
     $('#invS').oninput=draw;draw();
+  })();
+
+  /* ---------- 翻成數學再算（交會卡片的隨機題；t 可指定題型，檢查用） ---------- */
+  (function(){
+    var right=0,ansd=false;
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+    function n2(v){return String(+(+v).toFixed(2));}
+    function make(t){
+      if(t===undefined)t=pick([0,1,2,3]);
+      var q,o,a=0,why,k=pick([2,3]);
+      if(t===0){var R1=pick([2,3,4,6]),I2=pick([1,2,3]),I1=I2*k,R2=R1*k;
+        q='電壓不變。電阻是 '+R1+' 歐姆時，電流是 '+I1+' 安培。把電阻換成 '+R2+' 歐姆，電流變成多少？';
+        o=[I2+' 安培',(I1*k)+' 安培',I1+' 安培',n2(I2/k)+' 安培'];
+        why='電壓固定是反比：電阻變成 '+k+' 倍，電流剩 1/'+k+'，'+I1+' ÷ '+k+' ＝ '+I2+'。';}
+      else if(t===1){var J=pick([0.5,1,2]),U1=pick([3,6]);
+        q='同一個電阻。電壓 '+U1+' 伏特時，電流是 '+J+' 安培。電壓升到 '+(U1*k)+' 伏特，電流變成多少？';
+        o=[n2(J*k)+' 安培',n2(J/k)+' 安培',J+' 安培',n2(J*k*k)+' 安培'];
+        why='電阻固定是正比：電壓變成 '+k+' 倍，電流也變成 '+k+' 倍，'+J+' × '+k+' ＝ '+n2(J*k)+'。';}
+      else if(t===2){
+        o=['正比','反比','平方反比','沒有固定關係'];
+        if(pick([0,1])){var m=pick([2,3,5]);
+          q='量了三次：電壓 '+m+'、'+(2*m)+'、'+(3*m)+' 伏特時，電流是 1、2、3 安培。電流和電壓是哪一種關係？';
+          a=0;why='三次的電壓 ÷ 電流都是 '+m+'。相除不變，是正比。';}
+        else{var P=pick([12,24]);
+          q='量了三次：電阻 2、3、6 歐姆時，電流是 '+(P/2)+'、'+(P/3)+'、'+(P/6)+' 安培。電流和電阻是哪一種關係？';
+          a=1;why='三次的電阻 × 電流都是 '+P+'。相乘不變，是反比。';}}
+      else{var pr=pick([[1,2],[1,3],[2,3],[1,4]]),u=pick([1,2,3]),Ut=(pr[0]+pr[1])*u;
+        q=(pr[0]*10)+' 歐姆和 '+(pr[1]*10)+' 歐姆的電阻串聯，接在 '+Ut+' 伏特的電源上。'+(pr[0]*10)+' 歐姆的電阻分到幾伏特？';
+        o=[(pr[0]*u)+' 伏特',(pr[1]*u)+' 伏特',n2(Ut/2)+' 伏特',Ut+' 伏特'];
+        why='串聯時電流一樣大，電壓照電阻的比 '+pr[0]+' : '+pr[1]+' 去分：'+Ut+' × '+pr[0]+'/'+(pr[0]+pr[1])+' ＝ '+(pr[0]*u)+'。';}
+      return {q:q,o:o,a:a,why:why};
+    }
+    function next(){
+      var Q=make(),correct=Q.o[Q.a];
+      $('#mdQ').textContent=Q.q;ansd=false;$('#mdFb').className='feedback';
+      var box=$('#mdOpts');box.innerHTML='';
+      shuffle(Q.o.slice()).forEach(function(txt){var b=document.createElement('button');b.className='opt';b.textContent=txt;
+        b.onclick=function(){if(ansd)return;ansd=true;var ok=txt===correct;if(window.SFX)SFX.judge(ok);
+          Array.prototype.forEach.call(box.children,function(c){c.disabled=true;if(c.textContent===correct)c.classList.add('correct');});
+          if(!ok)b.classList.add('wrong');else{right++;$('#mdScore').textContent='答對 '+right+' 題';}
+          $('#mdFb').innerHTML=(ok?'✅ 對了。':'❌ 再想一下。')+Q.why;$('#mdFb').className='feedback show';};
+        box.appendChild(b);});
+    }
+    window.__mdMake=make;
+    $('#mdNext').onclick=next;next();
   })();
 
   /* ---------- 換數字再練 ---------- */
