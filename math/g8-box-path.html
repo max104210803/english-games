@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摺一條直線｜盒子表面的最短路 3D 動畫</title>
+<!-- 勾股定理延伸。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目數字皆自編。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:4.8em 1fr 2.2em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="摺一條直線">摺一條直線</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false" data-t="語音旁白">語音旁白</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="長">長</span> <input id="iL" type="range" min="1" max="9" value="9"><output id="oL"></output></label>
+    <label><span data-t="寬">寬</span> <input id="iW" type="range" min="1" max="9" value="8"><output id="oW"></output></label>
+    <label><span data-t="高">高</span> <input id="iH" type="range" min="1" max="9" value="4"><output id="oH"></output></label>
+    <label><span data-t="打開">打開</span> <input id="iK" type="range" min="0" max="100" value="0"><output id="oK"></output></label>
+    <p class="hint" data-t="先改長寬高，猜哪條最短，再把「打開」往右拉，看選到的路是不是變直線。"></p>
+  </div>
+  <div id="routes"></div>
+</div>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "口訣：短短相加，最長的自己一股。": "Remember: add the two short sides; the longest side stands alone.",
+ "換一個 1×1×2 的長盒子，從 A 出發。": "Now try a tall 1×1×2 box, starting from A.",
+ "離 A 最遠的，是對角頂點 B 嗎？顏色越紅越遠。": "Is the opposite corner B the farthest point? Redder means farther.",
+ "不是！最紅的在頂面裡面的 P，不在角落。": "No! The reddest point is P, inside the top face.",
+ "到 P 有四條一樣長的最短路，都約 2.850。": "Four different shortest paths reach P, each about 2.850.",
+ "大房間長 30、寬 12、高 12，螞蟻在左牆。": "A big room: 30 long, 12 wide, 12 high. The ant is on the left wall.",
+ "直直走天花板過去，要 42。": "Going straight across the ceiling takes 42.",
+ "有一條繞來繞去的路，經過五個面。": "Another path winds around and crosses five faces.",
+ "攤平一看，它才是一條直線！": "Unfold the room, and that path is a straight line!",
+ "兩股 32 和 24，斜邊只有 40，比 42 還短。": "The legs are 32 and 24, so it is only 40. That beats 42.",
+ "第二步，連直線，用勾股定理算。": "Step two: draw a straight line and use the Pythagorean theorem.",
+ "最短！": "Shortest!",
+ "這是「從頂點到最遠頂點」時的規則": "This rule is for going from a corner to the farthest corner",
+ "A 到 B：√{8} ≈ 2.828": "A to B: √{8} ≈ 2.828",
+ "A 到 P：√{8.125} ≈ 2.850": "A to P: √{8.125} ≈ 2.850",
+ "P 離頂面靠 B 的兩邊各 1⁄4": "P is 1⁄4 from each top edge that meets at B",
+ "螞蟻": "ant",
+ "糖": "sugar",
+ "螞蟻：左牆正中線上，離天花板 1": "Ant: middle of the left wall, 1 below the ceiling",
+ "糖：右牆正中線上，離地板 1": "Sugar: middle of the right wall, 1 above the floor",
+ "走天花板：1 + 30 + 11 = 42": "Ceiling path: 1 + 30 + 11 = 42",
+ "走天花板：42": "Ceiling path: 42",
+ "穿過五個面：√{32²+24²} = 40": "Five faces: √{32²+24²} = 40",
+ "② 連直線：兩股平方相加，再開根號": "② Draw a straight line: use a² + b² = c²",
+ "看動畫": "Watch",
+ "自己試": "Try it",
+ "播放": "Play",
+ "暫停": "Pause",
+ "重播": "Replay",
+ "語音旁白": "Narration",
+ "全螢幕": "Full screen",
+ "速度": "Speed",
+ "拖曳畫面可以轉動視角，連點兩下恢復。": "Drag the picture to turn the view. Double-click to reset.",
+ "長": "Length",
+ "寬": "Width",
+ "高": "Height",
+ "最短": "shortest",
+ "片長": "Length",
+ "拉動下面的滑桿試試看。": "Move the sliders below.",
+ "一眼看出誰最短": "Spot the shortest",
+ "怪事一：最遠不是對角": "Surprise 1: the farthest point",
+ "怪事二：穿過五個面": "Surprise 2: five faces",
+ "三步驟": "Three steps",
+ "時間軸": "Timeline",
+ "3D 動畫畫面": "3D animation",
+ "摺一條直線": "Fold a Straight Line",
+ "回學習小站": "Home",
+ "一張平平的紙，螞蟻想從 A 走到 B。": "A flat sheet of paper. An ant wants to go from A to B.",
+ "最短的路很簡單：拉一條直線。": "The shortest way is easy: a straight line.",
+ "測量一下，這條線長 15。先記住這個數字。": "The line is 15 long. Keep that number in mind.",
+ "沿著中間那條線，把紙摺起來。": "Now fold the paper along the middle line.",
+ "直線彎了！可是長度沒有變，還是 15。": "The line bends! But its length is still 15.",
+ "補上另外四個面，就是一個完整的盒子。": "Add the other four faces and you have a whole box.",
+ "換個問法：盒子已經摺好，線還沒畫。": "Turn it around: the box is already folded, with no line yet.",
+ "長 9、寬 8、高 4，從 A 到 B 怎麼走最短？": "Length 9, width 8, height 4. What is the shortest way from A to B?",
+ "鑽過盒子裡面約 12.69，可是牠只能在外面走。": "Through the inside is about 12.69, but the ant must stay outside.",
+ "裡面：√{9²+8²+4²} = √{161} ≈ 12.69": "Inside: √{9²+8²+4²} = √{161} ≈ 12.69",
+ "✕ 盒子是關著的": "✕ The box is closed",
+ "那就把盒子打開，回到平平的紙上畫直線。": "So open the box and draw the line on flat paper again.",
+ "打開前面和頂面：兩股 12 和 9，斜邊 15。": "Open the front and top: legs 12 and 9, hypotenuse 15.",
+ "打開左面和頂面：兩股 13 和 8，約 15.26。": "Open the left and top: legs 13 and 8, about 15.26.",
+ "打開前面和右面：兩股 17 和 4，約 17.46。": "Open the front and right: legs 17 and 4, about 17.46.",
+ "甲路：前面 → 頂面": "Route 1: front → top",
+ "乙路：左面 → 頂面": "Route 2: left → top",
+ "丙路：前面 → 右面": "Route 3: front → right",
+ "甲路": "Route 1",
+ "乙路": "Route 2",
+ "丙路": "Route 3",
+ "把三條線拿下來，靠在同一把尺上。": "Take the three lines and lay them along one ruler.",
+ "甲路 15，最短！": "Route 1 is 15. The shortest!",
+ "乙路只多一點點，不算不會知道。": "Route 2 is only a bit longer. You can't tell without the math.",
+ "回到盒子上：甲路在哪裡翻過這條稜？": "Back on the box: where does Route 1 cross this edge?",
+ "離左邊 3 的地方，不是正中間的 4.5。": "At 3 from the left, not at the middle, 4.5.",
+ "硬要走正中間，會變成約 15.20，多了一點。": "Going through the middle takes about 15.20, a little longer.",
+ "在平平的紙上：": "On the flat paper:",
+ "直走 12，橫移 9": "12 forward, 9 across",
+ "所以直走 4，橫移 3": "so 4 forward, 3 across",
+ "甲路 √{225} = 15": "Route 1: √{225} = 15",
+ "走正中間：√{36.25} + √{84.25}": "Middle: √{36.25} + √{84.25}",
+ "把三個算式展開，前面都是同一個 161。": "Expand the three sums. They all start with the same 161.",
+ "差別只在後面：相加的那兩邊，乘起來多大。": "The only difference is the product of the two sides we add.",
+ "最短的兩邊是 4 和 8，乘積最小。": "The two shortest sides, 4 and 8, give the smallest product.",
+ "4×8 最小　→　√{225} = 15 最短": "4×8 is smallest → √{225} = 15 is shortest",
+ "記住三步驟。第一步，打開。": "Remember three steps. Step one: open it up.",
+ "第三步，換別種打開法再比一次。": "Step three: open it another way and compare.",
+ "盒子上的難題，回到紙上就簡單了。": "A hard box problem becomes easy on flat paper.",
+ "① 打開：把走過的兩個面放平": "① Open: lay the two faces flat",
+ "③ 比一比：三種打開法，取最小的": "③ Compare: open it three ways, pick the smallest",
+ "平平的紙": "Flat paper",
+ "摺起來": "Fold it",
+ "反過來想": "Turn it around",
+ "三種打開法": "Three ways to open",
+ "放到尺上比": "On one ruler",
+ "從哪裡翻過去": "Where it crosses",
+ "打開": "Open",
+ "先改長寬高，猜哪條最短，再把「打開」往右拉，看選到的路是不是變直線。": "Change the size and guess the shortest route. Then slide \"Open\" to the right and see if the chosen route becomes straight."
+};
+const tr=s=>lang=="zh"?s:EN[s]??s.replace(/^(長|寬|高) (?=\d)/,(m,k)=>EN[k].toLowerCase()+" ");
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ 長方體：面、鉸鏈、展開、測地直線 ============ */
+// x:0..L(長) y:0..H(高) z:0..W(寬)；A=(0,0,W) 前左下、B=(L,H,0) 後右上
+const NET1={F:null,R:"F",L:"F",T:"F",B:"F",K:"R"},NET2={L:null,T:"L",F:"L",K:"L",B:"L",R:"F"};
+function Box(L,W,H,tree=NET1){
+  const f={F:{n:[0,0,1],o:[0,0,W],u:X,v:Y,w:L,h:H},R:{n:[1,0,0],o:[L,0,W],u:[0,0,-1],v:Y,w:W,h:H},K:{n:[0,0,-1],o:[L,0,0],u:[-1,0,0],v:Y,w:L,h:H},
+    L:{n:[-1,0,0],o:[0,0,0],u:Z,v:Y,w:W,h:H},T:{n:[0,1,0],o:[0,H,W],u:X,v:[0,0,-1],w:L,h:W},B:{n:[0,-1,0],o:[0,0,0],u:X,v:Z,w:L,h:W}};
+  for(const k in f){const g=f[k];g.id=k;g.c=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>add(g.o,add(mul(g.u,a*g.w),mul(g.v,b*g.h))))}
+  return{L,W,H,f,tree,A:[0,0,W],B:[L,H,0]};
+}
+function hinge(bx,c,p){const a=bx.f[c],b=bx.f[p],pt=[0,0,0];for(const g of[a,b])for(let i=0;i<3;i++)if(g.n[i])pt[i]=g.o[i];
+  const ax=cross(a.n,b.n),i=ax.findIndex(v=>v),q=pt.slice();q[i]=[bx.L,bx.H,bx.W][i];return{pt,ax,e1:pt,e2:q}}
+function fold(bx,c,p,k){const h=hinge(bx,c,p);return mm(T4(h.pt),mm(q4(qa(h.ax,k*Math.PI/2)),T4(mul(h.pt,-1))))}
+function chainFlat(bx,ch){const M=[I4()];for(let i=1;i<ch.length;i++)M.push(mm(M[i-1],fold(bx,ch[i],ch[i-1],1)));return M}
+function finish(segs){let s=0;for(const g of segs){g.s0=s;g.len=len(sub(g.b,g.a));s+=g.len;g.d=norm(sub(g.b,g.a))}return{segs,len:s}}
+function geo(bx,ch,S,T){ // 沿 ch 的面攤平，連 S–T 直線，再摺回各面
+  const M=chainFlat(bx,ch),r=bx.f[ch[0]],P=p=>{const d=sub(p,r.o);return[dot(d,r.u),dot(d,r.v)]};
+  const s=P(S),t=P(mp(M[ch.length-1],T)),d=[t[0]-s[0],t[1]-s[1]],pts=[S];
+  for(let i=1;i<ch.length;i++){const h=hinge(bx,ch[i],ch[i-1]),a=P(mp(M[i],h.e1)),b=P(mp(M[i],h.e2)),e=[b[0]-a[0],b[1]-a[1]],w=[a[0]-s[0],a[1]-s[1]];
+    const den=d[0]*e[1]-d[1]*e[0],v=(w[0]*d[1]-w[1]*d[0])/den;pts.push(mix3(h.e1,h.e2,v))}
+  pts.push(T);return finish(ch.map((f,i)=>({f,a:pts[i],b:pts[i+1]})));
+}
+const via=(ch,pts)=>finish(ch.map((f,i)=>({f,a:pts[i],b:pts[i+1]})));
+function place(bx,ks,o={}){ // 每個面的矩陣 M，再整體置中、旋轉、縮放
+  const M={},g=id=>{if(M[id])return M[id];const p=bx.tree[id];return M[id]=p?mm(g(p),fold(bx,id,p,typeof ks=="number"?ks:(ks[id]||0))):I4()};
+  let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+  for(const id in bx.f){if(!(id in bx.tree))continue;g(id);if(o.omit&&o.omit.includes(id))continue;for(const c of bx.f[id].c){const p=mp(M[id],c);for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}}}
+  const ce=mul(add(lo,hi),.5),sc=o.scale||1;
+  return{bx,M,sc,size:sub(hi,lo),G:mm(T4(o.pos||[0,0,0]),mm(q4(o.q||Q0),mm(S4(sc),T4(mul(ce,-1)))))};
+}
+const wp=(pl,f,p)=>mp(pl.G,mp(pl.M[f],p)),wd=(pl,f,d)=>norm(md(pl.G,md(pl.M[f],d)));
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+const TINT={F:[.74,.66,.52],K:[.74,.66,.52],R:[.66,.62,.54],L:[.66,.62,.54],T:[.76,.70,.58],B:[.76,.70,.58]};
+function drawBox(pl,o={}){for(const id in pl.bx.f){if(!(id in pl.bx.tree))continue;const al=(o.al??1)*(o.fa&&id in o.fa?o.fa[id]:1);if(al<.004)continue;const g=pl.bx.f[id],M=mm(pl.G,pl.M[id]);
+  glass.push({M:mm(M,basis(mul(g.u,g.w),mul(g.v,g.h),g.n,g.o)),c:mp(M,mix3(g.c[0],g.c[2],.5)),size:[g.w,g.h],tint:TINT[id],al,hi:(o.hi&&o.hi[id])||0,grid:o.grid??1,heat:(o.heat&&id=="T")?o.heat:0});
+  const r=(o.er||.022);for(let i=0;i<4;i++)rod(mp(M,g.c[i]),mp(M,g.c[(i+1)%4]),r,[.34*al,.27*al,.20*al],.6,.2,al)}}
+const RED=[.93,.30,.05],YEL=[.46,.20,.80],BLU=[0,.47,.44],WHT=[.9,.93,1],GRN=[.4,.95,.6];
+function drawPath(pl,pa,s,col,o={}){const r=o.r||.055,op=o.op??1,e=o.dash;if(op<.01)return;const c=col.map(v=>v*(o.dim??1));if(!e)ball(wp(pl,pa.segs[0].f,pa.segs[0].a),r*1.7,GRN,.8,.3,op);
+  for(const g of pa.segs){const t1=cl((s-g.s0)/g.len);if(t1<=0)continue;const a=wp(pl,g.f,g.a),b=wp(pl,g.f,mix3(g.a,g.b,t1));
+    if(e){const L=len(sub(b,a));for(let q=0;q<L;q+=e*2)rod(mix3(a,b,q/L),mix3(a,b,Math.min(1,(q+e)/L)),r,c,.9,.2,op)}else{rod(a,b,r,c,.9,.2,op);ball(a,r,c,.9,.2,op);ball(b,r,c,.9,.2,op)}}}
+function at(pl,pa,s){s=cl(s,0,pa.len);let i=pa.segs.findIndex(g=>s<=g.s0+g.len+1e-9);if(i<0)i=pa.segs.length-1;const g=pa.segs[i];
+  const q=j=>{const h=pa.segs[j];return{n:wd(pl,h.f,pl.bx.f[h.f].n),d:wd(pl,h.f,h.d)}};let{n,d}=q(i);const R=.42/pl.sc*(pl.antR||1);
+  const near=(j,x)=>{if(j<0||j>=pa.segs.length||x>R)return;const k=q(j),w=.5*(1-x/R);n=norm(mix3(n,k.n,w));d=norm(mix3(d,k.d,w))};
+  near(i+1,g.s0+g.len-s);near(i-1,s-g.s0);return{p:wp(pl,g.f,mix3(g.a,g.b,(s-g.s0)/g.len)),n,d}}
+const ANT=[.50,.17,.08],ANT2=[.30,.09,.05];
+function ant(pl,pa,s,size,idle=0){const{p,n,d}=at(pl,pa,s),z=norm(sub(d,mul(n,dot(d,n)))),x=cross(n,z),B=basis(mul(x,size),mul(n,size),mul(z,size),p);
+  const E=(c,r,col=ANT,g=.9)=>solid(BALL,mm(B,mm(T4(c),S4(...r))),col,0,g),J=(a,b,r,col=ANT2)=>rod(mp(B,a),mp(B,b),r*size,col,0,.6);
+  const ph=2*Math.PI*s*pl.sc/(.36*size)+idle,bob=.012*Math.sin(ph*2);
+  E([0,.18+bob,-.33],[.155,.145,.235]);E([0,.15+bob,-.085],[.045,.06,.05]);E([0,.17+bob,.06],[.085,.09,.15]);E([0,.19+bob,.29],[.12,.10,.125]);
+  for(const k of[-1,1]){E([k*.088,.225+bob,.335],[.03,.035,.035],[.02,.02,.025],1.5);J([k*.05,.16+bob,.39],[k*.015,.13+bob,.47],.014);
+    const w=.03*Math.sin(ph*.5+k);J([k*.04,.24+bob,.38],[k*.12,.36+bob+w,.47],.012);J([k*.12,.36+bob+w,.47],[k*.15,.25+bob-w,.64],.010);
+    for(let i=0;i<3;i++){const q=ph+((i+(k>0?1:0))%2)*Math.PI,zf=[.36,.03,-.36][i]+.09*Math.cos(q),yf=.012+Math.max(0,.08*Math.sin(q)),a=[k*.06,.14+bob,[.13,.05,-.03][i]],kn=[k*.25,.30+yf*.4,mix(a[2],zf,.55)],f=[k*.42,yf,zf];
+      J(a,kn,.019);J(kn,f,.013)}}
+  return p}
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+/* ============ 場景 ============ */
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const BX=Box(9,8,4),BL=Box(9,8,4,NET2),SZ=.7,Y0=-2.4;
+const P={r:geo(BX,["F","T"],BX.A,BX.B),y:geo(BX,["F","R"],BX.A,BX.B),b:geo(BX,["L","T"],BX.A,BX.B)};
+const PC={r:RED,y:YEL,b:BLU},INK=[.06,.16,.30];
+const MID=via(["F","T"],[BX.A,[4.5,4,8],BX.B]);
+const FL={al:1,y:Y0-.03,sh:[2.9,2.6,1,0]};
+const H90=Math.PI/2,flatQ=ch=>ch[0]=="L"?qm(qa(Y,-H90),qm(qa(X,-H90),qa(Y,H90))):ch[1]=="T"?qm(qa(Y,-H90),qa(X,-H90)):qa(X,-H90);
+// 只打開 ch 的兩個面，平放在桌上；k=0 是盒子、k=1 是平的紙
+function pair(bx,ch,k,sc=SZ){const pl=place(bx,{[ch[1]]:k},{scale:sc,q:qs(Q0,flatQ(ch),k),omit:Object.keys(bx.f).filter(f=>!ch.includes(f))});
+  let lo=1e9;for(const f of ch)for(const c of bx.f[f].c)lo=Math.min(lo,wp(pl,f,c)[1]);pl.G=mm(T4([0,Y0+.02-lo,0]),pl.G);return pl}
+const only=(ch,o)=>{const a={};for(const f of"FRKLTB")a[f]=ch.includes(f)?1:o;return a};
+const food=(p,t,s=1)=>{for(const[d,r]of[[[0,0,0],.15],[[.13,-.03,.07],.09],[[-.1,-.02,.1],.1]])ball(add(p,mul(d,s)),r*s,[1,.80,.42],.35+.12*Math.sin(t*3),.5)};
+const ends=(pl,fa="F",fb="R",o={})=>{const a=wp(pl,fa,pl.bx.A),b=wp(pl,fb,pl.bx.B);lab("A",a,{dx:-34,dy:20,size:40,col:CG,al:o.al,...o.a});lab("B",b,{dx:34,dy:-28,size:40,col:"#ffd98a",al:o.al,...o.b});return[a,b]};
+function dims(pl,al,left){const b=pl.bx,u=(s,p,dx,dy,align="center")=>lab(s,p,{dx,dy,size:34,al,align});
+  u("長 "+b.L,wp(pl,"F",[b.L/2,0,b.W]),left?20:-14,42);u("寬 "+b.W,left?wp(pl,"L",[0,0,b.W/2]):wp(pl,"R",[b.L,0,b.W/2]),left?-40:34,38);left?u("高 "+b.H,wp(pl,"F",[b.L,b.H/2,b.W]),30,0,"left"):u("高 "+b.H,wp(pl,"F",[0,b.H/2,b.W]),-30,0,"right")}
+
+const SC=[
+{n:"平平的紙",d:12,c:[[.3,3.7,"一張平平的紙，螞蟻想從 A 走到 B。"],[3.9,7.4,"最短的路很簡單：拉一條直線。"],[7.6,11.7,"測量一下，這條線長 15。先記住這個數字。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-16,pitch:48,dist:21,at:[0,Y0,0]}],[4,{yaw:0,pitch:80,dist:18.5,at:[0,Y0,0]}],[12,{yaw:0,pitch:80,dist:18.5,at:[0,Y0,0]}]]));
+  const pl=pair(BX,["F","T"],1),s=P.r.len*ss(4.2,7.2,t),E=wp(pl,"T",BX.B),A=wp(pl,"F",BX.A);drawBox(pl,{fa:only("FT",0)});if(s>0)drawPath(pl,P.r,s,RED,{r:.06});ant(pl,P.r,Math.max(.05,s),.8,t<4.2?t:0);food(E,t);flush({...FL,sh:[4,3,.5,0]});
+  lab("A",A,{dx:-42,dy:-10,size:42,col:CG,al:ss(.8,1.4,t)});lab("B",E,{dx:42,dy:14,size:42,col:"#ffd98a",al:ss(.8,1.4,t)});
+  lab("15",mix3(A,E,.5),{dx:26,dy:-46,size:54,w:700,col:CR,al:ss(7.6,8.2,t),bg:"rgba(20,28,32,.82)"});flushLabels();
+  txt("摺一條直線",VW/2,110,{size:84,align:"center",w:700,al:ss(.2,.9,t)*(1-ss(3,3.7,t))});}},
+{n:"摺起來",d:13.5,c:[[.3,3.6,"沿著中間那條線，把紙摺起來。"],[5.2,8.8,"直線彎了！可是長度沒有變，還是 15。"],[9.1,13.2,"補上另外四個面，就是一個完整的盒子。"]],
+ f(t){const k=1-ss(1,5.2,t);setCam(kf(t,[[0,{yaw:0,pitch:80,dist:18.5,at:[0,Y0,0]}],[5.4,{yaw:24,pitch:32,dist:18,at:[0,-1.2,0]}],[13.5,{yaw:34,pitch:26,dist:18,at:[0,-1.2,0]}]]));
+  const pl=pair(BX,["F","T"],k),E=wp(pl,"T",BX.B),A=wp(pl,"F",BX.A);drawBox(pl,{fa:only("FT",ss(9.1,10.6,t))});drawPath(pl,P.r,99,RED,{r:.06});ant(pl,P.r,t<5.2?P.r.len:P.r.len*ss(5.4,8.6,t),.8,t);food(E,t);flush({...FL,sh:[2.9,2.6,mix(1,.5,k),0]});
+  lab("A",A,{dx:-40,dy:6,size:42,col:CG});lab("B",E,{dx:40,dy:-16,size:42,col:"#ffd98a"});flushLabels();txt("15",1560,200,{size:80,col:CR,w:700,al:ss(5.4,6,t)*(1-ss(9,9.6,t))});}},
+{n:"反過來想",d:15,c:[[.3,4.2,"換個問法：盒子已經摺好，線還沒畫。"],[4.4,8.6,"長 9、寬 8、高 4，從 A 到 B 怎麼走最短？"],[8.8,14.7,"鑽過盒子裡面約 12.69，可是牠只能在外面走。"]],
+ f(t){setCam({yaw:34+t*.5,pitch:25,dist:18.5,at:[0,-1.2,0],ox:-.16*ss(7.6,9,t)});const pl=pair(BX,["F","T"],0),a=wp(pl,"F",BX.A),b=wp(pl,"T",BX.B),k=ss(9,10.8,t),o=1-ss(.4,2,t);
+  drawBox(pl,{al:1-.45*ss(8.6,9.4,t)});if(o>.01)drawPath(pl,P.r,99,RED,{r:.06,op:o});ant(pl,P.r,.35,.8,t);food(b,t);
+  if(k>0){const e=mix3(a,b,k),n=len(sub(e,a));for(let i=0;i<n;i+=.36)rod(mix3(a,e,i/n),mix3(a,e,Math.min(1,(i+.2)/n)),.035,WHT,.8,.2)}
+  flush(FL);dims(pl,ss(4.2,5,t));lab("A",a,{dx:-40,dy:-14,size:42,col:CG});lab("B",b,{dx:36,dy:-28,size:42,col:"#ffd98a"});flushLabels();
+  const h=ss(10.4,11,t);txt("裡面：√{9²+8²+4²} = √{161} ≈ 12.69",1230,140,{size:38,al:h,col:CD});txt("✕ 盒子是關著的",1230,204,{size:38,al:h,col:CR});}},
+{n:"三種打開法",d:29,c:[[.3,3.4,"那就把盒子打開，回到平平的紙上畫直線。"],[3.8,11,"打開前面和頂面：兩股 12 和 9，斜邊 15。"],[11.6,19,"打開左面和頂面：兩股 13 和 8，約 15.26。"],[19.6,28.7,"打開前面和右面：兩股 17 和 4，約 17.46。"]],
+ f(t){const i=t<11.4?0:t<19.4?1:2,u=t-[3.4,11.4,19.4][i],[key,bx,ch,l1,l2,f1,f2]=[["r",BX,["F","T"],"4+8=12","9","√{(4+8)²+9²}","= √{225} = 15"],["b",BL,["L","T"],"4+9=13","8","√{(4+9)²+8²}","= √{233} ≈ 15.26"],["y",BX,["F","R"],"9+8=17","4","√{(9+8)²+4²}","= √{305} ≈ 17.46"]][i];
+  const back=i<2?ss(6.6,7.5,u):0,k=ss(.7,2.4,u)*(1-back),o1=u<4?1-ss(0,.6,u):i<2?ss(7.5,7.95,u):0,cam0=kf(t,[[0,{yaw:41,pitch:25}],[3.4,{yaw:32,pitch:28}],[10.6,{yaw:32,pitch:28}],[11.9,{yaw:-36,pitch:28}],[18.6,{yaw:-36,pitch:28}],[19.9,{yaw:38,pitch:24}]]);
+  setCam({yaw:cam0.yaw*(1-k),pitch:mix(cam0.pitch,86,k),dist:mix(18.5,19.5,k),at:[0,mix(-1.2,Y0,k),0],ox:-.32*k});
+  const pl=pair(bx,ch,k),pa=P[key],S=wp(pl,ch[0],bx.A),E=wp(pl,ch[1],bx.B),q=ss(2.6,4.2,u);drawBox(pl,{fa:only(ch,o1),hi:{[ch[0]]:.5*k,[ch[1]]:.5*k}});
+  if(q>0)drawPath(pl,pa,pa.len*q,PC[key],{r:.065,op:1-ss(7.5,7.9,i<2?u:0)});if(u>0)ant(pl,pa,Math.max(.05,pa.len*q*(1-back)),.8,u<2.6?u:0);food(E,t);
+  const g=ss(4.2,5,u)*(1-ss(6.4,6.7,i<2?u:0)),C=[E[0],S[1],S[2]],sx=Math.sign(E[0]-S[0]),sz=Math.sign(E[2]-S[2]);
+  if(g>0){const c=[.95,.96,1],up=[0,.04,0],e=.5;rod(add(S,up),add(mix3(S,C,g),up),.045,c,.9,.1);rod(add(C,up),add(mix3(C,E,g),up),.045,c,.9,.1);const m1=add(C,[-sx*e,.04,0]),m2=add(C,[-sx*e,.04,sz*e]),m3=add(C,[0,.04,sz*e]);rod(m1,m2,.03,c,.9,.1,g);rod(m2,m3,.03,c,.9,.1,g)}
+  flush({...FL,sh:[mix(2.9,4,k),2.7,mix(1,.5,k),0]});lab("A",S,{dx:-40,dy:-sz*0+(sz<0?14:-12),size:42,col:CG});lab("B",E,{dx:40,dy:sz<0?-22:18,size:42,col:"#ffd98a"});
+  if(g>0){lab(l1,mix3(S,C,.5),{dy:sz<0?42:-42,size:38,al:g});lab(l2,mix3(C,E,.5),{dx:34,size:38,al:g})}flushLabels();
+  const g2=ss(4.8,5.4,u)*(1-ss(6.4,6.7,i<2?u:0));txt({r:"甲路：前面 → 頂面",b:"乙路：左面 → 頂面",y:"丙路：前面 → 右面"}[key],1330,300,{size:40,col:COL[key],al:ss(1.8,2.4,u)*(1-ss(6.4,6.7,i<2?u:0))});txt(f1,1330,390,{size:44,al:g2});txt(f2,1330,464,{size:44,w:700,col:COL[key],al:g2});}},
+{n:"放到尺上比",d:13,cut:1,c:[[.4,4.4,"把三條線拿下來，靠在同一把尺上。"],[4.8,8.4,"甲路 15，最短！"],[8.6,12.7,"乙路只多一點點，不算不會知道。"]],
+ f(t){setCam({yaw:0,pitch:0,dist:26,at:[0,0,0]});const sc=.86,x0=-7.6,rs=[["r",2.6,Math.atan2(9,12),"甲路","15"],["b",.5,Math.atan2(8,13),"乙路","15.26"],["y",-1.6,Math.atan2(4,17),"丙路","17.46"]],e=ss(1.2,3.6,t);
+  rod([x0,-3.3,0],[x0+18*sc,-3.3,0],.05,[.86,.80,.66],.8,.1);for(let i=0;i<=18;i++)rod([x0+i*sc,-3.3,0],[x0+i*sc,-3.3+(i%5?.25:.5),0],.03,[.86,.80,.66],.8,.1);
+  for(const[k,y,a,,]of rs){const L=P[k].len*sc,an=a*(1-e),p=[x0,y,0],q=[x0+L*Math.cos(an),y+L*Math.sin(an)*.55,0];rod(p,q,.11,PC[k],.95,.1);ball(p,.17,GRN,.8,.2);ball(q,.17,[1,.80,.42],.6,.2);
+   const d=ss(3.6,4.4,t);if(d>0)for(let z=y-.2;z>-3.0;z-=.34)rod([x0+L,z,0],[x0+L,z-.17,0],.018,PC[k].map(v=>v*.5+.4),.8,.1,d*.8)}
+  flush(null);for(const[k,y,,n,v]of rs){lab(n,[x0,y,0],{dx:-34,align:"right",size:42,col:COL[k]});lab(v,[x0+P[k].len*sc,y,0],{dx:28,align:"left",size:46,w:700,col:COL[k],al:ss(3.8,4.4,t)})}
+  for(const n of[0,5,10,15])lab(""+n,[x0+n*sc,-3.3,0],{dy:34,size:32,col:CD});lab("最短！",[x0+15*sc,2.6,0],{dx:lang=="en"?208:172,size:38,al:ss(4.8,5.4,t),col:"#10131a",bg:"#7fe0a0"});flushLabels();}},
+{n:"從哪裡翻過去",d:17,cut:1,c:[[.4,4.6,"回到盒子上：甲路在哪裡翻過這條稜？"],[4.8,9.6,"離左邊 3 的地方，不是正中間的 4.5。"],[9.9,16.7,"硬要走正中間，會變成約 15.20，多了一點。"]],
+ f(t){setCam(kf(t,[[0,{yaw:30,pitch:28,dist:18.5,at:[0,-1.2,0]}],[4.4,{yaw:8,pitch:38,dist:16.5,at:[0,-1.2,0],ox:-.3}],[17,{yaw:2,pitch:40,dist:16.5,at:[0,-1.2,0],ox:-.3}]]));const pl=pair(BX,["F","T"],0),c=P.r.segs[0].b,cw=wp(pl,"F",c),c0=wp(pl,"F",[0,4,8]),mw=wp(pl,"F",[4.5,4,8]),m=ss(10.2,12,t),A=wp(pl,"F",BX.A),E=wp(pl,"T",BX.B);
+  drawBox(pl);drawPath(pl,P.r,99,RED,{r:.055,op:t<4.8?1:.999});ant(pl,P.r,P.r.len*ss(.8,8.6,t),.8);food(E,t);const g=ss(4.8,5.6,t);if(g>0){rod(c0,mix3(c0,cw,g),.06,WHT,.9,.1);ball(cw,.12*g,WHT,.9,.1)}
+  if(m>0){drawPath(pl,MID,MID.len*m,INK,{r:.04,dash:.18});ball(mw,.1*Math.min(1,m*3),INK,.7,.2)}flush(FL);
+  const bg="rgba(20,28,32,.82)";lab("A",A,{dx:-36,dy:18,size:42,col:CG});lab("B",E,{dx:36,dy:-22,size:42,col:"#ffd98a"});lab("3",mix3(c0,cw,.5),{dy:42,size:38,al:g,bg});lab("4.5",mw,{dx:30,dy:44,size:36,al:m,col:CD,bg});flushLabels();
+  const h=ss(6,6.6,t)*(1-ss(9.6,10,t));txt("在平平的紙上：",1230,230,{size:36,col:CD,al:h});txt("直走 12，橫移 9",1230,300,{size:42,al:h});txt("所以直走 4，橫移 3",1230,366,{size:42,al:h});
+  txt("甲路 √{225} = 15",1230,250,{size:42,col:CR,al:ss(10.2,10.8,t)});txt("走正中間：√{36.25} + √{84.25}",1230,326,{size:38,al:ss(11.4,12,t)});txt("≈ 15.20",1230,392,{size:42,al:ss(11.8,12.4,t)});}},
+{n:"一眼看出誰最短",d:17,cut:1,c:[[.4,4,"把三個算式展開，前面都是同一個 161。"],[4.4,9.4,"差別只在後面：相加的那兩邊，乘起來多大。"],[9.8,13.4,"最短的兩邊是 4 和 8，乘積最小。"],[13.6,16.8,"口訣：短短相加，最長的自己一股。"]],
+ f(t){setCam({yaw:26+t*1.4,pitch:27,dist:28,at:[0,-1,0],ox:-.5});const pl=pair(BX,["F","T"],0),k2=ss(9.6,10.4,t);drawBox(pl);drawPath(pl,P.r,99,RED);drawPath(pl,P.y,99,YEL,{op:1-.8*k2});drawPath(pl,P.b,99,BLU,{op:1-.8*k2});const A=wp(pl,"F",BX.A),E=wp(pl,"T",BX.B);food(E,t);flush(FL);dims(pl,1);lab("A",A,{dx:-34,dy:-12,size:40,col:CG});lab("B",E,{dx:32,dy:-26,size:40,col:"#ffd98a"});flushLabels();
+  const x=890;txt("9² + 8² + 4² = 161",x,210,{size:44,col:CD,al:ss(.6,1.2,t)});
+  [["(4+8)²+9²","2×4×8","225",CR],["(4+9)²+8²","2×4×9","233",CB],["(9+8)²+4²","2×9×8","305",CY]].forEach(([a,b,c,col],i)=>{const y=340+i*110,al=ss(1.4+i*.6,2+i*.6,t)*(i?1-.6*k2:1);
+   txt(a,x,y,{size:46,col,al});txt("= 161 +",x+290,y,{size:46,al});const g=ss(4.4,5.2,t);txt(b,x+496,y,{size:46,al,bg:g>.5?"rgba(255,255,255,.16)":null});txt("= "+c,x+700,y,{size:46,al,w:700})});
+  txt("4×8 最小　→　√{225} = 15 最短",x,690,{size:48,col:CG,al:ss(9.8,10.4,t)});txt("這是「從頂點到最遠頂點」時的規則",x,765,{size:32,col:CD,al:ss(13.6,14.2,t)});}},
+{n:"怪事一：最遠不是對角",d:19,cut:1,c:[[.3,4.2,"換一個 1×1×2 的長盒子，從 A 出發。"],[4.4,8.4,"離 A 最遠的，是對角頂點 B 嗎？顏色越紅越遠。"],[8.6,13,"不是！最紅的在頂面裡面的 P，不在角落。"],[13.2,18.8,"到 P 有四條一樣長的最短路，都約 2.850。"]],
+ f(t){const S=2.6,pl=place(B112,0,{scale:S});setCam(kf(t,[[0,{yaw:20,pitch:18,dist:19,at:[0,-.2,0],ox:-.2}],[4.4,{yaw:38,pitch:24,dist:18,at:[0,0,0],ox:-.2}],[8.2,{yaw:36,pitch:52,dist:14,at:[0,1.2,0],ox:-.24}],[13,{yaw:30,pitch:50,dist:14,at:[0,1.2,0],ox:-.24}],[19,{yaw:52,pitch:34,dist:18,at:[0,.1,0],ox:-.24}]]));
+  drawBox(pl,{heat:ss(4.4,5.6,t),grid:0});const p=wp(pl,"T",PF),b=wp(pl,"R",B112.B),a=wp(pl,"F",B112.A),g=ss(8.6,9.3,t);
+  ball(a,.1,GRN,.8,.3);ball(b,.11,[1,.8,.4],.8,.3);if(g>0)ball(p,.06*g,WHT,.8,.3);
+  P4.forEach((q,i)=>drawPath(pl,q,q.len*ss(13.4+i*.7,14.6+i*.7,t),[RED,YEL,BLU,INK][i],{r:.05}));if(t<4.4)ant(pl,P4[0],.12,.7,t*2);
+  flush({...FL,y:-S-.03,sh:[1.1,1.1,1,0]});lab("A",a,{dx:-30,dy:22,size:40,col:CG});lab("B",b,{dx:34,dy:-22,size:40,col:"#ffd98a"});if(t>8.6)lab("P",p,{dx:-58,dy:-6,size:42,al:g,bg:"rgba(8,10,14,.75)"});flushLabels();
+  const x=1210;txt("A 到 B：√{8} ≈ 2.828",x,330,{size:44,col:"#ffd98a",al:ss(6,6.6,t)});txt("A 到 P：√{8.125} ≈ 2.850",x,410,{size:44,al:ss(9.4,10,t)});txt("P 離頂面靠 B 的兩邊各 1⁄4",x,480,{size:34,col:CD,al:ss(10.2,10.8,t)});}},
+{n:"怪事二：穿過五個面",d:23,cut:1,c:[[.3,5,"大房間長 30、寬 12、高 12，螞蟻在左牆。"],[5.2,9,"直直走天花板過去，要 42。"],[9.2,12.8,"有一條繞來繞去的路，經過五個面。"],[13,18,"攤平一看，它才是一條直線！"],[18.2,22.8,"兩股 32 和 24，斜邊只有 40，比 42 還短。"]],
+ f(t){const e=[ss(13,14.6,t),ss(13.6,15.2,t),ss(14.2,15.8,t),ss(14.8,16.4,t)],k=ss(12.8,16.6,t),ks={T:e[0],F:e[1],B:e[2],R:e[3],K:e[0]},Q=qm(qa(Z,-Math.PI/2),qa(Y,Math.PI/2));
+  const pl=place(ROOM,ks,{scale:mix(.36,.335,k),q:qs(Q0,Q,k),omit:k>0?["K"]:null,pos:[0,mix(.2,.9,k),0]});
+  if(k>0&&k<1){const a=place(ROOM,ks,{scale:pl.sc,q:qs(Q0,Q,k),pos:[0,mix(.2,.9,k),0]});pl.G=pl.G.map((v,i)=>mix(a.G[i],v,k))}
+  setCam(kf(t,[[0,{yaw:-34,pitch:20,dist:25}],[5,{yaw:-22,pitch:24,dist:22}],[9,{yaw:12,pitch:26,dist:22}],[12.6,{yaw:28,pitch:20,dist:22}],[14.2,{yaw:14,pitch:10,dist:41}],[15.2,{yaw:5,pitch:4,dist:41}],[17,{yaw:0,pitch:0,dist:29}],[23,{yaw:0,pitch:0,dist:29}]]));
+  drawBox(pl,{grid:0,fa:{K:1-k},er:.025});const d1=ss(5.4,8,t)*(1-0),d2=ss(9.4,12.4,t);
+  drawPath(pl,R42,R42.len*d1,INK,{r:.05,op:t>9.2?mix(1,.0,ss(12,12.8,t)):1});drawPath(pl,R40,R40.len*d2,RED,{r:.065});
+  ant(pl,t<9.2?R42:R40,t<9.2?R42.len*d1:R40.len*(t<16.8?d2:ss(17,21,t)),.75,t<5?t:0);const E=wp(pl,"R",RB),A=wp(pl,"L",RA);food(E,t);ball(A,.09,GRN,.8,.3);
+  const g=ss(18,18.8,t);if(g>0){const C=[E[0],A[1],0];rod(A,mix3(A,C,g),.035,WHT,.8,.2);rod(C,mix3(C,E,g),.035,WHT,.8,.2);lab("32",mix3(A,C,.5),{dy:-40,size:38,bg:"rgba(20,28,32,.82)",al:g});lab("24",mix3(C,E,.5),{dx:42,size:38,al:g});lab("40",mix3(A,E,.5),{dx:-34,dy:42,size:44,bg:"rgba(20,28,32,.82)",al:g,col:CR})}
+  flush({...FL,y:-2.05,sh:[5,1.9,1,0],al:1-ss(12.8,14,t)});lab("螞蟻",A,{dx:-70,dy:-20,size:32,bg:"rgba(20,28,32,.82)",col:CG,al:1-ss(5,5.4,t)});lab("糖",E,{dy:-46,size:32,bg:"rgba(20,28,32,.82)",col:"#ffd98a",al:ss(1.4,2,t)*(1-ss(12.6,13,t))});flushLabels();
+  const al=ss(1.4,2,t)*(1-ss(5,5.4,t));txt("螞蟻：左牆正中線上，離天花板 1",110,130,{size:36,al});txt("糖：右牆正中線上，離地板 1",110,190,{size:36,al});
+  txt("走天花板：1 + 30 + 11 = 42",110,130,{size:42,al:ss(6.6,7.2,t)*(1-ss(12.4,12.9,t))});txt("走天花板：42",110,600,{size:38,col:CD,al:ss(18.4,19,t)});txt("穿過五個面：√{32²+24²} = 40",110,664,{size:38,col:CR,al:ss(19,19.6,t)});}},
+{n:"三步驟",d:12.5,cut:1,c:[[.4,3.4,"記住三步驟。第一步，打開。"],[3.6,6.2,"第二步，連直線，用勾股定理算。"],[6.4,9,"第三步，換別種打開法再比一次。"],[9.2,12.2,"盒子上的難題，回到紙上就簡單了。"]],
+ f(t){const k=ss(.8,2.8,t)*(1-ss(9.4,11.4,t)),ch=["F","T"];setCam({yaw:32*(1-k),pitch:mix(28,84,k),dist:25+3*Math.sin(Math.PI*k),at:[0,mix(-1.2,Y0,k),0],ox:-.55});const pl=pair(BX,ch,k),q=ss(3.6,5.4,t),A=wp(pl,"F",BX.A),E=wp(pl,"T",BX.B);
+  drawBox(pl,{fa:only(ch,t<5?1-ss(.2,.8,t):ss(11.4,12,t))});if(q>0)drawPath(pl,P.r,P.r.len*q,RED,{r:.065});ant(pl,P.r,Math.max(.05,P.r.len*q),.85,t<3.6?t:0);food(E,t);flush({...FL,sh:[mix(2.9,4,k),2.7,mix(1,.5,k),0]});
+  ["① 打開：把走過的兩個面放平","② 連直線：兩股平方相加，再開根號","③ 比一比：三種打開法，取最小的"].forEach((s,i)=>txt(s,900,330+i*110,{size:46,al:ss(.6+i*3.1,1.3+i*3.1,t),col:[CR,CB,CY][i]}));}}
+];
+var B112,PF,P4,ROOM,RA,RB,R40,R42;
+B112=Box(1,1,2);PF=[.75,2,.25];P4=[["F","T"],["L","T"],["F","R","T"],["L","K","T"]].map(c=>geo(B112,c,B112.A,PF));
+ROOM=Box(30,12,12,{L:null,T:"L",F:"T",B:"F",R:"B",K:"T"});RA=[0,11,6];RB=[30,1,6];R40=geo(ROOM,["L","T","F","B","R"],RA,RB);R42=geo(ROOM,["L","T","R"],RA,RB);
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試 ============ */
+const $=id=>document.getElementById(id);const RT={r:{n:"甲路：前面 → 頂面",ch:["F","T"],e:b=>[b.H,b.W,b.L]},b:{n:"乙路：左面 → 頂面",ch:["L","T"],e:b=>[b.H,b.L,b.W]},y:{n:"丙路：前面 → 右面",ch:["F","R"],e:b=>[b.L,b.W,b.H]}};
+let pick="r",labS=0;
+function labDraw(){const L=+$("iL").value,W=+$("iW").value,H=+$("iH").value,k=ss(0,100,+$("iK").value),bx=Box(L,W,H,pick=="b"?NET2:NET1),ch=RT[pick].ch,[p,q,w]=RT[pick].e({L,W,H});
+  const sF=Math.min(15/(p+q),8/w),s0=8/Math.hypot(L,W,H),sc=mix(s0,sF,k),pl=pair(bx,ch,k,sc);
+  setCam({yaw:mix(pick=="b"?-36:36,0,k),pitch:mix(26,86,k),dist:mix(18,19.5,k),at:[0,mix(Y0+H*s0/2,Y0,k),0]});
+  drawBox(pl,{fa:only(ch,1-ss(0,.12,k)),hi:{[ch[0]]:.5,[ch[1]]:.5}});
+  for(const n in RT){if(n!=pick&&k>.12)continue;const a=geo(bx,RT[n].ch,bx.A,bx.B);drawPath(pl,a,1e9,PC[n],{r:n==pick?.075:.04,op:n==pick?1:.5*(1-ss(0,.12,k))});if(n==pick)ant(pl,a,a.len*labS,.7)}
+  food(wp(pl,ch[1],bx.B),labS*9);flush({...FL,sh:[L*s0/2*.9,W*s0/2*.9,1-.6*k,0]});
+  lab("A",wp(pl,ch[0],bx.A),{dx:-36,dy:-14,size:42,col:CG});lab("B",wp(pl,ch[1],bx.B),{dx:34,dy:-26,size:42,col:"#ffd98a"});if(k<.12)dims(pl,1-ss(0,.12,k),pick=="b");flushLabels()}
+function labList(){const b={L:+$("iL").value,W:+$("iW").value,H:+$("iH").value};for(const c of"LWH")$("o"+c).value=b[c];$("oK").value=$("iK").value;
+  const r=Object.keys(RT).map(k=>{const[p,q,s]=RT[k].e(b);return{k,p,q,s,n:(p+q)**2+s*s}}),m=Math.min(...r.map(x=>x.n));
+  $("routes").innerHTML=r.map(x=>{const v=Math.sqrt(x.n),I=Number.isInteger(v);return`<button class="rt" data-k="${x.k}" aria-pressed="${x.k==pick}" style="border-left-color:${COL[x.k]}"><span>${tr(RT[x.k].n)}${x.n==m?` <i>${tr("最短")}</i>`:""}</span><b>√((${x.p}+${x.q})²+${x.s}²) = √${x.n} ${I?"= "+v:"≈ "+v.toFixed(2)}</b></button>`}).join("");
+  $("routes").querySelectorAll("button").forEach(e=>e.onclick=()=>{pick=e.dataset.k;labList();$("routes").querySelector(`[data-k=${pick}]`).focus();dirty=true})}
+
+/* ============ 播放控制 ============ */
+let mode="A",T=9,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+$("voice").onclick=()=>{talk=!talk;$("voice").setAttribute("aria-pressed",talk);cue=null;if(!talk&&synth)synth.cancel()};if(!synth)$("voice").hidden=true;
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iL","iW","iH","iK"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;if(e.pointerType=="mouse")view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
