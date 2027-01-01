@@ -20,6 +20,8 @@ button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
 #stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
 #stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}
 #stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#vbtn{position:absolute;right:10px;top:10px;padding:7px 13px;font-size:15px;line-height:1.2;border-radius:999px;background:rgba(16,19,26,.8);color:#e9edf3;border:1px solid rgba(255,255,255,.35)}#vbtn[aria-pressed=true]{background:#e9edf3;color:#10131a}
+@media(max-width:760px){#vbtn{right:5px;top:5px;padding:3px 9px;font-size:11px;min-height:0;min-width:0}}
 #stage:fullscreen canvas{width:min(100vw,177.78vh)}
 #big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
 #cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
@@ -49,11 +51,11 @@ input[type=range]{accent-color:var(--blu);height:30px}
 <div class="wrap">
 <header><h1 data-t="放大 k 倍・自然科篇">放大 k 倍・自然科篇</h1>
 <div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><button id="lang" lang="en">English</button></div></header>
-<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button></div>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button><button id="vbtn" aria-pressed="false">🔈 語音旁白：關</button></div>
 <p id="cap" aria-live="off"></p>
 <div id="ctlA">
   <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
-  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false" data-t="語音旁白">語音旁白</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false">🔈 語音旁白：關</button><button id="full" data-t="全螢幕">全螢幕</button></div>
   <div id="chaps"></div>
   <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
 </div>
@@ -298,13 +300,17 @@ let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false
 const synth=window.speechSynthesis;
 function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
-function ui(){$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function ui(){vUI();$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
 function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
 function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
 SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
 $("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
 $("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
-$("voice").onclick=()=>{talk=!talk;$("voice").setAttribute("aria-pressed",talk);cue=null;if(!talk&&synth)synth.cancel()};if(!synth)$("voice").hidden=true;
+/* 旁白開關有兩顆：畫面右上角 #vbtn（全螢幕也在）和下方 #voice。手機瀏覽器要在點按的當下先發聲一次，之後才准自動念，所以開啟時立刻念一句。 */
+function vUI(){const s=lang=="en"?(talk?"🔊 Narration: on":"🔈 Narration: off"):(talk?"🔊 語音旁白：開":"🔈 語音旁白：關");for(const id of["voice","vbtn"]){const e=$(id);if(e&&e.textContent!=s){e.textContent=s;e.setAttribute("aria-pressed",talk)}}}
+function vSet(on){if(on&&!synth){alert(lang=="en"?"This browser has no built-in voice. Please open this page in Chrome or Safari.":"這個瀏覽器沒有內建語音，請改用 Chrome 或 Safari 開啟這一頁。");return}talk=on;if(synth)synth.cancel();
+  if(talk){if(playing&&cue)say(cue);else{const u=new SpeechSynthesisUtterance(lang=="en"?"Narration on":"語音旁白已開啟");u.lang=lang=="en"?"en-US":"zh-TW";u.rate=rate;synth.speak(u)}}vUI()}
+for(const id of["voice","vbtn"]){const e=$(id);if(e)e.onclick=()=>vSet(!talk)}
 $("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
 function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
   $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
