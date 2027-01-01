@@ -795,7 +795,9 @@ window.DECK = window.DECK || [];
             const c1 = 120, cy = 108, r1 = 36 * 2.2, r2 = N2 * 2.2, c2 = c1 + r1 + r2 + 7;
             let s = gear(c1, cy, 36, '#ddd6fe') + gear(c2, cy, N2, '#bbf7d0');
             s += TX(c1, cy + r1 + 30, '大齒輪 36 齒 ↻ 順時鐘', { fs: 13, c: VIO, anchor: 'middle' });
-            s += TX(c2, cy + r2 + 30, `${N2} 齒 ↺ 逆時鐘`, { fs: 13, c: GRN, anchor: 'middle' });
+            // 小齒輪的標籤放右邊，才不會壓到大齒輪；36 齒時右邊放不下，改放下面
+            s += N2 < 36 ? TX(c2 + r2 + 16, cy + 5, `${N2} 齒 ↺ 逆時鐘`, { fs: 13, c: GRN })
+              : TX(c2, cy + r2 + 30, `${N2} 齒 ↺ 逆時鐘`, { fs: 13, c: GRN, anchor: 'middle' });
             s += TX(220, 262, `大輪轉 2 圈：36 × 2 ＝ ${N2} × ${fmt(n2)}`, { fs: 17, c: INK, anchor: 'middle' });
             s += TX(220, 286, `小齒輪轉 ${fmt(n2)} 圈，方向相反`, { fs: 15, c: RED, anchor: 'middle' });
             h.querySelector('#fig').innerHTML = svg('0 0 440 296', s);
