@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在家小實驗：先猜、動手、畫成圖</title>
+<style>
+:root{--bg:#e6eaed;--card:#f4f6f7;--in:#fff;--ink:#22303a;--sub:#566570;--line:#c6ced4;--acc:#1f6f8b;--acc2:#d9e9ef;--good:#2e7d4f;--goodb:#dcefe2;--bad:#b3372f;--badb:#f6dfdc;--warn:#8a5a00;--warnb:#fbeecb;--a:#2f6fb5;--b:#c2571a}
+[data-theme=dark]{--bg:#1b1f24;--card:#242a32;--in:#1c2128;--ink:#ece8de;--sub:#a9b2bc;--line:#3b434d;--acc:#6fb3e0;--acc2:#22384a;--good:#6fd596;--goodb:#1d3a28;--bad:#ff8a80;--badb:#3d2224;--warn:#f0c768;--warnb:#3b3118;--a:#7fb4f5;--b:#f0a35e}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;line-height:1.75;padding:0 14px 90px}
+.wrap{max-width:800px;margin:0 auto}
+header{padding:16px 0 6px}
+header h1{font-size:1.6rem;margin:6px 0 4px;line-height:1.4}
+header p{margin:0;color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;min-height:46px;cursor:pointer;font-weight:700}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+button.small{min-height:40px;padding:5px 12px;font-size:.95rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav button{padding:6px 4px;line-height:1.35}
+nav small{display:block;font-weight:400;font-size:.82rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h2{margin:0 0 6px;font-size:1.2rem}
+.card h3{margin:14px 0 4px;font-size:1.05rem;color:var(--acc)}
+.card p{margin:6px 0}
+ul,ol{margin:4px 0;padding-left:1.4em}
+.steps{list-style:none;padding:0}
+.steps label{display:flex;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--in);cursor:pointer}
+.steps input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--acc)}
+.steps label.did{opacity:.6}
+.safe{background:var(--warnb);border-color:var(--warn)}
+.safe h2{color:var(--warn)}
+.vars{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.vars b{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--acc2);font-size:.95rem}
+input[type=number]{width:5.4em;max-width:100%;font:inherit;text-align:center;padding:6px 4px;border:1.5px solid var(--line);border-radius:8px;background:var(--in);color:var(--ink)}
+svg{display:block;width:100%;max-width:560px;height:auto;margin:8px auto;background:var(--in);border:1px solid var(--line);border-radius:10px}
+svg text{font-weight:700}
+.msg{padding:10px 14px;border-radius:10px;background:var(--acc2);margin:8px 0}
+.msg.good{background:var(--goodb)}.msg.warn{background:var(--warnb)}
+details{border-top:1px solid var(--line);padding:8px 0 2px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.foot{color:var(--sub);font-size:.92rem;margin-top:22px}
+a{color:var(--acc)}
+.only-print{display:none}
+@media(max-width:480px){html{font-size:17px}th,td{padding:5px 3px}nav button{padding:4px 2px}nav small{font-size:.78rem}input[type=number]{width:4.4em}}
+@media print{
+  :root,[data-theme=dark]{--bg:#fff;--card:#fff;--in:#fff;--ink:#000;--sub:#333;--line:#888;--acc:#000;--acc2:#eee;--warnb:#fff;--warn:#000}
+  html{font-size:13px} body{padding:0} nav,.no-print,#sfx-toggle{display:none!important} .only-print{display:block}
+  .card{break-inside:avoid;padding:8px 10px;margin:8px 0} .steps label.did{opacity:1}
+  .steps label{padding:3px 8px;margin:3px 0} input[type=number]{border:0;height:1.9em;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="row no-print" style="justify-content:space-between">
+    <a href="../index.html">← 學習小站</a>
+    <button class="small" id="theme">🌙 深色背景</button>
+  </div>
+  <h1>🔬 在家小實驗：先猜、動手、畫成圖</h1>
+  <p class="no-print">四個實驗，用家裡找得到的東西就能做。把量到的數字填進來，頁面會幫你畫圖，告訴你結果和課本合不合。</p>
+  <div class="card safe no-print" style="margin-bottom:4px"><p><b>⚠️ 請和大人一起做。</b>每個實驗都先讀「先看安全」，再開始動手。步驟還在試做修正中，哪裡不順就停下來，找大人討論。</p></div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<p class="foot no-print">紀錄只存在這台裝置的瀏覽器裡，不會上傳。實驗和說明都是自編的；和課本說法不同時，以課本為準。</p>
+</div>
+
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+<script>
+(function(){
+"use strict";
+var KEY="homelab-31",st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){st={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function S(id){return st[id]||(st[id]={v:{},done:{}});}
+function val(id,k){var x=S(id).v[k];return x===undefined||x===""||isNaN(+x)?null:+x;}
+function f(v,n){return String(+(+v).toFixed(n===undefined?1:n));}
+function T(x,y,s,c,a,z){return '<text x="'+x+'" y="'+y+'" font-size="'+(z||15)+'" fill="'+(c||"var(--ink)")+'" text-anchor="'+(a||"start")+'">'+s+"</text>";}
+function L(x1,y1,x2,y2,c,w,d){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||"var(--ink)")+'" stroke-width="'+(w||2)+'"'+(d?' stroke-dasharray="'+d+'"':"")+' stroke-linecap="round"/>';}
+function inp(k,ph,label){return '<input type="number" inputmode="decimal" step="any" data-k="'+k+'" placeholder="'+(ph||"")+'" aria-label="'+label+'">';}
+
+/* ---------- 實驗內容 ---------- */
+var EXP=[
+{id:"band",ic:"🪢",tab:"橡皮筋秤",t:"用橡皮筋做一支秤",link:"國二下 力的測量、彈簧",
+ q:"掛的東西重 2 倍，橡皮筋也會多伸長 2 倍嗎？",
+ need:["橡皮筋 1 條（細的比較好拉）","迴紋針 2 個","小塑膠袋或紙杯（當吊籃）","10 元硬幣 20 枚（每枚約 7.5 公克）","尺、膠帶、筆"],
+ vars:[["操作","掛上去的重量"],["應變","橡皮筋的長度"],["控制","同一條橡皮筋、同一個量法"]],
+ guess:["會，剛好 2 倍","會伸長，但不一定剛好 2 倍","不管掛多重都伸長一樣多"],
+ steps:["把一個迴紋針用膠帶牢牢貼在桌緣，讓橡皮筋垂下來，下面再勾一個迴紋針和袋子。","袋子還沒放硬幣時，量橡皮筋上端到下端的長度，填在 0 枚那一格。","放 5 枚硬幣，等它不晃，再量一次長度。","一次多放 5 枚，量到 20 枚。眼睛要和刻度一樣高。","最後拿出硬幣，改放一個橡皮擦或小玩具，量長度，用你畫的圖查它多重。"],
+ safe:["橡皮筋可能會斷掉彈出來，臉不要湊近，最好戴眼鏡。","長度快到原來的 2 倍就停，不要再加。","下面墊一條毛巾，硬幣掉下來才不會砸到腳。"],
+ why:["彈簧在限度內，<b>伸長量</b>和外力成正比，圖是一條通過原點的直線。注意是伸長量，不是全長。","橡皮筋不是彈簧，常常一開始比較好拉，後來變緊，圖會彎一點。所以你的圖不直，不一定是做錯。","彈簧秤就是利用這個關係：先用已知的重量畫好刻度，再反過來查未知的重量。"],
+ more:"換一條粗的橡皮筋，或把兩條並排一起掛，同樣的重量會伸長比較多還是比較少？"},
+{id:"lift",ic:"🛗",tab:"電梯體重計",t:"帶體重計搭電梯",link:"國三上 2-2 牛頓第二運動定律",
+ q:"下樓快到站的時候，體重計的讀數會變大還是變小？",
+ need:["指針式體重計（電子式量完會鎖住數字，看不到變化）","手機，用來錄影","一部電梯，樓層多一點比較好"],
+ vars:[["操作","電梯的狀態：起步、中間、快到站"],["應變","體重計的讀數"],["控制","同一個人、站著不動、手不扶東西"]],
+ guess:["變大","變小","不變"],
+ steps:["電梯停著時站上體重計，記下讀數。","站好不要動。請另一個人從上往下錄指針。","搭上樓，樓層選遠一點。","再搭下樓，一樣錄影。","回家慢慢重播影片，找出六個時刻的讀數，填進表裡。"],
+ safe:["找大人一起去，挑沒有人要搭的時間，有人來就先讓他們用。","不要在電梯裡跳，也不要擋門。","體重計靠牆放，不要放在門口絆到人。"],
+ why:["體重計量到的是<b>地板推你的力</b>，不是你的體重變了。","加速度向上（上樓剛起步、下樓快到站），推力比重力大，讀數變大。加速度向下就變小。","中間等速，加速度是 0，讀數和停著的時候一樣。看的是加速度的方向，不是往上還是往下走。"],
+ more:"比較兩部不同的電梯。哪一部起步時讀數變得比較多？它的加速度是比較大還是比較小？"},
+{id:"see",ic:"⚖️",tab:"尺的蹺蹺板",t:"用尺做蹺蹺板",link:"國三上 3-3 力矩與靜力平衡",
+ q:"左邊 2 枚硬幣，離支點 5 公分。右邊只放 1 枚，要放在離支點幾公分？",
+ need:["30 公分的尺 1 支（直的、硬的）","六角鉛筆 1 支（當支點）","一樣的硬幣 5 枚以上","膠帶","橡皮擦或小東西 1 個"],
+ vars:[["操作","左邊的硬幣數和距離"],["應變","右邊平衡時的距離"],["控制","同一種硬幣、支點位置不變"]],
+ guess:["2.5 公分","5 公分","10 公分"],
+ steps:["用膠帶把鉛筆黏在桌上，不要讓它滾。","尺橫放在鉛筆上，左右移動，找到不放硬幣也會平的位置。這一點就是支點，記下刻度。","照表格放左邊的硬幣，再慢慢移動右邊的硬幣，直到尺變平。","量右邊硬幣的<b>中心</b>到支點的距離，填進表裡。","三次做完，換成橡皮擦，算出它有多重。"],
+ safe:["硬幣不要放進嘴巴，弟弟妹妹在旁邊時要收好。","尺翹起來時不要把臉靠太近。"],
+ why:["力矩 ＝ 力 × 力臂。兩邊力矩相等，尺就不會轉。","硬幣都一樣重，所以可以直接用「枚數 × 距離」來比。","支點選在尺自己平衡的位置，尺的重量力臂是 0，就不用算進去。","量到的數字差一點很正常：硬幣有寬度，鉛筆的邊也有寬度，平衡點會有一小段範圍。"],
+ more:"如果支點不放在尺的平衡點，改放在 10 公分的刻度上，不放硬幣時它會往哪邊倒？要把硬幣放在哪一邊才救得回來，一枚夠不夠？"},
+{id:"mag",ic:"🧭",tab:"磁針畫磁場",t:"用指南針畫出磁力線",link:"國三下 2-1 磁鐵與磁場",
+ q:"指南針放在磁鐵中間的正上方，磁針的 N 極會指向哪裡？",
+ need:["條形磁鐵 1 個（兩端是 N 和 S；冰箱軟磁鐵不行）","小指南針 1 個","白紙、筆、膠帶","沒有指南針：縫衣針 1 支、一小片保麗龍、一碗水"],
+ vars:[["操作","指南針放的位置"],["應變","磁針 N 極指的方向"],["控制","磁鐵不動，附近沒有其他磁鐵和鐵製品"]],
+ guess:["指向磁鐵的 N 極那一邊","指向磁鐵的 S 極那一邊","指向上面，離開磁鐵"],
+ steps:["先把磁鐵收遠，看指南針的哪一端指北，那一端就是 N 極。","把磁鐵橫放在白紙中間，N 極朝左，用膠帶固定，描出外框。","把指南針放在圖上的 8 個位置，一次一個，在紙上畫出 N 極指的方向。","在下面的圖上點箭頭，轉成你看到的方向。","8 個都填好，按「和理論比一比」。再把紙上的箭頭連成平滑的線。"],
+ safe:["小顆強力磁鐵吞下去非常危險，不要讓小小孩碰到。","磁鐵離手機、提款卡、機械錶遠一點。","用針的時候請大人在旁邊，做完數一數，把針收好。"],
+ why:["磁針 N 極指的方向，就是那個地方的<b>磁場方向</b>。","在磁鐵外面，磁力線從 N 極出來，繞回 S 極。所以磁鐵兩端的磁針方向一樣，正上方和正下方則相反過來。","越靠近兩端，磁力線越密，磁場越強。","方向有一點偏，可能是地球磁場，或桌子裡有鐵。換個地方再試一次。"],
+ more:"沒有指南針的話自己做一個：用磁鐵的同一端，朝同一個方向摩擦縫衣針 30 次，放在保麗龍片上讓它浮在水面。等它停下來，和手機的指南針比一比，方向差多少？"}
+];
+
+/* ---------- 四個紀錄區 ---------- */
+var REC={};
+
+/* 1 橡皮筋：伸長量對重量 */
+REC.band={
+ form:function(){
+  var h='<p>每枚 10 元硬幣約 7.5 公克，重量約 7.5 gw。</p><table><tr><th>硬幣</th><th>重量 (gw)</th><th>長度 (cm)</th><th>伸長量 (cm)</th></tr>';
+  for(var i=0;i<5;i++)h+="<tr><td>"+i*5+" 枚</td><td>"+f(i*37.5)+"</td><td>"+inp("L"+i,"","放 "+i*5+" 枚時的長度")+'</td><td data-e="'+i+'">－</td></tr>';
+  return h+"</table><p>未知物品掛上去時，長度是 "+inp("u","","未知物品的長度")+" cm</p>";},
+ ex:{L0:8,L1:8.7,L2:9.5,L3:10.1,L4:10.6,u:9.2},
+ show:function(R){
+  var w=[],e=[],L0=val("band","L0"),bad="",i,s="";
+  for(i=0;i<5;i++){var l=val("band","L"+i),c=$('[data-e="'+i+'"]',R);
+   if(l===null||L0===null){c.textContent="－";continue;}
+   c.textContent=f(l-L0,2);w.push(i*37.5);e.push(l-L0);
+   if(e.length>1&&e[e.length-1]<=e[e.length-2]&&!bad)bad=i*5+" 枚的長度沒有比前一次長，再量一次看看。";}
+  var mx=Math.max.apply(null,e.concat([0.5])),step=mx<=1?0.25:mx<=2?0.5:mx<=5?1:mx<=10?2:5,top=Math.ceil(mx/step-1e-9)*step,X=function(v){return 62+v*2.9;},Y=function(v){return 250-v/top*205;};
+  for(i=0;i*step<=top+1e-9;i++)s+=L(62,Y(i*step),510,Y(i*step),"var(--line)",1)+T(54,Y(i*step)+5,f(i*step,2),"var(--sub)","end",14);
+  for(i=0;i<5;i++)s+=T(X(i*37.5),270,f(i*37.5),"var(--sub)","middle",14);
+  s+=L(62,250,520,250)+L(62,250,62,28)+T(62,20,"伸長量 (cm)","var(--sub)")+T(520,290,"重量 (gw)","var(--sub)","end");
+  var out="",lin=false;
+  if(w.length>=2){
+   var a=0,b=0;w.forEach(function(x,j){a+=x*e[j];b+=x*x;});var k=b?a/b:0;
+   if(k>0)s+=L(X(0),Y(0),X(150),Math.max(26,Y(k*150)),"var(--sub)",2,"6 6");
+   s+='<polyline fill="none" stroke="var(--a)" stroke-width="3" points="'+w.map(function(x,j){return X(x)+","+Y(e[j]);}).join(" ")+'"/>';
+   w.forEach(function(x,j){s+='<circle cx="'+X(x)+'" cy="'+Y(e[j])+'" r="6" fill="var(--a)"/>';});
+   if(bad)out='<div class="msg warn">'+bad+"</div>";
+   else if(w.length===5){
+    var dev=Math.max.apply(null,w.map(function(x,j){return Math.abs(e[j]-k*x);}))/e[4],half=e[2]/e[4];lin=dev<=0.06&&Math.abs(1/half-2)<=0.2;
+    out='<div class="msg '+(lin?"good":"")+'">'+(lin?"<b>很接近通過原點的直線</b>：伸長量和重量差不多成正比。":"<b>圖彎彎的，沒有成正比。</b>"+(half>0.5?"前半段伸長比較多，越到後面越緊。":"後半段伸長比較多，越到後面越鬆。")+"橡皮筋常常這樣。")+
+     "<br>20 枚的重量是 10 枚的 2 倍，伸長量是 "+(e[2]>0?f(e[4]/e[2],2):"－")+" 倍。虛線是「如果成正比」的樣子。</div>";
+   }else out='<div class="msg">已經有 '+w.length+" 個點，5 個都量完就會告訴你是不是正比。</div>";
+   var u=val("band","u");
+   if(u!==null&&!bad){var d=u-L0,g=null;for(i=1;i<w.length;i++)if(d>=e[i-1]&&d<=e[i]){g=w[i-1]+(d-e[i-1])/(e[i]-e[i-1])*(w[i]-w[i-1]);break;}
+    if(g!==null){s+=L(62,Y(d),X(g),Y(d),"var(--b)",2.5,"5 4")+L(X(g),Y(d),X(g),250,"var(--b)",2.5,"5 4")+'<circle cx="'+X(g)+'" cy="'+Y(d)+'" r="7" fill="var(--b)"/>';
+     out+='<div class="msg good">未知物品伸長 '+f(d,2)+' cm，從圖上查到約 <b>'+f(g,0)+" gw</b>。廚房有秤的話，拿去對答案。</div>";}
+    else out+='<div class="msg warn">未知物品的伸長量不在你量過的範圍裡，圖查不到。換一個'+(d<0?"重":"輕")+"一點的東西。</div>";}
+  }
+  return {svg:'<svg viewBox="0 0 540 300" role="img" aria-label="橡皮筋伸長量和重量的關係圖">'+s+"</svg>",msg:out||'<div class="msg">先填 0 枚的長度，再填 5 枚的長度，圖就會出現。</div>',
+   ans:w.length===5&&!bad?(lin?0:1):null};}
+};
+
+/* 2 電梯體重計 */
+var PH=["上樓剛起步","上樓中間","上樓快到站","下樓剛起步","下樓中間","下樓快到站"],SG=[1,0,-1,-1,0,1];
+REC.lift={
+ form:function(){
+  var h="<p>電梯停著時的讀數 "+inp("r","","停著時的讀數")+' kgw</p><table><tr><th>時刻</th><th>讀數 (kgw)</th><th>差多少</th><th>加速度約</th></tr>';
+  PH.forEach(function(p,i){h+="<tr><td>"+p+"</td><td>"+inp("p"+i,"",p+"的讀數")+'</td><td data-d="'+i+'">－</td><td data-a="'+i+'">－</td></tr>';});
+  return h+"</table>";},
+ ex:{r:50,p0:53,p1:50,p2:47.5,p3:47,p4:50,p5:52.5},
+ show:function(R){
+  var r=val("lift","r"),n=0,ok=0,wrong=[],s="",i,mxd=1,v=[];
+  for(i=0;i<6;i++){v[i]=val("lift","p"+i);if(r!==null&&v[i]!==null)mxd=Math.max(mxd,Math.abs(v[i]-r));}
+  s+=L(20,140,540,140,"var(--sub)",2,"6 6")+T(24,24,"比停著時重 ↑","var(--sub)")+T(24,268,"比停著時輕 ↓","var(--sub)");
+  for(i=0;i<6;i++){
+   var D=$('[data-d="'+i+'"]',R),A=$('[data-a="'+i+'"]',R),x=62+i*84;
+   s+=T(x,292,PH[i].slice(0,2),"var(--ink)","middle",14)+T(x,310,PH[i].slice(2),"var(--ink)","middle",14);
+   if(!(r>0)||v[i]===null){D.textContent=A.textContent="－";continue;}
+   var d=v[i]-r,a=d/r*10;n++;D.textContent=(d>0?"＋":d<0?"－":"")+f(Math.abs(d));A.textContent=Math.abs(a)<0.05?"0":(a>0?"向上 ":"向下 ")+f(Math.abs(a));
+   var got=Math.abs(d)<=r*0.01?0:d>0?1:-1;if(got===SG[i])ok++;else wrong.push(PH[i]);
+   var hh=Math.abs(d)/mxd*88,c=got===SG[i]?"var(--a)":"var(--b)";
+   s+=hh<1?'<circle cx="'+x+'" cy="140" r="6" fill="'+c+'"/>':'<rect x="'+(x-20)+'" y="'+(d>0?140-hh:140)+'" width="40" height="'+hh+'" rx="4" fill="'+c+'"/>';
+   s+=T(x,d>0||hh<1?132-(hh<1?4:hh):140+hh+18,f(v[i]),"var(--ink)","middle",15);}
+  var m;
+  if(!(r>0))m='<div class="msg">先填電梯停著時的讀數。</div>';
+  else if(n<6)m='<div class="msg">已經填了 '+n+" 個時刻，六個都填完再看整體。</div>";
+  else if(ok===6)m='<div class="msg good"><b>六個時刻都和理論一樣。</b>起步和到站剛好相反，上樓和下樓也剛好相反。加速度用 10 × 差多少 ÷ 停著的讀數 估算，單位 m/s²。</div>';
+  else m='<div class="msg warn">有 '+ok+" 個和理論一樣。不一樣的是："+wrong.join("、")+"。重播影片再看一次：手有沒有扶東西、身體有沒有動、指針有沒有還在晃。</div>";
+  var l=v[5];
+  return {svg:'<svg viewBox="0 0 560 322" role="img" aria-label="六個時刻的讀數和停著時比較">'+s+"</svg>",msg:m,ans:r>0&&l!==null?(Math.abs(l-r)<=r*0.01?2:l>r?0:1):null};}
+};
+
+/* 3 尺的蹺蹺板 */
+var TR=[[2,5,1],[3,4,2],[4,3,1]];
+REC.see={
+ form:function(){
+  var h="<table><tr><th>左邊</th><th>右邊</th><th>你量到 (cm)</th><th>左力矩</th><th>右力矩</th></tr>";
+  TR.forEach(function(t,i){h+="<tr><td>"+t[0]+" 枚，離 "+t[1]+" cm</td><td>"+t[2]+" 枚</td><td>"+inp("d"+i,"","第 "+(i+1)+" 次右邊的距離")+"</td><td>"+t[0]*t[1]+'</td><td data-t="'+i+'">－</td></tr>';});
+  return h+"</table><p class='sub'>力矩用「枚數 × 公分」來比。</p><h3>算橡皮擦多重</h3><p>10 元硬幣 "+inp("n","","硬幣枚數")+" 枚，離支點 "+inp("x","","硬幣離支點的距離")+" cm；橡皮擦離支點 "+inp("y","","橡皮擦離支點的距離")+" cm</p>";},
+ ex:{d0:9.7,d1:6.2,d2:11.6,n:2,x:6,y:5},
+ show:function(R){
+  var s="",n=0,good=0,i,far=false;
+  TR.forEach(function(t,i){
+   var d=val("see","d"+i),c=$('[data-t="'+i+'"]',R),y=56+i*84,px=270,u=16;
+   s+='<rect x="'+(px-15*u)+'" y="'+y+'" width="'+30*u+'" height="9" rx="2" fill="var(--acc2)" stroke="var(--sub)"/>'+'<polygon points="'+px+","+(y+9)+" "+(px-9)+","+(y+25)+" "+(px+9)+","+(y+25)+'" fill="var(--sub)"/>';
+   for(var q=-15;q<=15;q+=5)s+=L(px+q*u,y,px+q*u,y+6,"var(--sub)",1.5);
+   function coins(cx,k,col){var z="";for(var j=0;j<k;j++)z+='<rect x="'+(cx-20)+'" y="'+(y-8-j*8)+'" width="40" height="7" rx="3" fill="'+col+'"/>';return z;}
+   s+=coins(px-t[1]*u,t[0],"var(--a)")+T(px-t[1]*u,y+28,t[1]+" cm","var(--a)","middle",14);
+   if(!(d>0)){c.textContent="－";s+=T(px+8*u,y-8,"？","var(--b)","middle",20);return;}
+   var m=t[2]*d,e=(m-t[0]*t[1])/(t[0]*t[1]);n++;c.textContent=f(m);if(Math.abs(e)<=0.1)good++;if(d>15)far=true;
+   if(d<=15)s+=coins(px+d*u,t[2],"var(--b)")+T(px+d*u,y+28,f(d)+" cm","var(--b)","middle",14);});
+  var m;
+  if(far)m='<div class="msg warn">有一個距離超過 15 cm，尺的一邊沒有那麼長。是不是從尺的尾端量起了？要從支點量。</div>';
+  else if(n<3)m='<div class="msg">已經做了 '+n+" 次，三次都做完再看規律。</div>";
+  else if(good===3)m='<div class="msg good"><b>三次兩邊的力矩都差不到 10%。</b>硬幣少的那邊要放得比較遠，「枚數 × 距離」會差不多。</div>';
+  else m='<div class="msg warn">有 '+(3-good)+" 次兩邊力矩差超過 10%。檢查看看：距離是不是從支點量到硬幣的中心？尺不放硬幣時有沒有先平衡？</div>";
+  var a=val("see","n"),b=val("see","x"),c2=val("see","y");
+  if(a>0&&b>0&&c2>0)m+=b>15||c2>15?'<div class="msg warn">距離不能超過 15 cm。</div>':'<div class="msg good">橡皮擦約 '+a+" × 7.5 × "+f(b)+" ÷ "+f(c2)+" ＝ <b>"+f(a*7.5*b/c2)+" gw</b>。拿去用橡皮筋秤再量一次，兩種方法一樣嗎？</div>";
+  var d0=val("see","d0");
+  return {svg:'<svg viewBox="0 0 540 268" role="img" aria-label="三次實驗的硬幣位置">'+s+"</svg>",msg:m,ans:d0>0?(Math.abs(d0-10)<=1.5?2:Math.abs(d0-5)<=1?1:Math.abs(d0-2.5)<=1?0:-1):null};}
+};
+
+/* 4 磁針方向：N 極在左。位置以磁鐵中心為原點，y 向下；角度 0 向右、順時針 */
+var PT=[[-150,0],[-130,-90],[0,-92],[130,-90],[150,0],[130,90],[0,92],[-130,90]];
+function field(x,y){var bx=0,by=0;[[1,-70],[-1,70]].forEach(function(q){var dx=x-q[1],r=Math.sqrt(dx*dx+y*y);bx+=q[0]*dx/(r*r*r);by+=q[0]*y/(r*r*r);});return (Math.atan2(by,bx)*180/Math.PI+360)%360;}
+REC.mag={
+ form:function(){return '<p>紅色那一頭是磁針的 N 極。點圓圈，每點一下轉 45 度，轉成你看到的方向。</p><div class="row no-print"><button data-act="cmp">和理論比一比</button><button data-act="clr">清掉箭頭</button></div>';},
+ ex:{m0:4,m1:5,m2:0,m3:2,m4:4,m5:6,m6:0,m7:2},
+ show:function(){
+  var s="",cx=270,cy=160,n=0,ok=0,cmp=S("mag").cmp;
+  s+='<rect x="'+(cx-90)+'" y="'+(cy-22)+'" width="90" height="44" fill="var(--bad)"/><rect x="'+cx+'" y="'+(cy-22)+'" width="90" height="44" fill="var(--a)"/>'+T(cx-60,cy+9,"N","var(--card)","middle",26)+T(cx+60,cy+9,"S","var(--card)","middle",26);
+  PT.forEach(function(p,i){
+   var x=cx+p[0]*1.25,y=cy+p[1]*1.1,k=val("mag","m"+i),th=field(p[0],p[1]),good=false;
+   if(k!==null){n++;var d=Math.abs(((k*45-th)%360+540)%360-180);good=d<=46;if(good)ok++;}
+   s+='<g data-p="'+i+'" style="cursor:pointer" role="button" aria-label="位置 '+(i+1)+'"><circle cx="'+x+'" cy="'+y+'" r="29" fill="var(--card)" stroke="'+(cmp&&k!==null?(good?"var(--good)":"var(--bad)"):"var(--sub)")+'" stroke-width="3"/>';
+   if(k===null)s+=T(x,y+7,"？","var(--sub)","middle",20);
+   else s+='<g transform="rotate('+k*45+" "+x+" "+y+')"><polygon points="'+(x+24)+","+y+" "+x+","+(y-7)+" "+x+","+(y+7)+'" fill="var(--bad)"/><polygon points="'+(x-24)+","+y+" "+x+","+(y-7)+" "+x+","+(y+7)+'" fill="var(--sub)"/></g>';
+   s+="</g>";
+   if(cmp&&k!==null&&!good){var rr=th*Math.PI/180,hx=x+44*Math.cos(rr),hy=y+44*Math.sin(rr);s+=L(x+32*Math.cos(rr),y+32*Math.sin(rr),hx,hy,"var(--good)",5)+'<circle cx="'+hx+'" cy="'+hy+'" r="5" fill="var(--good)"/>';}});
+  var m;
+  if(!cmp)m='<div class="msg">'+(n?"已經填了 "+n+" 個位置。":"還沒有填。")+"全部填好再按「和理論比一比」。</div>";
+  else if(n<8)m='<div class="msg">還有 '+(8-n)+" 個位置沒填，填好再比。</div>";
+  else if(ok===8)m='<div class="msg good"><b>8 個位置都對得上。</b>把箭頭接起來，就是從 N 極出來、繞回 S 極的磁力線。</div>';
+  else m='<div class="msg warn">有 '+ok+" 個對得上。紅圈旁邊的綠點是理論的方向。如果每一個都剛好相反，可能是磁針的 N 極認錯了，或磁鐵左右放反了。</div>";
+  var a=val("mag","m2");
+  return {svg:'<svg viewBox="0 0 540 320" role="img" aria-label="條形磁鐵和周圍 8 個指南針位置">'+s+"</svg>",msg:m,ans:cmp&&n===8?([7,0,1].indexOf(a)>=0?1:[3,4,5].indexOf(a)>=0?0:a===6?2:-1):null};}
+};
+
+/* ---------- 畫面 ---------- */
+var cur=0;
+function card(t,b,c){return '<section class="card '+(c||"")+'"><h2>'+t+"</h2>"+b+"</section>";}
+function li(a){return "<ul><li>"+a.join("</li><li>")+"</li></ul>";}
+function render(){
+ var E=EXP[cur],D=S(E.id),R=$("#main"),h="";
+ h+=card(E.ic+" "+E.t,"<p>對應："+E.link+'</p><p><b>'+E.q+'</b></p><p class="only-print"><b>請和大人一起做。</b></p><p class="only-print">日期：＿＿＿＿＿　　我猜：'+E.guess.map(function(g){return "□ "+g;}).join("　")+'</p><div class="no-print"><p>先猜一個，做完再回來看。</p><div class="row" id="guess">'+E.guess.map(function(g,i){return '<button data-g="'+i+'">'+g+"</button>";}).join("")+"</div></div>");
+ h+=card("⚠️ 先看安全",li(E.safe),"safe");
+ h+=card("🧰 要準備",li(E.need)+'<h3>變因</h3><div class="vars">'+E.vars.map(function(v){return "<b>"+v[0]+"變因</b><span>"+v[1]+"</span>";}).join("")+"</div>");
+ h+=card("👣 怎麼做",'<div class="steps">'+E.steps.map(function(s,i){return '<label><input type="checkbox" data-s="'+i+'"><span>'+(i+1)+". "+s+"</span></label>";}).join("")+"</div>");
+ h+=card("📝 紀錄和結果",'<div id="form">'+REC[E.id].form()+'</div><div id="svg"></div><div id="msg" class="no-print"></div><div class="row no-print"><button class="small" id="ex">看範例數字</button><button class="small" id="clr">清空這個實驗</button><button class="small" id="prt">🖨️ 列印空白紀錄表</button></div>');
+ h+='<div class="no-print">'+card("💡 為什麼會這樣","<details><summary>做完再打開</summary>"+li(E.why)+"</details><details><summary>再試一個問題</summary><p>"+E.more+"</p></details>")+"</div>";
+ R.innerHTML=h;
+ $$("#nav button").forEach(function(b,i){b.classList.toggle("on",i===cur);});
+ $$("#guess button",R).forEach(function(b){b.onclick=function(){D.g=+b.dataset.g;save();upd();};});
+ $$(".steps input",R).forEach(function(c){var k=c.dataset.s;c.checked=!!D.done[k];c.parentNode.classList.toggle("did",c.checked);c.onchange=function(){D.done[k]=c.checked;c.parentNode.classList.toggle("did",c.checked);save();};});
+ $$("#form input",R).forEach(function(n){var k=n.dataset.k;if(D.v[k]!==undefined)n.value=D.v[k];n.oninput=function(){D.ex=false;D.v[k]=n.value;save();upd();};});
+ $$("[data-act]",R).forEach(function(b){b.onclick=function(){if(b.dataset.act==="clr"){D.v={};D.cmp=false;D.ex=false;}else D.cmp=true;save();upd();};});
+ $("#svg",R).onclick=function(ev){var g=ev.target.closest&&ev.target.closest("[data-p]");if(!g)return;var k="m"+g.dataset.p,v=val("mag",k);D.v[k]=v===null?0:(v+1)%8;D.cmp=false;D.ex=false;save();upd();if(window.SFX)SFX.tap();};
+ $("#ex",R).onclick=function(){
+  var has=Object.keys(D.v).some(function(k){return D.v[k]!=="";});
+  if(has&&!D.ex&&!confirm("範例會蓋掉你填的數字，要繼續嗎？"))return;
+  D.v=JSON.parse(JSON.stringify(REC[E.id].ex));D.ex=true;D.cmp=true;save();render();};
+ $("#clr",R).onclick=function(){if(!confirm("清空這個實驗的猜測和紀錄？"))return;delete st[E.id];save();render();};
+ $("#prt",R).onclick=function(){window.print();};
+ function upd(){
+  var o=REC[E.id].show(R),m=o.msg;
+  $("#svg",R).innerHTML=o.svg;
+  if(o.ans!==null&&D.g!==undefined&&!D.ex)m+='<div class="msg">你猜的是「'+E.guess[D.g]+"」。"+(o.ans<0?"這次的結果和三個選項都不像，再做一次看看。":o.ans===D.g?"和你的實驗結果一樣。":"你的實驗結果比較像「"+E.guess[o.ans]+"」。想一想，當初為什麼會那樣猜？")+"</div>";
+  if(D.ex)m='<div class="msg warn">現在是範例數字，不是你量的。換成自己的數字就會重畫。</div>'+m;
+  $("#msg",R).innerHTML=m;
+  $$("#guess button",R).forEach(function(b){b.classList.toggle("on",+b.dataset.g===D.g);});
+ }
+ upd();
+}
+/* 列印：畫面換成空白表格，印完復原 */
+var bak=null;
+window.addEventListener("beforeprint",function(){if(bak)return;var id=EXP[cur].id;bak={id:id,s:JSON.stringify(st)};st[id]={v:{},done:{}};render();});
+window.addEventListener("afterprint",function(){if(!bak)return;st=JSON.parse(bak.s);bak=null;render();});
+
+$("#nav").innerHTML=EXP.map(function(E){return "<button>"+E.ic+"<small>"+E.tab+"</small></button>";}).join("");
+$$("#nav button").forEach(function(b,i){b.onclick=function(){cur=i;try{history.replaceState(null,"","#"+(i+1));}catch(e){}render();window.scrollTo(0,0);};});
+function fromHash(){var n=+location.hash.slice(1);if(n>=1&&n<=EXP.length)cur=n-1;render();}
+window.addEventListener("hashchange",fromHash);
+var TK="homelab-theme",th="";try{th=localStorage.getItem(TK)||"";}catch(e){}
+function paint(){document.documentElement.dataset.theme=th;$("#theme").textContent=th==="dark"?"☀️ 淺色背景":"🌙 深色背景";}
+$("#theme").onclick=function(){th=th==="dark"?"":"dark";try{localStorage.setItem(TK,th);}catch(e){}paint();};
+paint();fromHash();
+})();
+</script>
+</body>
+</html>
