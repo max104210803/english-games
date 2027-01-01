@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摺紙裡的直角三角形｜摺痕、勾股定理與相似 3D 動畫</title>
+<!-- 摺疊題的觀念動畫：摺痕是對稱軸、摺過去等長、找直角三角形。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目數字皆自編，數字驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5.2em 1fr 2.8em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="摺紙裡的直角三角形">摺紙裡的直角三角形</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false" data-t="語音旁白">語音旁白</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="落點">落點</span> <input id="iP" type="range" min="2" max="22" step="0.5" value="12"><output id="oP"></output></label>
+    <label><span data-t="摺起來">摺起來</span> <input id="iK" type="range" min="0" max="100" value="100"><output id="oK"></output></label>
+    <p class="hint" data-t="拉動「落點」，看看左上角三角形的周長有沒有變。落點在 16 的時候，G 在哪裡？"></p>
+  </div>
+  <div id="info"></div>
+</div>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "摺紙裡的直角三角形":"Right Triangles in a Fold","回學習小站":"Home","看動畫":"Watch","自己試":"Try it","播放":"Play","暫停":"Pause","重播":"Replay","語音旁白":"Narration","全螢幕":"Full screen","速度":"Speed",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag the picture to turn the view. Double-click to reset.","片長":"Length","時間軸":"Timeline","3D 動畫畫面":"3D animation","拉動下面的滑桿試試看。":"Move the sliders below.",
+ "落點":"Landing","摺起來":"Fold","右上角":"Top right","左上角":"Top left","的周長":"perimeter",
+ "拉動「落點」，看看左上角三角形的周長有沒有變。落點在 16 的時候，G 在哪裡？":"Move the landing point and watch the perimeter of the top-left triangle. Where is G when the point is at 16?",
+ "摺一下":"One fold","摺痕是什麼線":"What is a crease?","對角摺在一起":"Corner to corner","角摺到邊上":"Corner to an edge","不用尺的三等分":"Thirds, no ruler","對摺 42 次":"Fold it 42 times","三件事":"Three things",
+ "拿一張紙，把右下角往裡面摺。":"Take a sheet of paper and fold the bottom-right corner in.",
+ "角從 P 跑到了 P′。打開來，紙上留下一條摺痕。":"The corner moved from P to P′. Open it, and a crease stays on the paper.",
+ "摺痕兩邊的這兩塊，形狀和大小完全一樣。":"The two pieces beside the crease have exactly the same shape and size.",
+ "兩塊全等":"Congruent",
+ "把 P 和 P′ 連起來，這條線和摺痕垂直。":"Join P and P′. This line is perpendicular to the crease.",
+ "摺痕還把它切成一樣長的兩段，各約 2.12。":"The crease also cuts it into two equal parts, about 2.12 each.",
+ "所以摺痕是 PP′ 的垂直平分線，也就是對稱軸。":"So the crease is the perpendicular bisector of PP′: the line of symmetry.",
+ "PP′ ⊥ 摺痕":"PP′ ⊥ crease","摺痕 ＝ PP′ 的垂直平分線":"crease = perpendicular bisector of PP′",
+ "長 8、寬 6 的紙，把右上角 C 摺到左下角 A。":"A sheet 8 long and 6 wide. Fold the top-right corner C onto the bottom-left corner A.",
+ "摺痕 PQ 有多長？先找摺過去以後一樣長的線段。":"How long is the crease PQ? First find segments that keep their length.",
+ "PC 摺過去變成 PA，兩段一樣長，都叫做 x。":"PC folds onto PA, so they are equal. Call both x.",
+ "在直角三角形 APD 用勾股定理，算出 x 是 6.25。":"Use the Pythagorean theorem in right triangle APD: x is 6.25.",
+ "打開來看：摺痕垂直平分 AC。再算一次，摺痕長 7.5。":"Open it: the crease is the perpendicular bisector of AC. One more step gives a crease of 7.5.",
+ "A＝C":"A = C",
+ "長 15、寬 9 的紙。沿著通過 A 的線，把右下角 B 摺到上邊。":"A sheet 15 long and 9 wide. Fold along a line through A so corner B lands on the top edge.",
+ "AB 摺過去變成 AF，所以 AF 也是 15。":"AB folds onto AF, so AF is 15 too.",
+ "左邊的直角三角形，斜邊 15、一股 9，另一股是 12。":"In the left right triangle, the hypotenuse is 15 and one leg is 9, so the other leg is 12.",
+ "F 這個角是摺過來的直角，所以右邊的小三角形和左邊相似。":"The angle at F is the folded right angle, so the small triangle on the right is similar to the left one.",
+ "邊長的比都是 3 比 4 比 5，所以 CE 是 4，FE 是 5。":"Both have sides in the ratio 3 to 4 to 5, so CE is 4 and FE is 5.",
+ "△ADF ～ △FCE":"△ADF ~ △FCE","9：12：15 ＝ 3：4：5":"9 : 12 : 15 = 3 : 4 : 5","CE = 4，FE = 5":"CE = 4, FE = 5",
+ "邊長 24 的正方形紙。把右下角 B 摺到上邊的中點 F。":"A square sheet with side 24. Fold corner B to F, the midpoint of the top edge.",
+ "右上角：EF 和 EB 一樣長，用勾股定理算出三邊是 9、12、15。":"Top right: EF equals EB. The Pythagorean theorem gives sides 9, 12 and 15.",
+ "左上角的三角形和它相似，三邊是 12、16、20。":"The top-left triangle is similar to it, with sides 12, 16 and 20.",
+ "所以 G 離上面 16、離下面 8，剛好是 2 比 1。":"So G is 16 from the top and 8 from the bottom: exactly 2 to 1.",
+ "不用尺，摺一下就找到三等分點！":"No ruler needed. One fold finds a third of the side!",
+ "EF = EB = x，CE = 24 − x":"EF = EB = x, CE = 24 − x","x = 15，CE = 9":"x = 15, CE = 9","△ECF ～ △FDG":"△ECF ~ △FDG","9：12：15 ＝ 12：16：20":"9 : 12 : 15 = 12 : 16 : 20",
+ "DG：GA = 16：8 = 2：1":"DG : GA = 16 : 8 = 2 : 1","G 是三等分點":"G marks one third",
+ "用三角比再算":"With trig ratios","三角比：學完三角比再看":"Trig ratios: watch after you learn them","相等的角，比值就一樣":"Equal angles give equal ratios",
+ "學過三角比，還有另一種算法。對角線和長邊的夾角，tan 是 4 分之 3。":"With trig ratios there is another way. The diagonal meets the long side at an angle whose tan is 3/4.",
+ "摺痕垂直對角線，所以用 tan 一步就算出半條摺痕 3.75。":"The crease is perpendicular to the diagonal, so tan gives half the crease in one step: 3.75.",
+ "角摺到邊上那一題：這兩個角一樣大，cos 都是 5 分之 3。":"Corner to an edge: these two angles are equal, so both have cos 3/5.",
+ "所以 FE 是 3 除以 5 分之 3，等於 5。":"So FE is 3 divided by 3/5, which is 5.",
+ "正方形那一題：這兩個角也一樣大，tan 都是 4 分之 3。":"The square: these two angles are equal too, so both have tan 3/4.",
+ "所以 DG 是 12 除以 4 分之 3，等於 16。":"So DG is 12 divided by 3/4, which is 16.",
+ "課外：角變兩倍":"Extra: doubling an angle","課外延伸：高中內容，國中不考":"Extra: high-school topic, not on the junior-high exam",
+ "課外延伸，國中不考。摺痕把這個角平分，所以大角是小角的 2 倍。":"An extra, not on the exam. The crease bisects this angle, so the big angle is twice the small one.",
+ "小角的 tan 是 3 分之 1，大角的 tan 是 4 分之 3。":"The small angle has tan 1/3. The big angle has tan 3/4.",
+ "角變成 2 倍，tan 卻不是 2 倍：3 分之 2 不等於 4 分之 3。":"The angle doubled, but tan did not: 2/3 is not 3/4.",
+ "高中會學倍角公式，代進去剛好是 4 分之 3。":"In high school you will learn the double-angle formula. It gives exactly 3/4.",
+ "一張紙厚 0.1 毫米。每對摺一次，厚度變成 2 倍。":"A sheet of paper is 0.1 mm thick. Each fold doubles the thickness.",
+ "對摺 10 次，大約 10 公分。":"After 10 folds it is about 10 cm.",
+ "20 次，大約 105 公尺，比三十層樓還高。":"After 20 folds, about 105 m: taller than a 30-story building.",
+ "30 次，大約 107 公里，已經到太空了。":"After 30 folds, about 107 km: already in space.",
+ "42 次，大約 44 萬公里，比月球還遠！":"After 42 folds, about 440,000 km: farther than the Moon!",
+ "可惜真的紙摺不了這麼多次，目前的紀錄是 12 次。":"Sadly, real paper can't be folded that many times. The record is 12.",
+ "10 次：一個手掌寬":"10 folds: as wide as a hand","20 次：比 30 層樓高":"20 folds: taller than 30 floors","30 次：已經到太空":"30 folds: into space","42 次：比月球還遠":"42 folds: past the Moon",
+ "地球到月球大約 38 萬公里":"Earth to the Moon: about 380,000 km","現實中的紀錄：12 次":"Real-world record: 12 folds",
+ "記住三件事。第一，摺痕是對稱軸。":"Remember three things. One: the crease is the line of symmetry.",
+ "第二，摺過去的邊和角，大小都不變。":"Two: folded sides and angles keep their size.",
+ "第三，找出直角三角形，用勾股定理或相似。":"Three: find a right triangle, then use the Pythagorean theorem or similar triangles.",
+ "① 摺痕是對稱軸":"① The crease is the line of symmetry","② 摺過去的邊和角不變":"② Folded sides and angles stay the same","③ 找直角三角形來列式":"③ Find a right triangle, write an equation"
+};
+const tr=s=>lang=="zh"?s:EN[s]??s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){if(!(mir>0))drawPapers(V,eye);const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];papers=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+/* ============ 紙：多邊形、摺痕、翻摺 ============ */
+// 紙平放在桌上，紙上的點用 (x,y) 表示；flap 繞摺痕 a–b 翻 k×180°（k=1 時就是對摺痕鏡射）
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+const pPaper=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col,back;uniform vec2 pa,pb,pc;uniform float gs;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);float fr=step(0.,dot(N,E));N=mix(-N,N,fr);vec2 p=(pa+uv.x*pb+uv.y*pc)/gs;
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.012,g.x),1.-smoothstep(0.,fw.y+.012,g.y));
+ float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);vec3 c=mix(back,col,fr)*lit*(1.-.16*gr);o=vec4(c,1.);}`);
+let papers=[];
+function drawPapers(V,eye){gl.useProgram(pPaper.p);const u=pPaper.u;gl.disable(gl.BLEND);gl.depthMask(true);gl.uniformMatrix4fv(u.V,false,V);gl.uniform3fv(u.eye,eye);gl.bindVertexArray(TRI.v);
+  for(const p of papers){gl.uniformMatrix4fv(u.M,false,p.M);gl.uniform3fv(u.col,p.col);gl.uniform3fv(u.back,p.back);gl.uniform2fv(u.pa,p.pa);gl.uniform2fv(u.pb,p.pb);gl.uniform2fv(u.pc,p.pc);gl.uniform1f(u.gs,p.gs);gl.drawElements(gl.TRIANGLES,3,gl.UNSIGNED_SHORT,0)}}
+const PAPER=[.60,.555,.46],BACK=[.28,.38,.60],EDGE=[.30,.24,.18],ORG=[.93,.30,.05],GRN=[.05,.52,.25],PUR=[.50,.22,.85],BLU=[0,.42,.78],INK=[.06,.14,.28],GHO=[.62,.68,.70];
+function Fig(w,h,sc,a,b,flap,base,gs=1){const c=flap.reduce((s,p)=>[s[0]+p[0]/flap.length,s[1]+p[1]/flap.length],[0,0]);
+  if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0)[a,b]=[b,a]; // 讓 flap 在 a→b 的左邊，翻的時候才會往上
+  return{w,h,sc,a,b,flap,base,gs,k:0,F:I4(),G:mm(T4([0,Y0+.03,0]),mm(q4(qa(X,-H90)),mm(S4(sc),T4([-w/2,-h/2,0]))))}}
+function setFold(g,k){g.k=k;const c=[g.a[0],g.a[1],0],d=norm([g.b[0]-g.a[0],g.b[1]-g.a[1],0]);
+  g.F=mm(T4([0,0,.09/g.sc*ss(.6,1,k)]),mm(T4(c),mm(q4(qa(d,k*Math.PI)),T4(mul(c,-1)))));return g}
+const W=(g,p,fl)=>mp(g.G,fl?mp(g.F,[p[0],p[1],0]):[p[0],p[1],0]);
+const same=(p,q)=>Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])<1e-6,isCrease=(g,p,q)=>(same(p,g.a)&&same(q,g.b))||(same(p,g.b)&&same(q,g.a));
+function poly(g,pts,fl){const F=fl?mm(g.G,g.F):g.G,a=pts[0];for(let i=1;i<pts.length-1;i++){const b=pts[i],c=pts[i+1],pb=[b[0]-a[0],b[1]-a[1]],pc=[c[0]-a[0],c[1]-a[1]];
+  papers.push({M:mm(F,basis([pb[0],pb[1],0],[pc[0],pc[1],0],Z,[a[0],a[1],0])),pa:a,pb,pc,col:PAPER,back:BACK,gs:g.gs})}}
+function drawFig(g){poly(g,g.base,0);poly(g,g.flap,1);
+  for(const[pts,fl]of[[g.base,0],[g.flap,1]])pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];if(!isCrease(g,p,q))rod(W(g,p,fl),W(g,q,fl),.022,EDGE,.5,.2)})}
+function ln(g,p,q,fl,col,o={}){const t=o.t??1;if(t<=0||(o.op??1)<.02)return;const a=W(g,p,fl),r=o.r||.05,e=mix3(a,W(g,q,fl),cl(t));
+  if(o.dash){const L=len(sub(e,a));for(let s=0;s<L;s+=o.dash*2)rod(mix3(a,e,s/L),mix3(a,e,Math.min(1,(s+o.dash)/L)),r,col,.9,.2,o.op)}else{rod(a,e,r,col,.9,.2,o.op);ball(a,r,col,.9,.2,o.op);ball(e,r,col,.9,.2,o.op)}}
+const dot2=(g,p,fl,col,r=.09)=>{if(r>.005)ball(W(g,p,fl),r,col,.85,.3)};
+const un=(p,c,s)=>{const d=[p[0]-c[0],p[1]-c[1]],l=Math.hypot(d[0],d[1]);return[d[0]/l*s,d[1]/l*s]};
+function rt(g,c,p,q,fl,col,s,t=1){if(t<=.02)return;const u=un(p,c,s),v=un(q,c,s),a=[c[0]+u[0],c[1]+u[1]],b=[a[0]+v[0],a[1]+v[1]],d=[c[0]+v[0],c[1]+v[1]];ln(g,a,b,fl,col,{r:.025,op:t});ln(g,b,d,fl,col,{r:.025,op:t})}
+function ghost(g,op){if(op<.02)return;g.flap.forEach((p,i)=>{const q=g.flap[(i+1)%g.flap.length];if(!isCrease(g,p,q))ln(g,p,q,0,GHO,{dash:.1,r:.018,op:op*.9})})}
+function arc(g,c,p,q,fl,col,rad,t=1){if(t<=.02)return;const a0=Math.atan2(p[1]-c[1],p[0]-c[0]);let d=Math.atan2(q[1]-c[1],q[0]-c[0])-a0;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;const n=10,P=v=>[c[0]+rad*Math.cos(v),c[1]+rad*Math.sin(v)];for(let i=0;i<n;i++)ln(g,P(a0+d*i/n),P(a0+d*(i+1)/n),fl,col,{r:.035,op:t<1?t*.98:1})}
+const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],BGL="rgba(20,28,32,.82)";
+const nlab=(g,s,p,fl,o={})=>lab(s,W(g,p,fl),{size:36,bg:BGL,...o});
+// 頂點的字母：放在紙的外側（從紙的中心往外推）
+function vlab(g,s,p,fl,o={}){const q=proj(W(g,p,fl)),c=proj(W(g,[g.w/2,g.h/2],0)),d=[q[0]-c[0],q[1]-c[1]],l=Math.hypot(d[0],d[1])||1,r=o.r||38;lab(s,W(g,p,fl),{dx:d[0]/l*r,dy:d[1]/l*r,size:42,col:CW,...o})}
+const lin=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+
+/* ============ 場景 ============ */
+const F1=Fig(8,6,1,[5,0],[8,3],[[5,0],[8,0],[8,3]],[[0,0],[5,0],[8,3],[8,6],[0,6]]);
+const F3=Fig(8,6,.98,[1.75,6],[6.25,0],[[6.25,0],[8,0],[8,6],[1.75,6]],[[0,0],[6.25,0],[1.75,6],[0,6]]);
+const F4=Fig(15,9,.56,[0,0],[15,5],[[0,0],[15,0],[15,5]],[[0,0],[15,5],[15,9],[0,9]]);
+const F5=Fig(24,24,.29,[0,3],[24,15],[[0,0],[24,0],[24,15],[0,3]],[[0,3],[24,15],[24,24],[0,24]],4);
+const CAM2=t=>kf(t,[[0,{yaw:-10,pitch:58,dist:18.5,at:[0,Y0,0],ox:0}],[5,{yaw:0,pitch:70,dist:17.5,at:[0,Y0,.9],ox:-.28}],[30,{yaw:0,pitch:70,dist:17.5,at:[0,Y0,.9],ox:-.28}]]);
+const NSTEP=[[1,0],[5,5],[5.8,5],[6.6,10],[9.3,10],[10.2,20],[12.9,20],[13.8,30],[16.3,30],[17.4,42]],TX=1250;
+function thick(n){const m=.1*2**n,z=lang=="en",r=v=>v<100?+v.toFixed(1):Math.round(v);
+  if(m<10)return r(m)+(z?" mm":" 毫米");if(m<1e3)return r(m/10)+(z?" cm":" 公分");if(m<1e6)return r(m/1e3)+(z?" m":" 公尺");if(m<1e10)return Math.round(m/1e6).toLocaleString("en")+(z?" km":" 公里");
+  const w=Math.round(m/1e9)/10;return z?Math.round(w*1e4).toLocaleString("en")+" km":w+" 萬公里"}
+
+const SC=[
+{n:"摺一下",d:13.5,c:[[.3,4.2,"拿一張紙，把右下角往裡面摺。"],[4.4,8.8,"角從 P 跑到了 P′。打開來，紙上留下一條摺痕。"],[9,13.2,"摺痕兩邊的這兩塊，形狀和大小完全一樣。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-18,pitch:40,dist:20,at:[0,Y0,0]}],[4.2,{yaw:-8,pitch:56,dist:18.5,at:[0,Y0,0]}],[13.5,{yaw:0,pitch:66,dist:18.5,at:[0,Y0,0]}]]));
+  const g=setFold(F1,ss(1.2,3.8,t)*(1-ss(6,8.2,t))),a=ss(3.6,4.2,t),c=ss(8,8.6,t),e=ss(9.4,11,t);
+  drawFig(g);if(c>0)ln(g,[5,0],[8,3],0,INK,{dash:.13,r:.03,op:c});
+  if(e>0){tri(g,[[5,0],[8,0],[8,3]],1,ORG,e);tri(g,[[5,0],[5,3],[8,3]],0,PUR,e)}
+  dot2(g,[8,0],1,ORG);dot2(g,[5,3],0,ORG,.09*a);flush(FL);
+  vlab(g,"P",[8,0],1,{al:1-ss(.3,.5,g.k)});nlab(g,"P′",[5,3],0,{dx:-52,dy:-34,al:a,size:40});flushLabels();
+  txt("摺紙裡的直角三角形",VW/2,110,{size:80,align:"center",w:700,al:ss(.2,.9,t)*(1-ss(3,3.7,t))});
+  txt("兩塊全等",VW/2,120,{size:60,align:"center",w:700,col:CG,al:ss(10.6,11.2,t)});}},
+{n:"摺痕是什麼線",d:15,cut:1,c:[[.4,4.4,"把 P 和 P′ 連起來，這條線和摺痕垂直。"],[4.6,9,"摺痕還把它切成一樣長的兩段，各約 2.12。"],[9.2,14.7,"所以摺痕是 PP′ 的垂直平分線，也就是對稱軸。"]],
+ f(t){setCam({yaw:0,pitch:70,dist:17.5,at:[0,Y0,0],ox:-.28});const k=ss(10,11.6,t)*(1-ss(12.4,13.8,t)),g=setFold(F1,k),P=[8,0],P2=[5,3],M=[6.5,1.5],q=ss(.8,2.6,t),r=ss(3,3.6,t),h=ss(4.8,5.4,t);
+  drawFig(g);ln(g,[5,0],[8,3],0,INK,{dash:.13,r:.03});ln(g,P,M,1,ORG,{t:q*2});ln(g,M,P2,0,ORG,{t:q*2-1});rt(g,M,[8,3],P2,0,INK,.42,r);
+  dot2(g,P,1,ORG);dot2(g,P2,0,ORG);dot2(g,M,0,INK,.075*r);flush(FL);
+  vlab(g,"P",P,1,{al:1-ss(.3,.5,k)});nlab(g,"P′",P2,0,{dx:-52,dy:-34,size:40});nlab(g,"M",M,0,{dx:58,dy:2,al:r*(1-k)});
+  nlab(g,"2.12",mid(P,M),1,{dx:50,dy:-30,al:h*(1-ss(0,.2,k)),col:CR});nlab(g,"2.12",mid(M,P2),0,{dx:-50,dy:34,al:h,col:CR});flushLabels();
+  txt("PP′ ⊥ 摺痕",TX,300,{size:48,al:r});txt("PM = MP′ ≈ 2.12",TX,384,{size:48,al:h});txt("摺痕 ＝ PP′ 的垂直平分線",TX,490,{size:40,col:CG,al:ss(9.4,10,t)});}},
+{n:"對角摺在一起",d:26,cut:1,c:[[.3,4.6,"長 8、寬 6 的紙，把右上角 C 摺到左下角 A。"],[4.8,8.6,"摺痕 PQ 有多長？先找摺過去以後一樣長的線段。"],[8.8,13.4,"PC 摺過去變成 PA，兩段一樣長，都叫做 x。"],[13.6,19.2,"在直角三角形 APD 用勾股定理，算出 x 是 6.25。"],[19.4,25.7,"打開來看：摺痕垂直平分 AC。再算一次，摺痕長 7.5。"]],
+ f(t){setCam(CAM2(t));const k=t<8.8?ss(1.8,4.4,t):t<19.4?1-ss(8.8,9.8,t)+ss(10.8,12.4,t):1-ss(19.4,20.6,t),g=setFold(F3,k),A=[0,0],B=[8,0],C=[8,6],D=[0,6],P=[1.75,6],Q=[6.25,0],M=[4,3];
+  const o1=1-ss(19,19.5,t),x=ss(9.2,10,t)*o1,t3=ss(13.8,15.4,t),u=t-20.6,o2=o1<1?o1*.98:1;
+  drawFig(g);ghost(g,k);ln(g,P,Q,0,INK,{t:ss(5,6.4,t),r:.04});
+  if(x>0)ln(g,P,C,1,ORG,{t:ss(9.2,10,t),r:.055,op:o2});
+  if(t3>0&&o1>0){ln(g,D,P,0,GRN,{t:t3*2,r:.055,op:o2});ln(g,A,D,0,GRN,{t:t3*2-1,r:.055,op:o2});rt(g,D,A,P,0,INK,.4,ss(15.2,15.8,t)*o1)}
+  if(u>0){ln(g,A,M,0,BLU,{t:ss(0,1.2,u)*2,dash:.12,r:.035});ln(g,M,C,1,BLU,{t:ss(0,1.2,u)*2-1,dash:.12,r:.035});dot2(g,M,0,INK,.08*ss(.4,.8,u));rt(g,M,A,P,0,INK,.4,ss(1.2,1.8,u));ln(g,A,P,0,ORG,{t:ss(1.8,2.8,u),r:.055})}
+  for(const[p,fl]of[[A,0],[D,0],[B,1],[C,1]])dot2(g,p,fl,INK,.06);flush(FL);
+  vlab(g,k>.5?"A＝C":"A",A,0);vlab(g,"D",D,0);vlab(g,k>.5?"B′":"B",B,1);if(k<=.5)vlab(g,"C",C,1);
+  const d0=ss(.6,1.2,t)*(1-ss(1.5,1.9,t)),pq=ss(4.8,5.4,t);nlab(g,"8",[4,0],0,{dy:46,al:d0});nlab(g,"6",[0,3],0,{dx:-46,al:d0});vlab(g,"P",P,0,{al:pq});vlab(g,"Q",Q,0,{al:pq});
+  nlab(g,"x",mid(P,C),1,{dx:-44*k,dy:-42*(1-k),al:ss(9.6,10.2,t)*o1,col:CR});nlab(g,"8 − x",mid(D,P),0,{dx:-34,dy:-50,al:ss(14.6,15.2,t)*o1});nlab(g,"6",mid(A,D),0,{dx:-46,al:ss(15.2,15.8,t)*o1});
+  if(u>0){nlab(g,"M",M,0,{dx:34,dy:30,al:ss(.4,.8,u)});nlab(g,"5",mid(A,M),0,{dx:20,dy:36,al:ss(1.4,2,u)});nlab(g,"6.25",mid(A,P),0,{dx:-56,al:ss(2.4,3,u),col:CR});nlab(g,"3.75",mid(M,P),0,{dx:50,dy:-8,al:ss(2.8,3.4,u)})}
+  flushLabels();
+  txt("PC = PA = x",TX,250,{size:48,col:CR,al:ss(12.4,13,t)*o1});txt("6² + (8 − x)² = x²",TX,340,{size:46,al:ss(15.6,16.2,t)*o1});txt("100 − 16x = 0",TX,412,{size:46,al:ss(16.6,17.2,t)*o1});txt("x = 6.25",TX,490,{size:52,w:700,col:CR,al:ss(17.6,18.2,t)*o1});
+  txt("AM = 10 ÷ 2 = 5",TX,250,{size:46,al:ss(1.4,2,u)});txt("PM = √{6.25² − 5²} = 3.75",TX,332,{size:44,al:ss(2.8,3.4,u)});txt("PQ = 2 × 3.75 = 7.5",TX,420,{size:50,w:700,col:CG,al:ss(3.8,4.4,u)});}},
+{n:"角摺到邊上",d:26,cut:1,c:[[.3,5.4,"長 15、寬 9 的紙。沿著通過 A 的線，把右下角 B 摺到上邊。"],[5.6,9.6,"AB 摺過去變成 AF，所以 AF 也是 15。"],[9.8,14.4,"左邊的直角三角形，斜邊 15、一股 9，另一股是 12。"],[14.6,20,"F 這個角是摺過來的直角，所以右邊的小三角形和左邊相似。"],[20.2,25.7,"邊長的比都是 3 比 4 比 5，所以 CE 是 4，FE 是 5。"]],
+ f(t){setCam(CAM2(t));const k=ss(2.2,5.2,t),g=setFold(F4,k),A=[0,0],B=[15,0],C=[15,9],D=[0,9],E=[15,5],F=[12,9],af=ss(5.8,7,t),t1=ss(10,11.6,t),t2=ss(14.8,16.4,t);
+  drawFig(g);ghost(g,k);ln(g,A,B,1,ORG,{t:af,r:.055});
+  if(t1>0){ln(g,A,D,0,GRN,{t:t1*2,r:.055});ln(g,D,F,0,GRN,{t:t1*2-1,r:.055});rt(g,D,A,F,0,INK,.7,ss(11.4,12,t))}
+  if(t2>0){ln(g,F,C,0,PUR,{t:t2*3,r:.055});ln(g,C,E,0,PUR,{t:t2*3-1,r:.055});ln(g,E,B,1,PUR,{t:t2*3-2,r:.055});rt(g,C,F,E,0,INK,.6,ss(16.2,16.8,t));rt(g,B,A,E,1,INK,.7,ss(16.4,17,t))}
+  for(const[p,fl]of[[A,0],[D,0],[C,0],[B,1]])dot2(g,p,fl,INK,.06);flush(FL);
+  vlab(g,"A",A,0);vlab(g,"D",D,0);vlab(g,"C",C,0);vlab(g,"B",B,1,{al:1-ss(.3,.5,k)});vlab(g,"F",F,0,{al:ss(.8,1,k)});vlab(g,"E",E,0,{al:ss(4.6,5.2,t)});
+  const d0=ss(.6,1.2,t)*(1-ss(1.8,2.2,t));nlab(g,"15",[7.5,0],0,{dy:46,al:d0});nlab(g,"9",[0,4.5],0,{dx:-46,al:d0});
+  nlab(g,"15",mid(A,B),1,{al:af,col:CR});nlab(g,"9",mid(A,D),0,{dx:-46,al:t1});nlab(g,"12",mid(D,F),0,{dy:-46,al:ss(12.4,13,t)});
+  nlab(g,"3",mid(F,C),0,{dy:-46,al:ss(20.4,21,t)});nlab(g,"4",mid(C,E),0,{dx:44,al:ss(21.2,21.8,t)});nlab(g,"5",mid(E,B),1,{dx:-40,dy:-6,al:ss(22,22.6,t)});flushLabels();
+  txt("AF = AB = 15",TX,240,{size:48,col:CR,al:af});txt("DF = √{15² − 9²} = 12",TX,324,{size:44,al:ss(12.4,13,t)});txt("FC = 15 − 12 = 3",TX,394,{size:44,al:ss(13.2,13.8,t)});
+  txt("∠AFE = ∠B = 90°",TX,492,{size:44,al:ss(16.6,17.2,t)});txt("△ADF ～ △FCE",TX,562,{size:46,col:CY,al:ss(17.8,18.4,t)});
+  txt("9：12：15 ＝ 3：4：5",TX,660,{size:44,al:ss(20.4,21,t)});txt("CE = 4，FE = 5",TX,736,{size:50,w:700,col:CG,al:ss(21.6,22.2,t)});}},
+{n:"不用尺的三等分",d:26,cut:1,c:[[.3,5.4,"邊長 24 的正方形紙。把右下角 B 摺到上邊的中點 F。"],[5.6,10.6,"右上角：EF 和 EB 一樣長，用勾股定理算出三邊是 9、12、15。"],[10.8,15.6,"左上角的三角形和它相似，三邊是 12、16、20。"],[15.8,20.4,"所以 G 離上面 16、離下面 8，剛好是 2 比 1。"],[20.6,25.7,"不用尺，摺一下就找到三等分點！"]],
+ f(t){setCam(CAM2(t));const k=t<20.8?ss(2.2,5.2,t):1-ss(20.8,22,t)+ss(23,24.6,t),g=setFold(F5,k),A=[0,0],B=[24,0],C=[24,24],D=[0,24],E=[24,15],H=[0,3],F=[12,24],G=[0,8],t1=ss(5.8,7.4,t),t2=ss(11,12.6,t),g4=ss(16,16.6,t);
+  drawFig(g);ghost(g,k);dot2(g,F,0,ORG,.09*ss(.8,1.4,t));
+  if(t1>0){ln(g,E,C,0,ORG,{t:t1*3,r:.055});ln(g,C,F,0,ORG,{t:t1*3-1,r:.055});ln(g,B,E,1,ORG,{t:t1*3-2,r:.055})}
+  if(t2>0){ln(g,F,D,0,PUR,{t:t2*3,r:.055});ln(g,D,G,0,PUR,{t:t2*3-1,r:.055});ln(g,[4,0],B,1,PUR,{t:t2*3-2,r:.055})}
+  dot2(g,G,0,GRN,.11*g4);for(const[p,fl]of[[D,0],[C,0],[A,1],[B,1]])dot2(g,p,fl,INK,.06);flush(FL);
+  vlab(g,"D",D,0);vlab(g,"C",C,0);vlab(g,k>.5?"A′":"A",A,1);vlab(g,"B",B,1,{al:1-ss(.3,.5,k)});vlab(g,"F",F,0,{al:ss(.8,1.4,t)});vlab(g,"E",E,0,{al:ss(4.6,5.2,t)});vlab(g,"H",H,0,{al:ss(4.6,5.2,t)*(1-ss(15.4,15.9,t))});vlab(g,"G",G,0,{al:ss(12.4,13,t),r:42,col:CG});
+  const a12=ss(1,1.6,t);nlab(g,"12",mid(D,F),0,{dy:-46,al:a12});nlab(g,"12",mid(F,C),0,{dy:-46,al:a12});
+  nlab(g,"9",mid(E,C),0,{dx:42,al:ss(8.8,9.4,t)});nlab(g,"15",mid(E,B),1,{dx:-40,dy:10,al:ss(8.8,9.4,t)});nlab(g,"16",mid(D,G),0,{dx:46,al:ss(12.8,13.4,t)});nlab(g,"20",mid([4,0],B),1,{dx:30,dy:24,al:ss(12.8,13.4,t)*ss(.9,1,k)});nlab(g,"8",[0,1.6],0,{dx:-44,al:g4*ss(.9,1,k)});flushLabels();
+  txt("EF = EB = x，CE = 24 − x",TX,230,{size:40,al:ss(6.6,7.2,t)});txt("12² + (24 − x)² = x²",TX,300,{size:42,al:ss(7.4,8,t)});txt("x = 15，CE = 9",TX,372,{size:46,w:700,col:CR,al:ss(8.4,9,t)});
+  txt("△ECF ～ △FDG",TX,470,{size:46,col:CY,al:ss(12,12.6,t)});txt("9：12：15 ＝ 12：16：20",TX,540,{size:42,al:ss(13,13.6,t)});
+  txt("DG：GA = 16：8 = 2：1",TX,640,{size:46,w:700,col:CG,al:ss(16.8,17.4,t)});txt("G 是三等分點",TX,716,{size:46,col:CG,al:ss(20.8,21.4,t)});}},
+{n:"用三角比再算",d:30,cut:1,c:[[.4,4.6,"學過三角比，還有另一種算法。對角線和長邊的夾角，tan 是 4 分之 3。"],[4.8,9.6,"摺痕垂直對角線，所以用 tan 一步就算出半條摺痕 3.75。"],[10.4,14.6,"角摺到邊上那一題：這兩個角一樣大，cos 都是 5 分之 3。"],[14.8,19.6,"所以 FE 是 3 除以 5 分之 3，等於 5。"],[20.4,24.6,"正方形那一題：這兩個角也一樣大，tan 都是 4 分之 3。"],[24.8,29.6,"所以 DG 是 12 除以 4 分之 3，等於 16。"]],
+ f(t){const i=Math.min(2,Math.floor(t/10)),u=t-i*10,a=(x,y)=>ss(x,y,u);setCam({yaw:0,pitch:70,dist:17.5,at:[0,Y0,.9],ox:-.28});
+  if(i==0){const g=setFold(F3,0),A=[0,0],B=[8,0],C=[8,6],D=[0,6],P=[1.75,6],Q=[6.25,0],M=[4,3];
+   drawFig(g);ln(g,P,Q,0,INK,{r:.04});ln(g,A,M,0,BLU,{dash:.12,r:.035});ln(g,M,C,1,BLU,{dash:.12,r:.035});dot2(g,M,0,INK,.08);rt(g,M,A,Q,0,INK,.4);arc(g,A,B,C,0,ORG,1.3,a(1.5,2.1));ln(g,M,Q,0,GRN,{t:a(5.6,6.6),r:.06});flush(FL);
+   vlab(g,"A",A,0);vlab(g,"B",B,1);vlab(g,"C",C,1);vlab(g,"D",D,0);vlab(g,"P",P,0);vlab(g,"Q",Q,0);nlab(g,"M",M,0,{dx:34,dy:-30});nlab(g,"8",[3,0],0,{dy:46});nlab(g,"6",[8,3],1,{dx:46});nlab(g,"5",mid(A,M),0,{dx:-24,dy:-34});nlab(g,"3.75",mid(M,Q),0,{dx:56,dy:6,col:CG,al:a(6.6,7.2)});flushLabels();
+   txt("tan ∠CAB = 6/8 = 3/4",TX,250,{size:46,col:CR,al:a(2,2.6)});txt("MQ = AM × tan ∠CAB",TX,340,{size:44,al:a(4.8,5.4)});txt("= 5 × 3/4 = 3.75",TX,410,{size:46,al:a(5.8,6.4)});txt("PQ = 2 × 3.75 = 7.5",TX,496,{size:50,w:700,col:CG,al:a(7.2,7.8)})}
+  else if(i==1){const g=setFold(F4,1),A=[0,0],B=[15,0],C=[15,9],D=[0,9],E=[15,5],F=[12,9];
+   drawFig(g);ghost(g,1);ln(g,A,D,0,GRN,{r:.045});ln(g,D,F,0,GRN,{r:.045});ln(g,F,C,0,PUR,{r:.045});ln(g,C,E,0,PUR,{r:.045});ln(g,E,B,1,PUR,{r:.045});ln(g,A,B,1,GRN,{r:.045});
+   arc(g,A,D,F,0,ORG,2.4,a(1,1.6));arc(g,F,C,E,0,ORG,1.2,a(1.6,2.2));flush(FL);
+   vlab(g,"A",A,0);vlab(g,"D",D,0);vlab(g,"C",C,0);vlab(g,"F",F,0);vlab(g,"E",E,0);nlab(g,"9",mid(A,D),0,{dx:-46});nlab(g,"15",mid(A,B),1);nlab(g,"3",mid(F,C),0,{dy:-46});nlab(g,"5",mid(E,B),1,{dx:-40,dy:-6,col:CG,al:a(6.6,7.2)});flushLabels();
+   txt("cos ∠DAF = 9/15 = 3/5",TX,250,{size:46,col:CR,al:a(2.2,2.8)});txt("∠CFE = ∠DAF",TX,330,{size:44,col:CR,al:a(3.4,4)});txt("FE = FC ÷ cos ∠CFE",TX,420,{size:44,al:a(5,5.6)});txt("= 3 ÷ 3/5 = 5",TX,496,{size:50,w:700,col:CG,al:a(6.2,6.8)})}
+  else{const g=setFold(F5,1),C=[24,24],D=[0,24],E=[24,15],F=[12,24],G=[0,8];
+   drawFig(g);ghost(g,1);ln(g,E,C,0,PUR,{r:.045});ln(g,C,F,0,PUR,{r:.045});ln(g,[24,0],E,1,PUR,{r:.045});ln(g,F,D,0,GRN,{r:.045});ln(g,D,G,0,GRN,{r:.045});ln(g,[4,0],[24,0],1,GRN,{r:.045});
+   arc(g,F,C,E,0,ORG,3,a(1,1.6));arc(g,G,D,F,0,ORG,3,a(1.6,2.2));dot2(g,G,0,GRN,.1);flush(FL);
+   vlab(g,"D",D,0);vlab(g,"C",C,0);vlab(g,"F",F,0);vlab(g,"E",E,0);vlab(g,"G",G,0,{r:42});vlab(g,"A′",[0,0],1);nlab(g,"9",mid(E,C),0,{dx:42});nlab(g,"12",mid(F,C),0,{dy:-46});nlab(g,"12",mid(D,F),0,{dy:-46});nlab(g,"16",mid(D,G),0,{dx:-46,col:CG,al:a(6.6,7.2)});flushLabels();
+   txt("tan ∠CFE = 9/12 = 3/4",TX,250,{size:46,col:CR,al:a(2.2,2.8)});txt("∠DGF = ∠CFE",TX,330,{size:44,col:CR,al:a(3.4,4)});txt("DG = DF ÷ tan ∠DGF",TX,420,{size:44,al:a(5,5.6)});txt("= 12 ÷ 3/4 = 16",TX,496,{size:50,w:700,col:CG,al:a(6.2,6.8)});txt("相等的角，比值就一樣",TX,610,{size:40,col:CD,al:a(7.6,8.2)})}
+  txt("三角比：學完三角比再看",TX,150,{size:32,col:CD});
+  const fd=Math.max(i?1-ss(0,.35,u):0,i<2?ss(9.65,10,u):0);if(fd>0){cx.globalAlpha=fd;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}}},
+{n:"課外：角變兩倍",d:22,cut:1,c:[[.4,5.4,"課外延伸，國中不考。摺痕把這個角平分，所以大角是小角的 2 倍。"],[5.6,10.4,"小角的 tan 是 3 分之 1，大角的 tan 是 4 分之 3。"],[10.6,15.4,"角變成 2 倍，tan 卻不是 2 倍：3 分之 2 不等於 4 分之 3。"],[15.6,21.6,"高中會學倍角公式，代進去剛好是 4 分之 3。"]],
+ f(t){const a=(x,y)=>ss(x,y,t),k=a(1,3.6),g=setFold(F4,k),A=[0,0],B=[15,0],C=[15,9],D=[0,9],E=[15,5],F=[12,9],s=a(3.4,4);setCam({yaw:0,pitch:70,dist:17.5,at:[0,Y0,.9],ox:-.28});
+  drawFig(g);ghost(g,k);ln(g,A,E,0,INK,{dash:.12,r:.03});arc(g,A,B,E,0,ORG,4,s);arc(g,A,E,B,1,ORG,4.4,s);arc(g,A,B,E,0,GRN,6,a(7.4,8));arc(g,A,E,B,1,GRN,6,a(7.4,8));flush(FL);
+  vlab(g,"A",A,0);vlab(g,"D",D,0);vlab(g,"C",C,0);vlab(g,"E",E,0);vlab(g,"B",B,k>.5?0:1);vlab(g,"F",F,0,{al:ss(.8,1,k)});
+  nlab(g,"15",[7.5,0],0,{dy:46,al:a(6,6.6)});nlab(g,"5",[15,2.5],0,{dx:44,al:a(6,6.6)});nlab(g,"12",mid(D,F),0,{dy:-46,al:a(7.6,8.2)});nlab(g,"9",mid(A,D),0,{dx:-46,al:a(7.6,8.2)});flushLabels();
+  txt("課外延伸：高中內容，國中不考",TX,150,{size:32,col:CY});txt("∠BAF = 2 × ∠BAE",TX,250,{size:46,al:a(3.8,4.4)});txt("tan ∠BAE = 5/15 = 1/3",TX,340,{size:46,col:CR,al:a(6,6.6)});txt("tan ∠BAF = 9/12 = 3/4",TX,412,{size:46,col:CG,al:a(7.6,8.2)});
+  txt("2 × 1/3 = 2/3 ≠ 3/4",TX,506,{size:46,al:a(11,11.6)});txt("tan 2θ = 2 tan θ ÷ (1 − tan² θ)",TX,606,{size:40,col:CY,al:a(16,16.6)});txt("= 2/3 ÷ 8/9 = 3/4",TX,680,{size:50,w:700,col:CG,al:a(17.6,18.2)});}},
+{n:"對摺 42 次",d:24,cut:1,c:[[.3,5.4,"一張紙厚 0.1 毫米。每對摺一次，厚度變成 2 倍。"],[5.6,9,"對摺 10 次，大約 10 公分。"],[9.2,12.6,"20 次，大約 105 公尺，比三十層樓還高。"],[12.8,16,"30 次，大約 107 公里，已經到太空了。"],[16.2,20.4,"42 次，大約 44 萬公里，比月球還遠！"],[20.6,23.7,"可惜真的紙摺不了這麼多次，目前的紀錄是 12 次。"]],
+ f(t){setCam({yaw:24,pitch:16,dist:22,at:[0,.4,0],ox:-.44});const n=Math.floor(lin(t,NSTEP)+1e-6),v=Math.min(n,8),w=6.4*.5**Math.ceil(v/2),d=4.4*.5**Math.floor(v/2),h=Math.min(.03*2**n,14);
+  solid(CUBE,mm(T4([0,Y0+h/2,0]),S4(w,h,d)),PAPER,0,.15);flush({...FL,sh:[w/2,d/2,.6,0]});const x=900,a0=ss(.6,1.2,t);
+  txt(lang=="en"?"Folds: "+n:"對摺 "+n+" 次",x,220,{size:66,w:700,al:a0});txt((lang=="en"?"Thickness ≈ ":"厚度 ≈ ")+thick(n),x,318,{size:60,col:CR,w:700,al:a0});
+  [[10,"10 次：一個手掌寬"],[20,"20 次：比 30 層樓高"],[30,"30 次：已經到太空"],[42,"42 次：比月球還遠"]].forEach(([m,s],i)=>txt(s,x,450+i*74,{size:44,al:n>=m?1:0,col:i==3?CG:CW}));
+  txt("地球到月球大約 38 萬公里",x,450+4*74-6,{size:32,col:CD,al:n>=42?ss(17.6,18.2,t):0});txt("現實中的紀錄：12 次",x,450+5*74,{size:44,col:CY,al:ss(20.8,21.4,t)});}},
+{n:"三件事",d:12.5,cut:1,c:[[.4,3.8,"記住三件事。第一，摺痕是對稱軸。"],[4,7.6,"第二，摺過去的邊和角，大小都不變。"],[7.8,12.2,"第三，找出直角三角形，用勾股定理或相似。"]],
+ f(t){setCam({yaw:-10+t*.8,pitch:52,dist:24,at:[0,Y0,0],ox:-.46});const g=setFold(F3,.5-.5*Math.cos(t*1.05));drawFig(g);ghost(g,g.k);ln(g,[1.75,6],[6.25,0],0,INK,{dash:.12,r:.03});flush(FL);
+  ["① 摺痕是對稱軸","② 摺過去的邊和角不變","③ 找直角三角形來列式"].forEach((s,i)=>txt(s,900,330+i*110,{size:46,al:ss(.6+i*3.6,1.3+i*3.6,t),col:[CR,CB,CY][i]}));}}
+];
+function tri(g,pts,fl,col,t=1,r=.05){pts.forEach((p,i)=>ln(g,p,pts[(i+1)%pts.length],fl,col,{r,t:t*pts.length-i}))}
+const POSTER=SC[0].d+SC[1].d+7;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：正方形紙，落點 F 可以移動 ============ */
+const $=id=>document.getElementById(id),f2=n=>""+ +n.toFixed(2);
+let labS=0;
+function labFig(){const p=+$("iP").value,h=((24-p)**2+576)/48,y=p*p/48;return{p,h,y,gd:48*(24-p)/(48-p),g:Fig(24,24,.29,[0,y],[24,h],[[0,0],[24,0],[24,h],[0,y]],[[0,y],[24,h],[24,24],[0,24]],4)}}
+function labDraw(){const{p,h,y,gd,g}=labFig(),k=+$("iK").value/100,fg=Math.hypot(p,gd),F=[p,24],G=[0,24-gd],E=[24,h],B=[24,0],C=[24,24],D=[0,24],s=ss(.9,1,k),op=s<1?s*.98:1;
+  setFold(g,k);setCam({yaw:0,pitch:68,dist:17.5,at:[0,Y0,0]});drawFig(g);ghost(g,k);dot2(g,F,0,ORG,.09);
+  if(s>0){ln(g,E,C,0,ORG,{op});ln(g,C,F,0,ORG,{op});ln(g,B,E,1,ORG,{op});ln(g,F,D,0,PUR,{op});ln(g,D,G,0,PUR,{op});ln(g,[24-fg,0],B,1,PUR,{op});dot2(g,G,0,GRN,.11*s)}
+  flush(FL);vlab(g,"D",D,0);vlab(g,"C",C,0);vlab(g,k>.5?"A′":"A",[0,0],1);vlab(g,"B",B,1,{al:1-ss(.3,.5,k)});vlab(g,"F",F,0);vlab(g,"E",E,0);vlab(g,"H",[0,y],0,{al:1-s});vlab(g,"G",G,0,{al:s,col:CG,r:42});flushLabels()}
+function labList(){const{p,h,gd}=labFig(),fg=Math.hypot(p,gd),z=lang=="en";$("oP").value=f2(p);$("oK").value=$("iK").value;
+  const rows=[[CR,`${tr("右上角")} △ECF：CF = ${f2(24-p)}、CE = ${f2(24-h)}、EF = ${f2(h)}`],[CY,`${tr("左上角")} △FDG：DF = ${f2(p)}、DG = ${f2(gd)}、FG = ${f2(fg)}`],
+    [CG,`△FDG ${tr("的周長")} = ${f2(p)} + ${f2(gd)} + ${f2(fg)} = <b>${f2(p+gd+fg)}</b>`],[CD,`DG : GA = ${f2(gd)} : ${f2(24-gd)}${p==12?" = 2 : 1":p==16?" = 1 : 1":""}`]];
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${z?s.replace(/：/g,": ").replace(/、/g,", "):s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+$("voice").onclick=()=>{talk=!talk;$("voice").setAttribute("aria-pressed",talk);cue=null;if(!talk&&synth)synth.cancel()};if(!synth)$("voice").hidden=true;
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;if(e.pointerType=="mouse")view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
