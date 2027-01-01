@@ -18,7 +18,7 @@ button:hover{border-color:#50607a}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
 button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
 #stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
-#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:grab}
 #stage:fullscreen{display:grid;place-items:center;border-radius:0}
 #vbtn{position:absolute;right:10px;top:10px;padding:7px 13px;font-size:15px;line-height:1.2;border-radius:999px;background:rgba(16,19,26,.8);color:#e9edf3;border:1px solid rgba(255,255,255,.35)}#vbtn[aria-pressed=true]{background:#e9edf3;color:#10131a}
 @media(max-width:760px){#vbtn{right:5px;top:5px;padding:3px 9px;font-size:11px;min-height:0;min-width:0}}
@@ -356,7 +356,7 @@ function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttrib
 $("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
 for(const i of["iP","iK"])$(i).oninput=()=>{labList();dirty=true};
 let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
-cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;if(e.pointerType=="mouse")view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
 cv.onpointerup=cv.onpointercancel=()=>{drag=null};
 cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
 addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
