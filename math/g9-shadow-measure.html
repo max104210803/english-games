@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影子量得出高度｜平行光、爬牆的影子、路燈、鏡子與地球 3D 動畫</title>
+<!-- 影子測量的觀念動畫：陽光平行比例相同、影子爬上牆要加回去、路燈是點光源、用鏡子量高度、用影子量地球。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目數字皆自編，數字驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5.2em 1fr 2.8em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="影子量得出高度">影子量得出高度</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false" data-t="語音旁白">語音旁白</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="離路燈">離路燈</span> <input id="iP" type="range" min="2" max="14" step="0.5" value="6"><output id="oP"></output></label>
+    <label><span data-t="燈的高度">燈的高度</span> <input id="iK" type="range" min="3" max="9" step="0.5" value="6"><output id="oK"></output></label>
+    <p class="hint" data-t="拉動「離路燈」，看影子怎麼變長。燈變高的時候，影子會變長還是變短？"></p>
+  </div>
+  <div id="info"></div>
+</div>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "影子量得出高度":"Measuring with Shadows","回學習小站":"Home","看動畫":"Watch","自己試":"Try it","播放":"Play","暫停":"Pause","重播":"Replay","語音旁白":"Narration","全螢幕":"Full screen","速度":"Speed",
+ "片長":"Length","時間軸":"Timeline","3D 動畫畫面":"3D animation","拉動下面的滑桿試試看。":"Move the sliders below.",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag to rotate the view. Double-click to reset.",
+ "離路燈":"Distance","燈的高度":"Lamp height","拉動「離路燈」，看影子怎麼變長。燈變高的時候，影子會變長還是變短？":"Move 'Distance' and watch the shadow grow. If the lamp is higher, does the shadow get longer or shorter?",
+ "燈高":"Lamp height","人高":"person","離燈":"distance","影子長":"Shadow","檢查":"Check",
+ "太陽離我們很遠，照到地上的光幾乎是平行的。":"The sun is very far away, so its rays reach the ground almost parallel.",
+ "所以同一個時間，東西越高，影子就越長，比例都一樣。":"So at the same time of day, taller things cast longer shadows, always in the same ratio.",
+ "竿子高 2，影子長 3。旗竿的影子長 12，是 4 倍。":"The stick is 2 tall and its shadow is 3. The flagpole's shadow is 12, which is 4 times as long.",
+ "所以旗竿的高度也是 4 倍，等於 8。":"So the flagpole is also 4 times as tall: 8.",
+ "竿子：高 2，影子 3":"Stick: height 2, shadow 3","旗竿：影子 12":"Flagpole: shadow 12","12 ÷ 3 = 4 倍":"12 ÷ 3 = 4 times","旗竿高 = 2 × 4 = 8":"Flagpole = 2 × 4 = 8",
+ "影子如果碰到牆，就會爬上去。這是最容易錯的題型。":"If a shadow reaches a wall, it climbs up. This is where most mistakes happen.",
+ "地上的影子長 9，牆上的影子高 2。":"The shadow on the ground is 9 long. The shadow on the wall is 2 high.",
+ "只用地上的 9 去算，會得到 6，少算了一截。":"Using only the 9 on the ground gives 6, which leaves a part out.",
+ "從牆上影子的頂端畫一條水平線。上面這一段，才是用 9 算出來的 6。":"Draw a level line from the top of the wall shadow. Only the part above it is the 6 you get from the 9.",
+ "再加上牆上的 2，旗竿的高度是 8。":"Add the 2 on the wall. The flagpole is 8 tall.",
+ "比例和剛才一樣：高 2，影子 3":"Same ratio as before: height 2, shadow 3","地上影子 9，牆上影子 2":"Ground shadow 9, wall shadow 2","只用 9：9 × 2/3 = 6　✗":"Only the 9: 9 × 2/3 = 6  ✗","上段 6 ＋ 牆上 2 = 8　✓":"Upper part 6 + wall 2 = 8  ✓","牆上那一段要加回去":"Add the part on the wall back",
+ "路燈離我們很近，光是從一個點散開的，不是平行光。":"A street lamp is close. Its light spreads out from one point, so the rays are not parallel.",
+ "燈高 6，人高 1.5。站在離燈 6 的地方，影子長 2。":"The lamp is 6 high and the person is 1.5 tall. Standing 6 from the lamp, the shadow is 2 long.",
+ "走到離燈 12 的地方，影子變成 4。":"Walk to 12 from the lamp and the shadow becomes 4.",
+ "陽光下影子長度不會變，路燈下卻越走越長。":"In sunlight the shadow keeps its length. Under a lamp it grows as you walk away.",
+ "算法還是相似三角形：人和燈的高度比，等於影子和整段的長度比。":"The method is still similar triangles: person to lamp in height equals shadow to the whole length.",
+ "燈高 6，人高 1.5":"Lamp 6, person 1.5","離燈 6 → 影子 2":"6 away → shadow 2","離燈 12 → 影子 4":"12 away → shadow 4","路燈下，越走影子越長":"Under a lamp, the shadow grows as you walk",
+ "兩千多年前，有人用影子算出了地球有多大。":"More than two thousand years ago, someone used a shadow to work out the size of the Earth.",
+ "同一天中午，甲地的竿子沒有影子。往北大約 800 公里的乙地，竿子和陽光夾了 7.2 度。":"At noon, a stick at A had no shadow. At B, about 800 km north, the stick was 7.2 degrees off the sunlight.",
+ "陽光是平行的，所以這個角，就等於兩地在地心的夾角。":"Sunlight is parallel, so this angle equals the angle between the two places at the Earth's center.",
+ "7.2 度是一整圈的 50 分之 1。":"7.2 degrees is 1/50 of a full circle.",
+ "所以地球一圈是 800 公里的 50 倍，大約 4 萬公里。":"So the Earth's circumference is 50 times 800 km, about 40,000 km.",
+ "甲":"A","乙":"B","800 公里":"800 km","兩地相距約 800 公里":"About 800 km apart","竿子和陽光的夾角 7.2°":"Stick-to-sunlight angle: 7.2°","地球一圈 ≈ 800 × 50 = 40000 公里":"Circumference ≈ 800 × 50 = 40,000 km","和現在測到的大小差不多":"Close to the value measured today",
+ "影子碰到牆會爬上去。地上的影子長 9，牆上的影子高 2。":"A shadow that reaches a wall climbs up it. The ground shadow is 9 long and the wall shadow is 2 high.",
+ "先把牆拿走。陽光會繼續往前，影子也會變長。":"First, take the wall away. The sunlight keeps going and the shadow gets longer.",
+ "多出來的影子長 3。因為高 2 的東西，影子就是 3。":"The extra shadow is 3 long, because anything 2 tall casts a shadow of 3.",
+ "所以沒有牆的時候，整條影子是 9 加 3，等於 12。":"So without the wall, the whole shadow is 9 plus 3, which is 12.",
+ "影子 12，旗竿的高度就是 8。":"A shadow of 12 means the flagpole is 8 tall.",
+ "牆上的 2，換回地上是 3":"2 on the wall = 3 on the ground","整條影子 = 9 + 3 = 12":"Whole shadow = 9 + 3 = 12","旗竿高 = 12 × 2/3 = 8":"Flagpole = 12 × 2/3 = 8","只用 9 去算會得到 6，是錯的":"Using only the 9 gives 6, which is wrong",
+ "影子爬上牆，先把牆上的影子換回地上的長度。":"When a shadow climbs a wall, first turn the wall part back into ground length.","② 爬牆：牆上的先換回地上":"② Wall: turn it back to ground length",
+ "在這裡立一根高 2 的竿子，它的影子是 3，和第一幕一樣。":"Stand a stick 2 tall here. Its shadow is 3, just like the stick in the first scene.",
+ "把牆放回來。本來要落在地上的那段 3，被牆擋住，變成牆上的 2。":"Put the wall back. The 3 meant for the ground is blocked and becomes 2 on the wall.",
+ "同一時間：竿子高 2，影子 3":"Same time of day: stick 2 tall, shadow 3","高 2 的竿子 → 影子 3":"A stick 2 tall → shadow 3",
+ "陽光是平行的":"Sunlight is parallel","影子爬上牆":"Shadow on a wall","路燈不是太陽":"A lamp is not the sun","用影子量地球":"Measuring the Earth",
+ "這一天是夏至，甲地在太陽直射的地方，所以竿子沒有影子。":"This day is the summer solstice. The sun is straight overhead at A, so the stick has no shadow.",
+ "換成別的日子，陽光會變斜。兩地的角度一起變大，相差還是 7.2 度。":"On another day the sunlight slants. Both angles grow together, and the difference is still 7.2 degrees.",
+ "這一天是夏至：太陽直射甲地":"Summer solstice: sun overhead at A","換一天：陽光變斜":"Another day: the sunlight slants","甲 24°，乙 31.2°":"A: 24°, B: 31.2°","31.2° − 24° = 7.2°　還是一樣":"31.2° − 24° = 7.2°  still the same","哪一天量，答案都相同":"Any day gives the same answer",
+ "那時候的人已經知道地球是圓的。月食的時候，地球投在月亮上的影子，邊緣是圓弧。":"People already knew the Earth is round: in a lunar eclipse, its shadow on the Moon has a curved edge.",
+ "月亮":"Moon","月食：地球的影子邊緣是圓弧":"Lunar eclipse: the Earth's shadow has a curved edge","所以地球是圓球":"So the Earth is a sphere",
+ "用鏡子量高度":"Measuring with a mirror","四件事":"Four things","鏡子":"Mirror",
+ "沒有太陽的時候，可以用鏡子。把小鏡子平放在地上。":"When there is no sun, use a mirror. Lay a small mirror flat on the ground.",
+ "往後退，直到從鏡子裡剛好看到旗竿的頂端。":"Step back until you can just see the top of the flagpole in the mirror.",
+ "光照到鏡子會反彈，進來和出去的角度一樣大。":"Light bounces off the mirror. The angle coming in equals the angle going out.",
+ "所以兩個直角三角形相似。旗竿離鏡子 8，是人的 4 倍。":"So the two right triangles are similar. The flagpole is 8 from the mirror, 4 times the person's distance.",
+ "眼睛高 1.5，旗竿的高度也是 4 倍，等於 6。":"The eyes are 1.5 high, so the flagpole is also 4 times that: 6.",
+ "眼睛高 1.5，離鏡子 2":"Eyes 1.5 high, 2 from the mirror","旗竿離鏡子 8":"Flagpole: 8 from the mirror","兩個角一樣大 → 三角形相似":"Equal angles → similar triangles","8 ÷ 2 = 4 倍":"8 ÷ 2 = 4 times","旗竿高 = 1.5 × 4 = 6":"Flagpole = 1.5 × 4 = 6","影子靠平行光，鏡子靠反射":"Shadows use parallel light; mirrors use reflection",
+ "記住四件事。陽光是平行光，高度和影子的比例都一樣。":"Remember four things. Sunlight is parallel, so height and shadow keep the same ratio.",
+ "鏡子靠反射，兩個角一樣大，也是找相似三角形。":"A mirror reflects with equal angles, so again look for similar triangles.","④ 鏡子：兩個角一樣大":"④ Mirror: equal angles",
+ "影子爬上牆，牆上那一段要加回去。":"When a shadow climbs a wall, add the wall part back.",
+ "路燈是點光源，影子會變，要找相似三角形。":"A lamp is a point source. The shadow changes, so look for similar triangles.",
+ "① 陽光：比例都一樣":"① Sunlight: same ratio","② 爬牆：牆上那段加回去":"② Wall: add that part back","③ 路燈：找相似三角形":"③ Lamp: similar triangles",
+};
+const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const lin=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+/* ============ 場景 ============ */
+const ORG=[.93,.30,.05],BLU=[.16,.44,.78],SKY=[.40,.52,.66],SKIN=[.80,.62,.48],POLE=[.78,.79,.82],WALL=[.50,.45,.40],GND=[.035,.04,.05],YEL=[.98,.86,.32],SEA=[.15,.34,.60],WHT=[.92,.93,.95],TX=1010,BGL="rgba(20,28,32,.82)";
+const CAP=grid(64,1,(u,v)=>{const a=u*2*Math.PI;return[[v*Math.cos(a),0,v*Math.sin(a)],[0,1,0]]});
+const box=(c,w,h,d,col,op=1)=>solid(CUBE,mm(T4(c),S4(w,h,d)),col,0,.35,op);
+const shade=(x0,x1,w=.2)=>{if(Math.abs(x1-x0)>.01)box([(x0+x1)/2,Y0+.012,0],Math.abs(x1-x0),.02,w,GND)};
+const post=(x,h,col=POLE,r=.06)=>rod([x,Y0,0],[x,Y0+h,0],r,col,.1,.5);
+const ray=(a,b,t=1,op=.85)=>{if(t>.02)rod(a,mix3(a,b,cl(t,0,1)),.022,YEL,.9,.2,op)};
+function dash(a,b,col,al=1){if(al<.02)return;const n=Math.max(2,Math.round(len(sub(b,a))/.3));for(let i=0;i<n;i++)rod(mix3(a,b,i/n),mix3(a,b,(i+.55)/n),.022,col,.6,.3,al)}
+function person(x,s){const y=Y0,b=(cx_,cy,w,h,d,col)=>box([x+cx_*s,y+cy*s,0],w*s,h*s,d*s,col);
+  b(-.24,.5,.3,1,.3,ORG);b(.24,.5,.3,1,.3,ORG);b(0,1.55,.92,1.1,.5,BLU);b(-.62,1.6,.22,.95,.26,SKY);b(.62,1.6,.22,.95,.26,SKY);ball([x,y+2.42*s,0],.32*s,SKIN,0,.3)}
+const row=(s,i,al,col=CW,size=44)=>txt(s,TX,290+i*82,{size,al,col}),L=(s,p,o={})=>lab(s,p,{size:38,bg:BGL,...o}),PS=.825/2.74;
+// 爬牆的場景（第 2 幕與總結共用）
+function wallScene(rt,wo=1,ext=0){const x=-4.6,w=-.1;post(x,4);box([x+.28,Y0+3.7,0],.5,.34,.04,ORG);shade(x,w);ray([x,Y0+4,0],[w,Y0+1,0],rt);
+  if(ext>.01){ray([w,Y0+1,0],[w+1.5,Y0+.03,0],ext);rod([w,Y0+.04,0],[w+1.5*ext,Y0+.04,0],.05,ORG,.5,.3)}
+  if(wo>.02){box([w+.1,Y0+1.5,0],.2,3,3,WALL,wo);box([w-.012,Y0+.5,0],.02,1,.2,GND,wo)}}
+// 路燈的場景（第 3 幕與自己試共用）：d＝離燈距離、H＝燈高，單位長 u
+function lampScene(d,H,u,x0){const s=d*1.5/(H-1.5),xp=x0+d*u,tip=xp+s*u,top=[x0,Y0+H*u,0];post(x0,H*u,POLE,.07);ball(top,.17,YEL,1,.2);person(xp,1.5*u/2.74);shade(xp,tip);ray(top,[tip,Y0+.03,0],1,.8);return{s,xp,tip}}
+
+const SC=[
+{n:"陽光是平行的",d:19,c:[[.4,4.4,"太陽離我們很遠，照到地上的光幾乎是平行的。"],[4.6,9.6,"所以同一個時間，東西越高，影子就越長，比例都一樣。"],[9.8,14.4,"竿子高 2，影子長 3。旗竿的影子長 12，是 4 倍。"],[14.6,18.6,"所以旗竿的高度也是 4 倍，等於 8。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-18,pitch:14,dist:21,at:[-2.2,Y0+1.9,0],ox:-.38}],[19,{yaw:-4,pitch:20,dist:21,at:[-2.2,Y0+1.9,0],ox:-.38}]]));const a=-6.4,b=-3.6,q=ss(5,6,t);
+  post(a,1,ORG,.05);shade(a,a+1.5,.16);ray([a,Y0+1,0],[a+1.5,Y0+.03,0],ss(1,2.6,t));post(b,4*q+.001);if(q>.9)box([b+.28,Y0+3.7,0],.5,.34,.04,ORG);shade(b,b+6*ss(5.6,7,t));ray([b,Y0+4,0],[b+6,Y0+.03,0],ss(6,8.4,t));flush({...FL,sh:[0,0,0,0]});
+  L("2",[a,Y0+.5,0],{dx:-36,al:ss(10,10.6,t)});L("3",[a+.75,Y0,.5],{al:ss(10,10.6,t)});L("12",[b+3,Y0,.5],{al:ss(11.6,12.2,t)});L(t<15.4?"?":"8",[b,Y0+2,0],{dx:-40,col:t<15.4?CW:CG,al:ss(11.6,12.2,t)});flushLabels();
+  row("竿子：高 2，影子 3",0,ss(10,10.6,t));row("旗竿：影子 12",1,ss(11.6,12.2,t));row("12 ÷ 3 = 4 倍",2,ss(13,13.6,t),CR);row("旗竿高 = 2 × 4 = 8",3.2,ss(15.4,16,t),CG,50)}},
+{n:"影子爬上牆",d:32,cut:1,c:[[.4,5,"影子碰到牆會爬上去。地上的影子長 9，牆上的影子高 2。"],[5.2,10,"先把牆拿走。陽光會繼續往前，影子也會變長。"],[10.2,16,"在這裡立一根高 2 的竿子，它的影子是 3，和第一幕一樣。"],[16.2,21,"所以沒有牆的時候，整條影子是 9 加 3，等於 12。"],[21.2,26,"影子 12，旗竿的高度就是 8。"],[26.2,31.6,"把牆放回來。本來要落在地上的那段 3，被牆擋住，變成牆上的 2。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-26,pitch:14,dist:20,at:[-1.9,Y0+1.9,0],ox:-.4}],[32,{yaw:-8,pitch:18,dist:20,at:[-1.9,Y0+1.9,0],ox:-.4}]]));const w=-.1,g=ss(10.4,11,t);
+  {const al=g*(1-ss(26.4,27.6,t));if(al>.02)rod([w,Y0,0],[w,Y0+1,0],.05,ORG,.1,.5,al)}wallScene(ss(1,3,t),1-ss(5.4,6.6,t)+.5*ss(26.4,27.6,t),ss(7,9,t));flush({...FL,sh:[0,0,0,0]});
+  L("9",[-2.35,Y0,.55],{al:ss(2.6,3.2,t)});L("2",[w,Y0+.5,0],{dx:-34,al:ss(3.6,4.2,t)});L("3",[w+.75,Y0,.55],{col:CR,al:g});L(t<21.6?"?":"8",[-4.6,Y0+2,0],{dx:-40,col:t<21.6?CW:CG,al:ss(16.6,17.2,t)});flushLabels();
+  row("同一時間：竿子高 2，影子 3",0,ss(.8,1.4,t),CD,38);row("地上影子 9，牆上影子 2",1,ss(2.6,3.2,t));row("高 2 的竿子 → 影子 3",2,ss(11.6,12.2,t),CR);row("整條影子 = 9 + 3 = 12",3,ss(16.6,17.2,t),CY);row("旗竿高 = 12 × 2/3 = 8",4.2,ss(21.6,22.2,t),CG,50);row("只用 9 去算會得到 6，是錯的",5.3,ss(28,28.6,t),CD,38)}},
+{n:"路燈不是太陽",d:27,cut:1,c:[[.4,4.6,"路燈離我們很近，光是從一個點散開的，不是平行光。"],[4.8,9.2,"燈高 6，人高 1.5。站在離燈 6 的地方，影子長 2。"],[9.4,14,"走到離燈 12 的地方，影子變成 4。"],[14.2,20,"陽光下影子長度不會變，路燈下卻越走越長。"],[20.2,26.6,"算法還是相似三角形：人和燈的高度比，等於影子和整段的長度比。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-14,pitch:12,dist:21,at:[-1.4,Y0+1.8,0],ox:-.38}],[27,{yaw:2,pitch:17,dist:21,at:[-1.4,Y0+1.8,0],ox:-.38}]]));const u=.55,x0=-5.6,d=lin(t,[[0,6],[9.6,6],[12.6,12],[27,12]]),{s,xp,tip}=lampScene(d,6,u,x0);flush({...FL,sh:[0,0,0,0]});
+  L("6",[x0,Y0+1.65,0],{dx:-36});L("1.5",[xp,Y0+1.25,0],{size:32});L(""+ +d.toFixed(1),[(x0+xp)/2,Y0,.55],{al:ss(5,5.6,t)});L(""+ +s.toFixed(1),[(xp+tip)/2,Y0,.55],{col:CR,al:ss(7,7.6,t)});flushLabels();
+  row("燈高 6，人高 1.5",0,ss(5,5.6,t));row("離燈 6 → 影子 2",1,ss(7,7.6,t),CR);row("離燈 12 → 影子 4",2,ss(12.6,13.2,t),CR);row("1.5 : 6 = 2 : (2 + 6)",3.2,ss(20.6,21.2,t),CY);row("路燈下，越走影子越長",4.3,ss(14.6,15.2,t),CG)}},
+{n:"用鏡子量高度",d:28,cut:1,c:[[.4,5,"沒有太陽的時候，可以用鏡子。把小鏡子平放在地上。"],[5.2,10.4,"往後退，直到從鏡子裡剛好看到旗竿的頂端。"],[10.6,16.4,"光照到鏡子會反彈，進來和出去的角度一樣大。"],[16.6,21.4,"所以兩個直角三角形相似。旗竿離鏡子 8，是人的 4 倍。"],[21.6,27.6,"眼睛高 1.5，旗竿的高度也是 4 倍，等於 6。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-14,pitch:12,dist:21,at:[-1.6,Y0+1.8,0],ox:-.38}],[28,{yaw:2,pitch:17,dist:21,at:[-1.6,Y0+1.8,0],ox:-.38}]]));
+  const u=.7,x0=-5.4,xm=x0+8*u,xp=xm+lin(t,[[0,.7],[5.4,.7],[7.4,2],[28,2]])*u,top=[x0,Y0+6*u,0],M=[xm,Y0+.05,0],eye=[xp,Y0+1.5*u,0],g=ss(16.8,17.6,t),w=ss(11,12,t);
+  post(x0,6*u);box([x0+.28,Y0+6*u-.3,0],.5,.34,.04,ORG);box([xm,Y0+.02,0],.8,.04,.6,[.72,.86,.98]);person(xp,1.5*u/2.42);ray(top,M,ss(7.6,9,t));ray(M,eye,ss(9,9.8,t));
+  if(g>.02){rod([x0,Y0+.04,0],[xm,Y0+.04,0],.045,BLU,.5,.3,g);rod([xm,Y0+.04,0],[xp,Y0+.04,0],.045,ORG,.5,.3,g)}
+  if(w>.02)for(const[p,sx]of[[top,-1],[eye,1]]){const d=sub(p,M);solid(TRI,basis([sx*.9,0,0],mul(d,.9/len(d)),[0,0,.01],[xm,Y0+.05,.04]),YEL,.6,.2,w*.9)}
+  flush({...FL,sh:[0,0,0,0]});
+  L("鏡子",M,{dy:46,size:30,al:ss(1,1.6,t)*(1-ss(6.4,7,t))});L("1.5",[xp,Y0+.75*u,0],{dx:60,size:32,al:ss(5.4,6,t)});L("8",[(x0+xm)/2,Y0,.55],{al:ss(7.4,8,t)});L("2",[(xm+xp)/2,Y0,.55],{al:ss(7.4,8,t)});L(t<21.8?"?":"6",[x0,Y0+3*u,0],{dx:-40,col:t<21.8?CW:CG,al:ss(7.4,8,t)});flushLabels();
+  row("眼睛高 1.5，離鏡子 2",0,ss(7.4,8,t));row("旗竿離鏡子 8",1,ss(8.4,9,t));row("兩個角一樣大 → 三角形相似",2,ss(12.6,13.2,t),CY);row("8 ÷ 2 = 4 倍",3,ss(18.6,19.2,t),CR);row("旗竿高 = 1.5 × 4 = 6",4.2,ss(21.8,22.4,t),CG,50);row("影子靠平行光，鏡子靠反射",5.3,ss(24,24.6,t),CD,38)}},
+{n:"用影子量地球",d:47.2,cut:1,c:[[.4,4.8,"兩千多年前，有人用影子算出了地球有多大。"],[5,11,"那時候的人已經知道地球是圓的。月食的時候，地球投在月亮上的影子，邊緣是圓弧。"],[11.2,18.2,"同一天中午，甲地的竿子沒有影子。往北大約 800 公里的乙地，竿子和陽光夾了 7.2 度。"],[18.4,24.2,"陽光是平行的，所以這個角，就等於兩地在地心的夾角。"],[24.4,30.2,"7.2 度是一整圈的 50 分之 1。"],[30.4,35.8,"所以地球一圈是 800 公里的 50 倍，大約 4 萬公里。"],[36.2,41.2,"這一天是夏至，甲地在太陽直射的地方，所以竿子沒有影子。"],[41.4,46.8,"換成別的日子，陽光會變斜。兩地的角度一起變大，相差還是 7.2 度。"]],
+ f(T){const t=T<5?T:T<11.2?5:T-6.2,m=ss(5.2,5.8,T)*(1-ss(10.6,11.2,T)),R=3,C=[0,Y0+3.5,0],O=[0,Y0+3.5,.06],th=7.2*D2R,P=a=>[-R*Math.sin(a),C[1]+R*Math.cos(a),.06],A=P(0),B=P(th),dB=[-Math.sin(th),Math.cos(th),0],tA=add(A,[0,.6,0]),tB=add(B,mul(dB,.6)),W={yaw:0,pitch:3,dist:22,at:[0,C[1]+.5,0],ox:-.42},Z={yaw:0,pitch:3,dist:7,at:[-.19,C[1]+R+.55,0],ox:-.42};
+  const ph=24*D2R*ss(35.6,37.6,t),u=[Math.sin(ph),Math.cos(ph),0],old=1-ss(29.6,30.2,t),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],hit=T=>{const v=sub(T,O),b=dt(v,u),q=b*b-(dt(v,v)-R*R);return q>0?sub(T,mul(u,b-Math.sqrt(q))):T};
+  setCam(kf(t,[[0,W],[5,W],[7.6,Z],[12.4,Z],[15,W],[30,W],[32.4,Z],[41,Z]]));solid(CAP,basis([R,0,0],[0,0,1],[0,R,0],C),SEA,0,.3);
+  rod(A,tA,.028,ORG,.4,.4);rod(B,tB,.028,ORG,.4,.4);const r=ss(5.4,7,t);{const k=ss(35.6,37.6,t);[P(.52),P(.32),tB,tA,P(-.18),P(-.38)].forEach((T,i)=>{const h=hit(T),op=.7*(i==5?1-k:1);if(op>.02)ray(add(h,mul(u,3.2-1.9*k)),h,r,op)})}
+  const c=ss(12.6,14.2,t);if(c>.02){rod(O,mix3(O,A,c),.016,WHT,.6,.3);rod(O,mix3(O,B,c),.016,WHT,.6,.3);if(c>.98)solid(TRI,basis(sub(A,O),sub(B,O),[0,0,.01],[O[0],O[1],.04]),ORG,.5,.2)}
+  const n=old>.5?Math.floor(50*ss(18.6,23,t)):0;for(let i=0;i<n;i++){const p=P(i*th);rod(mix3(O,p,.93),p,.022,YEL,.8,.2)}if(m>.02){solid(CAP,basis([.65,0,0],[0,0,1],[0,.65,0],[3.75,C[1]+.3,.05]),[.86,.86,.8],.55,.2,m);solid(CAP,basis([1,0,0],[0,0,1],[0,1,0],[4.45,C[1]+1,.09]),[.04,.05,.07],0,.05,m*.8)}flush({...FL,sh:[2.6,.4,.35,0]});
+  const sl=ss(37.6,38.2,t);lab("甲",tA,{size:34,dy:-30,dx:16});lab("乙",tB,{size:34,dy:-30,dx:-16});lab("7.2°",add(B,mul(dB,.42)),{size:32,bg:BGL,dx:64,dy:-4,col:CR,al:ss(9,9.6,t)*(1-ss(12.6,13.4,t))});lab("7.2°",[-.1,C[1]+1.5,.06],{size:34,bg:BGL,dx:-70,col:CR,al:ss(14.6,15.2,t)*old});lab("800 公里",[-.19,C[1]+R,.06],{size:30,bg:BGL,dy:-118,al:ss(15.4,16,t)*old});
+  lab("月亮",[3.75,C[1]-.35,.05],{size:30,dy:26,al:m});lab("24°",add(A,[0,.3,0]),{size:32,bg:BGL,dx:70,col:CR,al:sl});lab("31.2°",add(B,mul(dB,.3)),{size:32,bg:BGL,dx:-84,col:CR,al:sl});flushLabels();
+  row("兩地相距約 800 公里",0,ss(8,8.6,t)*old);row("竿子和陽光的夾角 7.2°",1,ss(9,9.6,t)*old,CR);row("7.2° ÷ 360° = 1/50",2,ss(18.6,19.2,t)*old,CY);row("地球一圈 ≈ 800 × 50 = 40000 公里",3.2,ss(24.6,25.2,t)*old,CG);row("和現在測到的大小差不多",4.3,ss(26.4,27,t)*old,CD,38);
+  row("月食：地球的影子邊緣是圓弧",0,m);row("所以地球是圓球",1,ss(7.6,8.2,T)*(1-ss(10.6,11.2,T)),CG);row("這一天是夏至：太陽直射甲地",0,ss(30.6,31.2,t));row("換一天：陽光變斜",1,ss(35.6,36.2,t));row("甲 24°，乙 31.2°",2,sl,CR);row("31.2° − 24° = 7.2°　還是一樣",3.2,ss(38.8,39.4,t),CG);row("哪一天量，答案都相同",4.3,ss(39.6,40.2,t),CD,38)}},
+{n:"四件事",d:17,cut:1,c:[[.4,4,"記住四件事。陽光是平行光，高度和影子的比例都一樣。"],[4.2,8.2,"影子爬上牆，先把牆上的影子換回地上的長度。"],[8.4,12.2,"路燈是點光源，影子會變，要找相似三角形。"],[12.4,16.8,"鏡子靠反射，兩個角一樣大，也是找相似三角形。"]],
+ f(t){setCam({yaw:-28+t*3,pitch:16,dist:20,at:[-2.4,Y0+1.9,0],ox:-.4});wallScene(1,.5,1);flush({...FL,sh:[0,0,0,0]});
+  ["① 陽光：比例都一樣","② 爬牆：牆上的先換回地上","③ 路燈：找相似三角形","④ 鏡子：兩個角一樣大"].forEach((s,i)=>txt(s,TX-30,300+i*100,{size:48,al:ss(.6+i*3.9,1.2+i*3.9,t),col:[CR,CB,CY,CG][i]}))}}
+];
+const POSTER=SC[0].d+24;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：路燈下的影子 ============ */
+const $=id=>document.getElementById(id),f2=n=>""+ +n.toFixed(2);
+let labS=0;
+function labDraw(){const d=+$("iP").value,H=+$("iK").value,u=.5,W=(d+d*1.5/(H-1.5))*u,x0=-W/2;setCam({yaw:-10+Math.sin(labS*2*Math.PI)*10,pitch:13,dist:cl(W*1.25+5,11,30),at:[0,Y0+Math.max(1.3,H*u*.5),0]});const{s,xp,tip}=lampScene(d,H,u,x0);flush({...FL,sh:[0,0,0,0]});
+  L(f2(H),[x0,Y0+H*u*.5,0],{dx:-40});L("1.5",[xp,Y0+1.2,0],{size:32});L(f2(d),[(x0+xp)/2,Y0,.5]);L(f2(s),[(xp+tip)/2,Y0,.5],{col:CR});flushLabels()}
+function labList(){const d=+$("iP").value,H=+$("iK").value,s=d*1.5/(H-1.5),z=lang=="en";$("oP").value=f2(d);$("oK").value=f2(H);
+  const rows=[[CY,`${tr("燈高")} ${f2(H)}，${tr("人高")} 1.5，${tr("離燈")} ${f2(d)}`],[CR,`${tr("影子長")} = ${f2(d)} × 1.5 ÷ (${f2(H)} − 1.5) = <b>${f2(s)}</b>`],[CG,`${tr("檢查")}：1.5 : ${f2(H)} = ${f2(s)} : ${f2(s+d)}`]];
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${z?s.replace(/：/g,": ").replace(/，/g,", "):s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+$("voice").onclick=()=>{talk=!talk;$("voice").setAttribute("aria-pressed",talk);cue=null;if(!talk&&synth)synth.cancel()};if(!synth)$("voice").hidden=true;
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;if(e.pointerType=="mouse")view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
