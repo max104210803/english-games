@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鏡子裡的直線｜鏡子成像、全身鏡、最短路與撞球 3D 動畫</title>
+<!-- 對稱與最短路徑的觀念動畫：鏡子成像、全身鏡只要一半高、把目標翻過去連直線（最短路、撞球）。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目數字皆自編，數字驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#vbtn{position:absolute;right:10px;top:10px;padding:7px 13px;font-size:15px;line-height:1.2;border-radius:999px;background:rgba(16,19,26,.8);color:#e9edf3;border:1px solid rgba(255,255,255,.35)}#vbtn[aria-pressed=true]{background:#e9edf3;color:#10131a}
+@media(max-width:760px){#vbtn{right:5px;top:5px;padding:3px 9px;font-size:11px;min-height:0;min-width:0}}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5.2em 1fr 2.8em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="鏡子裡的直線">鏡子裡的直線</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button><button id="vbtn" aria-pressed="false">🔈 語音旁白：關</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false">🔈 語音旁白：關</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="裝水的位置">裝水的位置</span> <input id="iP" type="range" min="0" max="6" step="0.05" value="4"><output id="oP"></output></label>
+    <label><span data-t="菜園離河">菜園離河</span> <input id="iK" type="range" min="1" max="7" step="1" value="5"><output id="oK"></output></label>
+    <p class="hint" data-t="拉動「裝水的位置」，讓折線和虛線連成一條直線。那時候總長最短。"></p>
+  </div>
+  <div id="info"></div>
+</div>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "鏡子裡的直線":"Straight Lines in the Mirror","回學習小站":"Home","看動畫":"Watch","自己試":"Try it","播放":"Play","暫停":"Pause","重播":"Replay","語音旁白":"Narration","全螢幕":"Full screen","速度":"Speed",
+ "片長":"Length","時間軸":"Timeline","3D 動畫畫面":"3D animation","拉動下面的滑桿試試看。":"Move the sliders below.",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag to rotate the view. Double-click to reset.",
+ "裝水的位置":"Water spot","菜園離河":"garden to river","拉動「裝水的位置」，讓折線和虛線連成一條直線。那時候總長最短。":"Move 'Water spot' until the path and the dashed line form one straight line. That is the shortest path.",
+ "營地離河":"Camp to river","裝水點":"water spot","總長":"Total length","這就是最短的路":"This is the shortest path","最短可以到":"The shortest possible is",
+ "鏡子裡的你":"You in the mirror","全身鏡要多高":"How tall a mirror?","最短的路":"The shortest path","撞球怎麼瞄":"Aiming a bank shot","三件事":"Three things",
+ "站在鏡子前面，鏡子裡也有一個你。":"Stand in front of a mirror and there is another you inside it.",
+ "你離鏡子 2 步，鏡子裡的像也在鏡子後面 2 步。":"You are 2 steps from the mirror. Your image is 2 steps behind it.",
+ "帽子的光碰到鏡子會反彈，再進到眼睛。":"Light from the hat bounces off the mirror and enters your eye.",
+ "眼睛順著光往回看，就以為帽子在鏡子後面。":"Your eye traces the light straight back, so the hat seems to be behind the mirror.",
+ "鏡子":"Mirror","像":"Image","像和你：一樣大":"Image and you: same size","離鏡子一樣遠：2 和 2":"Same distance from the mirror: 2 and 2","光在鏡子上反彈":"Light bounces off the mirror","眼睛以為光是直直過來的":"The eye thinks the light came straight","所以像在鏡子「後面」":"So the image is 'behind' the mirror",
+ "要照到全身，鏡子要和人一樣高嗎？不用，一半就夠了。":"To see your whole body, must the mirror be as tall as you? No. Half is enough.",
+ "看到腳的那道光，是在眼睛和腳的正中間反彈的。":"The light that shows your feet bounces at the height halfway between your eyes and your feet.",
+ "看到頭頂的那道光，是在眼睛和頭頂的正中間反彈的。":"The light that shows the top of your head bounces halfway between your eyes and the top of your head.",
+ "所以身高 160 的人，鏡子只要 80。":"So a person 160 tall needs a mirror of only 80.",
+ "往後退也一樣。離得再遠，需要的還是這一段。":"Stepping back changes nothing. However far you stand, you need the same part.",
+ "身高 160":"Height 160","看腳：在眼睛和腳的正中間":"Feet: halfway between eyes and feet","看頭頂：在眼睛和頭頂的正中間":"Head: halfway between eyes and top","鏡子只要 160 ÷ 2 = 80":"Mirror needed: 160 ÷ 2 = 80","退後也一樣":"Same when you step back",
+ "從營地出發，先到河邊裝水，再走到菜園。在哪裡裝水，走的路最短？":"Start at camp, fetch water at the river, then go to the garden. Where is the best water spot?",
+ "在不同的地方裝水，總長都不一樣。":"Different water spots give different total lengths.",
+ "把河當成鏡子，把菜園翻到河的另一邊。":"Treat the river as a mirror and flip the garden to the other side.",
+ "到菜園和到鏡子裡的菜園，距離一樣長。":"The distance to the garden equals the distance to the garden in the mirror.",
+ "兩點之間直線最短。直線碰到河的地方，就是最好的裝水點，總長是 10。":"A straight line is the shortest. Where it meets the river is the best water spot, and the total is 10.",
+ "營地":"Camp","菜園":"Garden","鏡子裡的菜園":"Garden in the mirror","河":"River","營地離河 3，菜園離河 5":"Camp 3 from the river, garden 5","總長 = ":"Total = ","把菜園翻到河的另一邊":"Flip the garden across the river","折線和直線一樣長":"The bent path equals the straight one","拉直的時候最短：10":"Shortest when straight: 10",
+ "撞球要先撞上邊，再打到綠球。瞄上邊的哪裡？":"The cue ball must hit the top rail first, then the green ball. Where on the rail do you aim?",
+ "隨便瞄一個地方，球反彈以後就偏掉了。":"Aim at a random spot and the ball misses after the bounce.",
+ "把整張球檯翻到上邊的另一側，綠球也跟著翻過去。":"Flip the whole table over the top rail. The green ball flips with it.",
+ "直接瞄準翻過去的綠球，直直打出去。":"Aim straight at the flipped green ball and shoot.",
+ "球碰到邊會反彈，剛好打中。這和找最短的路是同一招。":"The ball bounces off the rail and hits the target. It is the same trick as the shortest path.",
+ "白球":"Cue ball","綠球":"Green ball","翻過去的綠球":"Flipped green ball","偏了":"Missed","先撞上邊，再打到綠球":"Top rail first, then the green ball","亂瞄：反彈以後偏掉":"Random aim: it misses","把球檯翻過去":"Flip the table over","瞄準翻過去的綠球":"Aim at the flipped green ball","碰邊反彈，剛好打中":"It bounces and hits",
+ "記住三件事。鏡子裡的像，和你一樣大，離鏡子一樣遠。":"Remember three things. Your image is the same size as you and the same distance from the mirror.",
+ "全身鏡只要身高的一半。":"A full-length mirror needs only half your height.",
+ "要找最短的路，或是瞄反彈的球，就把目標翻過去，再連直線。":"For the shortest path or a bank shot, flip the target over and draw a straight line.",
+ "① 像：一樣大、一樣遠":"① Image: same size, same distance","② 全身鏡：身高的一半":"② Full-length mirror: half your height","③ 最短路：翻過去，連直線":"③ Shortest path: flip, then a straight line",
+};
+const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const lin=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+/* ============ 場景 ============ */
+const ORG=[.93,.30,.05],BLU=[.16,.44,.78],SKY=[.40,.52,.66],SKIN=[.80,.62,.48],POLE=[.78,.79,.82],GND=[.035,.04,.05],YEL=[.98,.86,.32],SEA=[.15,.34,.60],WHT=[.92,.93,.95],GLS=[.62,.82,.96],GRN=[.10,.42,.26],WOOD=[.42,.27,.15],TX=1010,BGL="rgba(20,28,32,.82)";
+const box=(c,w,h,d,col,op=1)=>solid(CUBE,mm(T4(c),S4(w,h,d)),col,0,.35,op);
+const ray=(a,b,t=1,op=.85)=>{if(t>.02)rod(a,mix3(a,b,cl(t,0,1)),.022,YEL,.9,.2,op)};
+function dash(a,b,col,al=1,r=.022){if(al<.02)return;const n=Math.max(2,Math.round(len(sub(b,a))/.3));for(let i=0;i<n;i++)rod(mix3(a,b,i/n),mix3(a,b,(i+.55)/n),r,col,.6,.3,al)}
+function person(x,s,op=1,z=0){const y=Y0,b=(cx_,cy,w,h,d,col)=>box([x+cx_*s,y+cy*s,z],w*s,h*s,d*s,col,op);
+  b(-.24,.5,.3,1,.3,ORG);b(.24,.5,.3,1,.3,ORG);b(0,1.55,.92,1.1,.5,BLU);b(-.62,1.6,.22,.95,.26,SKY);b(.62,1.6,.22,.95,.26,SKY);ball([x,y+2.42*s,z],.32*s,SKIN,0,.3,op)}
+const row=(s,i,al,col=CW,size=44)=>txt(s,TX,290+i*82,{size,al,col}),L=(s,p,o={})=>lab(s,p,{size:38,bg:BGL,...o}),G=Y0+.05;
+const mirror=(h=3.4,w=3,op=.42)=>{box([0,Y0+h/2,0],.05,h,w,GLS,op)};
+// 最短路的場景（第 3 幕與自己試共用）：A 離河 3、B 離河 k、水平 6，P 在河邊 x 處；單位長 u，原點 o
+function riverScene(x,k,u,o,show,mir){const W=p=>[o[0]+p[0]*u,G,o[1]-p[1]*u],A=W([0,3]),B=W([6,k]),B2=W([6,-k]),P=W([x,0]);
+  box([o[0]+3*u,Y0+.02,o[1]+.35],9*u,.04,.7,SEA);ball(A,.16,ORG,.3,.3);ball(B,.16,[.3,.75,.4],.3,.3);
+  if(show>.02){rod(A,mix3(A,P,show),.04,ORG,.5,.3);if(show>.98){rod(P,B,.04,ORG,.5,.3);ball(P,.1,WHT,.5,.3)}}
+  if(mir>.02){ball(B2,.16,[.3,.75,.4],.3,.3,mir*.6);dash(P,B2,WHT,mir);dash(B,B2,[.5,.6,.65],mir*.7,.014)}
+  return{A,B,B2,P,W}}
+const pathLen=(x,k)=>Math.hypot(x,3)+Math.hypot(6-x,k);
+
+const SC=[
+{n:"鏡子裡的你",d:22,c:[[.4,4.6,"站在鏡子前面，鏡子裡也有一個你。"],[4.8,9.6,"你離鏡子 2 步，鏡子裡的像也在鏡子後面 2 步。"],[9.8,15.4,"帽子的光碰到鏡子會反彈，再進到眼睛。"],[15.6,21.6,"眼睛順著光往回看，就以為帽子在鏡子後面。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-32,pitch:16,dist:19,at:[0,Y0+1.7,0],ox:-.4}],[22,{yaw:-18,pitch:20,dist:19,at:[0,Y0+1.7,0],ox:-.4}]]));const s=1.1,x=-2.4,hat=[x,Y0+2.95*s,0],eye=[x,Y0+2.42*s,0],M=[0,(hat[1]+eye[1])/2,0],hat2=[-x,hat[1],0];
+  person(x,s);ball(hat,.16,ORG,.4,.3);mirror();person(-x,s,.32*ss(1.2,2.4,t));if(t>1.2)ball(hat2,.16,ORG,.4,.3,.45*ss(1.2,2.4,t));
+  const g=ss(5,5.8,t);if(g>.02){rod([x,G,1.2],[0,G,1.2],.035,ORG,.5,.3,g);rod([0,G,1.2],[-x,G,1.2],.035,BLU,.5,.3,g)}
+  ray(hat,M,ss(10,11.4,t));ray(M,eye,ss(11.4,12.4,t));dash(M,hat2,WHT,ss(16,17,t));flush({...FL,sh:[0,0,0,0]});
+  L("2",[x/2,G,1.2],{dy:34,col:CR,al:g});L("2",[-x/2,G,1.2],{dy:34,col:CB,al:g});L("鏡子",[0,Y0+3.4,0],{dy:-30,size:30});L("像",[-x,Y0+3.5,0],{size:30,dy:-34,al:ss(1.6,2.4,t)});flushLabels();
+  row("像和你：一樣大",0,ss(2.4,3,t));row("離鏡子一樣遠：2 和 2",1,g,CR);row("光在鏡子上反彈",2,ss(10.4,11,t),CY);row("眼睛以為光是直直過來的",3.1,ss(16.4,17,t),CG);row("所以像在鏡子「後面」",4.2,ss(18,18.6,t),CD,38)}},
+{n:"全身鏡要多高",d:27,cut:1,c:[[.4,5,"要照到全身，鏡子要和人一樣高嗎？不用，一半就夠了。"],[5.2,10.4,"看到腳的那道光，是在眼睛和腳的正中間反彈的。"],[10.6,15.4,"看到頭頂的那道光，是在眼睛和頭頂的正中間反彈的。"],[15.6,20.4,"所以身高 160 的人，鏡子只要 80。"],[20.6,26.6,"往後退也一樣。離得再遠，需要的還是這一段。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-36,pitch:14,dist:20,at:[-.6,Y0+1.7,0],ox:-.4}],[27,{yaw:-22,pitch:18,dist:20,at:[-.6,Y0+1.7,0],ox:-.4}]]));const s=3.2/2.74,x=lin(t,[[0,-2.2],[20.8,-2.2],[23.6,-3.3],[27,-3.3]]),e=2.42*s,H=3.2,eye=[x,Y0+e,0],lo=Y0+e/2,hi=Y0+(e+H)/2;
+  person(x,s);box([0,Y0+1.8,0],.05,3.6,3,GLS,.3);person(-x,s,.3);const k=ss(15.8,16.6,t);if(k>.02)box([-.02,(lo+hi)/2,0],.09,hi-lo,3.02,ORG,.75*k);
+  const a=ss(5.4,7.4,t),b=ss(10.8,12.8,t);ray([x,Y0+.03,0],[0,lo,0],a*2);ray([0,lo,0],eye,a*2-1);ray([x,Y0+H,0],[0,hi,0],b*2);ray([0,hi,0],eye,b*2-1);dash([0,lo,0],[-x,Y0+.03,0],WHT,ss(7.4,8.2,t)*.8);dash([0,hi,0],[-x,Y0+H,0],WHT,ss(12.8,13.6,t)*.8);flush({...FL,sh:[0,0,0,0]});
+  L("160",[x,Y0+1.6,0],{dx:-70,al:ss(1,1.6,t)});L("80",[0,(lo+hi)/2,1.5],{dx:56,col:CR,al:k});flushLabels();
+  row("身高 160",0,ss(1,1.6,t));row("看腳：在眼睛和腳的正中間",1,ss(5.6,6.2,t),CY);row("看頭頂：在眼睛和頭頂的正中間",2,ss(11,11.6,t),CY);row("鏡子只要 160 ÷ 2 = 80",3.2,ss(16,16.6,t),CG,50);row("退後也一樣",4.3,ss(22,22.6,t),CD,38)}},
+{n:"最短的路",d:31,cut:1,c:[[.4,5.4,"從營地出發，先到河邊裝水，再走到菜園。在哪裡裝水，走的路最短？"],[5.6,11.4,"在不同的地方裝水，總長都不一樣。"],[11.6,17.4,"把河當成鏡子，把菜園翻到河的另一邊。"],[17.6,23.4,"到菜園和到鏡子裡的菜園，距離一樣長。"],[23.6,30.6,"兩點之間直線最短。直線碰到河的地方，就是最好的裝水點，總長是 10。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-8,pitch:46,dist:20,at:[-1.7,Y0,.4],ox:-.4}],[31,{yaw:6,pitch:52,dist:20,at:[-1.7,Y0,.4],ox:-.4}]]));const x=lin(t,[[0,0],[5.8,0],[8,6],[10,3],[11.4,3],[24,3],[26,2.25],[31,2.25]]),m=ss(12,13.4,t),{A,B,B2,P}=riverScene(x,5,.62,[-3.6,.2],ss(1.6,3,t),m);
+  if(t>26.2)rod(A,B2,.03,YEL,.9,.2,ss(26.2,27,t));flush({...FL,sh:[0,0,0,0]});
+  L("營地",A,{dy:-34,size:30});L("菜園",B,{dy:-34,size:30});L("鏡子裡的菜園",B2,{dy:36,size:28,al:m});L("河",[-3.6+8.6*.62,G,.55],{size:28,bg:0});L("3",mix3(A,[A[0],G,.2],.5),{dx:-30,size:30,al:ss(3,3.6,t)});L("5",mix3(B,[B[0],G,.2],.5),{dx:30,size:30,al:ss(3,3.6,t)});flushLabels();
+  const ln=pathLen(x,5);row("營地離河 3，菜園離河 5",0,ss(3,3.6,t));row(tr("總長 = ")+(Math.abs(ln-10)<.005?"10":ln.toFixed(2)),1,ss(5.8,6.4,t),CR,50);row("把菜園翻到河的另一邊",2.2,m,CY);row("折線和直線一樣長",3.2,ss(18,18.6,t),CY);row("拉直的時候最短：10",4.3,ss(26.4,27,t),CG,50)}},
+{n:"撞球怎麼瞄",d:28,cut:1,c:[[.4,5,"撞球要先撞上邊，再打到綠球。瞄上邊的哪裡？"],[5.2,10.4,"隨便瞄一個地方，球反彈以後就偏掉了。"],[10.6,16,"把整張球檯翻到上邊的另一側，綠球也跟著翻過去。"],[16.2,21.4,"直接瞄準翻過去的綠球，直直打出去。"],[21.6,27.6,"球碰到邊會反彈，剛好打中。這和找最短的路是同一招。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-6,pitch:50,dist:20,at:[-1.8,Y0,-.9],ox:-.4}],[28,{yaw:6,pitch:56,dist:20,at:[-1.8,Y0,-.9],ox:-.4}]]));const u=.72,o=[-4.7,1.6],W=p=>[o[0]+p[0]*u,G+.06,o[1]-p[1]*u],Pp=[2,2.5],Q=[5,1.5],Q2=[5,6.5],Hh=[3.125,4],m=ss(11,12.6,t);
+  box([o[0]+4*u,Y0+.03,o[1]-2*u],8*u,.06,4*u,GRN);for(const[c,w,d]of[[[4,4.12],8.5,.24],[[4,-.12],8.5,.24],[[-.12,2],.24,4],[[8.12,2],.24,4]])box([o[0]+c[0]*u,Y0+.08,o[1]-c[1]*u],w*u,.16,d*u,WOOD);
+  if(m>.02){box([o[0]+4*u,Y0+.03,o[1]-6.24*u],8*u,.05,4*u,GRN,.3*m);ball(W(Q2),.14,[.3,.8,.45],.3,.3,.6*m)}ball(W(Q),.14,[.3,.8,.45],.3,.3);
+  // 第一次亂瞄：瞄 (3.5,4)，反彈後經過 (6,1.5)，偏掉
+  const w=ss(5.4,9.4,t),fade=1-ss(10,10.6,t),path=(pts,q)=>{const n=pts.length-1,i=Math.min(n-1,Math.floor(q*n)),f=q*n-i;return mix3(W(pts[i]),W(pts[i+1]),q>=1?1:f)};
+  let bp=W(Pp);if(t>5.4&&t<10.6){const pts=[Pp,[3.5,4],[6,1.5]];if(w>.02){rod(W(pts[0]),path(pts,Math.min(w,.5)),.02,WHT,.5,.3,.7*fade);if(w>.5)rod(W(pts[1]),path(pts,w),.02,WHT,.5,.3,.7*fade)}bp=t<10?path(pts,w):W(Pp)}
+  const a=ss(16.6,18,t),g=ss(22,25,t);dash(W(Pp),mix3(W(Pp),W(Q2),a),YEL,a>.02?1:0);if(g>.02){const pts=[Pp,Hh,Q];rod(W(pts[0]),path(pts,Math.min(g,.5)),.03,ORG,.6,.3);if(g>.5)rod(W(pts[1]),path(pts,g),.03,ORG,.6,.3);bp=path(pts,g)}
+  ball(bp,.14,WHT,.2,.5);flush({...FL,sh:[0,0,0,0]});
+  L("白球",W(Pp),{dy:34,size:28,al:1-ss(5,5.4,t)});L("綠球",W(Q),{dy:34,size:28});L("翻過去的綠球",W(Q2),{dy:-34,size:28,al:m});L("偏了",W([6,1.5]),{dx:50,size:30,col:CR,al:ss(9.2,9.6,t)*fade});flushLabels();
+  row("先撞上邊，再打到綠球",0,ss(1,1.6,t));row("亂瞄：反彈以後偏掉",1,ss(9.2,9.8,t),CR);row("把球檯翻過去",2,m,CY);row("瞄準翻過去的綠球",3,ss(16.6,17.2,t),CY);row("碰邊反彈，剛好打中",4.2,ss(25,25.6,t),CG,50)}},
+{n:"三件事",d:14,cut:1,c:[[.4,4.2,"記住三件事。鏡子裡的像，和你一樣大，離鏡子一樣遠。"],[4.4,8.6,"全身鏡只要身高的一半。"],[8.8,13.6,"要找最短的路，或是瞄反彈的球，就把目標翻過去，再連直線。"]],
+ f(t){setCam({yaw:-6+t*.8,pitch:50,dist:20,at:[-1.7,Y0,.4],ox:-.42});const{A,B2}=riverScene(2.25,5,.62,[-3.6,.2],1,1);rod(A,B2,.03,YEL,.9,.2);flush({...FL,sh:[0,0,0,0]});
+  ["① 像：一樣大、一樣遠","② 全身鏡：身高的一半","③ 最短路：翻過去，連直線"].forEach((s,i)=>txt(s,TX-30,320+i*110,{size:48,al:ss(.6+i*4.1,1.2+i*4.1,t),col:[CR,CB,CY][i]}))}}
+];
+const POSTER=SC[0].d+SC[1].d+27.5;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：在哪裡裝水最近 ============ */
+const $=id=>document.getElementById(id),f2=n=>""+ +n.toFixed(2);
+let labS=0;
+function labDraw(){const x=+$("iP").value,k=+$("iK").value;setCam({yaw:Math.sin(labS*2*Math.PI)*8,pitch:50,dist:13.5,at:[0,Y0,.2]});const{A,B,B2}=riverScene(x,k,.62,[-1.9,.2],1,1);flush({...FL,sh:[0,0,0,0]});
+  L("營地",A,{dy:-34,size:30});L("菜園",B,{dy:-34,size:30});L("鏡子裡的菜園",B2,{dy:36,size:28});flushLabels()}
+function labList(){const x=+$("iP").value,k=+$("iK").value,ln=pathLen(x,k),best=Math.hypot(6,3+k),bx=18/(3+k),z=lang=="en",hit=Math.abs(ln-best)<.006;$("oP").value=f2(x);$("oK").value=f2(k);
+  const rows=[[CY,`${tr("營地離河")} 3，${tr("菜園離河")} ${f2(k)}，${tr("裝水點")} ${f2(x)}`],[CR,`${tr("總長")} = <b>${f2(ln)}</b>`],[CG,hit?`<b>${tr("這就是最短的路")}</b>：${f2(best)}`:`${tr("最短可以到")} ${f2(best)}（${tr("裝水點")} ${f2(bx)}）`]];
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${z?s.replace(/：/g,": ").replace(/，/g,", ").replace(/（/g," (").replace(/）/g,")"):s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){vUI();$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+/* 旁白開關有兩顆：畫面右上角 #vbtn（全螢幕也在）和下方 #voice。手機瀏覽器要在點按的當下先發聲一次，之後才准自動念，所以開啟時立刻念一句。 */
+function vUI(){const s=lang=="en"?(talk?"🔊 Narration: on":"🔈 Narration: off"):(talk?"🔊 語音旁白：開":"🔈 語音旁白：關");for(const id of["voice","vbtn"]){const e=$(id);if(e&&e.textContent!=s){e.textContent=s;e.setAttribute("aria-pressed",talk)}}}
+function vSet(on){if(on&&!synth){alert(lang=="en"?"This browser has no built-in voice. Please open this page in Chrome or Safari.":"這個瀏覽器沒有內建語音，請改用 Chrome 或 Safari 開啟這一頁。");return}talk=on;if(synth)synth.cancel();
+  if(talk){if(playing&&cue)say(cue);else{const u=new SpeechSynthesisUtterance(lang=="en"?"Narration on":"語音旁白已開啟");u.lang=lang=="en"?"en-US":"zh-TW";u.rate=rate;synth.speak(u)}}vUI()}
+for(const id of["voice","vbtn"]){const e=$(id);if(e)e.onclick=()=>vSet(!talk)}
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
