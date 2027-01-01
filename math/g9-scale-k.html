@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>放大 k 倍｜長度、面積、體積 3D 動畫</title>
+<!-- 放大 k 倍的觀念動畫：長度 k 倍、面積 k² 倍、體積 k³ 倍；相似與同高的面積比。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目數字皆自編，數字驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5.2em 1fr 2.8em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="放大 k 倍">放大 k 倍</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false" data-t="語音旁白">語音旁白</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="放大">放大</span> <input id="iP" type="range" min="1" max="5" step="1" value="3"><output id="oP"></output></label>
+    <label><span data-t="拆開">拆開</span> <input id="iK" type="range" min="0" max="100" value="0"><output id="oK"></output></label>
+    <p class="hint" data-t="拉動「放大」，數數看積木有幾個。越大的積木堆，表面積 ÷ 體積會怎麼變？"></p>
+  </div>
+  <div id="info"></div>
+</div>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "放大 k 倍":"Scale by k","回學習小站":"Home","看動畫":"Watch","自己試":"Try it","播放":"Play","暫停":"Pause","重播":"Replay","語音旁白":"Narration","全螢幕":"Full screen","速度":"Speed",
+ "片長":"Length","時間軸":"Timeline","3D 動畫畫面":"3D animation","拉動下面的滑桿試試看。":"Move the sliders below.",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag to rotate the view. Double-click to reset.",
+ "放大":"Scale k","拆開":"Spread","拉動「放大」，數數看積木有幾個。越大的積木堆，表面積 ÷ 體積會怎麼變？":"Move “Scale k” and count the blocks. As the pile gets bigger, what happens to surface area ÷ volume?",
+ "邊長":"Side length","倍":"times","一個面的面積":"Area of one face","體積":"Volume","個積木":"blocks","表面積":"Surface area","表面積 ÷ 體積":"Surface area ÷ volume",
+ "面積變幾倍":"Area","體積變幾倍":"Volume","披薩哪邊多":"Which pizza?","相似還是同高":"Similar or same height?","巨人站得住嗎":"Can a giant stand?","三件事":"Three things",
+ "一塊正方形地磚，邊長是 1。":"Here is a square tile with side length 1.",
+ "把邊長放大成 2 倍，要 4 塊才鋪得滿。":"Make the side 2 times as long. It takes 4 tiles to cover it.",
+ "放大成 3 倍，要 9 塊。":"Make it 3 times as long. It takes 9 tiles.",
+ "邊長變成 k 倍，面積就變成 k 的平方倍。":"When the side is k times as long, the area is k squared times as big.",
+ "邊長 1 → 1 塊":"Side 1 → 1 tile","邊長 2 → 4 塊":"Side 2 → 4 tiles","邊長 3 → 9 塊":"Side 3 → 9 tiles","邊長 k 倍 → 面積 k² 倍":"Side × k → area × k²",
+ "換成正方體的積木，邊長也是 1。":"Now take a cube block, also with side length 1.",
+ "邊長放大成 2 倍，要 8 個才疊得滿。":"Make the side 2 times as long. It takes 8 blocks to fill it.",
+ "放大成 3 倍，要 27 個。":"Make it 3 times as long. It takes 27 blocks.",
+ "邊長變成 k 倍，體積就變成 k 的三次方倍。":"When the side is k times as long, the volume is k cubed times as big.",
+ "邊長 1 → 1 個":"Side 1 → 1 block","邊長 2 → 8 個":"Side 2 → 8 blocks","邊長 3 → 27 個":"Side 3 → 27 blocks","邊長 k 倍 → 體積 k³ 倍":"Side × k → volume × k³",
+ "一個 12 吋的披薩，和兩個 8 吋的披薩，哪一邊比較多？":"One 12-inch pizza, or two 8-inch pizzas: which is more?",
+ "直覺會選兩個。但是圓的面積，要看直徑的平方。":"Two feels like more. But the area of a circle goes with the square of its diameter.",
+ "12 的平方是 144。8 的平方是 64，兩個加起來是 128。":"12 squared is 144. 8 squared is 64, and two of them make 128.",
+ "所以一個 12 吋的，反而比較多。":"So the single 12-inch pizza is actually more.",
+ "12 吋":"12 in","8 吋":"8 in","圓的面積跟著直徑的平方變":"A circle's area goes with diameter squared","144 > 128：一個 12 吋比較多":"144 > 128: one 12-inch is more",
+ "考試最容易錯的地方。這兩個三角形相似，邊長比是 2 比 3。":"This is where most mistakes happen. These two triangles are similar, with sides in the ratio 2 to 3.",
+ "相似的圖形，面積比要平方，是 4 比 9。":"For similar shapes, square the ratio to get the areas: 4 to 9.",
+ "這兩個三角形不相似，只是高一樣，底邊比是 2 比 3。":"These two triangles are not similar. They share the same height, and their bases are 2 to 3.",
+ "高一樣的時候，面積比就是底邊比，2 比 3，不用平方。":"With the same height, the areas are in the same ratio as the bases: 2 to 3. No squaring.",
+ "做題目前，先看清楚是相似，還是同高。":"Before you solve, check: similar, or same height?",
+ "面積 4":"Area 4","面積 9":"Area 9","面積 6":"Area 6","① 相似":"① Similar","② 同高":"② Same height","邊長比 2：3":"Sides 2 : 3","底邊比 2：3":"Bases 2 : 3",
+ "面積比 2²：3² = 4：9":"Areas 2² : 3² = 4 : 9","面積比 6：9 = 2：3":"Areas 6 : 9 = 2 : 3","相似：比要平方。同高：比不用平方":"Similar: square it. Same height: don't.",
+ "把一個人放大成 2 倍高，會怎麼樣？":"What happens if you make a person 2 times as tall?",
+ "體重跟著體積，變成 8 倍。":"Weight goes with volume, so it becomes 8 times.",
+ "腿骨的粗細是面積，只變成 4 倍。":"The thickness of a leg bone is an area, so it becomes only 4 times.",
+ "所以每一小塊骨頭，要撐住 2 倍的體重。":"So every bit of bone has to carry 2 times the load.",
+ "放大成 10 倍的巨人，骨頭要撐 10 倍，會站不住。":"A giant 10 times as tall would load its bones 10 times as much. It could not stand.",
+ "1 倍":"× 1","2 倍":"× 2","身高 2 倍":"Height × 2","體重（體積）2³ = 8 倍":"Weight (volume) × 2³ = 8","腿骨粗細（面積）2² = 4 倍":"Bone thickness (area) × 2² = 4","每塊骨頭：8 ÷ 4 = 2 倍":"Load on bone: 8 ÷ 4 = 2 times",
+ "放大 10 倍：1000 ÷ 100 = 10 倍":"Scale × 10: 1000 ÷ 100 = 10 times","所以大象的腿很粗，螞蟻的腿很細":"That is why elephants have thick legs and ants have thin ones",
+ "記住三件事。長度放大成 k 倍，":"Remember three things. When lengths are k times as big,",
+ "面積就放大成 k 的平方倍，":"areas are k squared times as big,",
+ "體積放大成 k 的三次方倍。":"and volumes are k cubed times as big.",
+ "做題目先問自己：它是長度、面積，還是體積？":"Before you solve, ask: is it a length, an area, or a volume?",
+ "長度 → k 倍":"Length → × k","面積 → k² 倍":"Area → × k²","體積 → k³ 倍":"Volume → × k³","先分清楚：長度、面積，還是體積？":"First decide: length, area, or volume?",
+};
+const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+/* ============ 場景 ============ */
+const WOOD=[.60,.52,.40],ORG=[.93,.30,.05],GRN=[.05,.52,.25],PUR=[.50,.22,.85],BLU=[.16,.44,.78],SKY=[.40,.52,.66],INK=[.06,.14,.28],CRU=[.74,.50,.22],CHE=[.93,.72,.26],PEP=[.70,.16,.10],SKIN=[.80,.62,.48],TX=1010,BGL="rgba(20,28,32,.82)";
+const CAP=grid(48,1,(u,v)=>{const a=u*2*Math.PI;return[[v*Math.cos(a),0,v*Math.sin(a)],[0,1,0]]});
+const SIDE=grid(48,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,v,-s],[c,0,-s]]});
+function disk(x,z,r,h,col,y=Y0){solid(SIDE,mm(T4([x,y,z]),S4(r,h,r)),col,0,.3);solid(CAP,mm(T4([x,y+h,z]),S4(r,1,r)),col,0,.3)}
+function pizza(x,z,r){disk(x,z,r,.16,CRU);disk(x,z,r*.88,.19,CHE);for(let i=0;i<5;i++){const a=i*1.2566+.4;disk(x+Math.cos(a)*r*.52,z+Math.sin(a)*r*.52,r*.13,.215,PEP)}}
+const box=(c,w,h,d,col)=>solid(CUBE,mm(T4(c),S4(w,h,d)),col,0,.35);
+// 第 m 層＝把邊長 m-1 的正方體補成邊長 m 要加的積木
+const LV=n=>{const a=[];for(let m=1;m<=n;m++)for(let j=0;j<m;j++)for(let k=0;k<m;k++)for(let i=0;i<m;i++)if(Math.max(i,j,k)==m-1)a.push([i,j,k,m]);return a};
+const L3=LV(3),L2=L3.filter(c=>c[1]==0),LCOL=[ORG,WOOD,SKY];
+// 依時間長出 1→2→3：回傳目前的「邊長」（用來把整堆移到正中央）
+function grow(t,T0,SP,L,u,flat){const ne=1+ss(T0[1],T0[1]+SP[1],t)+ss(T0[2],T0[2]+SP[2],t),o=(ne-1)/2*u,q=[0,0,0,0];
+  for(const[i,j,k,m]of L){const n=L.filter(c=>c[3]==m).length,ts=T0[m-1]+q[m]++*SP[m-1]/n,s=m==1?1:ss(ts,ts+.4,t);if(s<.02)continue;
+    if(flat)box([i*u-o,Y0+.07*s,o-k*u],u*.93*s,.14*s,u*.93*s,LCOL[m-1]);else box([i*u-o,Y0+u/2+j*u,o-k*u],u*.93*s,u*.93*s,u*.93*s,LCOL[m-1])}return ne}
+const P2=(p,o,s)=>[o[0]+p[0]*s,Y0+.06,o[1]-p[1]*s];
+function flat(a,b,c,o,s,col){const A=P2(a,o,s),B=P2(b,o,s),C=P2(c,o,s);solid(TRI,basis(sub(B,A),sub(C,A),[0,.01,0],A),col,0,.2)}
+function edge(a,b,o,s,col,t=1,r=.045){if(t<=.02)return;const A=P2(a,o,s),B=P2(b,o,s);rod(A,mix3(A,B,cl(t,0,1)),r,col,.5,.3)}
+function dash(a,b,o,s,col,al=1){if(al<.02)return;const A=P2(a,o,s),B=P2(b,o,s),n=Math.max(2,Math.round(len(sub(B,A))/.32));for(let i=0;i<n;i++)rod(mix3(A,B,i/n),mix3(A,B,(i+.55)/n),.028,col,.5,.3,al)}
+function person(x,s,al=1){const y=Y0,b=(cx_,cy,w,h,d,col)=>box([x+cx_*s,y+cy*s,0],w*s,h*s,d*s,col);
+  b(-.24,.5,.3,1,.3,ORG);b(.24,.5,.3,1,.3,ORG);b(0,1.55,.92,1.1,.5,BLU);b(-.62,1.6,.22,.95,.26,SKY);b(.62,1.6,.22,.95,.26,SKY);ball([x,y+2.42*s,0],.32*s,SKIN,0,.3)}
+const row=(s,i,al,col=CW,size=46)=>txt(s,TX,290+i*86,{size,al,col});
+
+const SC=[
+{n:"面積變幾倍",d:16.5,c:[[.4,3.8,"一塊正方形地磚，邊長是 1。"],[4.2,8.4,"把邊長放大成 2 倍，要 4 塊才鋪得滿。"],[8.8,12.2,"放大成 3 倍，要 9 塊。"],[12.6,16.2,"邊長變成 k 倍，面積就變成 k 的平方倍。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-16,pitch:36,dist:11,at:[0,Y0,0],ox:-.42}],[16.5,{yaw:6,pitch:46,dist:14.5,at:[0,Y0,0],ox:-.42}]]));
+  const u=1.5,ne=grow(t,[0,4.6,9.1],[.1,1.8,2.2],L2,u,1),h=ne*u/2;flush({...FL,sh:[h,h,.3,0]});
+  const n=t<4.6?1:t<9.1?2:3;lab(""+n,[0,Y0,h+.5],{size:44,bg:BGL,col:CR});lab(""+n,[-h-.5,Y0,0],{size:44,bg:BGL,col:CR});flushLabels();
+  row("邊長 1 → 1 塊",0,ss(1.2,1.8,t));row("邊長 2 → 4 塊",1,ss(6.4,7,t));row("邊長 3 → 9 塊",2,ss(11.2,11.8,t));row("邊長 k 倍 → 面積 k² 倍",3.3,ss(12.8,13.4,t),CG,52)}},
+{n:"體積變幾倍",d:18.5,cut:1,c:[[.4,4,"換成正方體的積木，邊長也是 1。"],[4.4,9,"邊長放大成 2 倍，要 8 個才疊得滿。"],[9.4,13.6,"放大成 3 倍，要 27 個。"],[14,18.2,"邊長變成 k 倍，體積就變成 k 的三次方倍。"]],
+ f(t){const u=1.3;setCam(kf(t,[[0,{yaw:-30,pitch:22,dist:15,at:[0,Y0+.7,0],ox:-.42}],[18.5,{yaw:34,pitch:26,dist:20,at:[0,Y0+1.8,0],ox:-.42}]]));
+  const ne=grow(t,[0,4.8,9.8],[.1,2.4,3],L3,u,0),h=ne*u/2;flush({...FL,sh:[h,h,.55,0]});
+  const n=t<4.8?1:t<9.8?2:3;lab(""+n,[0,Y0,h+.45],{size:44,bg:BGL,col:CR});flushLabels();
+  row("邊長 1 → 1 個",0,ss(1.2,1.8,t));row("邊長 2 → 8 個",1,ss(7.2,7.8,t));row("邊長 3 → 27 個",2,ss(12.8,13.4,t));row("邊長 k 倍 → 體積 k³ 倍",3.3,ss(14.2,14.8,t),CG,52)}},
+{n:"披薩哪邊多",d:22,cut:1,c:[[.4,5,"一個 12 吋的披薩，和兩個 8 吋的披薩，哪一邊比較多？"],[5.4,10,"直覺會選兩個。但是圓的面積，要看直徑的平方。"],[10.4,16,"12 的平方是 144。8 的平方是 64，兩個加起來是 128。"],[16.4,21.6,"所以一個 12 吋的，反而比較多。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-8,pitch:38,dist:21,at:[.3,Y0,0]}],[22,{yaw:6,pitch:50,dist:21,at:[.3,Y0,0]}]]));
+  pizza(-3.3,0,2.4);pizza(1.2,0,1.6);pizza(4.7,0,1.6);flush({...FL,sh:[6.4,2.2,.3,0]});
+  lab("12 吋",[-3.3,Y0,-3.2],{size:44,bg:BGL});lab("8 吋",[1.2,Y0,-2.4],{size:44,bg:BGL});lab("8 吋",[4.7,Y0,-2.4],{size:44,bg:BGL});
+  lab("12 × 12 = 144",[-3.3,Y0,3.1],{size:46,bg:BGL,col:CG,al:ss(10.8,11.4,t)});lab("8 × 8 + 8 × 8 = 128",[2.95,Y0,2.5],{size:46,bg:BGL,col:CR,al:ss(12.8,13.4,t)});flushLabels();
+  txt("圓的面積跟著直徑的平方變",VW/2,120,{align:"center",size:42,col:CD,al:ss(6.4,7,t)});txt("144 > 128：一個 12 吋比較多",VW/2,200,{align:"center",size:54,w:700,col:CG,al:ss(16.6,17.2,t)})}},
+{n:"相似還是同高",d:27,cut:1,c:[[.4,5.6,"考試最容易錯的地方。這兩個三角形相似，邊長比是 2 比 3。"],[5.8,10.6,"相似的圖形，面積比要平方，是 4 比 9。"],[11.4,16.6,"這兩個三角形不相似，只是高一樣，底邊比是 2 比 3。"],[16.8,22,"高一樣的時候，面積比就是底邊比，2 比 3，不用平方。"],[22.4,26.6,"做題目前，先看清楚是相似，還是同高。"]],
+ f(t){setCam({yaw:0,pitch:64,dist:19,at:[0,Y0,.4],ox:-.36});const s=.85,b=t>=11,u=b?t-11:t,a=(x,y)=>ss(x,y,u);
+  if(!b){const o1=[-5.6,1.7],o2=[-1.5,1.7],A=[0,0],B=[4,0],C=[1,2],D=[0,0],E=[6,0],F_=[1.5,3];
+   flat(A,B,C,o1,s,ORG);flat(D,E,F_,o2,s,BLU);[[A,B],[B,C],[C,A]].forEach(([p,q])=>edge(p,q,o1,s,INK));[[D,E],[E,F_],[F_,D]].forEach(([p,q])=>edge(p,q,o2,s,INK));
+   dash(C,[1,0],o1,s,INK,a(2.4,3));dash(F_,[1.5,0],o2,s,INK,a(2.4,3));flush({...FL,sh:[0,0,0,0]});
+   lab("4",P2([2,-.75],o1,s),{size:40,bg:BGL});lab("6",P2([3,-.75],o2,s),{size:40,bg:BGL});lab("2",P2([1.45,.9],o1,s),{size:36,bg:BGL,al:a(2.6,3.2)});lab("3",P2([2,1.3],o2,s),{size:36,bg:BGL,al:a(2.6,3.2)});
+   lab("面積 4",P2([1.7,3.1],o1,s),{size:40,bg:BGL,col:CR,al:a(6.4,7)});lab("面積 9",P2([2.6,4.1],o2,s),{size:40,bg:BGL,col:CB,al:a(6.4,7)});flushLabels();
+   txt("① 相似",TX+40,240,{size:50,w:700,col:CR});txt("邊長比 2：3",TX+40,330,{size:46,al:a(2,2.6)});txt("面積比 2²：3² = 4：9",TX+40,416,{size:50,col:CG,al:a(6.2,6.8)})}
+  else{const o=[-5.3,1.6],A=[0,0],M=[4,0],B=[10,0],C=[4.5,3];
+   flat(A,M,C,o,s,ORG);flat(M,B,C,o,s,BLU);[[A,B],[B,C],[C,A],[M,C]].forEach(([p,q])=>edge(p,q,o,s,INK));dash(C,[4.5,0],o,s,[.9,.9,.9],a(2.6,3.2));flush({...FL,sh:[0,0,0,0]});
+   lab("4",P2([2,-.75],o,s),{size:40,bg:BGL});lab("6",P2([7,-.75],o,s),{size:40,bg:BGL});lab("3",P2([4.95,1.2],o,s),{size:36,bg:BGL,al:a(2.8,3.4)});
+   lab("面積 6",P2([2.6,.85],o,s),{size:38,bg:BGL,col:CR,al:a(6.6,7.2)});lab("面積 9",P2([6.6,.85],o,s),{size:38,bg:BGL,col:CB,al:a(6.6,7.2)});flushLabels();
+   txt("② 同高",TX+40,240,{size:50,w:700,col:CY});txt("底邊比 2：3",TX+40,330,{size:46,al:a(2,2.6)});txt("面積比 6：9 = 2：3",TX+40,416,{size:50,col:CG,al:a(6.4,7)});txt("相似：比要平方。同高：比不用平方",TX+40,540,{size:44,col:CD,al:a(11.6,12.2)})}
+  const fd=Math.max(b?1-ss(0,.4,u):0,!b?ss(10.6,11,t):0);if(fd>0){cx.globalAlpha=fd;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}}},
+{n:"巨人站得住嗎",d:25,cut:1,c:[[.4,4.4,"把一個人放大成 2 倍高，會怎麼樣？"],[4.6,8.8,"體重跟著體積，變成 8 倍。"],[9,13.6,"腿骨的粗細是面積，只變成 4 倍。"],[13.8,18.4,"所以每一小塊骨頭，要撐住 2 倍的體重。"],[18.6,24.6,"放大成 10 倍的巨人，骨頭要撐 10 倍，會站不住。"]],
+ f(t){setCam(kf(t,[[0,{yaw:-22,pitch:10,dist:20,at:[-.9,Y0+2.7,0],ox:-.4}],[25,{yaw:14,pitch:14,dist:20,at:[-.9,Y0+2.7,0],ox:-.4}]]));
+  person(-3.3,1);person(.5,2);flush({...FL,sh:[4.2,.7,.4,0]});lab("1 倍",[-3.3,Y0+3.3,0],{size:40,bg:BGL});lab("2 倍",[.5,Y0+6.05,0],{size:40,bg:BGL});flushLabels();
+  row("身高 2 倍",0,ss(1.6,2.2,t));row("體重（體積）2³ = 8 倍",1,ss(5.4,6,t),CB);row("腿骨粗細（面積）2² = 4 倍",2,ss(9.8,10.4,t),CR);row("每塊骨頭：8 ÷ 4 = 2 倍",3,ss(14.4,15,t),CG,50);
+  row("放大 10 倍：1000 ÷ 100 = 10 倍",4.4,ss(19.2,19.8,t),CY);row("所以大象的腿很粗，螞蟻的腿很細",5.3,ss(21.4,22,t),CD,38)}},
+{n:"三件事",d:14,cut:1,c:[[.4,3.4,"記住三件事。長度放大成 k 倍，"],[3.6,6.6,"面積就放大成 k 的平方倍，"],[6.8,10,"體積放大成 k 的三次方倍。"],[10.2,13.8,"做題目先問自己：它是長度、面積，還是體積？"]],
+ f(t){const u=1.2;setCam({yaw:-30+t*5,pitch:24,dist:20,at:[0,Y0+1.7,0],ox:-.44});for(const[i,j,k,m]of L3)box([(i-1)*u,Y0+u/2+j*u,(1-k)*u],u*.93,u*.93,u*.93,LCOL[m-1]);flush({...FL,sh:[1.8,1.8,.55,0]});
+  ["長度 → k 倍","面積 → k² 倍","體積 → k³ 倍"].forEach((s,i)=>txt(s,TX-40,300+i*110,{size:54,w:700,al:ss(.6+i*3.2,1.2+i*3.2,t),col:[CR,CB,CG][i]}));txt("先分清楚：長度、面積，還是體積？",TX-40,300+3*110+20,{size:40,col:CD,al:ss(10.4,11,t)})}}
+];
+const POSTER=SC[0].d+16;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：邊長放大 k 倍的積木堆 ============ */
+const $=id=>document.getElementById(id),f2=n=>""+ +n.toFixed(2);
+let labS=0;
+function labDraw(){const k=+$("iP").value,e=+$("iK").value/100*.7,u=Math.min(1.2,4.4/k/(1+e*.6)),st=u*(1+e),o=(k-1)/2*st;
+  setCam({yaw:-28+Math.sin(labS*2*Math.PI)*22,pitch:26,dist:21,at:[0,Y0+k*st/2,0]});
+  for(let j=0;j<k;j++)for(let z=0;z<k;z++)for(let i=0;i<k;i++)box([i*st-o,Y0+u/2+j*st,o-z*st],u*.93,u*.93,u*.93,i+j+z==0?ORG:(i+j+z)%2?WOOD:SKY);
+  flush({...FL,sh:[o+u/2,o+u/2,.5,0]})}
+function labList(){const k=+$("iP").value,z=lang=="en";$("oP").value=k;$("oK").value=$("iK").value;
+  const rows=[[CR,`${tr("邊長")}：<b>${k}</b> ${tr("倍")}`],[CB,`${tr("一個面的面積")}：${k} × ${k} = <b>${k*k}</b> ${tr("倍")}`],[CG,`${tr("體積")}：${k} × ${k} × ${k} = <b>${k**3}</b> ${tr("個積木")}`],
+    [CY,`${tr("表面積")}：6 × ${k*k} = ${6*k*k}`],[CD,`${tr("表面積 ÷ 體積")} = ${6*k*k} ÷ ${k**3} = <b>${f2(6/k)}</b>`]];
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${z?s.replace(/：/g,": "):s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+$("voice").onclick=()=>{talk=!talk;$("voice").setAttribute("aria-pressed",talk);cue=null;if(!talk&&synth)synth.cancel()};if(!synth)$("voice").hidden=true;
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;if(e.pointerType=="mouse")view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
