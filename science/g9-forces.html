@@ -77,6 +77,22 @@ table.cmp td:first-child{font-weight:900;white-space:nowrap}
 .bad{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb)}.good{background:var(--mint);color:var(--cardink);border:1.5px solid var(--mintb)}
 .bad:before{content:"✗ ";color:#e11d48;font-weight:900}.good:before{content:"✓ ";color:#059669;font-weight:900}
 @media(max-width:600px){.xo{grid-template-columns:1fr}.ctl input[type=range]{width:130px}}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:10px}
+@media(max-width:820px){.mx{grid-template-columns:1fr}}
+.mxdots{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.mxdots button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--cardink);font:inherit;font-weight:900;cursor:pointer;padding:0}
+.mxdots button.ok{background:#bbf7d0;border-color:#059669}.mxdots button.no{background:#fecdd3;border-color:#e11d48}
+.mxdots button.cur{box-shadow:0 0 0 3px var(--c)}
+.mxtag{display:inline-block;background:#334155;color:#fff;border-radius:999px;padding:1px 12px;font-size:14px;font-weight:800}
+.mxs{font-size:19px;font-weight:900;margin:8px 0 10px;line-height:1.5}
+.mx .opts button{font-size:16.5px;padding:9px 16px}
+.mxfb{margin-top:10px;display:grid;gap:8px}
+.mxfb div{border-radius:12px;padding:8px 12px;font-size:16px}
+.mxcap{text-align:center;font-weight:800;font-size:15.5px;line-height:1.5;padding:6px 4px 2px;color:var(--cardink)}.mxcap.on{color:#047857}
+.mxnav{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px}
+.mxnav .tg{font-size:15px;padding:6px 14px}
+.mxnav a{color:var(--c);font-weight:800;font-size:15px}
+:root[data-bg=dark] .mxnav a,:root[data-bg=dark] .mxnav .score{color:#93c5fd}
 .quiz .q{font-size:18px;font-weight:900;margin:8px 0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{border:2px solid #94a3b8;background:var(--card);color:var(--cardink);border-radius:12px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
@@ -496,16 +512,19 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:28px}
 </div>
 
 <div class="panel" id="mix">
-  <h2 style="margin:0 0 8px;font-size:21px">⚠️ 最容易混在一起的地方</h2>
-  <div class="xo">
-    <div class="bad">質量和重量一樣，只是單位不同</div><div class="good">質量到哪都不變；重量是受力，到月球變 1/6</div>
-    <div class="bad">推不動是因為推力小於摩擦力</div><div class="good">推不動時靜摩擦力<b>等於</b>推力，合力為 0</div>
-    <div class="bad">接觸面積越大，摩擦力越大</div><div class="good">摩擦力和接觸面積大小無關</div>
-    <div class="bad">浮力越深越大</div><div class="good">完全沒入後浮力不變；變大的是<b>液體壓力</b></div>
-    <div class="bad">壓力和力是同一件事</div><div class="good">壓力 ＝ 力 ÷ 面積，單位 gw/cm²</div>
-    <div class="bad">只有地球會吸物體，物體不會吸地球</div><div class="good">萬有引力互相吸引，兩邊受力一樣大</div>
-    <div class="bad">吸引就一定是靜電力</div><div class="good">萬有引力、磁力、異性電都會吸引；只有「相斥」能排除萬有引力</div>
+  <h2 style="margin:0 0 4px;font-size:21px">⚠️ 最容易混在一起的地方</h2>
+  <div style="color:var(--muted);font-size:15px">一次只看一個：先選答案，圖才會告訴你為什麼。</div>
+  <div class="mxdots" id="mxdots"></div>
+  <div class="mx">
+    <div>
+      <span class="mxtag" id="mxtag"></span>
+      <div class="mxs" id="mxs"></div>
+      <div class="opts" id="mxo"></div>
+      <div class="mxfb" id="mxfb"></div>
+    </div>
+    <div class="vis" id="mxv"></div>
   </div>
+  <div class="mxnav"><button class="tg" id="mxp">‹ 上一個</button><button class="tg" id="mxn">下一個 ›</button><a id="mxl" href="#f1"></a><span class="score" id="mxsc"></span></div>
 </div>
 
 <!-- ============ 小測驗 ============ -->
@@ -888,15 +907,204 @@ $('#qo').onclick = e => {
   answered = true; tot++;
   const [, ans, why] = QS[qi];
   [...$('#qo').children].forEach(x => { if (x.textContent === ans) x.classList.add('ok'); });
+  if (window.SFX) SFX.judge(b.textContent === ans);
   if (b.textContent === ans) { ok++; $('#qf').innerHTML = '✓ 答對！' + why; }
   else { b.classList.add('no'); $('#qf').innerHTML = `✗ 答案是「${ans}」。` + why; }
   $('#qs').textContent = `答對 ${ok} / ${tot}`;
 };
 $('#qn').onclick = nextQ; nextQ();
+
+/* ===== 最容易混在一起：一次一張，先選答案再看圖（2027-01-01 改版，取代原本 7 列對照表） ===== */
+(function () {
+  const RED = '#e11d48', BLU = '#2563eb', GRN = '#047857', PUR = '#7c3aed';
+  const R = (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx == null ? 4 : o.rx}" fill="${f}" stroke="${o.s || INK}" stroke-width="${o.sw || 2}"/>`;
+  const C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+  const MF = innerWidth < 600 ? 1.25 : 1;   // 手機上圖會縮小，圖內的字放大補回來
+  const t = (x, y, str, o = {}) => T(x, y, str, Object.assign({ a: 'middle' }, o, { fs: (o.fs || 15) * MF }));
+  const Q = (x, y) => t(x, y, '？', { fs: 26, c: RED, fw: 900 });
+  const W = 380;
+  // 每張圖回傳 { g: 圖, h: 高度, cap: 圖下方的一句話 }；長句子放在圖外，手機上才不會太小
+  const FIG = {
+    mass(rev) {
+      let g = L(190, 12, 190, 198, GRY, 2, '5 5') + t(95, 26, '🌍 地球', { fs: 16 }) + t(285, 26, '🌙 月球', { fs: 16 });
+      g += C(95, 72, 22, '#a8a29e') + C(285, 72, 22, '#a8a29e');
+      g += AR(95, 96, 95, 146, RED, 4);
+      g += t(95, 172, '質量 600 g') + t(95, 196, '重量 600 gw', { c: RED });
+      if (rev) g += AR(285, 96, 285, 109, RED, 4) + t(285, 172, '質量 600 g（不變）', { c: GRN }) + t(285, 196, '重量 100 gw（1/6）', { c: RED });
+      else g += Q(285, 136) + t(285, 172, '質量 ？') + t(285, 196, '重量 ？', { c: RED });
+      return { g, h: 208, cap: rev ? '石頭還是同一顆，質量沒變；月球拉它的力比較小' : '紅色箭頭是重量（星球拉石頭的力）' };
+    },
+    push(rev) {
+      let g = L(30, 150, 350, 150, INK, 3) + R(150, 90, 80, 60, '#fde68a') + t(190, 126, '箱子');
+      g += AR(60, 120, 148, 120, BLU, 4) + t(104, 76, '推力 300 gw', { c: BLU });
+      if (rev) g += AR(320, 120, 232, 120, RED, 4) + t(276, 76, '靜摩擦力 300 gw', { c: RED });
+      else g += Q(276, 130) + t(276, 76, '摩擦力', { c: RED });
+      return { g, h: 166, cap: rev ? '兩個箭頭一樣長、方向相反 → 合力 0，所以不動' : '箱子沒有動' };
+    },
+    area(rev) {
+      let g = L(15, 160, 365, 160, INK, 3);
+      g += R(70, 130, 100, 30, '#fdba74') + t(120, 118, '平放') + AR(170, 145, 215, 145, BLU, 4);
+      g += R(275, 100, 30, 60, '#fdba74') + t(290, 88, '立放') + AR(305, 145, 350, 145, BLU, 4);
+      g += t(192, 134, '拉', { c: BLU, fs: 14 }) + t(328, 134, '拉', { c: BLU, fs: 14 });
+      if (rev) g += AR(70, 145, 25, 145, RED, 4) + AR(275, 145, 230, 145, RED, 4) + t(47, 134, '摩擦', { c: RED, fs: 14 }) + t(252, 134, '摩擦', { c: RED, fs: 14 });
+      else g += Q(47, 152) + Q(252, 152);
+      return { g, h: 176, cap: rev ? '同一塊磚、同一個桌面 → 兩個紅箭頭一樣長' : '哪一邊的摩擦力比較大？' };
+    },
+    buoy(rev) {
+      let g = R(20, 36, 340, 150, '#bfdbfe', { s: '#60a5fa', rx: 8 }) + t(46, 26, '水面', { fs: 14, c: BLU });
+      g += R(90, 70, 50, 40, '#94a3b8') + t(115, 96, '淺', { c: '#fff' }) + R(240, 130, 50, 40, '#94a3b8') + t(265, 156, '深', { c: '#fff' });
+      if (rev) {
+        g += AR(115, 68, 115, 42, PUR, 4) + AR(265, 128, 265, 102, PUR, 4) + t(150, 58, '浮力', { c: PUR, fs: 14 }) + t(300, 118, '浮力', { c: PUR, fs: 14 });
+        g += AR(74, 90, 88, 90, BLU, 2.5) + AR(156, 90, 142, 90, BLU, 2.5) + AR(206, 150, 238, 150, BLU, 2.5) + AR(324, 150, 292, 150, BLU, 2.5);
+        g += t(46, 95, '水壓小', { c: BLU, fs: 13 }) + t(326, 178, '水壓大', { c: BLU, fs: 13 });
+      } else g += Q(115, 62) + Q(265, 122);
+      return { g, h: 194, cap: rev ? '排開的水一樣多 → 紫色箭頭（浮力）一樣長；變大的是水壓' : '同一塊鐵，兩個位置的浮力？' };
+    },
+    press(rev) {
+      let g = L(15, 150, 365, 150, INK, 3);
+      g += R(40, 110, 110, 40, '#fde68a') + AR(95, 60, 95, 108, RED, 4) + t(95, 50, '600 gw', { c: RED });
+      g += R(265, 80, 30, 70, '#fde68a') + AR(280, 30, 280, 78, RED, 4) + t(280, 22, '600 gw', { c: RED });
+      g += t(95, 172, '面積 100 cm²') + t(280, 172, '面積 10 cm²');
+      if (rev) g += t(95, 197, '壓力 6 gw/cm²', { c: GRN }) + t(280, 197, '壓力 60 gw/cm²', { c: GRN });
+      else g += t(95, 197, '壓力 ？', { c: GRN }) + t(280, 197, '壓力 ？', { c: GRN });
+      return { g, h: 208, cap: rev ? '600 ÷ 100 ＝ 6，600 ÷ 10 ＝ 60：力一樣，壓力差 10 倍' : '兩邊往下壓的力都是 600 gw' };
+    },
+    pair(rev) {
+      let g = C(90, 90, 55, '#3b82f6') + t(90, 96, '地球', { c: '#fff', fs: 17 }) + C(310, 90, 13, '#ef4444') + t(310, 128, '蘋果');
+      g += AR(295, 90, 235, 90, RED, 4) + t(262, 76, '地球吸蘋果', { c: RED, fs: 13 });
+      if (rev) g += AR(147, 90, 207, 90, BLU, 4) + t(186, 118, '蘋果吸地球', { c: BLU, fs: 13 });
+      else g += Q(178, 100);
+      return { g, h: 158, cap: rev ? '兩個箭頭一樣長；蘋果質量小，才看得出它在動' : '蘋果有沒有吸地球？力多大？' };
+    },
+    pull(rev) {
+      let g = t(185, 24, '會吸引') + t(305, 24, '會排斥') + L(10, 34, 370, 34, GRY, 2);
+      const rows = [['萬有引力', '✓ 有質量就會', '✗ 不會排斥'], ['磁力', '✓ 異名極', '✓ 同名極'], ['靜電力', '✓ 異性電', '✓ 同性電']];
+      rows.forEach((r, k) => {
+        const y = 62 + k * 44;
+        g += t(12, y, r[0], { a: 'start' }) + (k < 2 ? L(10, y + 16, 370, y + 16, GRY, 1) : '');
+        if (rev) g += t(185, y, r[1], { c: GRN }) + t(305, y, r[2], { c: r[2][0] === '✗' ? RED : GRN });
+        else g += t(185, y, '？', { c: RED, fs: 20 }) + t(305, y, '？', { c: RED, fs: 20 });
+      });
+      return { g, h: 168, cap: rev ? '三種力都會吸引；看到排斥，才能排除萬有引力' : '三種超距力，誰會吸引、誰會排斥？' };
+    }
+  };
+  // [標籤, 問題, 常見的錯答, 正確答案, ✗ 誤會, ✓ 正確說法, 對應的節 id, 節名, 圖]
+  const MX = [
+    ['質量 vs 重量', '把一顆 600 g 的石頭帶到月球，哪一個會變？', '質量變小', '重量變小', '質量和重量一樣，只是單位不同', '質量到哪裡都不變；重量是受到的引力，到月球只剩 1/6', 'f1', '① 重力', 'mass'],
+    ['推不動的箱子', '用 300 gw 的力推箱子，箱子沒動。這時摩擦力多大？', '比 300 gw 大', '剛好 300 gw', '推不動是因為推力小於摩擦力', '推不動時，靜摩擦力<b>等於</b>推力，合力為 0', 'f3', '③ 摩擦力', 'push'],
+    ['摩擦力和面積', '同一塊磚在同一張桌上，平放拉和立放拉，哪個摩擦力大？', '平放比較大', '一樣大', '接觸面積越大，摩擦力越大', '摩擦力和接觸面積大小無關，要看壓得多重、接觸面粗不粗', 'f3', '③ 摩擦力', 'area'],
+    ['浮力和深度', '鐵塊已經完全沒入水中，再往下沉深一點，浮力會？', '變大', '不變', '浮力越深越大', '完全沒入後浮力不變；越深變大的是<b>液體壓力</b>', 'f5', '⑤ 浮力', 'buoy'],
+    ['力 vs 壓力', '同樣 600 gw 的力，壓在 100 cm² 和 10 cm² 上，哪一個不一樣？', '力不一樣', '壓力不一樣', '壓力和力是同一件事', '壓力 ＝ 力 ÷ 面積；力一樣，面積越小壓力越大', 'f4', '④ 壓力', 'press'],
+    ['誰吸誰', '地球吸蘋果的力，和蘋果吸地球的力，哪個大？', '地球吸蘋果的比較大', '一樣大', '只有地球會吸物體，物體不會吸地球', '萬有引力是互相吸引，兩邊受的力一樣大、方向相反', 'f6', '⑥ 超距力', 'pair'],
+    ['吸引是哪種力', '看到兩個物體互相吸引，能確定是靜電力嗎？', '能，吸引就是靜電力', '不能', '吸引就一定是靜電力', '萬有引力、磁力、異性電都會吸引；只有「排斥」能排除萬有引力', 'f6', '⑥ 超距力', 'pull']
+  ];
+  const ord = MX.map(() => Math.random() < .5), pick = MX.map(() => null);
+  let cur = 0;
+  function draw() {
+    const m = MX[cur], done = pick[cur] !== null;
+    $('#mxdots').innerHTML = MX.map((_, k) => `<button data-k="${k}" class="${k === cur ? 'cur ' : ''}${pick[k] === null ? '' : pick[k] ? 'ok' : 'no'}" aria-label="第 ${k + 1} 個">${k + 1}</button>`).join('');
+    $('#mxtag').textContent = `${cur + 1} / ${MX.length}　${m[0]}`;
+    $('#mxs').textContent = m[1];
+    const opts = ord[cur] ? [m[3], m[2]] : [m[2], m[3]];
+    $('#mxo').innerHTML = opts.map(o => `<button data-r="${o === m[3] ? 1 : 0}" class="${done ? (o === m[3] ? 'ok' : (pick[cur] ? '' : 'no')) : ''}">${o}</button>`).join('');
+    $('#mxfb').innerHTML = done ? `<div class="bad">${m[4]}</div><div class="good">${m[5]}</div>` : '';
+    const f = FIG[m[8]](done);
+    $('#mxv').innerHTML = svg(W, f.h, f.g) + `<div class="mxcap${done ? ' on' : ''}">${f.cap}</div>`;
+    $('#mxl').textContent = done ? `看「${m[7]}」的圖 ›` : '';
+    $('#mxl').setAttribute('href', '#' + m[6]);
+    const n = pick.filter(v => v !== null).length;
+    $('#mxsc').textContent = n ? `已看 ${n} / ${MX.length}，第一次就選對 ${pick.filter(v => v).length} 個` : '';
+  }
+  $('#mxo').onclick = e => {
+    const b = e.target.closest('button'); if (!b || pick[cur] !== null) return;
+    pick[cur] = b.dataset.r === '1';
+    if (window.SFX) SFX.judge(pick[cur]);
+    draw();
+  };
+  $('#mxdots').onclick = e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.k; draw(); } };
+  $('#mxp').onclick = () => { cur = (cur + MX.length - 1) % MX.length; draw(); };
+  $('#mxn').onclick = () => { cur = (cur + 1) % MX.length; draw(); };
+  draw();
+})();
 </script>
 <style>
 @keyframes slideFloor { to { stroke-dashoffset: 20; } }
 .slide { animation: slideFloor .35s linear infinite; }
 </style>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
 </body>
 </html>
