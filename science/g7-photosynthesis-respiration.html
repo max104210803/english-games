@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國中自然：光合作用和呼吸作用比一比</title>
+<!--
+  國中自然「光合作用和呼吸作用比一比」（國一上生物；和高中選修生物版「細胞呼吸與血糖恆定」對照用）
+  版型沿用「國中自然-電學總整理.html」。說明、題目全部自編；「一天的葉子」的快慢是示意值（2027-01-02）。
+  單一檔案、無外部資源，手機可直接開。手寫單頁，直接改這個檔。網站版由同步腳本產生（science/g7-photosynthesis-respiration.html）；更新網站前須先做風險評估並經使用者確認。
+-->
+<script>try{const b=localStorage.getItem('sum-bg')||'dark';if(b!=='light')document.documentElement.dataset.bg=b}catch(e){document.documentElement.dataset.bg='dark'}</script>
+<!--CSS:BEGIN-->
+<style>
+:root{--bg:#e9edf2;--panel:#f7f9fb;--ink:#1e293b;--muted:#64748b;--line:#d5dce6;--c:#2563eb;--card:#fff;--cardink:#1e293b;--nav:rgba(233,237,242,.95);--pink:#fdeef2;--pinkb:#f3c4d0;--mint:#eef7f2;--mintb:#bfe0d1}
+:root[data-bg=white]{--bg:#ffffff;--panel:#f8fafc;--line:#e2e8f0;--nav:rgba(255,255,255,.95)}
+:root[data-bg=mid]{--bg:#c3ccd7;--panel:#d9e0e8;--line:#b3becc;--card:#edf1f5;--muted:#4b5767;--nav:rgba(195,204,215,.95)}
+:root[data-bg=dark]{--bg:#161d29;--panel:#222c3b;--ink:#e6eaf0;--muted:#a7b1c0;--line:#3a4659;--card:#cfd6df;--nav:rgba(22,29,41,.95);--pink:#e9c9d2;--pinkb:#c98d9f;--mint:#c4ded1;--mintb:#8dbca5}
+:root[data-bg=dark] section.f>.two>div>ul .k,:root[data-bg=dark] .panel>ul .k,:root[data-bg=dark] .one .k{filter:brightness(1.6)}
+.bgsw{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:800;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 5px 3px 11px;margin-top:4px}
+.bgsw button{border:1.5px solid transparent;border-radius:999px;padding:3px 10px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink);background:transparent;display:inline-flex;align-items:center;gap:5px}
+.bgsw button i{width:13px;height:13px;border-radius:50%;border:1.5px solid #94a3b8;display:inline-block}
+.bgsw button.on{border-color:#2563eb;background:var(--card);color:var(--cardink)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ux{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:820px){.ux{grid-template-columns:1fr}}
+.card{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.card h3{margin:0 0 6px;font-size:18.5px}
+.conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}
+.conv input,.conv select{font:inherit;font-weight:800;border:2px solid #2563eb;border-radius:10px;padding:3px 8px;background:#fff;color:#1e293b}
+.conv input{width:110px}
+.cv3{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px;text-align:center}
+.cv3 div{border-radius:10px;background:#eef2ff;padding:6px 4px;font-weight:900;color:#1e293b}
+.cv3 small{display:block;font-weight:700;color:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:17px}
+header{max-width:1120px;margin:0 auto;padding:22px 18px 6px}
+h1{margin:0;font-size:29px}
+.sub{color:var(--muted);font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{border:1.5px solid var(--line);border-radius:999px;padding:3px 13px;font-size:15px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{scrollbar-width:thin;max-width:1120px;margin:0 auto;padding:8px 18px;display:flex;gap:7px;overflow-x:auto}
+.chip{flex:none;border-radius:999px;padding:5px 13px;font-size:15px;font-weight:800;color:#fff;text-decoration:none;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:8px 18px 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:18px;scroll-margin-top:56px}
+.panel>h2{margin:0 0 6px;font-size:22px}
+.zone{margin:30px 0 0;padding:8px 16px;border-radius:14px;font-size:22px;font-weight:900;color:#fff;scroll-margin-top:56px}
+section.f{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:16px 18px;margin-top:22px;scroll-margin-top:56px}
+.fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fh h2{margin:0;font-size:24px}
+.badge{border-radius:8px;padding:1px 9px;font-size:14.5px;font-weight:900;color:#fff;background:var(--c)}
+.badge.gray{background:#64748b}
+.one{font-size:19px;font-weight:900;margin:8px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.fx{display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:20px;font-weight:700;background:var(--card);color:var(--cardink);border:2px solid var(--c);border-radius:12px;padding:4px 14px;margin:4px 6px 4px 0}
+ul.pt{margin:6px 0;padding-left:22px}
+ul.pt li{margin:4px 0}
+.k{color:var(--c);font-weight:900}
+.card .k,.trap .k,.read .k,details .k{filter:none}
+.trap{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb);border-radius:12px;padding:7px 12px;font-size:16px;margin-top:8px}
+.trap b{color:#be123c}
+.vis{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:14px;padding:8px}
+.vis svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:6px 4px 2px;font-size:15.5px;font-weight:800;color:#475569}
+.ctl input[type=range]{width:170px;accent-color:var(--c)}
+.ctl .v{color:var(--c);font-size:17px;min-width:30px;display:inline-block;text-align:center}
+.tg{border:1.5px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.tg.on,.tg:hover{background:var(--c);color:#fff}
+.read{text-align:center;font-size:16.5px;font-weight:800;padding:4px 6px 6px;min-height:2.2em}
+details.ex{margin-top:10px;background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+details.ex summary{cursor:pointer;font-weight:900;color:var(--c)}
+details.ex p{margin:6px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);color:var(--cardink);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.cmp th{background:#334155;color:#fff;white-space:nowrap}
+table.cmp td:first-child{font-weight:900;white-space:nowrap}
+.scroll{overflow-x:auto}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xo div{border-radius:12px;padding:7px 11px;font-size:16px}
+.bad{background:var(--pink);color:var(--cardink);border:1.5px solid var(--pinkb)}.good{background:var(--mint);color:var(--cardink);border:1.5px solid var(--mintb)}
+.bad:before{content:"✗ ";color:#e11d48;font-weight:900}.good:before{content:"✓ ";color:#059669;font-weight:900}
+@media(max-width:600px){.xo{grid-template-columns:1fr}.ctl input[type=range]{width:130px}}
+.stabs{display:flex;gap:8px;margin:10px 0 6px;padding-bottom:4px;overflow-x:auto;scrollbar-width:thin;--c:#0f766e}
+.stabs button{flex:none;white-space:nowrap}
+.spill{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.spill span{border-radius:999px;padding:2px 12px;font-size:15.5px;font-weight:800;border:1.5px solid var(--line);color:var(--muted)}
+.spill span.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.spill span.done{border-color:#10b981;color:#10b981}
+.sprob{background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:17.5px;font-weight:800}
+.sask{font-size:18.5px;font-weight:900;margin:12px 0 8px}
+.slog{margin-top:12px;background:var(--card);color:var(--cardink);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.slog:empty{display:none}
+.slog h3{margin:0 0 4px;font-size:17.5px}
+.slog ol{margin:0;padding-left:26px}
+.slog li{margin:3px 0;padding:0 4px;border-radius:6px}
+.slog li.new{background:#fde68a}
+.sans{margin-top:6px;font-weight:900;color:#047857}
+.quiz .q{font-size:19px;font-weight:900;margin:8px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid #94a3b8;background:var(--card);color:var(--cardink);border-radius:12px;padding:8px 15px;font:inherit;font-weight:800;cursor:pointer}
+.opts button.ok{border-color:#059669;background:#dcfce7;color:#1e293b}
+.opts button.no{border-color:#e11d48;background:#ffe4e6;color:#1e293b}
+.opts button.pick{border-color:#2563eb;background:#dbeafe;color:#1e293b}
+.fb{margin-top:8px;font-size:16.5px;min-height:1.6em}
+.score{font-weight:900;color:#60a5fa}
+
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:28px}
+</style>
+<!--CSS:END-->
+</head>
+<body>
+<header>
+  <div class="hrow"><h1>🌿 國中自然：光合作用和呼吸作用比一比</h1>
+  <div class="bgsw" id="bgsw">背景
+    <button data-bgv="white"><i style="background:#fff"></i>白</button>
+    <button data-bgv="light"><i style="background:#e9edf2"></i>淺灰</button>
+    <button data-bgv="mid"><i style="background:#c3ccd7"></i>中灰</button>
+    <button data-bgv="dark"><i style="background:#161d29"></i>深色</button>
+  </div></div>
+  <div class="sub">先看一張圖把兩個作用串起來 → 一次比一項，對照表一列一列長出來 → 拖時間看葉子一天的變化 → 最後做小測驗。</div>
+  <div class="links"><a href="../index.html">← 回學習小站</a><a href="hs-cell-respiration.html">🔥 高中版：細胞呼吸與血糖恆定</a></div>
+</header>
+<nav><div class="in" id="chips"></div></nav>
+<main>
+
+<!-- ============ 一張圖 ============ -->
+<div class="panel" id="loop">
+  <h2>🔁 一張圖：一個做出來，另一個拿去用</h2>
+  <div class="one">光合作用的產物，就是呼吸作用的原料；呼吸作用的產物，又是光合作用的原料。</div>
+  <div class="vis"><div id="loopV"></div>
+    <div class="ctl" style="--c:#334155"><button class="tg on lp" data-m="0">兩個一起看</button><button class="tg lp" data-m="1" style="--c:#15803d">只看光合作用</button><button class="tg lp" data-m="2" style="--c:#c2410c">只看呼吸作用</button></div>
+    <div class="read" id="loopR"></div>
+  </div>
+</div>
+
+<!-- ============ 為什麼是葡萄糖 ============ -->
+<div class="panel" id="why">
+  <h2>🍬 為什麼做出來的是葡萄糖</h2>
+  <div class="sub">共 4 步，一次看一步。每一步都可以打開「高中多學一點」。</div>
+  <div class="stabs" id="whT" style="--c:#b45309"></div>
+  <div class="two">
+    <div>
+      <div class="sask" id="whQ"></div>
+      <div id="whX" style="font-size:16.5px;line-height:1.75"></div>
+      <button class="tg" id="whH" style="--c:#7c3aed;margin-top:10px">高中多學一點 ▾</button>
+      <div id="whS" style="display:none;border-left:4px solid #7c3aed;background:rgba(124,58,237,.14);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:16px;line-height:1.75"></div>
+      <div><button class="tg" id="whN" style="--c:#b45309;margin-top:10px">下一步 ›</button></div>
+    </div>
+    <div class="vis" id="whV"></div>
+  </div>
+</div>
+
+<!-- ============ 植物怎麼換氣 ============ -->
+<div class="panel" id="gas">
+  <h2>🍃 植物沒有肺，怎麼換氣</h2>
+  <div class="sub">共 4 步，一次看一步。每一步都可以打開「高中多學一點」。</div>
+  <div class="stabs" id="gsT" style="--c:#0369a1"></div>
+  <div class="two">
+    <div>
+      <div class="sask" id="gsQ"></div>
+      <div id="gsX" style="font-size:16.5px;line-height:1.75"></div>
+      <button class="tg" id="gsH" style="--c:#7c3aed;margin-top:10px">高中多學一點 ▾</button>
+      <div id="gsS" style="display:none;border-left:4px solid #7c3aed;background:rgba(124,58,237,.14);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:16px;line-height:1.75"></div>
+      <div><button class="tg" id="gsN" style="--c:#0369a1;margin-top:10px">下一步 ›</button></div>
+    </div>
+    <div class="vis" id="gsV"></div>
+  </div>
+</div>
+
+<!-- ============ 比一比 ============ -->
+<div class="panel" id="cmp">
+  <h2>① 比一比：一次只比一項</h2>
+  <div class="sub">共 6 項。先選，再看圖；每答完一項，下面的對照表就多一列。</div>
+  <div class="stabs" id="cmT" style="--c:#15803d"></div>
+  <div class="two">
+    <div>
+      <div class="sask" id="cmQ"></div>
+      <div class="opts" id="cmO"></div>
+      <div class="fb" id="cmF"></div>
+      <button class="tg" id="cmN" style="--c:#15803d;margin-top:8px">下一張 ›</button>
+    </div>
+    <div class="vis" id="cmV"></div>
+  </div>
+  <div class="slog" id="cmL"></div>
+</div>
+
+<!-- ============ 一天的葉子 ============ -->
+<div class="panel" id="day">
+  <h2>② 一天的葉子：呼吸作用從來沒有停</h2>
+  <div class="one">白天看起來只有光合作用，是因為它比較快，把呼吸作用蓋過去了。</div>
+  <div class="vis"><div id="dayV"></div>
+    <div class="ctl" style="--c:#2563eb">時間 <input type="range" id="dayT" min="0" max="24" step="1" value="12"> <span class="v" id="dayH"></span></div>
+    <div class="read" id="dayR"></div>
+  </div>
+  <div class="trap">圖上的快慢是<b>示意</b>，不是真實的測量值。只要記得：光越強，光合作用越快；呼吸作用整天都差不多。</div>
+</div>
+
+<!-- ============ 易混淆 ============ -->
+<div class="panel" id="mix">
+  <h2>③ 最容易弄混的 5 件事</h2>
+  <div class="sub">一次一張。先選，再看圖。</div>
+  <div class="stabs" id="mxT" style="--c:#db2777"></div>
+  <div class="two">
+    <div>
+      <div class="sask" id="mxQ"></div>
+      <div class="opts" id="mxO"></div>
+      <div class="fb" id="mxF"></div>
+      <button class="tg" id="mxN" style="--c:#db2777;margin-top:8px">下一張 ›</button>
+    </div>
+    <div class="vis" id="mxV"></div>
+  </div>
+</div>
+
+<!-- ============ 國中到高中 ============ -->
+<div class="panel" id="hs">
+  <h2>🪜 國中這樣說，高中多學什麼</h2>
+  <div class="sub">國中先記「在哪裡、用什麼、做出什麼」。高中選修生物把同一件事拆得更細。下面右欄不用背，只是讓你知道之後會接到哪裡。</div>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th></th><th>國中</th><th>高中選修生物多的部分</th></tr></thead>
+    <tbody>
+      <tr><td>呼吸作用在哪裡</td><td>主要在粒線體</td><td>先在細胞質把葡萄糖拆成兩半，再進粒線體繼續拆</td></tr>
+      <tr><td>放出的能量</td><td>「放出能量，供細胞使用」</td><td>能量先存成一種叫 ATP 的小分子，細胞再拿 ATP 去用</td></tr>
+      <tr><td>氧氣用在哪裡</td><td>呼吸作用需要氧氣</td><td>氧氣在最後一站才用到，負責接走電子，變成水</td></tr>
+      <tr><td>沒有氧氣時</td><td>重點放在需要氧氣的呼吸作用</td><td>分成有氧呼吸、無氧呼吸、發酵三種</td></tr>
+      <tr><td>光合作用</td><td>在葉綠體，把光能存進葡萄糖</td><td>拆成「用光」和「固定二氧化碳」兩個階段</td></tr>
+    </tbody>
+  </table></div>
+  <div class="links" style="margin-top:10px"><a href="hs-cell-respiration.html">🔥 開高中版：細胞呼吸與血糖恆定</a></div>
+</div>
+
+<!-- ============ 小測驗 ============ -->
+<div class="panel quiz" id="quiz">
+  <h2>🎯 小測驗</h2>
+  <div class="sub">選一個答案，答完會告訴你為什麼。</div>
+  <div class="q" id="qq"></div>
+  <div class="opts" id="qo"></div>
+  <div class="fb" id="qf"></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="tg" id="qn" style="--c:#2563eb">下一題 ›</button><span class="score" id="qs"></span></div>
+</div>
+
+<footer>說明、題目全部自編。圖都是示意圖，不按比例。<br>對應：國一上生物〈光合作用〉〈呼吸作用〉。</footer>
+</main>
+
+<script>
+/*HELPERS:BEGIN*/
+const $ = s => document.querySelector(s);
+const INK = '#1e293b', GRY = '#94a3b8', MUT = '#64748b';
+const FK = window.innerWidth < 600 ? 1.25 : 1;   // 手機上圖會縮小，字放大一點
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${(o.fs || 14) * FK}" font-weight="${o.fw || 800}" fill="${o.c || INK}"${o.a ? ` text-anchor="${o.a}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, c = INK, w = 2, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+const AR = (x1, y1, x2, y2, c, w = 3) => {
+  const Ln = Math.hypot(x2 - x1, y2 - y1); if (Ln < 2) return '';
+  const ux = (x2 - x1) / Ln, uy = (y2 - y1) / Ln, h = Math.min(10, Ln), bx = x2 - ux * h, by = y2 - uy * h;
+  return L(x1, y1, bx, by, c, w) + `<polygon points="${x2},${y2} ${bx - uy * 5.5},${by + ux * 5.5} ${bx + uy * 5.5},${by - ux * 5.5}" fill="${c}"/>`;
+};
+const DOT = (x, y, c, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+const RECT = (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx || 0}" fill="${f}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 2}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
+const svg = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`;
+const f1 = v => String(+(+v).toFixed(2));
+function axes(o) {
+  const { l, t, r, b, x0 = 0, x1, y0 = 0, y1, xs, ys, xl, yl } = o;
+  const X = v => l + (v - x0) / (x1 - x0) * (r - l), Y = v => b - (v - y0) / (y1 - y0) * (b - t);
+  let s = '';
+  xs.forEach(v => { s += L(X(v), t, X(v), b, '#e2e8f0', 1) + T(X(v), b + 16, v, { fs: 12, c: MUT, a: 'middle', fw: 700 }); });
+  ys.forEach(v => { s += L(l, Y(v), r, Y(v), '#e2e8f0', 1) + T(l - 6, Y(v) + 4, v, { fs: 12, c: MUT, a: 'end', fw: 700 }); });
+  s += AR(l, b, r + 12, b, INK, 1.8) + AR(l, b, l, t - 12, INK, 1.8);
+  s += T(r + 10, b + 32, xl, { fs: 13, c: MUT, a: 'end' }) + T(l + 6, t - 4, yl, { fs: 13, c: MUT });
+  return { X, Y, s };
+}
+function bindTg(sel, cb) {
+  const bs = [...document.querySelectorAll(sel)];
+  bs.forEach(b => b.onclick = () => { bs.forEach(x => x.classList.remove('on')); b.classList.add('on'); cb(b); });
+}
+(function () {
+  const btns = [...document.querySelectorAll('#bgsw button')];
+  const set = (v, save) => {
+    if (v === 'light') delete document.documentElement.dataset.bg; else document.documentElement.dataset.bg = v;
+    btns.forEach(b => b.classList.toggle('on', b.dataset.bgv === v));
+    if (save) try { localStorage.setItem('sum-bg', v); } catch (e) {}
+  };
+  btns.forEach(b => b.onclick = () => set(b.dataset.bgv, true));
+  set(document.documentElement.dataset.bg || 'light', false);
+})();
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+// 小測驗：QS ＝ [題目, [選項…], 正解索引, 說明]
+function startQuiz(QS) {
+  let order = [], qi = -1, ok = 0, tot = 0, answered = false;
+  function nextQ() {
+    if (!order.length) order = shuffle(QS.map((_, i) => i));
+    qi = order.pop(); answered = false;
+    const [q, opts, ai] = QS[qi];
+    $('#qq').textContent = q;
+    $('#qo').innerHTML = shuffle(opts.map((o, i) => [o, i])).map(([o, i]) => `<button data-i="${i}">${o}</button>`).join('');
+    $('#qf').textContent = '';
+  }
+  $('#qo').onclick = e => {
+    const b = e.target.closest('button'); if (!b || answered) return;
+    answered = true; tot++;
+    const [, opts, ai, why] = QS[qi], right = +b.dataset.i === ai;
+    [...$('#qo').children].forEach(x => { if (+x.dataset.i === ai) x.classList.add('ok'); });
+    if (right) { ok++; $('#qf').innerHTML = '✓ 答對！' + why; }
+    else { b.classList.add('no'); $('#qf').innerHTML = `✗ 答案是「${opts[ai]}」。` + why; }
+    window.SFX && SFX.judge(right);
+    $('#qs').textContent = `答對 ${ok} / ${tot}`;
+  };
+  $('#qn').onclick = nextQ; nextQ();
+}
+/*HELPERS:END*/
+
+// ---------- 導覽列 ----------
+const SECS = [['loop', '一張圖', '#334155'], ['why', '為什麼是葡萄糖', '#b45309'], ['gas', '植物怎麼換氣', '#0369a1'], ['cmp', '① 比一比', '#15803d'], ['day', '② 一天的葉子', '#2563eb'], ['mix', '③ 易混淆', '#db2777'], ['hs', '國中→高中', '#7c3aed'], ['quiz', '小測驗', '#0f766e']];
+$('#chips').innerHTML = SECS.map(([id, n, c]) => `<a class="chip" href="#${id}" style="background:${c}">${n}</a>`).join('');
+
+const GR = '#15803d', OR = '#c2410c', GRL = '#dcfce7', ORL = '#ffedd5', AMB = '#b45309';
+const ELL = (x, y, rx, ry, f, s, sw = 2) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const chl = (x, y, k = 1) => ELL(x, y, 20 * k, 11 * k, '#4ade80', GR) + L(x - 11 * k, y, x + 11 * k, y, GR, 1.5);          // 葉綠體
+const mito = (x, y, k = 1) => RECT(x - 20 * k, y - 10 * k, 40 * k, 20 * k, '#fdba74', { rx: 10 * k, s: OR }) +
+  `<path d="M${x - 13 * k} ${y} q${4 * k} ${-7 * k} ${8 * k} 0 t${8 * k} 0 t${8 * k} 0" fill="none" stroke="${OR}" stroke-width="1.5"/>`;   // 粒線體
+const pill = (x, y, w, t, f, s, c = INK, fs = 14) => RECT(x - w / 2, y - 15, w, 30, f, { rx: 15, s, sw: 1.5 }) + T(x, y + 5, t, { a: 'middle', c, fs });
+const dim = (s, on) => on ? s : `<g opacity=".28">${s}</g>`;
+
+// ---------- 一張圖：葉綠體 ↔ 粒線體 ----------
+(function () {
+  const TXT = ['葉綠體用光，把二氧化碳和水做成葡萄糖和氧氣；粒線體再用葡萄糖和氧氣，放出能量，變回二氧化碳和水。',
+    '光合作用：原料是二氧化碳和水，要有光，在葉綠體進行，做出葡萄糖和氧氣。能量被存進葡萄糖。',
+    '呼吸作用：原料是葡萄糖和氧氣，在粒線體進行，產生二氧化碳和水。葡萄糖裡的能量被放出來用。'];
+  const NARROW = window.innerWidth < 600;
+  const drawV = m => {                       // 手機：上下排
+    const a = m !== 2, b = m !== 1;
+    let s = dim(RECT(60, 50, 240, 122, GRL, { rx: 18, s: GR, sw: 3 }) + chl(180, 90, 2) + T(180, 138, '葉綠體', { a: 'middle', c: GR, fs: 17 }) + T(180, 162, '光合作用', { a: 'middle', c: GR, fs: 13 }) +
+      AR(76, 14, 112, 44, AMB, 3) + T(16, 24, '☀ 光', { c: AMB, fs: 15 }), a);
+    s += dim(RECT(60, 300, 240, 122, ORL, { rx: 18, s: OR, sw: 3 }) + mito(180, 340, 2) + T(180, 388, '粒線體', { a: 'middle', c: OR, fs: 17 }) + T(180, 412, '呼吸作用', { a: 'middle', c: OR, fs: 13 }) +
+      AR(180, 426, 180, 452, AMB, 3) + T(180, 478, '能量：生長、運動', { a: 'middle', c: AMB, fs: 14 }), b);
+    s += AR(130, 178, 130, 294, GR, 4) + T(120, 226, '葡萄糖', { a: 'end', fs: 15 }) + T(120, 250, '＋氧氣', { a: 'end', fs: 15 });
+    s += AR(230, 294, 230, 178, OR, 4) + T(240, 226, '二氧化碳', { fs: 15 }) + T(240, 250, '＋水', { fs: 15 });
+    if (m) s += T(120, 274, m === 1 ? '（產物）' : '（原料）', { a: 'end', c: m === 1 ? GR : OR, fs: 12 }) + T(240, 274, m === 1 ? '（原料）' : '（產物）', { c: m === 1 ? GR : OR, fs: 12 });
+    $('#loopV').innerHTML = svg(360, 490, s);
+    $('#loopR').textContent = TXT[m];
+  };
+  const draw = m => {
+    if (NARROW) return drawV(m);
+    const a = m !== 2, b = m !== 1;
+    let s = dim(RECT(40, 70, 240, 150, GRL, { rx: 18, s: GR, sw: 3 }) + chl(160, 118, 2.2) + T(160, 172, '葉綠體', { a: 'middle', c: GR, fs: 20 }) + T(160, 198, '光合作用', { a: 'middle', c: GR, fs: 15 }) +
+      AR(96, 30, 128, 64, AMB, 3) + T(60, 28, '☀ 光', { c: AMB, fs: 17 }), a);
+    s += dim(RECT(480, 70, 240, 150, ORL, { rx: 18, s: OR, sw: 3 }) + mito(600, 118, 2.2) + T(600, 172, '粒線體', { a: 'middle', c: OR, fs: 20 }) + T(600, 198, '呼吸作用', { a: 'middle', c: OR, fs: 15 }) +
+      AR(600, 224, 600, 256, AMB, 3) + T(600, 280, '能量：生長、運動', { a: 'middle', c: AMB, fs: 16 }), b);
+    s += AR(292, 112, 468, 112, GR, 4) + T(380, 98, '葡萄糖 ＋ 氧氣', { a: 'middle', fs: 17 });
+    s += AR(468, 178, 292, 178, OR, 4) + T(380, 204, '二氧化碳 ＋ 水', { a: 'middle', fs: 17 });
+    if (m === 1) s += T(380, 76, '↑ 產物', { a: 'middle', c: GR, fs: 14 }) + T(380, 226, '↓ 原料', { a: 'middle', c: GR, fs: 14 });
+    if (m === 2) s += T(380, 76, '↑ 原料', { a: 'middle', c: OR, fs: 14 }) + T(380, 226, '↓ 產物', { a: 'middle', c: OR, fs: 14 });
+    $('#loopV').innerHTML = svg(760, 292, s);
+    $('#loopR').textContent = TXT[m];
+  };
+  bindTg('.lp', b => draw(+b.dataset.m));
+  draw(0);
+})();
+
+// ---------- 為什麼是葡萄糖：一次一步 ----------
+(function () {
+  const VI = '#7c3aed', BL = '#2563eb';
+  const box = (x, y, w, h, t1, t2, f, c) => RECT(x, y, w, h, f, { rx: 12, s: c, sw: 2 }) +
+    T(x + w / 2, y + (t2 ? h / 2 - 3 : h / 2 + 5), t1, { a: 'middle', fs: 14 }) + (t2 ? T(x + w / 2, y + h / 2 + 16, t2, { a: 'middle', fs: 12, c: MUT }) : '');
+  const STEPS = [
+    { tab: '光留不住', q: '光不能存，葡萄糖可以',
+      x: '太陽下山就沒有光了，可是晚上的葉子、土裡的根、還沒發芽的種子都要用能量。所以植物趁有光的時候，把光能換成可以放著、也可以運走的葡萄糖。',
+      hs: '葉綠體先把光能變成 ATP 和 NADPH（光反應，在類囊體）。這兩種也放不久、運不走，所以接著拿去做醣（碳反應，在基質）。',
+      draw: () => svg(440, 250,
+        RECT(8, 8, 206, 190, GRL, { rx: 14, s: GR }) + T(111, 34, '白天的葉子', { a: 'middle', c: GR, fs: 15 }) +
+        `<circle cx="50" cy="74" r="16" fill="#fbbf24" stroke="${AMB}" stroke-width="2"/>` + AR(66, 88, 92, 112, AMB, 3) + chl(124, 132, 2) +
+        T(111, 182, '有光，可以做', { a: 'middle', fs: 13 }) +
+        RECT(226, 8, 206, 190, '#e2e8f0', { rx: 14, s: GRY }) + T(329, 34, '晚上、根、種子', { a: 'middle', c: '#475569', fs: 15 }) +
+        T(329, 112, '🌙', { a: 'middle', fs: 34 }) + T(329, 156, '沒有光', { a: 'middle', fs: 15 }) + T(329, 182, '一樣要用能量', { a: 'middle', fs: 13 }) +
+        T(220, 230, '光留不住 → 換成葡萄糖', { a: 'middle', c: AMB, fs: 15 })) },
+    { tab: '材料', q: '材料從哪裡來',
+      x: '葡萄糖由碳、氫、氧三種原子組成。碳來自二氧化碳，氫來自水，多出來的氧變成氧氣放出去。把它們接起來要花能量，這份能量是光給的。',
+      hs: '水在光反應被拆開，所以放出的氧氣來自水，不是來自二氧化碳。二氧化碳在碳反應（卡爾文循環）被接到醣上，叫做固碳。',
+      draw: () => svg(440, 250,
+        box(14, 30, 150, 52, '二氧化碳', '碳＋氧', '#e2e8f0', GRY) + box(14, 150, 150, 52, '水', '氫＋氧', '#dbeafe', BL) +
+        box(270, 92, 156, 60, '葡萄糖', '碳＋氫＋氧', '#fef3c7', AMB) +
+        AR(168, 60, 266, 106, GR, 3) + T(228, 70, '給碳', { c: GR, fs: 14 }) +
+        AR(168, 174, 266, 138, BL, 3) + T(228, 180, '給氫', { c: BL, fs: 14 }) +
+        AR(348, 88, 348, 50, OR, 3) + T(348, 36, '氧氣 放出去', { a: 'middle', c: OR, fs: 14 }) +
+        AR(348, 192, 348, 158, AMB, 3) + T(348, 212, '☀ 光給能量', { a: 'middle', c: AMB, fs: 14 }) +
+        T(120, 238, '三種原子重新組合', { a: 'middle', c: MUT, fs: 13 })) },
+    { tab: '數原子', q: '數數看原子',
+      x: '6 個二氧化碳加 6 個水，剛好做成 1 個葡萄糖和 6 個氧氣。碳、氫、氧的數目左右一樣多。光能沒有消失，是存在葡萄糖裡。',
+      hs: '碳反應先做出的是三個碳的醣，兩個三碳醣才組成一個六個碳的葡萄糖。課綱只要知道流程，不用背每一步用掉幾個 ATP。',
+      draw: () => {
+        const X = [110, 206, 304, 386], H = [['6 個', '二氧化碳'], ['6 個', '水'], ['1 個', '葡萄糖'], ['6 個', '氧氣']];
+        const R = [['碳', [6, 0, 6, 0], INK], ['氫', [0, 12, 12, 0], BL], ['氧', [12, 6, 6, 12], OR]];
+        let s = RECT(8, 8, 242, 196, '#f1f5f9', { rx: 14, s: GRY }) + RECT(262, 8, 170, 196, '#fef3c7', { rx: 14, s: AMB });
+        H.forEach((h, i) => { s += T(X[i], 34, h[0], { a: 'middle', fs: 13, c: MUT }) + T(X[i], 56, h[1], { a: 'middle', fs: 13 }); });
+        s += T(166, 48, '＋', { a: 'middle', fs: 15, c: MUT }) + T(345, 48, '＋', { a: 'middle', fs: 15, c: MUT }) + AR(246, 118, 266, 118, AMB, 3);
+        R.forEach((r, k) => {
+          const y = 100 + k * 38;
+          s += L(20, y - 24, 238, y - 24, '#cbd5e1', 1) + L(274, y - 24, 420, y - 24, '#e7d39a', 1) + T(40, y, r[0], { a: 'middle', fs: 16, c: r[2] });
+          r[1].forEach((v, i) => { s += T(X[i], y, v ? v : '–', { a: 'middle', fs: 17, c: v ? r[2] : GRY }); });
+        });
+        return svg(440, 250, s + T(220, 232, '左右一樣多，原子沒有多也沒有少', { a: 'middle', c: AMB, fs: 14 }));
+      } },
+    { tab: '去哪裡', q: '做好之後去哪裡',
+      x: '葡萄糖有四個去處：細胞馬上用掉、接成澱粉存起來、變成蔗糖運到別的部位、接成纖維素做細胞壁。動物吃進葡萄糖後，多的是接成肝醣，存在肝臟和肌肉。',
+      hs: '澱粉、肝醣、纖維素都是葡萄糖接成的多醣，差在接法。澱粉白天先暫存在葉綠體，再變成蔗糖由韌皮部運到根、莖、種子存放。動物血糖太低時，升糖素會讓肝臟的肝醣分解回葡萄糖。',
+      draw: () => svg(440, 250,
+        box(150, 96, 140, 56, '葡萄糖', '', '#fef3c7', AMB) +
+        box(8, 10, 170, 58, '馬上用', '粒線體放出能量', ORL, OR) + box(262, 10, 170, 58, '存起來', '接成澱粉', GRL, GR) +
+        box(8, 182, 170, 58, '運走', '變成蔗糖', '#dbeafe', BL) + box(262, 182, 170, 58, '蓋身體', '接成纖維素', '#ede9fe', VI) +
+        AR(172, 94, 124, 72, OR, 3) + AR(268, 94, 316, 72, GR, 3) + AR(172, 154, 124, 178, BL, 3) + AR(268, 154, 316, 178, VI, 3) +
+        T(384, 124, '動物存成', { a: 'middle', fs: 12, c: MUT }) + T(384, 142, '肝醣', { a: 'middle', fs: 13, c: GR })) }
+  ];
+  let p = 0, open = false;
+  const render = () => {
+    const S = STEPS[p];
+    $('#whT').innerHTML = STEPS.map((c, i) => `<button class="tg${i === p ? ' on' : ''}" data-i="${i}">${i + 1} ${c.tab}</button>`).join('');
+    $('#whQ').textContent = `第 ${p + 1} 步：${S.q}`;
+    $('#whX').textContent = S.x;
+    $('#whS').textContent = S.hs;
+    $('#whS').style.display = open ? '' : 'none';
+    $('#whH').textContent = open ? '收起高中的部分 ▴' : '高中多學一點 ▾';
+    $('#whH').classList.toggle('on', open);
+    $('#whN').textContent = p === STEPS.length - 1 ? '回到第 1 步 ›' : '下一步 ›';
+    $('#whV').innerHTML = S.draw();
+  };
+  $('#whT').onclick = e => { const b = e.target.closest('button'); if (b) { p = +b.dataset.i; open = false; render(); } };
+  $('#whH').onclick = () => { open = !open; render(); };
+  $('#whN').onclick = () => { p = (p + 1) % STEPS.length; open = false; render(); };
+  render();
+})();
+
+// ---------- 植物怎麼換氣：一次一步 ----------
+(function () {
+  const BL = '#2563eb', SL = '#475569', LF = '#4ade80';
+  const box = (x, y, w, h, t1, t2, f, c) => RECT(x, y, w, h, f, { rx: 12, s: c, sw: 2 }) +
+    T(x + w / 2, y + h / 2 - 3, t1, { a: 'middle', fs: 14 }) + T(x + w / 2, y + h / 2 + 16, t2, { a: 'middle', fs: 12, c: MUT });
+  const bean = d => `<path d="${d}" fill="${LF}" stroke="${GR}" stroke-width="2"/>`;
+  const leaf = (x, y) => ELL(x, y, 62, 26, LF, GR) + L(x - 56, y, x + 56, y, GR, 1.5);
+  const STEPS = [
+    { tab: '氣孔', q: '葉子上的門：氣孔',
+      x: '葉片的表皮上有很多小孔，叫做氣孔。每個氣孔由兩個保衛細胞圍成：保衛細胞吸水膨脹，孔就打開；失水變軟，孔就關起來。二氧化碳、氧氣、水蒸氣都從這裡進出。',
+      hs: '保衛細胞照到光時，鉀離子進入細胞，水跟著進來，細胞膨脹、氣孔打開。缺水時，植物產生離層酸，讓氣孔關閉來保水。',
+      draw: () => svg(440, 250,
+        RECT(8, 8, 206, 196, GRL, { rx: 14, s: GR }) + T(111, 34, '吸水膨脹 → 打開', { a: 'middle', c: GR, fs: 14 }) +
+        bean('M100 62 Q34 120 100 178 Q84 120 100 62 Z') + bean('M124 62 Q190 120 124 178 Q140 120 124 62 Z') + L(66, 152, 46, 170, GR, 1.5) + T(14, 186, '保衛細胞', { fs: 11, c: GR }) +
+        AR(112, 156, 112, 92, SL, 2.5) + T(150, 196, '氣體進出', { a: 'middle', fs: 12, c: SL }) +
+        RECT(226, 8, 206, 196, '#e2e8f0', { rx: 14, s: GRY }) + T(329, 34, '失水 → 關閉', { a: 'middle', c: SL, fs: 14 }) +
+        bean('M327 62 Q280 120 327 178 Q331 120 327 62 Z') + bean('M331 62 Q378 120 331 178 Q327 120 331 62 Z') +
+        T(329, 196, '進不來也出不去', { a: 'middle', fs: 12, c: SL }) +
+        T(220, 232, '兩個保衛細胞圍成一個氣孔', { a: 'middle', c: '#0369a1', fs: 14 })) },
+    { tab: '擴散', q: '葉子裡面：靠擴散就夠',
+      x: '氣體會自己從多的地方往少的地方移動，這叫擴散。葉子很薄，細胞之間有很多空隙，每個細胞離空氣都很近，所以不需要肺，也不用血液來運送氣體。',
+      hs: '葉肉分兩層：上層的柵狀組織排得緊、葉綠體多，主要負責光合作用；下層的海綿組織空隙大，方便氣體擴散到每個細胞。',
+      draw: () => {
+        let s = RECT(30, 24, 380, 24, '#bbf7d0', { rx: 6, s: GR }) + T(220, 41, '上表皮', { a: 'middle', fs: 12, c: GR });
+        [60, 120, 180, 240, 300, 360].forEach(x => { s += RECT(x - 21, 54, 42, 46, LF, { rx: 10, s: GR }); });
+        [82, 158, 282, 358].forEach(x => { s += `<circle cx="${x}" cy="134" r="19" fill="${LF}" stroke="${GR}" stroke-width="2"/>`; });
+        s += T(220, 139, '空隙', { a: 'middle', fs: 13, c: MUT });
+        s += RECT(30, 166, 164, 24, '#bbf7d0', { rx: 6, s: GR }) + RECT(246, 166, 164, 24, '#bbf7d0', { rx: 6, s: GR }) +
+          T(112, 183, '下表皮', { a: 'middle', fs: 12, c: GR }) + T(328, 183, '← 氣孔', { a: 'middle', fs: 12, c: GR }) +
+          ELL(202, 178, 8, 12, LF, GR) + ELL(238, 178, 8, 12, LF, GR);
+        s += AR(213, 236, 213, 160, SL, 3) + T(203, 232, '二氧化碳 進', { a: 'end', fs: 13, c: SL }) +
+          AR(227, 160, 227, 236, BL, 3) + T(237, 232, '氧氣 出', { fs: 13, c: BL });
+        return svg(440, 250, s);
+      } },
+    { tab: '三個入口', q: '葉、莖、根各有入口',
+      x: '葉子用氣孔，是最主要的門。樹的莖用皮孔，就是樹皮上一點一點的小突起。根沒有氣孔，直接從表面吸收土壤顆粒之間的空氣，所以盆栽的水澆太多、土裡沒有空氣，根會缺氧爛掉。',
+      hs: '長在水裡或溼地的植物（例如蓮、水稻）有通氣組織：莖和根裡有連通的空腔，把葉子得到的空氣送到泡在水裡的根。',
+      draw: () => svg(440, 250,
+        RECT(8, 170, 244, 72, '#f5e6d3', { rx: 8 }) + L(8, 170, 252, 170, '#92400e', 2) +
+        L(120, 170, 96, 216, '#92400e', 3) + L(120, 170, 120, 228, '#92400e', 3) + L(120, 170, 148, 214, '#92400e', 3) +
+        L(120, 170, 120, 44, '#a16207', 7) + DOT(120, 112, '#fde68a', 4) + DOT(120, 140, '#fde68a', 4) +
+        ELL(84, 66, 34, 14, LF, GR) + ELL(158, 84, 34, 14, LF, GR) + ELL(120, 36, 30, 13, LF, GR) +
+        L(192, 80, 262, 43, GR, 1.5, '4 3') + box(262, 18, 170, 50, '葉：氣孔', '最主要的門', GRL, GR) +
+        L(126, 126, 262, 118, AMB, 1.5, '4 3') + box(262, 94, 170, 50, '莖：皮孔', '樹皮上的小突起', '#fef3c7', AMB) +
+        L(150, 212, 262, 206, OR, 1.5, '4 3') + box(262, 182, 170, 50, '根：表面', '吸土壤裡的空氣', ORL, OR)) },
+    { tab: '進還是出', q: '吸什麼、放什麼，看哪個作用快',
+      x: '白天光強時，光合作用比呼吸作用快，葉子整體吸二氧化碳、放氧氣。晚上只剩呼吸作用，葉子吸氧氣、放二氧化碳。白天呼吸作用產生的二氧化碳，大多直接被旁邊的葉綠體用掉了。',
+      hs: '光慢慢變強時，會有一個亮度讓光合作用和呼吸作用一樣快，葉子看起來不吸也不放，這個亮度叫光補償點。乾旱時氣孔關閉保水，二氧化碳進不來，光合作用也會變慢。',
+      draw: () => svg(440, 250,
+        RECT(8, 8, 206, 196, GRL, { rx: 14, s: GR }) + T(111, 32, '☀ 白天光強', { a: 'middle', c: AMB, fs: 15 }) +
+        T(111, 60, '吸 二氧化碳', { a: 'middle', fs: 14, c: SL }) + AR(111, 68, 111, 90, SL, 3) + leaf(111, 118) +
+        AR(111, 146, 111, 168, BL, 3) + T(111, 190, '放 氧氣', { a: 'middle', fs: 14, c: BL }) +
+        RECT(226, 8, 206, 196, '#e2e8f0', { rx: 14, s: GRY }) + T(329, 32, '🌙 晚上', { a: 'middle', c: SL, fs: 15 }) +
+        T(329, 60, '吸 氧氣', { a: 'middle', fs: 14, c: BL }) + AR(329, 68, 329, 90, BL, 3) + leaf(329, 118) +
+        AR(329, 146, 329, 168, SL, 3) + T(329, 190, '放 二氧化碳', { a: 'middle', fs: 14, c: SL }) +
+        T(220, 232, '呼吸作用整天都在，只是白天被蓋過', { a: 'middle', c: '#0369a1', fs: 14 })) }
+  ];
+  let p = 0, open = false;
+  const render = () => {
+    const S = STEPS[p];
+    $('#gsT').innerHTML = STEPS.map((c, i) => `<button class="tg${i === p ? ' on' : ''}" data-i="${i}">${i + 1} ${c.tab}</button>`).join('');
+    $('#gsQ').textContent = `第 ${p + 1} 步：${S.q}`;
+    $('#gsX').textContent = S.x;
+    $('#gsS').textContent = S.hs;
+    $('#gsS').style.display = open ? '' : 'none';
+    $('#gsH').textContent = open ? '收起高中的部分 ▴' : '高中多學一點 ▾';
+    $('#gsH').classList.toggle('on', open);
+    $('#gsN').textContent = p === STEPS.length - 1 ? '回到第 1 步 ›' : '下一步 ›';
+    $('#gsV').innerHTML = S.draw();
+  };
+  $('#gsT').onclick = e => { const b = e.target.closest('button'); if (b) { p = +b.dataset.i; open = false; render(); } };
+  $('#gsH').onclick = () => { open = !open; render(); };
+  $('#gsN').onclick = () => { p = (p + 1) % STEPS.length; open = false; render(); };
+  render();
+})();
+
+// ---------- 一次一張的卡片（比一比、易混淆共用） ----------
+// 卡片：{tab, q, o:[[選項, 對不對, 選錯時的說明]…], exp, draw(), row:[項目, 光合作用, 呼吸作用]}
+function deck(id, CARDS, onLog) {
+  let p = 0, pick = -1, order = [];
+  const seen = CARDS.map(() => 0);            // 0 還沒做、1 第一次就對、2 第一次選錯
+  const el = n => $('#' + id + n);
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const render = () => {
+    const C = CARDS[p];
+    el('T').innerHTML = CARDS.map((c, i) => `<button class="tg${i === p ? ' on' : ''}" data-i="${i}">${i + 1} ${c.tab}${seen[i] === 1 ? ' ✓' : seen[i] === 2 ? ' ✗' : ''}</button>`).join('');
+    const on = el('T').querySelector('.on'); el('T').scrollLeft = on.offsetLeft - el('T').offsetLeft - 40;
+    el('Q').textContent = C.q;
+    el('O').innerHTML = order.map(i => `<button data-i="${i}" class="${pick < 0 ? '' : (C.o[i][1] ? 'ok' : (i === pick ? 'no' : ''))}"${pick < 0 ? '' : ' disabled'}>${C.o[i][0]}</button>`).join('');
+    el('F').innerHTML = pick < 0 ? '' : (C.o[pick][1] ? '<b style="color:#10b981">對了。</b>' : `<b style="color:#fb7185">再想一下：</b>${C.o[pick][2]}<br>`) + C.exp;
+    el('V').innerHTML = pick < 0 ? svg(440, 110, T(220, 62, '先選選看，圖就會出現', { a: 'middle', c: MUT, fs: 16 })) : C.draw();
+    el('N').style.display = pick < 0 ? 'none' : '';
+    el('N').textContent = p === CARDS.length - 1 ? '回到第 1 張 ›' : '下一張 ›';
+    if (onLog) onLog(CARDS.filter((c, i) => seen[i]));
+  };
+  const start = i => { p = i; pick = -1; order = mix(CARDS[p].o.map((_, j) => j)); render(); };
+  el('T').onclick = e => { const b = e.target.closest('button'); if (b) start(+b.dataset.i); };
+  el('O').onclick = e => {
+    const b = e.target.closest('button'); if (!b || pick >= 0) return;
+    pick = +b.dataset.i;
+    const ok = !!CARDS[p].o[pick][1];
+    if (!seen[p]) seen[p] = ok ? 1 : 2;
+    window.SFX && SFX.judge(ok);
+    render();
+  };
+  el('N').onclick = () => start((p + 1) % CARDS.length);
+  start(0);
+}
+
+// 左右兩格的底圖：左邊光合作用、右邊呼吸作用
+const PAN = (l = '🌿 光合作用', r = '🔥 呼吸作用') => RECT(6, 6, 210, 208, GRL, { rx: 14, s: GR }) + T(111, 32, l, { a: 'middle', c: GR, fs: 16 }) +
+  RECT(224, 6, 210, 208, ORL, { rx: 14, s: OR }) + T(329, 32, r, { a: 'middle', c: OR, fs: 16 });
+const cell = (x, y, w, h) => RECT(x, y, w, h, '#fff', { rx: 12, s: '#64748b' });
+const flow = (x, a, midTxt, c, col, hlTop) => dim(pill(x, 64, 168, a, '#fff', col), hlTop) + AR(x, 82, x, 104, col, 3) + pill(x, 122, 96, midTxt, col, col, '#fff') +
+  AR(x, 140, x, 162, col, 3) + dim(pill(x, 180, 168, c, '#fff', col), !hlTop);
+const yn = (x, y, t, ok) => T(x - 70, y + 5, t, { fs: 15 }) + T(x + 62, y + 6, ok ? '✓' : '✗', { fs: 20, c: ok ? '#059669' : '#e11d48', a: 'middle' });
+const bar24 = (x, y, from, to, col) => RECT(x, y, 168, 14, '#1e293b', { rx: 3 }) + RECT(x + 42, y, 84, 14, '#fde68a') +
+  [0, 6, 12, 18, 24].map(h => T(x + h * 7, y - 5, h, { fs: 11, c: MUT, a: 'middle', fw: 700 })).join('') +
+  RECT(x + from * 7, y + 24, (to - from) * 7, 22, col, { rx: 5 }) + L(x, y + 35, x + 168, y + 35, '#94a3b8', 1, '3 3');
+
+// ---------- ① 比一比 ----------
+deck('cm', [
+  { tab: '在哪裡', q: '光合作用和呼吸作用，各在細胞的哪裡進行？',
+    o: [['光合作用在葉綠體，呼吸作用在粒線體', 1, ''], ['兩個都在葉綠體', 0, '葉綠體只負責光合作用。動物細胞沒有葉綠體，一樣有呼吸作用。'], ['光合作用在粒線體，呼吸作用在葉綠體', 0, '剛好顛倒了。綠色的葉綠體才能吸收光。']],
+    exp: '葉綠體裡有葉綠素，能吸收光；粒線體負責把養分裡的能量放出來。', row: ['在哪裡', '葉綠體', '粒線體（主要）'],
+    draw: () => svg(440, 220, PAN() + cell(26, 50, 170, 106) + chl(70, 84) + chl(140, 92) + chl(96, 128) + T(111, 186, '綠色的葉綠體', { a: 'middle', c: GR, fs: 15 }) +
+      cell(244, 50, 170, 106) + mito(292, 86) + mito(362, 118) + T(329, 186, '橘色的粒線體', { a: 'middle', c: OR, fs: 15 })) },
+  { tab: '哪些細胞', q: '根的細胞埋在土裡、沒有葉綠體。它會進行哪一種作用？',
+    o: [['只有呼吸作用', 1, ''], ['只有光合作用', 0, '沒有葉綠體，就不能行光合作用。'], ['兩種都不會', 0, '只要是活細胞就需要能量，一定有呼吸作用。']],
+    exp: '光合作用只有「有葉綠體的細胞」會做；呼吸作用是所有活細胞都在做，動物和植物都一樣。', row: ['哪些細胞', '有葉綠體的細胞', '所有活細胞'],
+    draw: () => svg(440, 220, PAN() + yn(111, 74, '葉肉細胞', 1) + yn(111, 118, '根的細胞', 0) + yn(111, 162, '動物細胞', 0) +
+      yn(329, 74, '葉肉細胞', 1) + yn(329, 118, '根的細胞', 1) + yn(329, 162, '動物細胞', 1)) },
+  { tab: '什麼時候', q: '半夜沒有光，葉子的細胞在做什麼？',
+    o: [['只剩呼吸作用', 1, ''], ['只剩光合作用', 0, '光合作用需要光，半夜做不了。'], ['兩種都停下來休息', 0, '細胞隨時需要能量，呼吸作用不能停。']],
+    exp: '光合作用要有光才進行；呼吸作用白天、晚上都在做。', row: ['什麼時候', '有光的時候', '整天，不分日夜'],
+    draw: () => svg(440, 220, PAN() + bar24(27, 72, 6, 18, '#22c55e') + T(111, 150, '有光才做', { a: 'middle', c: GR, fs: 16 }) + T(111, 180, '（圖上是 6 時到 18 時）', { a: 'middle', c: MUT, fs: 12, fw: 700 }) +
+      bar24(245, 72, 0, 24, '#f97316') + T(329, 150, '整天都在做', { a: 'middle', c: OR, fs: 16 })) },
+  { tab: '原料', q: '光合作用需要的原料是哪兩樣？',
+    o: [['二氧化碳和水', 1, ''], ['葡萄糖和氧氣', 0, '這是呼吸作用的原料，也是光合作用做出來的東西。'], ['氧氣和水', 0, '氧氣是光合作用的產物，不是原料。']],
+    exp: '光合作用用二氧化碳和水；呼吸作用用葡萄糖和氧氣。', row: ['原料', '二氧化碳、水', '葡萄糖、氧氣'],
+    draw: () => svg(440, 220, PAN() + flow(111, '二氧化碳 ＋ 水', '葉綠體', '葡萄糖 ＋ 氧氣', GR, true) + flow(329, '葡萄糖 ＋ 氧氣', '粒線體', '二氧化碳 ＋ 水', OR, true)) },
+  { tab: '產物', q: '呼吸作用會產生哪兩樣物質？',
+    o: [['二氧化碳和水', 1, ''], ['葡萄糖和氧氣', 0, '這是光合作用的產物。'], ['氧氣和水', 0, '呼吸作用是用掉氧氣，不是產生氧氣。']],
+    exp: '兩邊剛好對調：一邊的產物，就是另一邊的原料。', row: ['產物', '葡萄糖、氧氣', '二氧化碳、水'],
+    draw: () => svg(440, 220, PAN() + flow(111, '二氧化碳 ＋ 水', '葉綠體', '葡萄糖 ＋ 氧氣', GR, false) + flow(329, '葡萄糖 ＋ 氧氣', '粒線體', '二氧化碳 ＋ 水', OR, false)) },
+  { tab: '能量', q: '哪一個作用是把能量「存起來」？',
+    o: [['光合作用：把光的能量存進葡萄糖', 1, ''], ['呼吸作用：把能量存進二氧化碳', 0, '呼吸作用是把葡萄糖裡的能量放出來用，不是存起來。'], ['兩個都是存能量', 0, '一個存、一個放，方向相反。']],
+    exp: '光合作用像充電，呼吸作用像用電。', row: ['能量', '存起來（光 → 葡萄糖）', '放出來（葡萄糖 → 能量）'],
+    draw: () => svg(440, 220, PAN() + pill(111, 68, 90, '☀ 光', '#fef3c7', AMB) + AR(111, 86, 111, 122, AMB, 3) + pill(111, 142, 110, '葡萄糖', '#fff', GR) + T(111, 190, '存進去（充電）', { a: 'middle', c: GR, fs: 16 }) +
+      pill(329, 68, 110, '葡萄糖', '#fff', OR) + AR(329, 86, 329, 122, AMB, 3) + pill(329, 142, 90, '能量', '#fef3c7', AMB) + T(329, 190, '放出來（用電）', { a: 'middle', c: OR, fs: 16 })) }
+], rows => {
+  $('#cmL').innerHTML = rows.length ? `<h3>對照表（${rows.length} / 6）</h3><div class="scroll"><table class="cmp"><thead><tr><th></th><th>🌿 光合作用</th><th>🔥 呼吸作用</th></tr></thead><tbody>` +
+    rows.map(c => `<tr><td>${c.row[0]}</td><td>${c.row[1]}</td><td>${c.row[2]}</td></tr>`).join('') + '</tbody></table></div>' : '';
+});
+
+// ---------- ② 一天的葉子 ----------
+(function () {
+  const R = 2;                                                    // 呼吸作用：整天一樣（示意）
+  const light = t => (t <= 6 || t >= 18) ? 0 : Math.sin((t - 6) / 12 * Math.PI); // 6 時日出、18 時日落（示意）
+  const mixc = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.substr(1 + i, 2), 16) * (1 - k) + parseInt(b.substr(1 + i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+  const draw = () => {
+    const t = +$('#dayT').value, lt = light(t), P = 8 * lt, net = P - R;
+    const tc = lt < 0.45 ? '#fff' : INK;
+    let s = RECT(20, 20, 360, 230, mixc('#1e293b', '#bae6fd', lt), { rx: 14 }) + RECT(20, 214, 360, 36, '#6b8f5e', { rx: 0 });
+    if (lt > 0) s += `<circle cx="${40 + (t - 6) / 12 * 320}" cy="${60 - 34 * lt}" r="16" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>`;
+    else s += `<circle cx="330" cy="58" r="15" fill="#e2e8f0"/><circle cx="337" cy="53" r="13" fill="#1e293b"/>`;
+    s += ELL(200, 158, 72, 34, '#4ade80', GR, 3) + L(132, 158, 268, 158, GR, 2) + L(200, 192, 200, 214, GR, 4);
+    const w = 2 + Math.min(4, Math.abs(net) * 0.6);
+    if (Math.abs(net) < 0.3) s += T(200, 110, '進出幾乎抵消', { a: 'middle', c: tc, fs: 16 });
+    else {
+      const inn = net > 0 ? '二氧化碳' : '氧氣', out = net > 0 ? '氧氣' : '二氧化碳';
+      s += AR(58, 114, 124, 144, net > 0 ? OR : '#38bdf8', w) + T(40, 104, inn + ' 進', { c: tc, fs: 15 });
+      s += AR(276, 144, 342, 114, net > 0 ? '#38bdf8' : OR, w) + T(360, 104, out + ' 出', { c: tc, fs: 15, a: 'end' });
+    }
+    let g = T(540, 40, '現在的快慢（示意）', { a: 'middle', fs: 15, c: MUT });
+    g += L(420, 250, 660, 250, '#94a3b8', 2);
+    g += RECT(450, 250 - P * 22, 70, P * 22, '#22c55e', { rx: 4 }) + T(485, 272, '光合作用', { a: 'middle', c: GR, fs: 15 }) + T(485, 242 - P * 22, P > 0 ? '' : '0', { a: 'middle', c: GR, fs: 15 });
+    g += RECT(560, 250 - R * 22, 70, R * 22, '#f97316', { rx: 4 }) + T(595, 272, '呼吸作用', { a: 'middle', c: OR, fs: 15 });
+    const NARROW = window.innerWidth < 600;      // 手機：長條圖排到葉子下面
+    $('#dayV').innerHTML = NARROW ? svg(400, 540, s + `<g transform="translate(-340,252)">${g}</g>`) : svg(680, 284, s + g);
+    $('#dayH').textContent = t + ' 時';
+    $('#dayR').textContent = P === 0 ? '沒有光：只有呼吸作用。葉子吸氧氣、放二氧化碳。'
+      : Math.abs(net) < 0.3 ? '光很弱：光合作用和呼吸作用差不多快，氣體進出幾乎抵消。'
+        : net > 0 ? '光合作用比呼吸作用快：葉子整體吸二氧化碳、放氧氣。呼吸作用沒有停，只是被蓋過去。'
+          : '光合作用比呼吸作用慢：葉子整體還是吸氧氣、放二氧化碳。';
+  };
+  $('#dayT').oninput = draw; draw();
+})();
+
+// ---------- ③ 易混淆 ----------
+deck('mx', [
+  { tab: '白天晚上', q: '「植物白天行光合作用，晚上才行呼吸作用。」這句話對嗎？',
+    o: [['不對，呼吸作用整天都在做', 1, ''], ['對，白天和晚上輪流', 0, '如果白天沒有呼吸作用，細胞白天就沒有能量可用。'], ['不對，晚上也有光合作用', 0, '沒有光，就不能行光合作用。']],
+    exp: '白天兩種同時進行，只是光合作用比較快，看起來像只有光合作用。',
+    draw: () => svg(440, 220, RECT(6, 6, 210, 208, '#e0f2fe', { rx: 14, s: '#0284c7' }) + T(111, 32, '☀ 白天', { a: 'middle', c: '#0369a1', fs: 16 }) + RECT(224, 6, 210, 208, '#1e293b', { rx: 14, s: '#475569' }) + T(329, 32, '🌙 晚上', { a: 'middle', c: '#e2e8f0', fs: 16 }) +
+      yn(111, 90, '光合作用', 1) + yn(111, 140, '呼吸作用', 1) +
+      T(259, 95, '光合作用', { fs: 15, c: '#e2e8f0' }) + T(391, 96, '✗', { fs: 20, c: '#fb7185', a: 'middle' }) + T(259, 145, '呼吸作用', { fs: 15, c: '#e2e8f0' }) + T(391, 146, '✓', { fs: 20, c: '#34d399', a: 'middle' })) },
+  { tab: '葉綠素', q: '葉綠體和葉綠素，哪一個是「細胞裡的構造」？',
+    o: [['葉綠體是構造，葉綠素是裡面的色素', 1, ''], ['葉綠素是構造，葉綠體是色素', 0, '顛倒了。「體」是一個個的構造，「素」是裝在裡面的綠色色素。'], ['兩個是同一個東西', 0, '葉綠素裝在葉綠體裡面，大小差很多。']],
+    exp: '葉綠素負責吸收光，所以葉子看起來是綠色的。光合作用在葉綠體裡進行。',
+    draw: () => svg(440, 220, cell(16, 30, 408, 176) + T(30, 24, '植物細胞', { fs: 14, c: MUT }) + ELL(170, 130, 120, 56, '#bbf7d0', GR, 3) + T(170, 60, '葉綠體（構造）', { a: 'middle', c: GR, fs: 16 }) +
+      [[110, 112], [150, 140], [190, 108], [226, 138], [170, 160], [126, 148]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="${GR}"/>`).join('') +
+      L(233, 136, 300, 110, INK, 1.5) + T(306, 104, '葉綠素', { fs: 16, c: GR }) + T(306, 128, '（綠色色素）', { fs: 14, c: MUT }) + T(306, 152, '負責吸收光', { fs: 14, c: INK })) },
+  { tab: '呼吸', q: '「呼吸作用」指的是哪一件事？',
+    o: [['細胞分解養分、放出能量', 1, ''], ['鼻子吸氣和吐氣', 0, '吸氣、吐氣是把空氣帶進帶出身體，那叫呼吸運動。'], ['植物的氣孔打開', 0, '氣孔打開只是讓氣體進出，不是呼吸作用本身。']],
+    exp: '吸氣把氧氣帶進身體，氧氣再送到每個細胞，細胞裡才進行呼吸作用。沒有肺的植物也有呼吸作用。',
+    draw: () => svg(440, 220, RECT(6, 6, 210, 208, '#f1f5f9', { rx: 14, s: '#64748b' }) + T(111, 32, '呼吸運動', { a: 'middle', fs: 16 }) + RECT(224, 6, 210, 208, ORL, { rx: 14, s: OR }) + T(329, 32, '呼吸作用', { a: 'middle', c: OR, fs: 16 }) +
+      ELL(84, 112, 24, 40, '#fecaca', '#b91c1c') + ELL(138, 112, 24, 40, '#fecaca', '#b91c1c') + L(111, 48, 111, 84, '#b91c1c', 4) + AR(150, 52, 124, 60, '#38bdf8', 3) + T(156, 56, '空氣', { fs: 13, c: INK }) +
+      T(111, 178, '空氣進出肺', { a: 'middle', fs: 15 }) + T(111, 200, '（換氣）', { a: 'middle', fs: 13, c: MUT }) +
+      cell(262, 50, 134, 96) + mito(329, 98, 1.6) + T(329, 178, '在每個細胞裡', { a: 'middle', c: OR, fs: 15 }) + T(329, 200, '分解養分、放出能量', { a: 'middle', fs: 13, c: INK })) },
+  { tab: '粒線體', q: '植物細胞有葉綠體可以做養分，那它還需要粒線體嗎？',
+    o: [['需要，要靠粒線體把養分的能量放出來', 1, ''], ['不需要，有葉綠體就夠了', 0, '葉綠體只是把能量存進葡萄糖，要用的時候還是得靠呼吸作用。'], ['只有晚上需要', 0, '白天細胞也需要能量。']],
+    exp: '植物細胞同時有葉綠體和粒線體。根的細胞沒有葉綠體，更是只能靠粒線體。',
+    draw: () => svg(440, 220, T(111, 26, '葉肉細胞', { a: 'middle', fs: 16, c: GR }) + cell(16, 38, 190, 120) + chl(62, 74) + chl(150, 84) + chl(96, 126) + mito(150, 130) + mito(72, 104, .8) +
+      T(111, 182, '葉綠體 ✓　粒線體 ✓', { a: 'middle', fs: 14 }) +
+      T(329, 26, '根的細胞', { a: 'middle', fs: 16, c: AMB }) + cell(234, 38, 190, 120) + mito(290, 80) + mito(368, 118) + mito(300, 130, .8) +
+      T(329, 182, '葉綠體 ✗　粒線體 ✓', { a: 'middle', fs: 14 })) },
+  { tab: '養分來源', q: '植物體內的葡萄糖，主要是從哪裡來的？',
+    o: [['葉子行光合作用自己做的', 1, ''], ['根從土壤吸收的', 0, '根吸收的是水和礦物質，不是葡萄糖。'], ['從空氣直接吸進來的', 0, '空氣提供的是二氧化碳，要經過光合作用才變成葡萄糖。']],
+    exp: '土壤給水和礦物質，空氣給二氧化碳，光給能量；葡萄糖是葉綠體做出來的。',
+    draw: () => svg(440, 230, RECT(0, 176, 440, 54, '#d6c3a1') + L(220, 70, 220, 200, GR, 6) + L(220, 200, 196, 222, '#92400e', 3) + L(220, 200, 244, 222, '#92400e', 3) +
+      ELL(282, 92, 62, 28, '#4ade80', GR, 3) + L(220, 112, 240, 100, GR, 4) + T(282, 97, '做葡萄糖', { a: 'middle', fs: 14 }) +
+      AR(384, 24, 334, 66, AMB, 3) + T(392, 22, '☀ 光', { fs: 15, c: AMB, a: 'middle' }) +
+      AR(108, 92, 206, 92, OR, 3) + T(100, 80, '空氣：二氧化碳', { fs: 14, a: 'middle' }) +
+      AR(164, 210, 206, 210, '#0284c7', 3) + T(80, 215, '土壤：水、礦物質', { fs: 14, a: 'middle' })) }
+]);
+
+// ---------- 小測驗 ----------
+startQuiz([
+  ['光合作用在細胞的哪裡進行？', ['葉綠體', '粒線體', '細胞核', '細胞壁'], 0, '葉綠體裡有葉綠素，可以吸收光。'],
+  ['半夜時，一棵樹的葉子正在進行哪一種作用？', ['只有呼吸作用', '只有光合作用', '兩種都有', '兩種都停了'], 0, '沒有光就沒有光合作用，但呼吸作用整天都在做。'],
+  ['中午陽光充足時，葉子的細胞正在進行哪一種作用？', ['兩種都有', '只有光合作用', '只有呼吸作用'], 0, '白天兩種同時進行，只是光合作用比較快。'],
+  ['呼吸作用的原料是什麼？', ['葡萄糖和氧氣', '二氧化碳和水', '光和水', '氧氣和二氧化碳'], 0, '呼吸作用用葡萄糖和氧氣，產生二氧化碳和水，並放出能量。'],
+  ['洋蔥埋在土裡的根細胞沒有葉綠體。它怎麼得到能量？', ['靠呼吸作用，分解從葉子運來的養分', '自己行光合作用', '直接從土壤吸收能量', '它不需要能量'], 0, '所有活細胞都有呼吸作用。根用的養分是葉子做好運下來的。'],
+  ['葉綠素的工作是什麼？', ['吸收光', '分解葡萄糖', '控制氣孔開閉', '運送水分'], 0, '葉綠素是葉綠體裡的綠色色素，負責吸收光。'],
+  ['把光合作用的原料和產物對調，會得到哪一個作用的原料和產物？', ['呼吸作用', '蒸散作用', '消化作用'], 0, '兩者的原料和產物剛好對調，但進行的地方不同，能量的方向也相反。'],
+  ['兔子沒有葉綠體。牠身體裡的養分，最早是誰做出來的？', ['植物行光合作用做的', '兔子的粒線體做的', '從空氣吸進來的'], 0, '粒線體只會把養分的能量放出來，不會製造養分。兔子吃的草才是養分的來源。'],
+  ['哪一個作用是把能量「存起來」？', ['光合作用', '呼吸作用', '兩個都是'], 0, '光合作用把光的能量存進葡萄糖；呼吸作用把它放出來用。'],
+  ['白天葉子會放出氧氣，這代表什麼？', ['光合作用做出的氧氣，比呼吸作用用掉的多', '白天沒有呼吸作用', '呼吸作用也會放出氧氣'], 0, '呼吸作用一直在用氧氣，但白天光合作用做得更多，所以整體是放出氧氣。'],
+  ['「吸氣、吐氣」和「呼吸作用」有什麼關係？', ['吸氣把氧氣帶進身體，細胞再用氧氣進行呼吸作用', '兩個是同一件事', '兩個沒有關係'], 0, '吸氣、吐氣是呼吸運動，在肺；呼吸作用在每個細胞裡。'],
+  ['植物把暫時用不到的葡萄糖存起來時，主要接成什麼？', ['澱粉', '肝醣', '葉綠素', '氧氣'], 0, '植物接成澱粉，動物接成肝醣。用碘液檢驗葉片，驗的就是澱粉。'],
+  ['葉片上讓氣體進出的小孔叫什麼？由什麼細胞控制開關？', ['氣孔，由保衛細胞控制', '皮孔，由表皮細胞控制', '氣孔，由葉綠體控制', '根毛，由保衛細胞控制'], 0, '兩個保衛細胞圍成一個氣孔：吸水膨脹就打開，失水就關閉。皮孔在莖上。']
+]);
+</script>
+<!-- SFX:BEGIN -->
+<script>
+/* 共用按鍵音效 sfx.js（2026-12-03，Claude）
+ * 由 900-系統與模板/腳本/add_ch_sfx.py 內嵌進各頁（單檔，手機雲端硬碟 App 也能用），改這支後重跑該腳本。
+ * - 點按鈕、選項、分頁、摺疊標題：輕聲「嗒」
+ * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
+ *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
+ * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
+ * 純 Web Audio 合成，不含音檔。
+ */
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+</script>
+<!-- SFX:END -->
+</body>
+</html>
