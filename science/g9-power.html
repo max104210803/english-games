@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>誰比較亮｜電能與電功率 3D 動畫（含進階）</title>
+<!-- 電能與電功率的觀念動畫（基礎 5 幕＋進階 3 幕＋整理）：亮度看電功率、三個式子、串聯電阻大的亮、並聯電阻小的亮、電能和電費；進階 燈泡上的標示、100 W 和 40 W 串聯、電線發熱和高壓送電；另有「自己試」（兩個燈泡的電阻與接法）與 6 題自編例題。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目皆自編，數字驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#vbtn{position:absolute;right:10px;top:10px;padding:7px 13px;font-size:15px;line-height:1.2;border-radius:999px;background:rgba(16,19,26,.8);color:#e9edf3;border:1px solid rgba(255,255,255,.35)}#vbtn[aria-pressed=true]{background:#e9edf3;color:#10131a}
+@media(max-width:760px){#vbtn{right:5px;top:5px;padding:3px 9px;font-size:11px;min-height:0;min-width:0}}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5em 1fr 4em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+#ex{margin-top:30px}#ex h2{font-size:1.25rem;margin:0 0 6px}.ex{margin:12px 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.ex h3{margin:0 0 6px;font-size:1rem;color:#cbb0ff}.ex .q{margin:0 0 8px;line-height:1.7}.ex ol{margin:0 0 8px;padding-left:1.5em}.ex li{margin:5px 0;color:#9fe8b8;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="誰比較亮">誰比較亮</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><a class="home" href="#ex" data-t="例題">例題</a><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button><button id="vbtn" aria-pressed="false">🔈 語音旁白：關</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false">🔈 語音旁白：關</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="接法">接法</span> <input id="iP" type="range" min="0" max="1" step="1" value="0"><output id="oP"></output></label>
+    <label><span data-t="甲的電阻">甲的電阻</span> <input id="iK" type="range" min="1" max="12" step="1" value="2"><output id="oK"></output></label>
+    <label><span data-t="乙的電阻">乙的電阻</span> <input id="iS" type="range" min="1" max="12" step="1" value="6"><output id="oS"></output></label>
+    <p class="hint" data-t="電池固定 12 伏特。先猜哪一個燈泡比較亮，再把接法從串聯拉到並聯，看亮的是不是換了一個。"></p>
+  </div>
+  <div id="info"></div>
+</div>
+<section id="ex">
+<h2 data-t="例題：一步一步解">例題：一步一步解</h2>
+<p class="hint" data-t="先自己算，再按「看下一步」對答案。題目和數字都是自編的。">先自己算，再按「看下一步」對答案。題目和數字都是自編的。</p>
+<div class="ex"><h3 data-t="例題 1｜電功率和電費">例題 1｜電功率和電費</h3><p class="q" data-t="一台電熱器接在 110 伏特的插座，電流是 5 安培。(1) 電功率是多少？(2) 連續用 2 小時，用掉幾度電？(3) 每度電 4 元，要付多少電費？">一台電熱器接在 110 伏特的插座，電流是 5 安培。(1) 電功率是多少？(2) 連續用 2 小時，用掉幾度電？(3) 每度電 4 元，要付多少電費？</p><ol><li hidden data-t="電功率 P ＝ I × V；電能（度）＝ 千瓦 × 小時。">電功率 P ＝ I × V；電能（度）＝ 千瓦 × 小時。</li><li hidden data-t="(1) P ＝ 5 × 110 ＝ 550 瓦特。">(1) P ＝ 5 × 110 ＝ 550 瓦特。</li><li hidden data-t="(2) 550 瓦特 ＝ 0.55 千瓦。0.55 × 2 ＝ 1.1 度。">(2) 550 瓦特 ＝ 0.55 千瓦。0.55 × 2 ＝ 1.1 度。</li><li hidden data-t="(3) 1.1 × 4 ＝ 4.4 元。">(3) 1.1 × 4 ＝ 4.4 元。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 2｜串聯，誰比較亮">例題 2｜串聯，誰比較亮</h3><p class="q" data-t="甲燈泡 6 歐姆、乙燈泡 12 歐姆，串聯後接 9 伏特的電池。(1) 電流是多少？(2) 兩個燈泡的電功率各是多少？(3) 誰比較亮？">甲燈泡 6 歐姆、乙燈泡 12 歐姆，串聯後接 9 伏特的電池。(1) 電流是多少？(2) 兩個燈泡的電功率各是多少？(3) 誰比較亮？</p><ol><li hidden data-t="串聯的電流相同，用 P ＝ I² × R 比較方便。">串聯的電流相同，用 P ＝ I² × R 比較方便。</li><li hidden data-t="(1) 總電阻 6 ＋ 12 ＝ 18 歐姆。I ＝ 9 ÷ 18 ＝ 0.5 安培。">(1) 總電阻 6 ＋ 12 ＝ 18 歐姆。I ＝ 9 ÷ 18 ＝ 0.5 安培。</li><li hidden data-t="(2) 甲：0.5² × 6 ＝ 1.5 瓦特。乙：0.5² × 12 ＝ 3 瓦特。">(2) 甲：0.5² × 6 ＝ 1.5 瓦特。乙：0.5² × 12 ＝ 3 瓦特。</li><li hidden data-t="(3) 乙比較亮。串聯時電阻大的比較亮。">(3) 乙比較亮。串聯時電阻大的比較亮。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 3｜並聯，誰比較亮">例題 3｜並聯，誰比較亮</h3><p class="q" data-t="把例題 2 的兩個燈泡改成並聯，還是接 9 伏特的電池。(1) 兩個燈泡的電功率各是多少？(2) 誰比較亮？(3) 並聯時的總功率，是串聯時的幾倍？">把例題 2 的兩個燈泡改成並聯，還是接 9 伏特的電池。(1) 兩個燈泡的電功率各是多少？(2) 誰比較亮？(3) 並聯時的總功率，是串聯時的幾倍？</p><ol><li hidden data-t="並聯的電壓相同，用 P ＝ V² ÷ R 比較方便。">並聯的電壓相同，用 P ＝ V² ÷ R 比較方便。</li><li hidden data-t="(1) 甲：9² ÷ 6 ＝ 13.5 瓦特。乙：9² ÷ 12 ＝ 6.75 瓦特。">(1) 甲：9² ÷ 6 ＝ 13.5 瓦特。乙：9² ÷ 12 ＝ 6.75 瓦特。</li><li hidden data-t="(2) 甲比較亮。並聯時電阻小的比較亮。">(2) 甲比較亮。並聯時電阻小的比較亮。</li><li hidden data-t="(3) 並聯總功率 13.5 ＋ 6.75 ＝ 20.25 瓦特，串聯是 1.5 ＋ 3 ＝ 4.5 瓦特。20.25 ÷ 4.5 ＝ 4.5 倍。">(3) 並聯總功率 13.5 ＋ 6.75 ＝ 20.25 瓦特，串聯是 1.5 ＋ 3 ＝ 4.5 瓦特。20.25 ÷ 4.5 ＝ 4.5 倍。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 4｜進階：看懂標示">例題 4｜進階：看懂標示</h3><p class="q" data-t="一個燈泡標示 110 伏特、55 瓦特。(1) 它的電阻是多少？(2) 正常使用時的電流是多少？(3) 接到 55 伏特的電源，電阻當成不變，實際的電功率是多少？">一個燈泡標示 110 伏特、55 瓦特。(1) 它的電阻是多少？(2) 正常使用時的電流是多少？(3) 接到 55 伏特的電源，電阻當成不變，實際的電功率是多少？</p><ol><li hidden data-t="標示的意思：接在 110 伏特時，電功率是 55 瓦特。">標示的意思：接在 110 伏特時，電功率是 55 瓦特。</li><li hidden data-t="(1) R ＝ V² ÷ P ＝ 110² ÷ 55 ＝ 220 歐姆。">(1) R ＝ V² ÷ P ＝ 110² ÷ 55 ＝ 220 歐姆。</li><li hidden data-t="(2) I ＝ P ÷ V ＝ 55 ÷ 110 ＝ 0.5 安培。">(2) I ＝ P ÷ V ＝ 55 ÷ 110 ＝ 0.5 安培。</li><li hidden data-t="(3) P ＝ 55² ÷ 220 ＝ 13.75 瓦特。電壓剩一半，電功率剩四分之一。">(3) P ＝ 55² ÷ 220 ＝ 13.75 瓦特。電壓剩一半，電功率剩四分之一。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 5｜進階：兩個燈泡串聯">例題 5｜進階：兩個燈泡串聯</h3><p class="q" data-t="甲燈泡標示 110 伏特、110 瓦特，乙燈泡標示 110 伏特、55 瓦特，電阻當成不變。(1) 兩個燈泡的電阻各是多少？(2) 串聯後接 110 伏特，誰比較亮？實際的電功率各約多少？(3) 串聯後改接 220 伏特，會發生什麼事？">甲燈泡標示 110 伏特、110 瓦特，乙燈泡標示 110 伏特、55 瓦特，電阻當成不變。(1) 兩個燈泡的電阻各是多少？(2) 串聯後接 110 伏特，誰比較亮？實際的電功率各約多少？(3) 串聯後改接 220 伏特，會發生什麼事？</p><ol><li hidden data-t="先由標示算電阻，再當成一般的串聯電路來算。">先由標示算電阻，再當成一般的串聯電路來算。</li><li hidden data-t="(1) 甲：110² ÷ 110 ＝ 110 歐姆。乙：110² ÷ 55 ＝ 220 歐姆。">(1) 甲：110² ÷ 110 ＝ 110 歐姆。乙：110² ÷ 55 ＝ 220 歐姆。</li><li hidden data-t="(2) 電流 110 ÷ 330 ＝ 1/3 安培。甲約 12.2 瓦特，乙約 24.4 瓦特。乙比較亮。">(2) 電流 110 ÷ 330 ＝ 1/3 安培。甲約 12.2 瓦特，乙約 24.4 瓦特。乙比較亮。</li><li hidden data-t="(3) 電流 2/3 安培。甲的電壓約 73.3 伏特，乙的電壓約 146.7 伏特。乙超過標示的 110 伏特，可能燒壞。">(3) 電流 2/3 安培。甲的電壓約 73.3 伏特，乙的電壓約 146.7 伏特。乙超過標示的 110 伏特，可能燒壞。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 6｜進階：高壓送電">例題 6｜進階：高壓送電</h3><p class="q" data-t="電廠要送出 10 千瓦的電功率，輸電線的總電阻是 5 歐姆。(1) 用 500 伏特送電，電線每秒發的熱是多少？(2) 改用 5000 伏特送電呢？(3) 電壓變 10 倍，浪費的熱變成幾分之幾？">電廠要送出 10 千瓦的電功率，輸電線的總電阻是 5 歐姆。(1) 用 500 伏特送電，電線每秒發的熱是多少？(2) 改用 5000 伏特送電呢？(3) 電壓變 10 倍，浪費的熱變成幾分之幾？</p><ol><li hidden data-t="先用 I ＝ P ÷ V 算電流，再用 I² × R 算電線發的熱。">先用 I ＝ P ÷ V 算電流，再用 I² × R 算電線發的熱。</li><li hidden data-t="(1) I ＝ 10000 ÷ 500 ＝ 20 安培。發熱 20² × 5 ＝ 2000 瓦特。">(1) I ＝ 10000 ÷ 500 ＝ 20 安培。發熱 20² × 5 ＝ 2000 瓦特。</li><li hidden data-t="(2) I ＝ 10000 ÷ 5000 ＝ 2 安培。發熱 2² × 5 ＝ 20 瓦特。">(2) I ＝ 10000 ÷ 5000 ＝ 2 安培。發熱 2² × 5 ＝ 20 瓦特。</li><li hidden data-t="(3) 2000 ÷ 20 ＝ 100。電壓變 10 倍，浪費的熱只剩一百分之一。">(3) 2000 ÷ 20 ＝ 100。電壓變 10 倍，浪費的熱只剩一百分之一。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+</section>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "誰比較亮":"Which Bulb Is Brighter?",
+ "接法":"Connection",
+ "甲的電阻":"Resistance of A",
+ "乙的電阻":"Resistance of B",
+ "電池固定 12 伏特。先猜哪一個燈泡比較亮，再把接法從串聯拉到並聯，看亮的是不是換了一個。":"The battery is fixed at 12 V. Guess which bulb is brighter first, then switch from series to parallel and see whether the brighter one changes.",
+ "亮度看電功率":"Brightness means power",
+ "燈泡有多亮，看的是它每秒把多少電能變成光和熱。這個量叫電功率，單位是瓦特。":"A bulb's brightness depends on the electrical energy it uses each second: its power, in watts.",
+ "每一庫侖的電荷落下 6 伏特，放出 6 焦耳的電能。每秒流過 0.5 庫侖，所以每秒放出 3 焦耳，就是 3 瓦特。":"Each coulomb falling 6 V gives up 6 J. With 0.5 C per second, that is 3 J per second: 3 W.",
+ "電功率等於電流乘以電壓。把電池換成 12 伏特，電流變成 1 安培，電功率是 12 瓦特。":"Power equals current times voltage. With a 12 V battery the current is 1 A and the power is 12 W.",
+ "注意：電壓變 2 倍，電流也跟著變 2 倍，所以電功率變成 4 倍，燈泡亮很多。":"Note: doubling the voltage also doubles the current, so the power is four times as large.",
+ "電功率 P：每秒用掉的電能（瓦特 W）":"Power P: energy used per second (W)",
+ "1 瓦特 ＝ 每秒 1 焦耳":"1 watt = 1 joule per second",
+ "P ＝ I × V":"P = I × V",
+ "電壓 2 倍 → 電流 2 倍 → 功率 4 倍":"Voltage ×2 → current ×2 → power ×4",
+ "三個式子":"Three formulas",
+ "算電功率有三個式子。第一個是剛才的電流乘以電壓。":"There are three formulas for power. The first is current times voltage.",
+ "把歐姆定律的電壓等於電流乘以電阻代進去，就得到電流的平方乘以電阻。":"Put in Ohm's law, voltage equals current times resistance: power is current squared times resistance.",
+ "改成把電流等於電壓除以電阻代進去，就得到電壓的平方除以電阻。":"Or put in current equals voltage over resistance: power is voltage squared over resistance.",
+ "三個式子算出來一樣。電流相同的時候用第二個，電壓相同的時候用第三個。":"All three agree. Use the second when the currents are equal, the third when the voltages are equal.",
+ "① P ＝ I × V":"① P = I × V",
+ "② 代入 V ＝ I × R：P ＝ I² × R":"② With V = I × R: P = I² × R",
+ "③ 代入 I ＝ V ÷ R：P ＝ V² ÷ R":"③ With I = V ÷ R: P = V² ÷ R",
+ "6 V、0.5 A、12 Ω：三個都是 3 W":"6 V, 0.5 A, 12 Ω: all give 3 W",
+ "電流相同用 ②，電壓相同用 ③":"Same current: ②. Same voltage: ③",
+ "串聯：電阻大的亮":"Series: larger R is brighter",
+ "兩個燈泡，甲是 10 歐姆，乙是 30 歐姆。先串聯，接 12 伏特的電池。":"Two bulbs: A is 10 Ω and B is 30 Ω. First connect them in series to a 12 V battery.",
+ "串聯的電流相同，都是 0.3 安培。用電流的平方乘以電阻：甲是 0.9 瓦特，乙是 2.7 瓦特。":"In series the current is the same, 0.3 A. Using current squared times resistance: A 0.9 W, B 2.7 W.",
+ "電阻大的乙比較亮。從高度圖也看得出來：同樣的電荷，在乙這一段落下的高度比較多。":"B, with more resistance, is brighter. The height picture shows it: the charges fall further across B.",
+ "串聯：電流相同，電阻大的分到的電壓多，電功率大，比較亮。":"Series: same current. The larger resistance takes more voltage, so more power: brighter.",
+ "甲 10 Ω":"A 10 Ω",
+ "乙 30 Ω":"B 30 Ω",
+ "串聯：甲 10 Ω、乙 30 Ω，接 12 V":"Series: A 10 Ω, B 30 Ω, on 12 V",
+ "電流相同：0.3 A":"Same current: 0.3 A",
+ "甲：0.3² × 10 ＝ 0.9 W":"A: 0.3² × 10 = 0.9 W",
+ "乙：0.3² × 30 ＝ 2.7 W":"B: 0.3² × 30 = 2.7 W",
+ "串聯：電阻大的比較亮":"Series: larger R is brighter",
+ "（功率比 ＝ 電阻比 ＝ 1：3）":"(power ratio = resistance ratio = 1 : 3)",
+ "並聯：電阻小的亮":"Parallel: smaller R is brighter",
+ "同樣兩個燈泡改成並聯，還是接 12 伏特。":"Now connect the same two bulbs in parallel, still on 12 V.",
+ "並聯的電壓相同，都是 12 伏特。用電壓的平方除以電阻：甲是 14.4 瓦特，乙是 4.8 瓦特。":"In parallel the voltage is the same, 12 V. Using voltage squared over resistance: A 14.4 W, B 4.8 W.",
+ "這次換成電阻小的甲比較亮，因為它那條路的電流比較大。":"This time A, with less resistance, is brighter, because its branch carries more current.",
+ "同樣兩個燈泡，串聯時乙比較亮，並聯時甲比較亮。而且並聯時兩個都比串聯時亮很多。":"Same bulbs: B is brighter in series, A in parallel. And both are much brighter in parallel.",
+ "並聯：甲 10 Ω、乙 30 Ω，接 12 V":"Parallel: A 10 Ω, B 30 Ω, on 12 V",
+ "電壓相同：12 V":"Same voltage: 12 V",
+ "甲：12² ÷ 10 ＝ 14.4 W":"A: 12² ÷ 10 = 14.4 W",
+ "乙：12² ÷ 30 ＝ 4.8 W":"B: 12² ÷ 30 = 4.8 W",
+ "並聯：電阻小的比較亮":"Parallel: smaller R is brighter",
+ "總功率：串聯 3.6 W，並聯 19.2 W":"Total: series 3.6 W, parallel 19.2 W",
+ "電能和電費":"Energy and the bill",
+ "電功率是每秒用掉的電能。所以用掉的總電能，等於電功率乘以時間。":"Power is the energy used each second. So the total energy used is power times time.",
+ "60 瓦特的燈泡亮 10 秒，用掉 600 焦耳。":"A 60 W bulb lit for 10 seconds uses 600 joules.",
+ "電費用的單位是度。1 度是 1 千瓦的電器用 1 小時的電能，也就是 1 千瓦小時。":"Bills count units. One unit is the energy a 1 kW appliance uses in 1 hour: 1 kilowatt-hour.",
+ "800 瓦特的電鍋煮半小時，是 0.8 千瓦乘以 0.5 小時，等於 0.4 度。":"An 800 W cooker running for half an hour: 0.8 kW times 0.5 h equals 0.4 kWh.",
+ "用掉的電能":"Energy used",
+ " 秒":" s",
+ "電能 E ＝ P × t":"Energy E = P × t",
+ "1 度 ＝ 1 千瓦小時（kWh）":"1 unit = 1 kilowatt-hour (kWh)",
+ "＝ 1000 W × 3600 秒 ＝ 3,600,000 J":"= 1000 W × 3600 s = 3,600,000 J",
+ "800 W 電鍋 × 0.5 小時 ＝ 0.4 度":"800 W cooker × 0.5 h = 0.4 kWh",
+ "進階：燈泡上的標示":"Advanced: a bulb's rating",
+ "進階一，燈泡上標示 110 伏特、100 瓦特，意思是接在 110 伏特的時候，電功率是 100 瓦特。":"Advanced one: a bulb marked 110 V, 100 W uses 100 W when it is connected to 110 V.",
+ "從標示可以算出電阻：電壓的平方除以電功率，110 的平方除以 100，是 121 歐姆。":"The rating gives the resistance: voltage squared over power. 110 squared over 100 is 121 Ω.",
+ "同樣算法，110 伏特、40 瓦特的燈泡是 302.5 歐姆。瓦特數小的燈泡，電阻反而大。":"Likewise a 110 V, 40 W bulb is 302.5 Ω. The lower-wattage bulb has the larger resistance.",
+ "如果把 100 瓦特的燈泡接到 55 伏特，電阻當成不變，電壓剩一半，電功率只剩四分之一，25 瓦特。":"Put the 100 W bulb on 55 V. Same resistance, half the voltage: a quarter of the power, 25 W.",
+ "標示 110 V、100 W：接 110 V 時是 100 W":"Marked 110 V, 100 W: 100 W on 110 V",
+ "R ＝ V² ÷ P ＝ 110² ÷ 100 ＝ 121 Ω":"R = V² ÷ P = 110² ÷ 100 = 121 Ω",
+ "110 V、40 W：110² ÷ 40 ＝ 302.5 Ω":"110 V, 40 W: 110² ÷ 40 = 302.5 Ω",
+ "瓦特數小 → 電阻大":"Lower wattage → larger resistance",
+ "接 55 V：55² ÷ 121 ＝ 25 W":"On 55 V: 55² ÷ 121 = 25 W",
+ "電壓 1/2 → 功率 1/4":"Voltage ×1/2 → power ×1/4",
+ "進階：100 W 和 40 W 串聯":"Advanced: 100 W and 40 W in series",
+ "進階二，把 100 瓦特和 40 瓦特兩個燈泡並聯接在 110 伏特，就是家裡的接法。兩個都照標示發光，100 瓦特的比較亮。":"Advanced two: a 100 W and a 40 W bulb in parallel on 110 V, as at home. The 100 W bulb is brighter.",
+ "改成串聯接在 110 伏特。電流相同，電阻大的比較亮。40 瓦特的燈泡電阻大，所以反而是它比較亮。":"Now in series on 110 V. Same current, so the larger resistance wins: the 40 W bulb is brighter.",
+ "電流大約 0.26 安培。100 瓦特的燈泡實際只有約 8.2 瓦特，40 瓦特的約 20.4 瓦特。":"The current is about 0.26 A. The 100 W bulb really gives about 8.2 W; the 40 W bulb about 20.4 W.",
+ "兩個加起來不到 29 瓦特，都比標示暗很多。標示的瓦特數，只有在標示的電壓下才成立。":"Together under 29 W: both far dimmer than marked. The rated wattage holds only at the rated voltage.",
+ "約 ":"≈ ",
+ "並聯接 110 V：100 W 的比較亮":"Parallel on 110 V: the 100 W is brighter",
+ "串聯接 110 V：電流相同":"Series on 110 V: same current",
+ "40 W 的電阻大 → 反而比較亮":"40 W has larger R → it is brighter",
+ "100 W 燈：實際約 8.2 W":"100 W bulb: really about 8.2 W",
+ "40 W 燈：實際約 20.4 W":"40 W bulb: really about 20.4 W",
+ "標示的瓦特數只在標示電壓下成立":"Rated watts hold only at rated voltage",
+ "進階：電線發熱和高壓送電":"Advanced: hot wires, high voltage",
+ "進階三，電線本身也有一點電阻。電流流過電線也會發熱，每秒發的熱是電流的平方乘以電線的電阻。":"Advanced three: wires have a little resistance. They heat up too: current squared times resistance.",
+ "延長線上插很多電器，它們是並聯，總電流很大。電流變 2 倍，電線發的熱變 4 倍，所以不能插太多。":"Appliances on one extension lead are in parallel. Twice the current heats the lead four times as much.",
+ "電廠送電也一樣。送同樣的電功率，把電壓升高 10 倍，電流就剩十分之一，電線上浪費的熱只剩一百分之一。":"Power lines too. For the same power, ten times the voltage means a tenth of the current: 1/100 the loss.",
+ "所以要用高壓送電，到家附近再用變壓器把電壓降下來。":"So power is sent at high voltage, and a transformer near your home steps it down.",
+ "電線發熱":"Wire heats up",
+ "電流大":"Large current",
+ "電線也有電阻：每秒發熱 ＝ I² × R":"Wires have resistance: heat per second = I² × R",
+ "延長線：電器並聯，總電流大":"Extension lead: parallel, large current",
+ "電流 2 倍 → 電線發熱 4 倍":"Current ×2 → wire heat ×4",
+ "送 1100 W：110 V 要 10 A，1100 V 只要 1 A":"1100 W: 10 A at 110 V, only 1 A at 1100 V",
+ "電壓 10 倍 → 電流 1/10 → 損失 1/100":"Voltage ×10 → current ×1/10 → loss ×1/100",
+ "高壓送電，再用變壓器降壓":"High voltage, then step down",
+ "整理一下。第一，電功率是每秒用掉的電能，等於電流乘以電壓，單位是瓦特。":"To sum up. One: power is the energy used per second, current times voltage, in watts.",
+ "第二，串聯時電阻大的比較亮，並聯時電阻小的比較亮。":"Two: in series the larger resistance is brighter; in parallel the smaller one is.",
+ "第三，電能等於電功率乘以時間。電費的 1 度，是 1 千瓦小時。":"Three: energy is power times time. One unit on the bill is one kilowatt-hour.",
+ "第四，電線發的熱和電流的平方成正比，所以用高壓送電比較省。":"Four: a wire's heat goes as the current squared, so high-voltage transmission wastes less.",
+ "① 電功率 P ＝ I × V：每秒用掉的電能":"① Power P = I × V: energy per second",
+ "② 串聯：電阻大的亮；並聯：電阻小的亮":"② Series: larger R. Parallel: smaller R",
+ "③ 電能 ＝ P × t；1 度 ＝ 1 千瓦小時":"③ Energy = P × t; 1 unit = 1 kWh",
+ "④ 電線發熱 ＝ I² × R：高壓送電比較省":"④ Wire heat = I² × R: use high voltage",
+ "＝":"＝",
+ "並聯":"Parallel",
+ "串聯":"Series",
+ " A ＝ ":" A = ",
+ " ＝ ":" = ",
+ "甲 ":"A ",
+ "乙 ":"B ",
+ "甲：":"A: ",
+ "乙：":"B: ",
+ "兩個一樣亮":"Both are equally bright",
+ "甲比較亮":"A is brighter",
+ "乙比較亮":"B is brighter",
+ "（並聯：電阻小的亮）":" (parallel: smaller R is brighter)",
+ "（串聯：電阻大的亮）":" (series: larger R is brighter)",
+ "電壓相同：兩個都是":"Same voltage: both",
+ "電流相同：":"Same current: ",
+ "總功率":"Total power",
+ "例題 1｜電功率和電費":"Example 1 | Power and the bill",
+ "一台電熱器接在 110 伏特的插座，電流是 5 安培。(1) 電功率是多少？(2) 連續用 2 小時，用掉幾度電？(3) 每度電 4 元，要付多少電費？":"A heater is plugged into a 110 V socket and draws 5 A. (1) What is its power? (2) How many kWh does it use in 2 hours? (3) At 4 dollars per kWh, what is the cost?",
+ "電功率 P ＝ I × V；電能（度）＝ 千瓦 × 小時。":"Power P = I × V; energy (kWh) = kilowatts × hours.",
+ "(1) P ＝ 5 × 110 ＝ 550 瓦特。":"(1) P = 5 × 110 = 550 W.",
+ "(2) 550 瓦特 ＝ 0.55 千瓦。0.55 × 2 ＝ 1.1 度。":"(2) 550 W = 0.55 kW. 0.55 × 2 = 1.1 kWh.",
+ "(3) 1.1 × 4 ＝ 4.4 元。":"(3) 1.1 × 4 = 4.4 dollars.",
+ "例題 2｜串聯，誰比較亮":"Example 2 | Series: which is brighter?",
+ "甲燈泡 6 歐姆、乙燈泡 12 歐姆，串聯後接 9 伏特的電池。(1) 電流是多少？(2) 兩個燈泡的電功率各是多少？(3) 誰比較亮？":"Bulb A is 6 Ω and bulb B is 12 Ω. They are connected in series to a 9 V battery. (1) What is the current? (2) What is the power of each bulb? (3) Which is brighter?",
+ "串聯的電流相同，用 P ＝ I² × R 比較方便。":"In series the current is the same, so P = I² × R is convenient.",
+ "(1) 總電阻 6 ＋ 12 ＝ 18 歐姆。I ＝ 9 ÷ 18 ＝ 0.5 安培。":"(1) Total resistance 6 + 12 = 18 Ω. I = 9 ÷ 18 = 0.5 A.",
+ "(2) 甲：0.5² × 6 ＝ 1.5 瓦特。乙：0.5² × 12 ＝ 3 瓦特。":"(2) A: 0.5² × 6 = 1.5 W. B: 0.5² × 12 = 3 W.",
+ "(3) 乙比較亮。串聯時電阻大的比較亮。":"(3) B is brighter. In series the larger resistance is brighter.",
+ "例題 3｜並聯，誰比較亮":"Example 3 | Parallel: which is brighter?",
+ "把例題 2 的兩個燈泡改成並聯，還是接 9 伏特的電池。(1) 兩個燈泡的電功率各是多少？(2) 誰比較亮？(3) 並聯時的總功率，是串聯時的幾倍？":"The two bulbs of Example 2 are now connected in parallel to the same 9 V battery. (1) What is the power of each bulb? (2) Which is brighter? (3) How many times the series total is the parallel total?",
+ "並聯的電壓相同，用 P ＝ V² ÷ R 比較方便。":"In parallel the voltage is the same, so P = V² ÷ R is convenient.",
+ "(1) 甲：9² ÷ 6 ＝ 13.5 瓦特。乙：9² ÷ 12 ＝ 6.75 瓦特。":"(1) A: 9² ÷ 6 = 13.5 W. B: 9² ÷ 12 = 6.75 W.",
+ "(2) 甲比較亮。並聯時電阻小的比較亮。":"(2) A is brighter. In parallel the smaller resistance is brighter.",
+ "(3) 並聯總功率 13.5 ＋ 6.75 ＝ 20.25 瓦特，串聯是 1.5 ＋ 3 ＝ 4.5 瓦特。20.25 ÷ 4.5 ＝ 4.5 倍。":"(3) Parallel total: 13.5 + 6.75 = 20.25 W. Series total: 1.5 + 3 = 4.5 W. 20.25 ÷ 4.5 = 4.5 times.",
+ "例題 4｜進階：看懂標示":"Example 4 | Advanced: reading a rating",
+ "一個燈泡標示 110 伏特、55 瓦特。(1) 它的電阻是多少？(2) 正常使用時的電流是多少？(3) 接到 55 伏特的電源，電阻當成不變，實際的電功率是多少？":"A bulb is marked 110 V, 55 W. (1) What is its resistance? (2) What is the current in normal use? (3) It is connected to a 55 V supply. Taking the resistance as unchanged, what is the actual power?",
+ "標示的意思：接在 110 伏特時，電功率是 55 瓦特。":"The rating means: on 110 V, the power is 55 W.",
+ "(1) R ＝ V² ÷ P ＝ 110² ÷ 55 ＝ 220 歐姆。":"(1) R = V² ÷ P = 110² ÷ 55 = 220 Ω.",
+ "(2) I ＝ P ÷ V ＝ 55 ÷ 110 ＝ 0.5 安培。":"(2) I = P ÷ V = 55 ÷ 110 = 0.5 A.",
+ "(3) P ＝ 55² ÷ 220 ＝ 13.75 瓦特。電壓剩一半，電功率剩四分之一。":"(3) P = 55² ÷ 220 = 13.75 W. Half the voltage gives a quarter of the power.",
+ "例題 5｜進階：兩個燈泡串聯":"Example 5 | Advanced: two bulbs in series",
+ "甲燈泡標示 110 伏特、110 瓦特，乙燈泡標示 110 伏特、55 瓦特，電阻當成不變。(1) 兩個燈泡的電阻各是多少？(2) 串聯後接 110 伏特，誰比較亮？實際的電功率各約多少？(3) 串聯後改接 220 伏特，會發生什麼事？":"Bulb A is marked 110 V, 110 W and bulb B is marked 110 V, 55 W. Take their resistances as unchanged. (1) What is the resistance of each? (2) In series on 110 V, which is brighter, and about what power does each really give? (3) What happens if the series pair is connected to 220 V?",
+ "先由標示算電阻，再當成一般的串聯電路來算。":"Find the resistances from the ratings, then treat it as an ordinary series circuit.",
+ "(1) 甲：110² ÷ 110 ＝ 110 歐姆。乙：110² ÷ 55 ＝ 220 歐姆。":"(1) A: 110² ÷ 110 = 110 Ω. B: 110² ÷ 55 = 220 Ω.",
+ "(2) 電流 110 ÷ 330 ＝ 1/3 安培。甲約 12.2 瓦特，乙約 24.4 瓦特。乙比較亮。":"(2) Current 110 ÷ 330 = 1/3 A. A gives about 12.2 W and B about 24.4 W. B is brighter.",
+ "(3) 電流 2/3 安培。甲的電壓約 73.3 伏特，乙的電壓約 146.7 伏特。乙超過標示的 110 伏特，可能燒壞。":"(3) Current 2/3 A. A has about 73.3 V and B about 146.7 V. B is above its rated 110 V and may burn out.",
+ "例題 6｜進階：高壓送電":"Example 6 | Advanced: high-voltage transmission",
+ "電廠要送出 10 千瓦的電功率，輸電線的總電阻是 5 歐姆。(1) 用 500 伏特送電，電線每秒發的熱是多少？(2) 改用 5000 伏特送電呢？(3) 電壓變 10 倍，浪費的熱變成幾分之幾？":"A power station must send out 10 kW through lines with a total resistance of 5 Ω. (1) At 500 V, how much heat do the lines give off per second? (2) And at 5000 V? (3) With ten times the voltage, what fraction of the heat is wasted?",
+ "先用 I ＝ P ÷ V 算電流，再用 I² × R 算電線發的熱。":"Find the current with I = P ÷ V, then the heat in the lines with I² × R.",
+ "(1) I ＝ 10000 ÷ 500 ＝ 20 安培。發熱 20² × 5 ＝ 2000 瓦特。":"(1) I = 10000 ÷ 500 = 20 A. Heat: 20² × 5 = 2000 W.",
+ "(2) I ＝ 10000 ÷ 5000 ＝ 2 安培。發熱 2² × 5 ＝ 20 瓦特。":"(2) I = 10000 ÷ 5000 = 2 A. Heat: 2² × 5 = 20 W.",
+ "(3) 2000 ÷ 20 ＝ 100。電壓變 10 倍，浪費的熱只剩一百分之一。":"(3) 2000 ÷ 20 = 100. Ten times the voltage wastes only one hundredth of the heat.",
+ "回學習小站":"Home",
+ "看動畫":"Watch",
+ "自己試":"Try it",
+ "例題":"Examples",
+ "播放":"Play",
+ "暫停":"Pause",
+ "重播":"Replay",
+ "語音旁白":"Narration",
+ "全螢幕":"Full screen",
+ "速度":"Speed",
+ "片長":"Length",
+ "時間軸":"Timeline",
+ "3D 動畫畫面":"3D animation",
+ "拉動下面的滑桿試試看。":"Move the sliders below.",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag to rotate the view. Double-click to reset.",
+ "整理":"Summary",
+ "例題：一步一步解":"Worked examples",
+ "先自己算，再按「看下一步」對答案。題目和數字都是自編的。":"Try it yourself first, then press 'Next step' to check. All questions and numbers are original.",
+ "看下一步":"Next step"
+};
+const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const lin=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+/* ============ 場景 ============ */
+const YEL=[.98,.86,.32],WHT=[.92,.93,.95],GRY=[.5,.6,.65],WIRE=[.55,.6,.66],DK=[.16,.20,.27],RED=[.85,.18,.14],R1C=[.25,.72,.78],R2C=[.62,.45,.95],C1="#5fd0dc",C2="#b79cff",TX=1010,BGL="rgba(20,28,32,.82)";
+const box=(c,w,h,d,col,op=1)=>solid(CUBE,mm(T4(c),S4(w,h,d)),col,0,.35,op);
+const row=(s,i,al,col=CW,size=42)=>txt(s,TX,280+i*80,{size,al,col}),L=(s,p,o={})=>lab(s,p,{size:32,bg:BGL,...o});
+const XW=1.9,ZW=1.15,NB=12,HH=2.2;   // HH：10 伏特畫多高
+const acc=(t,f)=>{let s=0;for(let u=0;u<t;u+=.05)s+=.05*f(u);return s};
+function mkPath(pts){const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+len(sub(pts[i],pts[i-1])));const tot=cum[cum.length-1];
+  return{pts,at:s=>{s=((s%1)+1)%1*tot;let i=1;while(i<cum.length-1&&cum[i]<s)i++;return mix3(pts[i-1],pts[i],(s-cum[i-1])/(cum[i]-cum[i-1]||1))}}}
+// 電路：左邊電池把電荷抬高 H，後面和右邊的電線維持在高處，靠近鏡頭的前緣放電阻（下坡）。高度＝電位
+// kind："one" 一個電阻；"ser" 串聯（v1＝第一個電阻降掉的比例）；"par" 並聯（第 0 條在前、第 1 條在後）
+function net(kind,H,o={}){const cx=o.cx==null?-1.8:o.cx,cz=o.cz==null?.2:o.cz,y=Y0+.12,A=[cx-XW,y,cz+ZW],B=[cx-XW,y,cz-ZW],C=[cx+XW,y,cz-ZW],D=[cx+XW,y,cz+ZW],up=(p,h)=>[p[0],p[1]+h,p[2]],F=(u,z,h)=>[D[0]+(A[0]-D[0])*u,y+h,cz+ZW+z];
+  const head=[A,mix3(A,B,.3),up(mix3(A,B,.7),H),up(B,H),up(C,H),up(D,H)];let tails,res;
+  if(kind=="one"){tails=[ [F(.3,0,H),F(.7,0,0),A] ];res=[ [0,6,7,0] ]}
+  else if(kind=="ser"){const h1=H*(1-(o.v1==null?.5:o.v1));tails=[ [F(.1,0,H),F(.38,0,h1),F(.62,0,h1),F(.9,0,0),A] ];res=[[0,6,7,0],[0,8,9,1]]}
+  else{const z=.5;tails=[z,-z].map(s=>[F(.12,0,H),F(.2,s,H),F(.36,s,H),F(.64,s,0),F(.8,s,0),F(.88,0,0),A]);res=[[0,8,9,0],[1,8,9,1]]}
+  return{kind,paths:tails.map(tl=>mkPath(head.concat(tl))),res,H,y}}
+// o.cols 各電阻顏色；o.bulb＝哪一個電阻畫成燈泡（on 亮度）；o.asWire＝哪一個電阻畫成普通導線（wcol 顏色）；o.noBranch＝不畫哪一條分支
+function drawNet(N,o={}){const{paths,res,H}=N,P=paths[0].pts,cols=o.cols||[R1C,R2C];
+  paths.forEach((p,pi)=>{for(let i=pi?6:0;i<p.pts.length-1-(pi?1:0);i++){if(i==1)continue;const br=paths.length>1&&i>=6&&i<=10;if(br&&o.noBranch===pi)continue;
+    const r=res.find(r=>r[0]==pi&&r[1]==i),w=br&&o.asWire===pi;
+    if(r&&o.bulb===r[3]){rod(p.pts[i],p.pts[i+1],.04,WIRE,.3,.4);const m=mix3(p.pts[i],p.pts[i+1],.5),on=o.on==null?1:o.on;ball([m[0],m[1]+.3,m[2]],.28,mix3([.42,.44,.46],YEL,on),.9*on,.3,.95)}
+    else if(r&&!w)rod(p.pts[i],p.pts[i+1],.1,cols[r[3]],.35,.4,.92);
+    else rod(p.pts[i],p.pts[i+1],.04,w?o.wcol:WIRE,w?.3+.6*(o.hot||0):.3,.4)}});
+  if(H>.05)for(const i of[3,4,5])rod([P[i][0],Y0,P[i][2]],P[i],.018,GRY,.2,.3,.6);
+  const m=mix3(P[1],P[2],.5),bl=Math.abs(P[2][2]-P[1][2])+.16,hh=H+.5;box([m[0],Y0+hh/2,m[2]],.56,hh,bl,DK)}
+// f：走第 0 條分支的比例（並聯才用）。每顆球固定走同一條分支，兩條分支一樣長，所以間隔不會亂
+function chargesN(N,ph,o={}){const n=o.n||NB,f=o.f==null?1:o.f;for(let i=0;i<n;i++){const b=N.paths.length>1&&!(Math.floor((i+1)*f+1e-9)-Math.floor(i*f+1e-9))?1:0,p=N.paths[b].at(i/n+ph),e=N.H>.05?cl((p[1]-N.y)/N.H,0,1):.5;
+  ball([p[0],p[1]+.12,p[2]],o.r||.1,mix3([.45,.2,.1],[1,.8,.25],e),.2+.7*e,.3,1)}}
+const vbar=(hi,lo,col,al,dz=.3)=>{const x=lo[0],z=lo[2]+dz,a=[x,lo[1],z],b=[x,hi[1],z];rod(a,b,.035,col,.7,.3,al);ball(a,.06,col,.7,.3,al);ball(b,.06,col,.7,.3,al);return mix3(a,b,.5)};
+const mid=(p,a,b)=>mix3(p[a],p[b],.5);
+const CAM=(t,d,p=38)=>kf(t,[[0,{yaw:-24,pitch:p,dist:12.5,at:[-1.7,Y0+.8,.2],ox:-.4}],[d,{yaw:-8,pitch:p+5,dist:12.5,at:[-1.7,Y0+.8,.2],ox:-.4}]]);
+const battV=(N,s)=>{const p=N.paths[0].pts;L(s,[p[3][0]-.2,p[3][1]+.45,p[3][2]],{dx:-40,dy:-30,col:CY,size:36})};
+const V1T=[[0,2],[7.4,2],[8.4,4],[10.4,4],[11.4,6],[28,6]];
+
+/* ---- 這一頁新增：電功率（燈泡的亮度） ---- */
+const VK=.19,HOT=[1,.25,.1],bri=(P,m=14.4)=>Math.min(1,Math.sqrt(P/m));
+// 和 drawNet 相同，但是每個電阻都畫成燈泡，ons[k] 是第 k 個燈泡的亮度（0～1）；hot：電線發熱的程度
+function drawNetB(N,ons,hot=0){const{paths,res,H}=N,P=paths[0].pts,wc=mix3(WIRE,HOT,hot);
+  paths.forEach((p,pi)=>{for(let i=pi?6:0;i<p.pts.length-1-(pi?1:0);i++){if(i==1)continue;const r=res.find(r=>r[0]==pi&&r[1]==i);
+    if(r){rod(p.pts[i],p.pts[i+1],.04,WIRE,.3,.4);const m=mix3(p.pts[i],p.pts[i+1],.5),on=ons[r[3]];ball([m[0],m[1]+.32,m[2]],.3,mix3([.4,.42,.44],YEL,on),1.1*on,.3,.95)}
+    else rod(p.pts[i],p.pts[i+1],.04+.03*hot,wc,.3+.25*hot,.4)}});
+  if(H>.05)for(const i of[3,4,5])rod([P[i][0],Y0,P[i][2]],P[i],.018,GRY,.2,.3,.6);
+  const m=mix3(P[1],P[2],.5),bl=Math.abs(P[2][2]-P[1][2])+.16,hh=H+.5;box([m[0],Y0+hh/2,m[2]],.56,hh,bl,DK)}
+const bulbAt=(p,a,b)=>{const m=mix3(p[a],p[b],.5);return[m[0],m[1]+.32,m[2]]};
+
+const SC=[
+{n:"亮度看電功率",d:28,c:[[.4,6.4,"燈泡有多亮，看的是它每秒把多少電能變成光和熱。這個量叫電功率，單位是瓦特。"],[6.6,13,"每一庫侖的電荷落下 6 伏特，放出 6 焦耳的電能。每秒流過 0.5 庫侖，所以每秒放出 3 焦耳，就是 3 瓦特。"],[13.2,19.6,"電功率等於電流乘以電壓。把電池換成 12 伏特，電流變成 1 安培，電功率是 12 瓦特。"],[19.8,27.6,"注意：電壓變 2 倍，電流也跟著變 2 倍，所以電功率變成 4 倍，燈泡亮很多。"]],
+ f(t){setCam(CAM(t,28));const K=[[0,6],[14.4,6],[16,12],[28,12]],V=lin(t,K),I=V/12,N=net("one",VK*V),p=N.paths[0].pts;drawNetB(N,[bri(V*I,12)]);chargesN(N,acc(t,u=>.1*lin(u,K)/12));flush({...FL,sh:[0,0,0,0]});
+  L("12 Ω",bulbAt(p,6,7),{dy:-62,col:C1});battV(N,V.toFixed(0)+" V");flushLabels();
+  row("電功率 P：每秒用掉的電能（瓦特 W）",0,ss(1,1.6,t),CW,38);row(V.toFixed(0)+" V × "+I.toFixed(2)+" A ＝ "+(V*I).toFixed(1)+" W",1,ss(6.8,7.4,t),CR,46);row("1 瓦特 ＝ 每秒 1 焦耳",1.9,ss(10,10.6,t),CD,36);row("P ＝ I × V",3,ss(13.4,14,t),CG,52);row("電壓 2 倍 → 電流 2 倍 → 功率 4 倍",4.1,ss(20,20.6,t),CB,38)}},
+{n:"三個式子",d:24,cut:1,c:[[.4,6,"算電功率有三個式子。第一個是剛才的電流乘以電壓。"],[6.2,12,"把歐姆定律的電壓等於電流乘以電阻代進去，就得到電流的平方乘以電阻。"],[12.2,17.6,"改成把電流等於電壓除以電阻代進去，就得到電壓的平方除以電阻。"],[17.8,23.6,"三個式子算出來一樣。電流相同的時候用第二個，電壓相同的時候用第三個。"]],
+ f(t){setCam(CAM(t,24));const N=net("one",VK*6),p=N.paths[0].pts;drawNetB(N,[bri(3,12)]);chargesN(N,.05*t);flush({...FL,sh:[0,0,0,0]});L("12 Ω",bulbAt(p,6,7),{dy:-62,col:C1});battV(N,"6 V");L("0.5 A",mid(p,4,5),{dx:84,col:CR});flushLabels();
+  row("① P ＝ I × V",0,ss(1,1.6,t),CG,46);row("② 代入 V ＝ I × R：P ＝ I² × R",1,ss(6.6,7.2,t),CR,40);row("③ 代入 I ＝ V ÷ R：P ＝ V² ÷ R",2,ss(12.6,13.2,t),CY,40);row("6 V、0.5 A、12 Ω：三個都是 3 W",3.1,ss(18,18.6,t),CW,38);row("電流相同用 ②，電壓相同用 ③",4.1,ss(20.4,21,t),CB,40)}},
+{n:"串聯：電阻大的亮",d:28,cut:1,c:[[.4,6,"兩個燈泡，甲是 10 歐姆，乙是 30 歐姆。先串聯，接 12 伏特的電池。"],[6.2,12.6,"串聯的電流相同，都是 0.3 安培。用電流的平方乘以電阻：甲是 0.9 瓦特，乙是 2.7 瓦特。"],[12.8,19.6,"電阻大的乙比較亮。從高度圖也看得出來：同樣的電荷，在乙這一段落下的高度比較多。"],[19.8,27.6,"串聯：電流相同，電阻大的分到的電壓多，電功率大，比較亮。"]],
+ f(t){setCam(CAM(t,28));const N=net("ser",VK*12,{v1:.25}),p=N.paths[0].pts,b=ss(13,13.8,t);drawNetB(N,[bri(.9),bri(2.7)]);chargesN(N,.03*t);let m1,m2;if(b>.02){m1=vbar(p[6],p[7],R1C,b);m2=vbar(p[8],p[9],R2C,b)}flush({...FL,sh:[0,0,0,0]});
+  L("甲 10 Ω",bulbAt(p,6,7),{dy:-62,col:C1});L("乙 30 Ω",bulbAt(p,8,9),{dy:-62,dx:30,col:C2});battV(N,"12 V");if(b>.02){L("3 V",m1,{dx:-44,col:C1,al:b});L("9 V",m2,{dx:-44,col:C2,al:b})}flushLabels();
+  row("串聯：甲 10 Ω、乙 30 Ω，接 12 V",0,ss(1,1.6,t),CW,38);row("電流相同：0.3 A",.9,ss(6.4,7,t),CR);row("甲：0.3² × 10 ＝ 0.9 W",1.8,ss(8.4,9,t),C1);row("乙：0.3² × 30 ＝ 2.7 W",2.6,ss(10.4,11,t),C2);row("串聯：電阻大的比較亮",3.7,ss(13,13.6,t),CG,46);row("（功率比 ＝ 電阻比 ＝ 1：3）",4.5,ss(20,20.6,t),CD,34)}},
+{n:"並聯：電阻小的亮",d:28,cut:1,c:[[.4,6,"同樣兩個燈泡改成並聯，還是接 12 伏特。"],[6.2,12.6,"並聯的電壓相同，都是 12 伏特。用電壓的平方除以電阻：甲是 14.4 瓦特，乙是 4.8 瓦特。"],[12.8,19.6,"這次換成電阻小的甲比較亮，因為它那條路的電流比較大。"],[19.8,27.6,"同樣兩個燈泡，串聯時乙比較亮，並聯時甲比較亮。而且並聯時兩個都比串聯時亮很多。"]],
+ f(t){setCam(CAM(t,28));const N=net("par",VK*12),p=N.paths[0].pts,q=N.paths[1].pts,c=ss(13,13.8,t);drawNetB(N,[bri(14.4),bri(4.8)]);chargesN(N,.06*t,{n:16,f:.75});flush({...FL,sh:[0,0,0,0]});
+  L("甲 10 Ω",bulbAt(p,8,9),{dy:66,dx:40,col:C1});L("乙 30 Ω",bulbAt(q,8,9),{dy:-62,dx:20,col:C2});battV(N,"12 V");if(c>.02){L("1.2 A",p[7],{dy:50,dx:30,col:CR,al:c});L("0.4 A",q[7],{dy:-44,dx:40,col:CR,al:c})}flushLabels();
+  row("並聯：甲 10 Ω、乙 30 Ω，接 12 V",0,ss(1,1.6,t),CW,38);row("電壓相同：12 V",.9,ss(6.4,7,t),CR);row("甲：12² ÷ 10 ＝ 14.4 W",1.8,ss(8.4,9,t),C1);row("乙：12² ÷ 30 ＝ 4.8 W",2.6,ss(10.4,11,t),C2);row("並聯：電阻小的比較亮",3.7,ss(13,13.6,t),CG,46);row("總功率：串聯 3.6 W，並聯 19.2 W",4.6,ss(20,20.6,t),CD,36)}},
+{n:"電能和電費",d:26,cut:1,c:[[.4,6.6,"電功率是每秒用掉的電能。所以用掉的總電能，等於電功率乘以時間。"],[6.8,12.6,"60 瓦特的燈泡亮 10 秒，用掉 600 焦耳。"],[12.8,19.4,"電費用的單位是度。1 度是 1 千瓦的電器用 1 小時的電能，也就是 1 千瓦小時。"],[19.6,25.6,"800 瓦特的電鍋煮半小時，是 0.8 千瓦乘以 0.5 小時，等於 0.4 度。"]],
+ f(t){setCam(CAM(t,26));const N=net("one",VK*12),p=N.paths[0].pts,n=Math.round(Math.max(0,Math.min(10,(t-7.2)*2.2))),h=.22*Math.max(0,Math.min(10,(t-7.2)*2.2));drawNetB(N,[.9]);chargesN(N,.06*t);if(h>.02)box([-.6,Y0+h/2,-.35],.5,h,.5,YEL,.9);flush({...FL,sh:[0,0,0,0]});
+  L("60 W",bulbAt(p,6,7),{dy:-62,col:C1});L("用掉的電能",[-.6,Y0+h,-.35],{dy:-30,col:CY,size:28,al:ss(7.2,7.8,t)});flushLabels();
+  row("電能 E ＝ P × t",0,ss(1,1.6,t),CG,52);row("60 W × "+n+tr(" 秒")+" ＝ "+60*n+" J",1.1,ss(7,7.6,t),CR,44);row("1 度 ＝ 1 千瓦小時（kWh）",2.2,ss(13,13.6,t),CY,44);row("＝ 1000 W × 3600 秒 ＝ 3,600,000 J",3,ss(15.6,16.2,t),CD,34);row("800 W 電鍋 × 0.5 小時 ＝ 0.4 度",4.1,ss(19.8,20.4,t),CB,40)}},
+{n:"進階：燈泡上的標示",d:30,cut:1,c:[[.4,7,"進階一，燈泡上標示 110 伏特、100 瓦特，意思是接在 110 伏特的時候，電功率是 100 瓦特。"],[7.2,14,"從標示可以算出電阻：電壓的平方除以電功率，110 的平方除以 100，是 121 歐姆。"],[14.2,20.6,"同樣算法，110 伏特、40 瓦特的燈泡是 302.5 歐姆。瓦特數小的燈泡，電阻反而大。"],[20.8,29.6,"如果把 100 瓦特的燈泡接到 55 伏特，電阻當成不變，電壓剩一半，電功率只剩四分之一，25 瓦特。"]],
+ f(t){setCam(CAM(t,30));const K=[[0,110],[21.4,110],[23,55],[30,55]],V=lin(t,K),N=net("one",VK*12*V/110),p=N.paths[0].pts;drawNetB(N,[bri(V*V/121,100)]);chargesN(N,acc(t,u=>.06*lin(u,K)/110));flush({...FL,sh:[0,0,0,0]});
+  L("110 V 100 W",bulbAt(p,6,7),{dy:-62,col:C1});battV(N,V.toFixed(0)+" V");flushLabels();
+  row("標示 110 V、100 W：接 110 V 時是 100 W",0,ss(1.4,2,t),CW,36);row("R ＝ V² ÷ P ＝ 110² ÷ 100 ＝ 121 Ω",.9,ss(7.6,8.2,t),CY,38);row("110 V、40 W：110² ÷ 40 ＝ 302.5 Ω",1.8,ss(14.6,15.2,t),C2,38);row("瓦特數小 → 電阻大",2.7,ss(17.2,17.8,t),CG,44);row("接 55 V：55² ÷ 121 ＝ 25 W",3.8,ss(21.4,22,t),CR,42);row("電壓 1/2 → 功率 1/4",4.7,ss(24.8,25.4,t),CB,42)}},
+{n:"進階：100 W 和 40 W 串聯",d:30,cut:1,c:[[.4,9.6,"進階二，把 100 瓦特和 40 瓦特兩個燈泡並聯接在 110 伏特，就是家裡的接法。兩個都照標示發光，100 瓦特的比較亮。"],[9.8,16.6,"改成串聯接在 110 伏特。電流相同，電阻大的比較亮。40 瓦特的燈泡電阻大，所以反而是它比較亮。"],[16.8,23.4,"電流大約 0.26 安培。100 瓦特的燈泡實際只有約 8.2 瓦特，40 瓦特的約 20.4 瓦特。"],[23.6,29.6,"兩個加起來不到 29 瓦特，都比標示暗很多。標示的瓦特數，只有在標示的電壓下才成立。"]],
+ f(t){setCam(CAM(t,30));const par=t<9.8,N=net(par?"par":"ser",VK*12,{v1:121/423.5}),p=N.paths[0].pts,a=ss(17,17.6,t);drawNetB(N,par?[bri(100,100),bri(40,100)]:[bri(8.16,100),bri(20.41,100)]);chargesN(N,(par?.07:.025)*t,par?{n:14,f:5/7}:{});flush({...FL,sh:[0,0,0,0]});battV(N,"110 V");
+  if(par){const q=N.paths[1].pts;L("100 W",bulbAt(p,8,9),{dy:66,dx:40,col:C1});L("40 W",bulbAt(q,8,9),{dy:-62,dx:20,col:C2})}else{L(a>.5?tr("約 ")+"8.2 W":"100 W",bulbAt(p,6,7),{dy:-62,col:C1});L(a>.5?tr("約 ")+"20.4 W":"40 W",bulbAt(p,8,9),{dy:-62,dx:30,col:C2})}flushLabels();
+  row("並聯接 110 V：100 W 的比較亮",0,ss(1.4,2,t),CW,40);row("串聯接 110 V：電流相同",1,ss(10,10.6,t),CR);row("40 W 的電阻大 → 反而比較亮",1.9,ss(12.8,13.4,t),CG,42);row("100 W 燈：實際約 8.2 W",2.9,ss(17,17.6,t),C1);row("40 W 燈：實際約 20.4 W",3.7,ss(19.4,20,t),C2);row("標示的瓦特數只在標示電壓下成立",4.7,ss(23.8,24.4,t),CB,36)}},
+{n:"進階：電線發熱和高壓送電",d:30,cut:1,c:[[.4,7.4,"進階三，電線本身也有一點電阻。電流流過電線也會發熱，每秒發的熱是電流的平方乘以電線的電阻。"],[7.6,15,"延長線上插很多電器，它們是並聯，總電流很大。電流變 2 倍，電線發的熱變 4 倍，所以不能插太多。"],[15.2,23,"電廠送電也一樣。送同樣的電功率，把電壓升高 10 倍，電流就剩十分之一，電線上浪費的熱只剩一百分之一。"],[23.2,29.6,"所以要用高壓送電，到家附近再用變壓器把電壓降下來。"]],
+ f(t){setCam(CAM(t,30));const hf=u=>ss(8,13,u)*(1-ss(16,20,u)),h=hf(t),N=net("par",VK*12),p=N.paths[0].pts,q=N.paths[1].pts;drawNetB(N,[.8,.8],h);chargesN(N,acc(t,u=>.03+.07*hf(u)),{n:16,f:.5});flush({...FL,sh:[0,0,0,0]});
+  L("電線發熱",mid(p,3,4),{dy:-40,col:"#ff8f6b",al:h,size:30});if(h>.5)L("電流大",mid(p,4,5),{dx:-84,col:CR});flushLabels();
+  row("電線也有電阻：每秒發熱 ＝ I² × R",0,ss(1.4,2,t),CR,40);row("延長線：電器並聯，總電流大",1,ss(7.8,8.4,t));row("電流 2 倍 → 電線發熱 4 倍",1.9,ss(10.6,11.2,t),CR,44);row("送 1100 W：110 V 要 10 A，1100 V 只要 1 A",3,ss(15.6,16.2,t),CB,32);row("電壓 10 倍 → 電流 1/10 → 損失 1/100",3.8,ss(19,19.6,t),CG,38);row("高壓送電，再用變壓器降壓",4.8,ss(23.4,24,t),CW,40)}},
+{n:"整理",d:22,cut:1,c:[[.4,5.4,"整理一下。第一，電功率是每秒用掉的電能，等於電流乘以電壓，單位是瓦特。"],[5.6,10.8,"第二，串聯時電阻大的比較亮，並聯時電阻小的比較亮。"],[11,16.2,"第三，電能等於電功率乘以時間。電費的 1 度，是 1 千瓦小時。"],[16.4,21.6,"第四，電線發的熱和電流的平方成正比，所以用高壓送電比較省。"]],
+ f(t){setCam(CAM(t,22));const N=net("par",VK*12);drawNetB(N,[bri(14.4),bri(4.8)]);chargesN(N,.06*t,{n:16,f:.75});flush({...FL,sh:[0,0,0,0]});flushLabels();
+  ["① 電功率 P ＝ I × V：每秒用掉的電能","② 串聯：電阻大的亮；並聯：電阻小的亮","③ 電能 ＝ P × t；1 度 ＝ 1 千瓦小時","④ 電線發熱 ＝ I² × R：高壓送電比較省"].forEach((s,i)=>txt(s,TX-40,300+i*100,{size:38,al:ss(.6+i*5.3,1.2+i*5.3,t),col:[CW,CR,CY,CG][i]}))}}
+];
+const POSTER=72;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：兩個燈泡的電阻、串聯或並聯（電池固定 12 V），比誰亮 ============ */
+const $=id=>document.getElementById(id),r2=v=>""+ +v.toFixed(2),eq=v=>(Math.abs(v*100-Math.round(v*100))<1e-7?"＝":"≈")+" <b>"+r2(v)+"</b>";
+let labS=0;
+function labGeo(){const par=+$("iP").value==1,R1=+$("iK").value*5,R2=+$("iS").value*5,V=12;if(par){const I1=V/R1,I2=V/R2;return{par,R1,R2,V,I1,I2,I:I1+I2,V1:V,V2:V,P1:V*I1,P2:V*I2}}const I=V/(R1+R2);return{par,R1,R2,V,I,I1:I,I2:I,V1:I*R1,V2:I*R2,P1:I*I*R1,P2:I*I*R2}}
+function labDraw(){const g=labGeo(),N=net(g.par?"par":"ser",VK*12,{cx:0,cz:.2,v1:g.V1/g.V}),p=N.paths[0].pts;setCam({yaw:-18+Math.sin(labS*2*Math.PI)*6,pitch:40,dist:13.5,at:[0,Y0+.8,.2]});
+  drawNetB(N,[bri(g.P1,15),bri(g.P2,15)]);chargesN(N,performance.now()/1000*Math.min(.12,.015+.03*Math.sqrt(g.I)),{n:g.par?15:12,f:g.par?g.I1/g.I:1});flush({...FL,sh:[0,0,0,0]});battV(N,"12 V");
+  if(g.par){const q=N.paths[1].pts;L(tr("甲 ")+r2(g.P1)+" W",bulbAt(p,8,9),{dy:66,dx:40,col:C1});L(tr("乙 ")+r2(g.P2)+" W",bulbAt(q,8,9),{dy:-62,dx:20,col:C2})}
+  else{L(tr("甲 ")+r2(g.P1)+" W",bulbAt(p,6,7),{dy:-62,col:C1});L(tr("乙 ")+r2(g.P2)+" W",bulbAt(p,8,9),{dy:-62,dx:30,col:C2})}flushLabels()}
+function labList(){const g=labGeo(),a=g.R1,b=g.R2;$("oP").value=tr(g.par?"並聯":"串聯");$("oK").value=a+" Ω";$("oS").value=b+" Ω";
+  const ex=Math.abs(g.I*100-Math.round(g.I*100))<1e-7,Is=ex?r2(g.I):`(12 ÷ ${a+b})`,who=Math.abs(g.P1-g.P2)<1e-9?tr("兩個一樣亮"):"<b>"+tr(g.P1>g.P2?"甲比較亮":"乙比較亮")+"</b>"+tr(g.par?"（並聯：電阻小的亮）":"（串聯：電阻大的亮）"),
+  rows=g.par?[[CY,`${tr("電壓相同：兩個都是")} <b>12</b> V`],[C1,`${tr("甲：")}P ＝ V² ÷ R ＝ 12² ÷ ${a} ${eq(g.P1)} W`],[C2,`${tr("乙：")}P ＝ 12² ÷ ${b} ${eq(g.P2)} W`],[CG,who],[CD,`${tr("總功率")} ${r2(g.P1)} ＋ ${r2(g.P2)} ${eq(g.P1+g.P2)} W`]]
+   :[[CR,`${tr("電流相同：")}I ＝ 12 ÷ (${a} ＋ ${b}) ${eq(g.I)} A`],[C1,`${tr("甲：")}P ＝ I² × R ＝ ${Is}² × ${a} ${eq(g.P1)} W`],[C2,`${tr("乙：")}P ＝ ${Is}² × ${b} ${eq(g.P2)} W`],[CG,who],[CD,`${tr("總功率")} ${r2(g.P1)} ＋ ${r2(g.P2)} ${eq(g.P1+g.P2)} W`]];
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){vUI();$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+/* 旁白開關有兩顆：畫面右上角 #vbtn（全螢幕也在）和下方 #voice。手機瀏覽器要在點按的當下先發聲一次，之後才准自動念，所以開啟時立刻念一句。 */
+function vUI(){const s=lang=="en"?(talk?"🔊 Narration: on":"🔈 Narration: off"):(talk?"🔊 語音旁白：開":"🔈 語音旁白：關");for(const id of["voice","vbtn"]){const e=$(id);if(e&&e.textContent!=s){e.textContent=s;e.setAttribute("aria-pressed",talk)}}}
+function vSet(on){if(on&&!synth){alert(lang=="en"?"This browser has no built-in voice. Please open this page in Chrome or Safari.":"這個瀏覽器沒有內建語音，請改用 Chrome 或 Safari 開啟這一頁。");return}talk=on;if(synth)synth.cancel();
+  if(talk){if(playing&&cue)say(cue);else{const u=new SpeechSynthesisUtterance(lang=="en"?"Narration on":"語音旁白已開啟");u.lang=lang=="en"?"en-US":"zh-TW";u.rate=rate;synth.speak(u)}}vUI()}
+for(const id of["voice","vbtn"]){const e=$(id);if(e)e.onclick=()=>vSet(!talk)}
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK","iS"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+document.querySelectorAll(".ex").forEach(x=>{const b=x.querySelector(".nx");b.onclick=()=>{const h=x.querySelector("li[hidden]");if(h)h.hidden=false;if(!x.querySelector("li[hidden]"))b.hidden=true}});
+</script>
+</body>
+</html>
