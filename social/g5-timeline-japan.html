@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五下社會第三單元：會動的時間線</title>
+<style>
+:root{--bg:#e9edf2;--paper:#fbfcfe;--ink:#1f2937;--muted:#5b6675;--line:#cfd6e0;--sea:#b9d0e4;--land:#cfc8b2;--tw:#a9b69a;
+ --nl:#c2410c;--es:#6d28d9;--zh:#15803d;--qing:#1d4ed8;--sea2:#b45309;--ok:#15803d;--okb:#dcf3e3;--no:#b91c1c;--nob:#fbe3e1;--gold:#b7791f;--goldb:#fdf1d3}
+:root[data-theme=dark]{--bg:#131820;--paper:#1d2430;--ink:#e8edf4;--muted:#a3afbf;--line:#364152;--sea:#22384f;--land:#5a5645;--tw:#62705a;
+ --nl:#fb8a56;--es:#b79cff;--zh:#5fd08a;--qing:#82aaff;--sea2:#f0a657;--ok:#6fd896;--okb:#17352a;--no:#ff9a90;--nob:#43211f;--gold:#f2c14e;--goldb:#3b3017}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 70px}
+header{display:flex;align-items:flex-start;gap:10px}h1{font-size:25px;line-height:1.35;margin:0;flex:1}
+h2{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:15px;margin:4px 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--qing);outline-offset:2px}
+.ic,.btn,nav button,.opt,.seg,.ev,.pair{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 14px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+nav button{padding:8px 4px;font-weight:700;font-size:15px}nav button[aria-selected=true]{border-color:var(--qing);color:var(--qing)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}
+.map{padding:8px}.map svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);padding:6px 4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.rail{display:flex;gap:4px;overflow-x:auto;padding:6px 4px 10px;margin-bottom:10px;position:relative}
+.stop{flex:1 0 62px;background:none;border:0;padding:0 2px;text-align:center;font-size:13px;font-weight:700;position:relative;line-height:1.3}
+.stop::before{content:"";position:absolute;left:-4px;right:-4px;top:16px;height:4px;background:var(--line)}
+.stop b{position:relative;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 4px;border-radius:50%;background:var(--paper);border:3px solid var(--c,var(--line));font-size:17px}
+.stop.cur b{box-shadow:0 0 0 4px var(--goldb),0 0 0 6px var(--gold)}.stop small{display:block;color:var(--gold);height:15px;font-size:12px;letter-spacing:-1px}
+.ctl{display:flex;gap:8px;margin-bottom:12px}.ctl .btn{flex:1;font-weight:700}.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--qing);border-color:var(--qing);color:#fff}:root[data-theme=dark] .btn.pri{color:#101623}
+.yr{display:inline-block;font-weight:800;font-size:24px;color:var(--c)}.who{display:inline-block;margin-left:8px;font-size:14px;font-weight:700;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:0 10px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px}.opt.no{border-color:var(--no);background:var(--nob)}.opt.ok{border-color:var(--ok);background:var(--okb)}
+.chain{margin:10px 0;display:grid;gap:4px}.chain div{border-left:5px solid var(--c);background:var(--bg);border-radius:0 10px 10px 0;padding:6px 12px}.chain b:first-child{color:var(--c);margin-right:6px}
+.chain span{justify-self:center;color:var(--muted);line-height:1}
+.mem{background:var(--goldb);border-radius:10px;padding:6px 12px;margin:8px 0}
+.trap{border:2px dashed var(--no);border-radius:12px;padding:10px 12px;margin-top:12px}.trap h3{margin:0 0 6px;font-size:16px;color:var(--no)}
+.sen{display:flex;flex-wrap:wrap;gap:6px}.seg{padding:5px 9px;border-radius:9px}.seg.no{opacity:.45}.seg.hit{border-color:var(--ok);background:var(--okb)}.seg s{color:var(--no)}
+.msg{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:16px}.msg.ok{background:var(--okb)}.msg.no{background:var(--nob)}.msg:empty{display:none}
+.pool{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:12px}.ev{text-align:left}.shake{animation:sh .3s}
+.done{counter-reset:n;display:grid;gap:6px;margin-top:12px}.done div{border-left:6px solid var(--c);background:var(--bg);border-radius:0 10px 10px 0;padding:6px 12px}.done b{color:var(--c);margin-right:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cols>div{display:grid;gap:8px;align-content:start}.pair{text-align:left;font-size:16px;padding:8px 10px}
+.pair.sel{border-color:var(--qing);box-shadow:0 0 0 2px var(--qing)}.pair.ok{border-color:var(--ok);background:var(--okb)}
+.score{font-weight:700;color:var(--gold)}.fin{text-align:center;font-size:19px;font-weight:700;padding:14px 0 4px}
+.home{display:inline-block;padding:8px 0;color:var(--muted);font-size:15px}.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.more a{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none}
+footer{color:var(--muted);font-size:14px;margin-top:22px}
+[hidden]{display:none!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.castle{cursor:pointer}.castle.new .ico{animation:pop .5s;transform-box:fill-box;transform-origin:center}
+.zone{transition:fill .6s,opacity .6s}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.map{max-width:290px;margin:0 auto;width:100%}nav{grid-template-columns:1fr 1fr 1fr}h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cap{min-height:32px;font-size:15px;font-weight:700;padding:4px 4px 0}.ex{font-size:13px;color:var(--muted);margin-left:8px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sets .btn[aria-pressed=true]{border-color:var(--qing);color:var(--qing);font-weight:700}
+.big{font-size:21px;font-weight:700;text-align:center;border:3px solid var(--gold);background:var(--goldb);border-radius:14px;padding:18px 12px;margin:10px 0}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:start}.bk{width:100%;font-weight:700;padding:12px 6px}.in{display:grid;gap:5px;margin-top:8px}.in div{background:var(--okb);border-radius:8px;padding:4px 10px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../index.html">← 回學習小站</a>
+<header><h1>🧭 會動的時間線：日本統治與爭取權利</h1><button class="ic" id="theme" aria-label="切換深淺色">🌓</button></header>
+<p class="sub">五下社會第三單元。先猜接下來發生什麼，再看地圖怎麼變，最後點出句子裡被偷換的地方。★＝第一次就答對，☆＝多試幾次才答對。</p>
+<nav role="tablist">
+ <button role="tab" data-t="walk">🚢 走時間線</button><button role="tab" data-t="sort">🔢 排順序</button><button role="tab" data-t="cls">🗂️ 分一分</button>
+ <button role="tab" data-t="trap">🪤 抓陷阱</button><button role="tab" data-t="link">🔗 連因果</button>
+</nav>
+
+<section id="walk">
+ <div class="rail" id="rail" aria-label="時間線"></div>
+ <div class="grid">
+  <div class="card map"><svg id="map" viewBox="0 0 388 390" role="img" aria-label="臺灣地圖，顯示事件發生的地方"></svg>
+   <div class="cap" id="cap" aria-live="polite"></div><div class="leg">紅色是日本統治的範圍。「武裝」是拿武器，「非武裝」是用演講、報紙和請願。位置是示意，不是精確的地圖。</div></div>
+  <div><div class="card" id="panel" aria-live="polite"></div>
+   <div class="ctl" style="margin-top:12px"><button class="btn" id="prev">◀ 上一站</button><button class="btn" id="replay">🔁 重看路線</button><button class="btn pri" id="next">下一站 ▶</button></div></div>
+ </div>
+</section>
+
+<section id="sort" hidden><div class="card"><h2>🔢 從最早的開始，一個一個點</h2><p class="sub">每次抽 6 件事。點錯會搖一搖，還會給你下一件事的線索。</p>
+ <div class="done" id="sDone"></div><div class="pool" id="sPool"></div><div class="msg" id="sMsg"></div><div class="fin" id="sFin"></div><button class="btn pri" id="sNew">換一組</button></div></section>
+
+<section id="cls" hidden><div class="card"><h2>🗂️ 容易搞混的，分一分</h2><p class="sub">先選一組，再把卡片放進對的一邊。放錯的卡片等一下會再出現。</p>
+ <div class="sets" id="cSets"></div><div class="score" id="cScore"></div><div class="big" id="cCard"></div><div class="bks" id="cBks"></div><div class="msg" id="cMsg"></div><div class="fin" id="cFin"></div><button class="btn pri" id="cNew">再玩一次</button></div></section>
+
+<section id="trap" hidden><div class="card"><h2>🪤 哪裡被偷換了？點那一塊</h2><p class="sub">每句話都有一個地方是錯的，找出來，再說說看對的是什麼。先前點錯過的句子會優先出現。</p>
+ <div class="score" id="tScore"></div><div id="tBox"></div><div class="msg" id="tMsg"></div><div class="ctl" style="margin-top:12px"><button class="btn pri" id="tNext">下一句 ▶</button></div></div></section>
+
+<section id="link" hidden><div class="card"><h2>🔗 因為……所以……</h2><p class="sub">先點左邊的原因，再點右邊的結果。記得原因，年代就不用死背。</p>
+ <div class="cols"><div id="lA"></div><div id="lB"></div></div><div class="msg" id="lMsg"></div><div class="fin" id="lFin"></div><button class="btn pri" id="lNew">換一組</button></div></section>
+
+<div class="more"><a href="g5-timeline-qing.html">📜 上一段：清帝國時期</a><a href="g5-timeline-changes.html">🚂 下一段：日治時期的社會變遷</a></div>
+<footer>句子與題目皆為自編，依國小五年級社會課程的觀念整理。<br>進度存在這台裝置的瀏覽器。📎 標記的年代是課外補充，不用背。<button class="btn" id="reset" style="font-size:13px;padding:2px 10px">清除進度</button></footer>
+</div>
+<script>
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+
+</script>
+<script>
+(function(){"use strict";
+var D={"W":{"j":["日本的統治","--no"],"a":["武裝抗日","--nl"],"n":["非武裝行動","--zh"]},"FEAT":[{"k":"area","p":[[118.8,25.6],[123,25.6],[123,21.7],[118.8,21.7]],"a":3,"c":"--no","o":0.3}],"CAUSE":[["清帝國在甲午戰爭打輸","割讓臺灣和澎湖"],["不願意被日本統治","唐景崧等人成立臺灣民主國"],["日本第一次統治殖民地，沒有經驗","先調查土地、人口和習慣"],["日本官員少，要管到每個村子","依靠警察和保甲"],["林地受限制，甘蔗又歉收","發生西來庵事件"],["武裝抗日犧牲太大","漢人改用演講、報紙和請願"],["臺灣人想說出自己的想法","創辦《臺灣民報》"],["族人被迫做苦工，又被欺壓","發生霧社事件"],["多年請願，要求改變的人變多","1935 年開放部分選舉"],["中日戰爭開始，日本要臺灣人支持","推行皇民化運動"]],"CLS":[["西來庵，還是霧社？",["西來庵事件","霧社事件"],[["領導人是余清芳",0,"他帶領的是漢人。"],["發生在臺南",0,"噍吧哖就是今天的玉井。"],["1915 年",0,"早了十五年。"],["起因是林地受限、甘蔗歉收",0,"臺南農民的生活過不下去。"],["領導人是莫那．魯道",1,"他是馬赫坡社的領袖。"],["發生在南投山區",1,"在今天的仁愛鄉。"],["賽德克族",1,"原住民族的武裝抗日。"],["族人被迫搬到清流部落",1,"離開自己的家鄉。"]]],["武裝，還是非武裝？",["武裝","非武裝"],[["義軍對抗登陸的日軍",0,"1895 年，民眾自己組成。"],["西來庵事件",0,"余清芳帶領。"],["霧社事件",0,"莫那．魯道帶領。"],["找人上臺演講、念報紙給大家聽",1,"文化協會常常這樣做。"],["發行《臺灣民報》",1,"用文字表達想法。"],["向日本請願設立議會",1,"寫請願書、簽名。"],["到各地放電影",1,"不識字的人也看得懂。"]]],["皇民化運動，還是早期的調查？",["早期的調查","皇民化運動"],[["畫臺灣森林圖",0,"想知道山裡有什麼資源。"],["查清楚每塊土地的大小",0,"查完就能收稅。"],["宣導不要纏足",0,"調查生活習慣後的做法。"],["改成日本姓名",1,"1937 年以後推行。"],["參拜日本神社",1,"要臺灣人信日本的神。"],["在家也說日語",1,"想讓臺灣人更像日本人。"]]]],"EV":[{"y":"1894","w":"j","i":"⚔️","k":"甲午戰爭：清帝國和日本開戰","q":"清帝國和日本打起來，是為了爭奪哪裡？","o":["朝鮮","臺灣","香港"],"why":"兩國都想控制朝鮮。","what":"1894 年爆發甲午戰爭，清帝國打輸了。","so":"輸的一方要付出代價，臺灣的命運就這樣被決定。","m":"爭的是朝鮮，賠的是臺灣。","t":"1894 年兩國開戰時，|主要的戰場在|*臺灣的西部平原","r":"朝鮮、中國東北和附近海上","x":"臺灣離戰場很遠，卻因為清帝國打輸而被割讓。爭的是朝鮮，賠的是臺灣。","h":"一切從兩國開戰開始。","cap":"戰場在北方的朝鮮和附近海上，不在臺灣。","a":0},{"y":"1895 年 4 月","s":"1895.4","w":"j","i":"📜","k":"馬關條約：割讓臺灣和澎湖","q":"打輸的清帝國，在條約裡答應了什麼？","o":["把臺灣和澎湖割讓給日本","讓臺灣獨立","把臺灣租給英國"],"why":"日本看中臺灣的位置，也想要蔗糖、茶葉和樟腦。","what":"李鴻章和伊藤博文簽下馬關條約，割讓臺灣和澎湖。","so":"日本從此有了殖民地，可是沒有人先問過臺灣人願不願意。","m":"先打（甲午），再簽（馬關）。","t":"割讓臺灣的條約，|是兩國代表坐在|*臺北|簽下的","r":"日本的馬關","x":"條約的名字就是簽約的地方。馬關在日本，今天叫做下關。","h":"打完仗要簽條約。","mk":[["澎湖","和臺灣一起被割讓",[119.58,23.56],"D"]],"a":0},{"y":"1895 年 5 月","s":"1895.5","w":"a","i":"🚩","k":"臺灣民主國成立，義軍抵抗日軍","q":"聽到要被割讓，不願意的官員和士紳想出什麼辦法？","o":["請荷蘭人回來","搬到朝鮮","成立臺灣民主國"],"why":"很多人不想被日本統治，希望阻止日本接收。","what":"唐景崧等人成立臺灣民主國，民眾也組成義軍對抗日軍。","so":"日軍從東北角登陸，一路往南。反抗被壓下來，日本設立總督府。","m":"反應有三種：成立民主國、當義軍、無奈接受。","t":"不想被日本統治的官員和士紳，|推出|*余清芳|當臺灣民主國總統","r":"唐景崧","x":"余清芳的故事在二十年後，他帶領的是西來庵事件。","h":"有人想阻止日本接收。","path":{"i":"⛵","p":[[122.95,24.9],[122.5,25.1],[122.05,25.08]]},"mk":[["日軍登陸","新北市貢寮一帶",[121.93,25.04],"D"]],"a":2},{"y":"1896","w":"j","i":"👮","k":"警察走進每個村子","q":"總督府想管到每一戶人家，主要靠誰？","o":["傳教士","警察","商人"],"why":"日本官員人數少，需要有人每天在地方上管理。","what":"警察管治安、衛生、交通和思想言論，還教農牧技術，什麼都管。","so":"民眾很怕他們，叫他們「大人」。","m":"總督在上，警察在村裡。","t":"當時的民眾|看到警察會怕，|都叫他們|*「老師」","r":"「大人」","x":"警察連衛生和說話都要管，權力很大，所以大家又怕又要客氣。","h":"總督府要有人在地方上管事。","mk":[["總督府","設在臺北",[121.51,25.04],"L"]],"a":1},{"y":"1898","w":"j","i":"📋","k":"推行保甲，調查土地和習慣","q":"日本第一次統治殖民地，沒有經驗，先做了什麼？","o":["讓大家選總督","調查人口、土地和生活習慣","把臺灣還給清帝國"],"why":"不了解臺灣，一開始統治得很不順利。","what":"推行保甲：10 戶是一甲，10 甲是一保。又調查習慣、土地和人口。","so":"管理和收稅都更方便。纏足、辮髮用宣導，原住民族的文面卻被強迫禁止。","m":"甲長像鄰長，保正像村里長。","t":"十戶是一甲，|十甲是一保，|所以一保有|*二十戶","r":"一百戶","x":"10 × 10 ＝ 100。是相乘，不是相加。","h":"要先了解才好管理。","cap":"全臺灣都推行保甲，也都要接受調查。","a":1},{"y":"1915","w":"a","i":"🔥","k":"西來庵事件","q":"林地不能用、甘蔗又歉收，臺南的漢人怎麼做？","o":["由余清芳帶領，拿起武器反抗","辦報紙說出不滿","投票選民意代表"],"why":"山林使用受限制，颱風又讓甘蔗歉收，生活很苦。","what":"余清芳在臺南噍吧哖一帶帶領漢人武裝抗日，死傷非常多。","so":"拿武器的代價太大了，漢人從此換別的方法來爭取權利。","m":"西來庵：漢人、余清芳、臺南、1915。","t":"西來庵事件以後，|漢人爭取權利|*還是常常拿起武器","r":"改用演講和請願","x":"犧牲太大，所以換方法。十五年後拿武器的霧社事件，主角是賽德克族。","h":"余清芳帶領的反抗。","mk":[["噍吧哖","臺南市玉井區",[120.46,23.12],"L"]],"a":0},{"y":"1921","w":"n","i":"🎤","k":"臺灣文化協會成立，也開始向日本請願","q":"武裝反抗犧牲太大，有知識的人改用什麼方法？","o":["買更多槍","演講、讀報、向日本請願","躲到山上"],"why":"「民族自決」的觀念傳進來：自己的事，自己決定。","what":"蔣渭水、林獻堂等人成立文化協會，辦讀報社、演講和電影；同年也開始請願設立臺灣議會。","so":"請願十幾年都沒有成功，但愈來愈多人關心公共的事。","m":"蔣渭水是醫生，林獻堂主張溫和。","t":"議會請願運動|努力了很多年，|*成功設立了|臺灣議會","r":"還是沒有設立","x":"目標沒有達成，卻推動了 1935 年的部分選舉。","h":"改用演講和請願的開始。","mk":[["大安醫院","蔣渭水在大稻埕開的醫院",[121.52,25.08],"L"],["霧峰","林獻堂的家鄉",[120.7,24.06],"L"]],"a":1},{"y":"1923","w":"n","i":"📰","k":"《臺灣民報》發行","q":"想讓更多人聽到臺灣人的想法，可以怎麼做？","o":["只在家裡說","請警察幫忙廣播","臺灣人自己辦報紙"],"why":"演講只有現場的人聽得到，需要能傳得更遠的方法。","what":"《臺灣民報》開始發行，是臺灣人自己辦的報刊。","so":"各地的人讀到同樣的消息，更容易團結起來。","m":"協會先（21），報紙後（23）。","t":"《臺灣民報》|是由|*總督府|創辦的","r":"臺灣人自己","x":"總督府不會辦報來批評自己。","h":"和報紙有關。","cap":"報紙送到各地，不同城市的人讀到同樣的消息。","a":2},{"y":"1930","w":"a","i":"🏹","k":"霧社事件","q":"長期被欺壓的賽德克族人，在莫那．魯道帶領下做了什麼？","o":["搬到臺北開店","到東京請願","拿起武器反抗日本人"],"why":"被迫做苦工、山林被砍、文化被破壞，又常被警察欺負。","what":"莫那．魯道帶領賽德克族人在南投霧社反抗，被軍隊鎮壓。","so":"活下來的族人被迫搬到清流部落，總督府也加強同化教育。","m":"霧社：賽德克族、莫那．魯道、南投、1930。","t":"莫那．魯道|在霧社帶領的，|是|*布農族|的族人","r":"賽德克族","x":"布農族也住在中央山脈，但是霧社一帶是賽德克族的家園。","h":"發生在南投的山區。","path":{"i":"🚶","p":[[121.14,24.02],[121.05,24.12],[120.93,24.1]]},"mk":[["霧社","南投縣仁愛鄉",[121.14,24.02],"R"],["清流部落","族人被迫搬到這裡",[120.9,24.1],"L"]],"a":2},{"y":"1935","w":"n","i":"🗳️","k":"第一次投票：選出部分民意代表","q":"多年請願以後，總督府做了什麼讓步？","o":["開放選舉一部分民意代表","讓臺灣獨立","讓臺灣人選總督"],"why":"請願和演講讓要求改變的聲音愈來愈大。","what":"民意代表有「一部分」改由人民投票，但是要繳夠多稅的成年男子才能投。","so":"這是臺灣人第一次投票，也影響了今天的民主。","m":"「部分」兩個字最重要。","t":"1935 年，|總督府開放人民|選舉|*臺灣總督","r":"部分民意代表","x":"總督一直由日本政府派來，不是選的。","h":"第一次有投票。","cap":"各地都有選舉，但能投票的人很少。","a":0},{"y":"1937","w":"j","i":"⛩️","k":"皇民化運動","q":"中日戰爭開打，日本希望臺灣人支持，推行什麼？","o":["恢復書院和四書五經","說日語、改日本姓名、拜神社","把警察都撤走"],"why":"中日戰爭開始，日本需要臺灣人的支持。","what":"總督府要大家講日語、把姓名改成日本式的，還要去神社參拜。","so":"規定雖然多，很多人回到家還是說自己的話、過自己的節。","m":"37 戰爭，所以 37 後皇民化。","t":"皇民化運動|*禁止|臺灣人|穿日本和服","r":"鼓勵","x":"目的是讓臺灣人「更像」日本人，當然是推廣。","h":"因為另一場戰爭開始了。","cap":"全臺灣都推行，城市和鄉下的程度不同。","a":1}],"MORE":[{"t":"保正|管一保，|就像現在的|*鄰長","r":"村里長","x":"鄰長像甲長，管的戶數比較少。"},{"t":"蔣渭水|把臺灣當成病人，|開出的藥方是|*多吃補藥","r":"多讀書、多學習","x":"他是醫生，認為臺灣人缺少的是知識。"},{"t":"林獻堂|帶頭向日本請願，|希望臺灣有自己的|*軍隊","r":"議會","x":"議會是代表們一起討論事情的地方。他主張用溫和的方法。"},{"t":"霧社事件後，|活下來的族人|*回到原來的部落|生活","r":"被迫搬到清流部落","x":"這是為了方便管理，不是為了他們好。"},{"t":"對於原住民族的文面，|總督府的做法是|*慢慢宣導","r":"強迫禁止","x":"慢慢宣導的是漢人的辮髮和纏足。"},{"t":"漢人放下武器、改用嘴巴和筆，|大約從|*1890 年代|開始","r":"1920 年代","x":"1895 年還有義軍拿武器抵抗，西來庵事件以後才慢慢改變。"},{"t":"聽到臺灣被割讓，|*所有人都|拿起武器反抗","r":"只有一部分人","x":"也有人沒有辦法，只好接受。看到「所有」要小心。"},{"t":"我們今天還會過農曆年，|表示皇民化運動|*完全成功了","r":"沒有讓傳統消失","x":"規定可以很多，家裡的語言和習俗還是一代一代傳下來。"},{"t":"總督府想了解臺灣，|最先忙的是|*發行報紙","r":"調查土地、人口和習慣","x":"第一次管理殖民地，要先弄清楚這裡有多少人、多少田。"},{"t":"余清芳帶領的反抗，|地點在|*南投的高山上","r":"臺南的噍吧哖一帶","x":"南投高山上的是霧社事件。"}]};
+var $=function(i){return document.getElementById(i)},KEY="soc52-03-timeline-site-v1",P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+P.g=P.g||{};P.t=P.t||{};P.miss=P.miss||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function ok(){if(window.SFX)SFX.ok()}function no(){if(window.SFX)SFX.no()}function win(){if(window.SFX)SFX.win()}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+var EV=D.EV,MORE=D.MORE,CAUSE=D.CAUSE,CLS=D.CLS,C={},W={};Object.keys(D.W).forEach(function(k){W[k]=D.W[k][0];C[k]="var("+D.W[k][1]+")"});
+function parse(t){return t.split("|").map(function(s){return s[0]==="*"?[s.slice(1),1]:[s,0]})}
+var NS="http://www.w3.org/2000/svg",map=$("map");
+function xy(p){return [(p[0]-118.8)*91.6,(25.6-p[1])*100]}
+function pts(a){return a.map(function(p){return xy(p).map(function(v){return v.toFixed(1)}).join(",")}).join(" ")}
+var TW=[[121.55,25.3],[122,25],[121.85,24.6],[121.6,24],[121.4,23.2],[121,22.6],[120.88,21.9],[120.7,22],[120.6,22.35],[120.28,22.6],[120.05,23.05],[120.15,23.6],[120.4,24.1],[120.8,24.7],[121.05,25.05]],
+ CN=[[118.7,25.7],[119.75,25.7],[119.4,25.25],[119.05,24.95],[118.7,24.55]];
+map.innerHTML='<defs><clipPath id="tw"><polygon points="'+pts(TW)+'"/></clipPath></defs><polygon points="'+pts(CN)+'" fill="var(--land)"/><text x="8" y="36" font-size="14" fill="var(--ink)">福建</text>'+
+ '<polygon points="'+pts(TW)+'" fill="var(--tw)"/><g id="feat" clip-path="url(#tw)"></g><polygon points="'+pts(TW)+'" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="71" cy="204" r="5" fill="var(--tw)" stroke="var(--ink)" stroke-width="1.5"/>'+
+ '<text x="380" y="330" text-anchor="end" font-size="13" fill="var(--muted)">太平洋</text><text x="380" y="24" text-anchor="end" font-size="13" fill="var(--muted)">往日本 ↗</text>'+
+ '<path id="route" fill="none" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><g id="mks"></g><text id="ship" font-size="25" text-anchor="middle" dominant-baseline="central" opacity="0"></text>';
+var raf=0;
+function feats(n){$("feat").innerHTML=D.FEAT.filter(function(f){return n>=f.a&&(f.b==null||n<f.b)}).map(function(f){var c="var("+f.c+")";
+ return f.k==="area"?'<polygon points="'+pts(f.p)+'" fill="'+c+'" opacity="'+f.o+'"/>':'<polyline points="'+pts(f.p)+'" fill="none" stroke="'+c+'" stroke-width="3.5"'+(f.d?' stroke-dasharray="8 5"':'')+'/>'}).join("")}
+var OFF={L:[-11,5,"end"],R:[11,5,"start"],U:[0,-11,"middle"],D:[0,23,"middle"]};
+function marks(n){var g=$("mks");g.innerHTML="";$("cap").textContent=n>=0&&EV[n].mk?"📍 點地圖上的圓點，看那裡是什麼地方。":n>=0?"📍 "+EV[n].cap:"";var seen={};
+ if(n>=0&&EV[n].mk)EV[n].mk.forEach(function(m){seen[m[0]]=1});
+ for(var i=0;i<=n;i++)(EV[i].mk||[]).forEach(function(m){if(i<n){if(seen[m[0]])return;seen[m[0]]=1}var q=xy(m[2]),now=i===n,o=OFF[m[3]],c=C[EV[i].w],e=document.createElementNS(NS,"g");
+  e.setAttribute("class","castle"+(now?" new":""));e.setAttribute("tabindex","0");e.setAttribute("role","button");e.setAttribute("aria-label",m[0]+"："+m[1]);
+  e.innerHTML='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(now?16:9)+'" fill="transparent"/><circle class="ico" cx="'+q[0]+'" cy="'+q[1]+'" r="'+(now?7:3.5)+'" fill="'+c+'" stroke="var(--paper)" stroke-width="'+(now?2.5:1.2)+'"/>'+
+   (now?'<text x="'+(q[0]+o[0])+'" y="'+(q[1]+o[1])+'" text-anchor="'+o[2]+'" font-size="14.5" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">'+m[0]+'</text>':'');
+  function f(){$("cap").textContent="📍 "+m[0]+" → "+m[1]}e.onclick=f;e.onkeydown=function(v){if(v.key==="Enter"||v.key===" "){v.preventDefault();f()}};g.insertBefore(e,now?null:g.firstChild)})}
+function draw(i,shown){var n=shown?i:i-1;feats(n);marks(n);sail(shown?EV[i]:null)}
+function sail(e){cancelAnimationFrame(raf);var r=$("route"),s=$("ship");if(!e||!e.path){r.removeAttribute("d");s.setAttribute("opacity",0);return}
+ var a=e.path.p.map(xy);r.setAttribute("d","M"+a.map(function(p){return p.join(" ")}).join(" L"));r.setAttribute("stroke",C[e.w]);s.textContent=e.path.i;s.setAttribute("opacity",1);
+ var L=r.getTotalLength(),t0=0;function put(f){var p=r.getPointAtLength(L*f);s.setAttribute("x",p.x);s.setAttribute("y",p.y-8)}
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||document.hidden){put(1);return}
+ put(0);raf=requestAnimationFrame(function step(t){t0=t0||t;var f=Math.min(1,(t-t0)/2200);put(f);if(f<1)raf=requestAnimationFrame(step)})}
+var cur=0;
+function stars(i){return (P.g[i]?(P.g[i]===2?"★":"☆"):"")+(P.t[i]?(P.t[i]===2?"★":"☆"):"")}
+function rail(){var r=$("rail");r.innerHTML="";EV.forEach(function(e,i){var b=el("button","stop"+(i===cur?" cur":""),'<b>'+(P.g[i]?e.i:"？")+'</b>'+(e.s||e.y)+'<small>'+stars(i)+'</small>');
+ b.style.setProperty("--c",P.g[i]?C[e.w]:"var(--line)");b.setAttribute("aria-label",e.y+(P.g[i]?" "+e.k:" 還沒猜"));b.onclick=function(){go(i)};r.appendChild(b)});
+ var c=r.children[cur];r.scrollLeft=c.offsetLeft-r.clientWidth/2+c.clientWidth/2}
+function go(i){cur=Math.max(0,Math.min(EV.length-1,i));rail();panel();draw(cur,!!P.g[cur]);$("prev").disabled=cur===0;$("next").disabled=cur===EV.length-1;$("replay").disabled=!(P.g[cur]&&EV[cur].path)}
+function panel(){var e=EV[cur],p=$("panel");p.style.setProperty("--c",C[e.w]);p.innerHTML="";
+ if(!P.g[cur]){p.appendChild(el("div","",'<span class="yr">'+e.y+(/\d$/.test(e.y)?" 年":"")+'</span>'+(e.ex?'<span class="ex">📎 課外年代，不用背</span>':'')+''));p.appendChild(el("h2","","🔮 猜一猜："+e.q));var first=true;
+  e.o.forEach(function(t,k){var b=el("button","opt",t);b.onclick=function(){if(k===e.a){ok();b.classList.add("ok");P.g[cur]=first?2:1;save();go(cur)}else{first=false;no();b.classList.add("no");b.disabled=true}};p.appendChild(b)});return}
+ p.appendChild(el("div","",'<span class="yr">'+e.y+(/\d$/.test(e.y)?" 年":"")+'</span>'+(e.ex?'<span class="ex">📎 課外年代，不用背</span>':'')+'<span class="who">'+W[e.w]+'</span>'));
+ p.appendChild(el("h2","",e.i+" "+e.k));
+ p.appendChild(el("div","chain",'<div><b>為什麼</b>'+e.why+'</div><span>▼</span><div><b>發生</b>'+e.what+'</div><span>▼</span><div><b>結果</b>'+e.so+'</div>'));
+ p.appendChild(el("div","mem","🧠 "+e.m));
+ var t=el("div","trap","<h3>🪤 小心陷阱：這句話有一塊被換掉了，點出來</h3>"),i=cur;
+ if(P.t[i])t.appendChild(sentence(e,true));
+ t.appendChild(P.t[i]?el("div","msg ok","✅ 正確是「<b>"+e.r+"</b>」。"+e.y0):sentence(e,false,function(f){P.t[i]=f?2:1;if(!f)P.miss[e.t]=1;save();rail();panel();if(EV.every(function(_,k){return P.g[k]&&P.t[k]}))win()}));
+ p.appendChild(t)}
+function sentence(e,solved,cb){var box=el("div","sen"),first=true;parse(e.t).forEach(function(s){var b=el("button","seg"+(solved&&s[1]?" hit":""),solved&&s[1]?"<s>"+s[0]+"</s> → "+e.r:s[0]);
+ if(solved)b.disabled=true;else b.onclick=function(){if(s[1]){ok();b.className="seg hit";b.innerHTML="<s>"+s[0]+"</s> → "+e.r;[].forEach.call(box.children,function(x){x.disabled=true});cb(first)}else{first=false;no();b.classList.add("no");b.disabled=true}};box.appendChild(b)});return box}
+$("prev").onclick=function(){go(cur-1)};$("next").onclick=function(){go(cur+1)};$("replay").onclick=function(){sail(EV[cur])};
+var sq=[],sn=0,sbad=0;
+function newSort(){var a=shuf(EV.map(function(_,i){return i})).slice(0,6);sq=a.slice().sort(function(x,y){return x-y});sn=0;sbad=0;$("sDone").innerHTML="";$("sPool").innerHTML="";$("sMsg").textContent="";$("sMsg").className="msg";$("sFin").textContent="";
+ a.forEach(function(i){var e=EV[i],b=el("button","ev",e.i+" "+e.k);b.onclick=function(){if(i===sq[sn]){sn++;ok();b.remove();var d=el("div","","<b>"+e.y+"</b>"+e.k);d.style.setProperty("--c",C[e.w]);$("sDone").appendChild(d);$("sMsg").textContent="";
+   if(sn===6){win();$("sFin").textContent=sbad?"排好了！點錯 "+sbad+" 次，再換一組試試。":"🏆 一次都沒錯！"}}
+  else{sbad++;no();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("sMsg").className="msg no";$("sMsg").textContent="還有更早的。線索："+EV[sq[sn]].h}};$("sPool").appendChild(b)})}
+$("sNew").onclick=newSort;
+var tq=[],tn=0,tok=0,ALL=EV.concat(MORE);
+ALL.forEach(function(e){e.y0=e.x});
+function newTrap(){var m=shuf(ALL.filter(function(e){return P.miss[e.t]})),r=shuf(ALL.filter(function(e){return !P.miss[e.t]}));tq=shuf(m.slice(0,5).concat(r).slice(0,8));tn=0;tok=0;showTrap()}
+function showTrap(){var e=tq[tn],m=$("tMsg"),n=$("tNext");$("tBox").innerHTML="";m.innerHTML="";m.className="msg";$("tScore").textContent="第 "+(tn+1)+" / "+tq.length+" 句　一次點對 "+tok+" 句";n.disabled=true;n.textContent=tn===tq.length-1?"看結果":"下一句 ▶";
+ $("tBox").appendChild(sentence(e,false,function(f){if(f){tok++;delete P.miss[e.t]}else P.miss[e.t]=1;save();m.className="msg ok";m.innerHTML="✅ 正確是「<b>"+e.r+"</b>」。"+e.y0;n.disabled=false}))}
+$("tNext").onclick=function(){if(tn>=tq.length){newTrap();return}tn++;if(tn<tq.length)showTrap();else{win();$("tBox").innerHTML='<div class="fin">8 句裡一次點對 '+tok+' 句'+(tok===8?" 🏆":"。點錯的句子，下一輪會再出現。")+'</div>';$("tMsg").innerHTML="";$("tScore").textContent="";this.textContent="再來 8 句"}};
+var sel=null,lleft=0;
+function newLink(){var a=shuf(CAUSE).slice(0,5);lleft=5;sel=null;$("lA").innerHTML="";$("lB").innerHTML="";$("lMsg").innerHTML="";$("lMsg").className="msg";$("lFin").textContent="";
+ a.forEach(function(c){var b=el("button","pair","因為 "+c[0]);b.onclick=function(){[].forEach.call($("lA").children,function(x){x.classList.remove("sel")});b.classList.add("sel");sel=[c,b]};$("lA").appendChild(b)});
+ shuf(a).forEach(function(c){var b=el("button","pair","所以 "+c[1]);b.onclick=function(){var m=$("lMsg");if(!sel){m.className="msg no";m.textContent="先點左邊的一個原因。";return}
+  if(sel[0]===c){ok();[b,sel[1]].forEach(function(x){x.classList.remove("sel");x.classList.add("ok");x.disabled=true});m.className="msg ok";m.textContent="✅ 因為"+c[0]+"，所以"+c[1]+"。";sel=null;if(!--lleft){win();$("lFin").textContent="🏆 全部連起來了！試著用自己的話說一遍。"}}
+  else{no();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");m.className="msg no";m.textContent="這兩件事接不起來。想想：誰做的？為了解決什麼問題？"}};$("lB").appendChild(b)})}
+$("lNew").onclick=newLink;
+var ci=0,cq=[],cok=0,cmiss={};
+CLS.forEach(function(c,i){var b=el("button","btn",c[0]);b.onclick=function(){newCls(i)};$("cSets").appendChild(b)});
+function newCls(i){ci=i;var c=CLS[i];cq=shuf(c[2]);cok=0;cmiss={};[].forEach.call($("cSets").children,function(b,k){b.setAttribute("aria-pressed",k===i)});$("cMsg").innerHTML="";$("cMsg").className="msg";$("cFin").textContent="";$("cBks").innerHTML="";$("cCard").hidden=false;
+ c[1].forEach(function(n,k){var d=el("div"),b=el("button","btn bk",n),box=el("div","in");b.onclick=function(){put(k,box,b)};d.appendChild(b);d.appendChild(box);$("cBks").appendChild(d)});show()}
+function show(){var n=CLS[ci][2].length;$("cScore").textContent="放好 "+(n-cq.length)+" / "+n+"　一次放對 "+cok;if(cq.length)$("cCard").textContent=cq[0][0]}
+function put(k,box,b){if(!cq.length)return;var x=cq.shift(),m=$("cMsg");if(x[1]===k){ok();if(!cmiss[x[0]])cok++;box.appendChild(el("div","",x[0]));m.className="msg ok";m.textContent="✅ "+x[0]+"："+x[2]}
+ else{no();cmiss[x[0]]=1;cq.push(x);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");m.className="msg no";m.textContent="「"+x[0]+"」不在這一邊。"+x[2]+(cq.length>1?"等一下會再出現。":"")}
+ show();if(!cq.length){win();$("cCard").hidden=true;var n=CLS[ci][2].length;$("cFin").textContent=cok===n?"🏆 全部一次放對！":"完成！一次放對 "+cok+" / "+n+" 張，再玩一次試試。"}}
+$("cNew").onclick=function(){newCls(ci)};
+function tab(t){["walk","sort","cls","trap","link"].forEach(function(k){$(k).hidden=k!==t});[].forEach.call(document.querySelectorAll("nav button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});if(t==="walk")go(cur)}
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
+function theme(v){document.documentElement.dataset.theme=v}
+theme(P.th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("theme").onclick=function(){P.th=document.documentElement.dataset.theme==="dark"?"light":"dark";theme(P.th);save()};
+$("reset").onclick=function(){if(confirm("確定要清除時間線的進度嗎？")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+newSort();newTrap();newLink();newCls(0);
+for(var f=0;f<EV.length&&P.g[f]&&P.t[f];f++);cur=Math.min(f,EV.length-1);tab("walk");
+})();
+</script>
+</body>
+</html>

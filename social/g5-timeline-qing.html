@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五下社會第二單元：會動的時間線</title>
+<style>
+:root{--bg:#e9edf2;--paper:#fbfcfe;--ink:#1f2937;--muted:#5b6675;--line:#cfd6e0;--sea:#b9d0e4;--land:#cfc8b2;--tw:#a9b69a;
+ --nl:#c2410c;--es:#6d28d9;--zh:#15803d;--qing:#1d4ed8;--sea2:#b45309;--ok:#15803d;--okb:#dcf3e3;--no:#b91c1c;--nob:#fbe3e1;--gold:#b7791f;--goldb:#fdf1d3}
+:root[data-theme=dark]{--bg:#131820;--paper:#1d2430;--ink:#e8edf4;--muted:#a3afbf;--line:#364152;--sea:#22384f;--land:#5a5645;--tw:#62705a;
+ --nl:#fb8a56;--es:#b79cff;--zh:#5fd08a;--qing:#82aaff;--sea2:#f0a657;--ok:#6fd896;--okb:#17352a;--no:#ff9a90;--nob:#43211f;--gold:#f2c14e;--goldb:#3b3017}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 70px}
+header{display:flex;align-items:flex-start;gap:10px}h1{font-size:25px;line-height:1.35;margin:0;flex:1}
+h2{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:15px;margin:4px 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--qing);outline-offset:2px}
+.ic,.btn,nav button,.opt,.seg,.ev,.pair{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 14px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+nav button{padding:8px 4px;font-weight:700;font-size:15px}nav button[aria-selected=true]{border-color:var(--qing);color:var(--qing)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}
+.map{padding:8px}.map svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);padding:6px 4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.rail{display:flex;gap:4px;overflow-x:auto;padding:6px 4px 10px;margin-bottom:10px;position:relative}
+.stop{flex:1 0 62px;background:none;border:0;padding:0 2px;text-align:center;font-size:13px;font-weight:700;position:relative;line-height:1.3}
+.stop::before{content:"";position:absolute;left:-4px;right:-4px;top:16px;height:4px;background:var(--line)}
+.stop b{position:relative;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 4px;border-radius:50%;background:var(--paper);border:3px solid var(--c,var(--line));font-size:17px}
+.stop.cur b{box-shadow:0 0 0 4px var(--goldb),0 0 0 6px var(--gold)}.stop small{display:block;color:var(--gold);height:15px;font-size:12px;letter-spacing:-1px}
+.ctl{display:flex;gap:8px;margin-bottom:12px}.ctl .btn{flex:1;font-weight:700}.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--qing);border-color:var(--qing);color:#fff}:root[data-theme=dark] .btn.pri{color:#101623}
+.yr{display:inline-block;font-weight:800;font-size:24px;color:var(--c)}.who{display:inline-block;margin-left:8px;font-size:14px;font-weight:700;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:0 10px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px}.opt.no{border-color:var(--no);background:var(--nob)}.opt.ok{border-color:var(--ok);background:var(--okb)}
+.chain{margin:10px 0;display:grid;gap:4px}.chain div{border-left:5px solid var(--c);background:var(--bg);border-radius:0 10px 10px 0;padding:6px 12px}.chain b:first-child{color:var(--c);margin-right:6px}
+.chain span{justify-self:center;color:var(--muted);line-height:1}
+.mem{background:var(--goldb);border-radius:10px;padding:6px 12px;margin:8px 0}
+.trap{border:2px dashed var(--no);border-radius:12px;padding:10px 12px;margin-top:12px}.trap h3{margin:0 0 6px;font-size:16px;color:var(--no)}
+.sen{display:flex;flex-wrap:wrap;gap:6px}.seg{padding:5px 9px;border-radius:9px}.seg.no{opacity:.45}.seg.hit{border-color:var(--ok);background:var(--okb)}.seg s{color:var(--no)}
+.msg{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:16px}.msg.ok{background:var(--okb)}.msg.no{background:var(--nob)}.msg:empty{display:none}
+.pool{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:12px}.ev{text-align:left}.shake{animation:sh .3s}
+.done{counter-reset:n;display:grid;gap:6px;margin-top:12px}.done div{border-left:6px solid var(--c);background:var(--bg);border-radius:0 10px 10px 0;padding:6px 12px}.done b{color:var(--c);margin-right:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cols>div{display:grid;gap:8px;align-content:start}.pair{text-align:left;font-size:16px;padding:8px 10px}
+.pair.sel{border-color:var(--qing);box-shadow:0 0 0 2px var(--qing)}.pair.ok{border-color:var(--ok);background:var(--okb)}
+.score{font-weight:700;color:var(--gold)}.fin{text-align:center;font-size:19px;font-weight:700;padding:14px 0 4px}
+.home{display:inline-block;padding:8px 0;color:var(--muted);font-size:15px}.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.more a{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none}
+footer{color:var(--muted);font-size:14px;margin-top:22px}
+[hidden]{display:none!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.castle{cursor:pointer}.castle.new .ico{animation:pop .5s;transform-box:fill-box;transform-origin:center}
+.zone{transition:fill .6s,opacity .6s}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.map{max-width:290px;margin:0 auto;width:100%}nav{grid-template-columns:1fr 1fr 1fr}h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cap{min-height:32px;font-size:15px;font-weight:700;padding:4px 4px 0}.ex{font-size:13px;color:var(--muted);margin-left:8px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sets .btn[aria-pressed=true]{border-color:var(--qing);color:var(--qing);font-weight:700}
+.big{font-size:21px;font-weight:700;text-align:center;border:3px solid var(--gold);background:var(--goldb);border-radius:14px;padding:18px 12px;margin:10px 0}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:start}.bk{width:100%;font-weight:700;padding:12px 6px}.in{display:grid;gap:5px;margin-top:8px}.in div{background:var(--okb);border-radius:8px;padding:4px 10px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../index.html">← 回學習小站</a>
+<header><h1>🧭 會動的時間線：清帝國時期的臺灣</h1><button class="ic" id="theme" aria-label="切換深淺色">🌓</button></header>
+<p class="sub">五下社會第二單元。先猜接下來發生什麼，再看地圖怎麼變，最後點出句子裡被偷換的地方。★＝第一次就答對，☆＝多試幾次才答對。</p>
+<nav role="tablist">
+ <button role="tab" data-t="walk">🚢 走時間線</button><button role="tab" data-t="sort">🔢 排順序</button><button role="tab" data-t="cls">🗂️ 分一分</button>
+ <button role="tab" data-t="trap">🪤 抓陷阱</button><button role="tab" data-t="link">🔗 連因果</button>
+</nav>
+
+<section id="walk">
+ <div class="rail" id="rail" aria-label="時間線"></div>
+ <div class="grid">
+  <div class="card map"><svg id="map" viewBox="0 0 388 390" role="img" aria-label="臺灣地圖，顯示事件發生的地方"></svg>
+   <div class="cap" id="cap" aria-live="polite"></div><div class="leg">藍色是清帝國主要管理的地方，紫色虛線是隔開漢人和山區原住民族的界線；1875 年以後，漢人也進入山區和東部。位置是示意，不是精確的地圖。</div></div>
+  <div><div class="card" id="panel" aria-live="polite"></div>
+   <div class="ctl" style="margin-top:12px"><button class="btn" id="prev">◀ 上一站</button><button class="btn" id="replay">🔁 重看路線</button><button class="btn pri" id="next">下一站 ▶</button></div></div>
+ </div>
+</section>
+
+<section id="sort" hidden><div class="card"><h2>🔢 從最早的開始，一個一個點</h2><p class="sub">每次抽 6 件事。點錯會搖一搖，還會給你下一件事的線索。</p>
+ <div class="done" id="sDone"></div><div class="pool" id="sPool"></div><div class="msg" id="sMsg"></div><div class="fin" id="sFin"></div><button class="btn pri" id="sNew">換一組</button></div></section>
+
+<section id="cls" hidden><div class="card"><h2>🗂️ 容易搞混的，分一分</h2><p class="sub">先選一組，再把卡片放進對的一邊。放錯的卡片等一下會再出現。</p>
+ <div class="sets" id="cSets"></div><div class="score" id="cScore"></div><div class="big" id="cCard"></div><div class="bks" id="cBks"></div><div class="msg" id="cMsg"></div><div class="fin" id="cFin"></div><button class="btn pri" id="cNew">再玩一次</button></div></section>
+
+<section id="trap" hidden><div class="card"><h2>🪤 哪裡被偷換了？點那一塊</h2><p class="sub">每句話都有一個地方是錯的，找出來，再說說看對的是什麼。先前點錯過的句子會優先出現。</p>
+ <div class="score" id="tScore"></div><div id="tBox"></div><div class="msg" id="tMsg"></div><div class="ctl" style="margin-top:12px"><button class="btn pri" id="tNext">下一句 ▶</button></div></div></section>
+
+<section id="link" hidden><div class="card"><h2>🔗 因為……所以……</h2><p class="sub">先點左邊的原因，再點右邊的結果。記得原因，年代就不用死背。</p>
+ <div class="cols"><div id="lA"></div><div id="lB"></div></div><div class="msg" id="lMsg"></div><div class="fin" id="lFin"></div><button class="btn pri" id="lNew">換一組</button></div></section>
+
+<div class="more"><a href="g5-timeline-voyages.html">⛵ 上一段：大航海時代</a><a href="g5-timeline-japan.html">🚩 下一段：日本統治與爭取權利</a></div>
+<footer>句子與題目皆為自編，依國小五年級社會課程的觀念整理。<br>進度存在這台裝置的瀏覽器。📎 標記的年代是課外補充，不用背。<button class="btn" id="reset" style="font-size:13px;padding:2px 10px">清除進度</button></footer>
+</div>
+<script>
+(function () {
+  if (window.SFX) return;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
+  try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+
+  function play(type) {
+    if (!on) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var now = ctx.currentTime;
+      var tone = function (f, s, d, w, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
+        g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + s); o.stop(now + s + d + 0.02);
+      };
+      if (type === "tap") tone(740, 0, 0.05, "triangle", 0.05);
+      else if (type === "ok") { tone(523, 0, 0.11); tone(659, 0.08, 0.16); }
+      else if (type === "no") { tone(220, 0, 0.14, "triangle", 0.08); tone(180, 0.1, 0.16, "triangle", 0.07); }
+      else if (type === "win") { tone(523, 0, 0.11); tone(659, 0.09, 0.11); tone(784, 0.18, 0.14); tone(1046, 0.3, 0.25); }
+    } catch (e) {}
+  }
+
+  window.SFX = {
+    tap: function () { play("tap"); },
+    ok: function () { judged = true; play("ok"); },
+    no: function () { judged = true; play("no"); },
+    judge: function (ok) { ok ? window.SFX.ok() : window.SFX.no(); },
+    win: function () { judged = true; setTimeout(function () { play("win"); }, 280); }
+  };
+
+  var SEL = 'button, [role="button"], .opt, .btn, .tab, summary, a.go, input[type="checkbox"], input[type="radio"], select';
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!t || t.id === "sfx-toggle") return;
+    judged = false;
+    setTimeout(function () { if (!judged) play("tap"); judged = false; }, 0);
+  }, true);
+
+  function addToggle() {
+    if (document.getElementById("sfx-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "sfx-toggle"; b.type = "button";
+    b.setAttribute("aria-label", "音效開關");
+    b.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;width:40px;height:40px;border-radius:50%;" +
+      "border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.18);font-size:19px;line-height:1;" +
+      "cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+    var paint = function () { b.textContent = on ? "🔊" : "🔇"; b.title = on ? "音效：開（點一下關閉）" : "音效：關（點一下開啟）"; };
+    paint();
+    b.onclick = function () {
+      on = !on; paint();
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) play("tap");
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addToggle);
+  else addToggle();
+})();
+
+</script>
+<script>
+(function(){"use strict";
+var D={"W":{"q":["清帝國的統治","--qing"],"m":["漢人移民","--zh"],"f":["外國人來了","--nl"]},"FEAT":[{"k":"area","p":[[121.62,25.4],[121.64,24.98],[121.3,24.85],[120.95,24.5],[120.76,24.1],[120.68,23.7],[120.52,23.2],[120.52,22.7],[120.66,22.3],[118.9,22.0],[118.9,25.4]],"a":0,"c":"--qing","o":0.42},{"k":"line","p":[[121.64,24.98],[121.3,24.85],[120.95,24.5],[120.76,24.1],[120.68,23.7],[120.52,23.2],[120.52,22.7],[120.66,22.3]],"a":2,"b":9,"c":"--es","d":1},{"k":"area","p":[[118.8,25.6],[123,25.6],[123,21.7],[118.8,21.7]],"a":9,"c":"--qing","o":0.22},{"k":"line","p":[[121.74,25.13],[121.52,25.05],[121.2,24.95],[120.97,24.8]],"a":12,"c":"--ink"}],"CAUSE":[["清帝國怕臺灣又變成反清基地","限制漢人來臺"],["福建和廣東人多地少","很多人冒險渡海"],["只靠下雨，種稻的水不夠","施世榜蓋八堡圳"],["官員腐敗、亂收稅","朱一貴帶領人民反抗"],["移民搶土地、搶水、習慣又不同","發生械鬥"],["清帝國打輸英國和法國","開放四個港口"],["茶葉和樟腦產在北部","經濟重心往北移"],["日本出兵攻打牡丹社","沈葆楨來加強防守"],["法軍侵擾基隆、淡水和澎湖","隔年臺灣建省"],["漢人進入山區開墾和採樟腦","和原住民族的衝突變多"]],"CLS":[["開港前，還是開港後？",["開港前","開港後"],[["一府二鹿三艋舺最熱鬧",0,"三個港口都靠和中國做生意興起。"],["主要和中國做買賣",0,"清帝國還沒開放外國商人來。"],["從中國買藥材、布匹、五金",0,"拿稻米和蔗糖去換日用品。"],["烏龍茶賣到紐約",1,"1869 年，由陶德和李春生推廣。"],["外國商人開設洋行",1,"港口開放，外國商人才能來。"],["鴉片大量賣進來",1,"這是開港後的進口商品。"],["大稻埕靠茶葉熱鬧起來",1,"茶葉產在北部丘陵。"],["傳教士幫人看病、辦學校",1,"馬雅各和馬偕都是開港後來的。"]]],["沈葆楨，還是劉銘傳？",["沈葆楨","劉銘傳"],[["處理牡丹社事件",0,"1874 年，對手是日本。"],["億載金城",0,"在安平，臺灣第一座西式炮臺。"],["增設臺北府",0,"為了加強管理北部。"],["蓋恆春城",0,"日軍就是從南部登陸的。"],["防守清法戰爭",1,"1884 年，對手是法國。"],["第一任巡撫",1,"1885 年臺灣建省。"],["基隆到新竹的鐵路",1,"現代化的交通建設。"],["電報線和新式郵政",1,"讓消息傳得更快。"]]],["馬雅各，還是馬偕？",["馬雅各（南）","馬偕（北）"],[["從英國來",0,"馬偕是從加拿大來的。"],["在看西街開醫館",0,"看西街在臺南。"],["曾經被趕出臺南",0,"先到打狗，後來才回來。"],["從加拿大來",1,"他在臺灣住了快三十年。"],["幫人拔牙",1,"很多人因為牙不痛了而信任他。"],["創辦淡水女學堂",1,"當時女生很少能讀書。"]]]],"EV":[{"y":"1684","w":"q","i":"📜","k":"臺灣納入清帝國版圖，漢人來臺受限制","q":"打敗鄭氏政權後，清帝國對想來臺灣的漢人是什麼態度？","o":["鼓勵：來的人都送一塊田","不管：誰想來都可以","限制：要批准、要查船、不能帶家人"],"why":"鄭氏政權曾經用臺灣當反清的基地，清帝國很不放心。","what":"1683 年施琅攻下臺灣，隔年臺灣納入版圖，同時限制漢人來臺。","so":"家鄉的田不夠分，還是有很多人偷偷坐船過來。","m":"一個「怕」字：怕反清，所以限制。","t":"想來臺灣的漢人|要先通過許可和查船，|因為清帝國擔心|*臺灣的人口太少","r":"臺灣又有人反抗","x":"人口太少，應該多請人來才對。它怕的是再出現一個鄭氏政權。","h":"鄭氏政權剛結束。","path":{"i":"⛵","p":[[119.2,24.85],[119.45,24.0],[119.75,23.3],[120.0,23.03]]},"mk":[["府城","臺南",[120.2,22.98],"D"]],"a":2},{"y":"1719","ex":1,"w":"m","i":"💧","k":"施世榜蓋好八堡圳","q":"來開墾的人愈來愈多，種稻最需要解決什麼問題？","o":["水不夠穩定","沒有報紙","沒有火車"],"why":"種稻要很多水，只靠下雨常常不夠。","what":"施世榜花了十年，用裝石頭的竹籠（石笱）擋水，把濁水溪的水引到彰化的田。","so":"漢人的田變多，平埔族群的空間變小，有些人搬到埔里盆地。","m":"北瑠（新店溪）、中八（濁水溪）、南曹（高屏溪）。另外兩座比較晚蓋。","t":"八堡圳|引的是|*新店溪|的水","r":"濁水溪","x":"新店溪在北部，是瑠公圳的水源。八堡圳在彰化。","h":"和種田用的水有關。","path":{"i":"🚶","p":[[120.5,24.05],[120.72,24.05],[120.95,23.97]]},"mk":[["八堡圳","彰化，到今天還在灌溉",[120.53,23.86],"L"],["埔里盆地","有些平埔族群搬到這裡",[120.97,23.97],"R"]],"a":0},{"y":"1721","w":"q","i":"🦆","k":"朱一貴帶領人民反抗官府","q":"官員欺壓人民、亂收稅，日子過不下去時發生什麼事？","o":["大家都搬到日本","人民投票換掉官員","人民集體反抗官府"],"why":"官員腐敗，稅又不合理，人民告狀也沒有用。","what":"養鴨的朱一貴帶領大家起事，這就是「民變」。後來被清帝國平定。","so":"清帝國增設彰化縣、淡水廳，又畫設界線，加強管理。","m":"民變對「官府」，械鬥對「人民」。看跟誰打。","t":"平定朱一貴以後，|官府覺得地方太大管不到，|就|*把臺灣升為一省","r":"多設幾個行政區","x":"建省是一百六十多年以後，清法戰爭打完的事。","h":"和養鴨的人有關。","mk":[["朱一貴起事","高雄內門一帶",[120.45,22.95],"L"],["增設彰化縣","彰化",[120.54,24.08],"L"],["增設淡水廳","管理北部",[120.97,24.8],"L"]],"a":2},{"y":"1853","ex":1,"w":"m","i":"🏘️","k":"艋舺械鬥，輸的一方搬到大稻埕","q":"艋舺的兩群移民打了起來，輸的一方後來怎麼辦？","o":["搬到附近的大稻埕重新開始","全部回到福建","搬到山上打獵"],"why":"各群移民的語言、風俗不同，又搶碼頭和生意。","what":"艋舺發生械鬥，輸的一方搬到北邊的大稻埕。","so":"大稻埕有了人和商店，開港後靠賣茶更加熱鬧。","m":"艋舺打架，大稻埕長大。","t":"艋舺的械鬥，|是人民和|*官府|之間的衝突","r":"人民","x":"對手是官府的叫民變。械鬥兩邊都是老百姓。","h":"兩群移民在北部打了起來。","mk":[["艋舺","臺北市萬華區",[121.46,25.0],"L"],["大稻埕","臺北市大同區",[121.56,25.12],"R"]],"a":0},{"y":"1860 年代","s":"1860年代","w":"f","i":"🚢","k":"臺灣開放四個港口通商","q":"清帝國打輸英國和法國，被要求做什麼？","o":["關掉所有港口","開放港口做生意","把臺灣送給英國"],"why":"臺灣位置好、物產多，外國商人很想來。","what":"英國、法國發動戰爭，清帝國打輸，開放淡水、雞籠、安平、打狗四個港口。","so":"外國商人來開洋行，生意從「只和中國」變成「和全世界」。","m":"兩北兩南：淡水、雞籠；安平、打狗。","t":"開放通商的港口，|北部有淡水、雞籠，|南部有安平和|*鹿港","r":"打狗","x":"鹿港在中部，是開港「前」熱鬧的港口，不在四個裡面。","h":"外國船可以開進港口了。","path":{"i":"🚢","p":[[119.0,21.85],[119.5,22.5],[119.9,22.95]]},"mk":[["淡水","新北市淡水區",[121.4,25.17],"L"],["雞籠","基隆",[121.76,25.14],"R"],["安平","臺南市安平區",[120.14,23.0],"L"],["打狗","高雄",[120.28,22.62],"L"]],"a":1},{"y":"1865","ex":1,"w":"f","i":"🏥","k":"馬雅各在府城開醫館","q":"英國來的馬雅各想讓大家認識他，用了什麼方法？","o":["教大家種茶","替官府收稅","免費幫人看病"],"why":"開港以後，西方傳教士可以來臺灣。","what":"馬雅各在看西街開醫館，一邊看病一邊傳教，卻被誤會而趕走，先到打狗。","so":"後來大家接受了他，醫館也成為新樓醫院的前身。","m":"南馬雅各：英國人、臺南、看西街。","t":"在臺南看西街|開醫館的傳教士|是|*馬偕","r":"馬雅各","x":"馬偕在北部的淡水。先看地點，就知道是誰。","h":"有人在臺南幫人看病。","path":{"i":"🚶","p":[[120.2,22.97],[120.2,22.8],[120.28,22.64]]},"mk":[["看西街醫館","新樓醫院的前身",[120.2,23.0],"L"]],"a":2},{"y":"1869","w":"f","i":"🍵","k":"臺灣的烏龍茶，坐船去紐約","q":"陶德和李春生把哪一種臺灣特產賣到紐約？","o":["鹿皮","稻米","烏龍茶"],"why":"北部丘陵適合種茶，外國人又愛喝茶。","what":"英國商人陶德找李春生一起做茶的生意，把烏龍茶裝上船，直接開往紐約。","so":"茶葉和樟腦都產在北部，大稻埕、大溪熱鬧起來，經濟重心往北移。","m":"茶和樟腦在北部，錢和人就往北走。","t":"開港以後，|想靠茶葉賺錢的商人，|大多跑到|*南部的府城","r":"北部的大稻埕","x":"茶葉和樟腦都產在北部，賺錢的機會往北跑，人也跟著往北走。","h":"有一種喝的東西賣到很遠。","path":{"i":"🚢","p":[[121.35,25.25],[121.7,25.45],[122.3,25.35],[122.9,25.1]]},"mk":[["大稻埕","當時最大的茶葉市場",[121.53,25.06],"L"],["大溪","樟腦、茶葉的集散地",[121.29,24.85],"L"]],"a":2},{"y":"1872","ex":1,"w":"f","i":"🦷","k":"馬偕來到淡水","q":"留著黑鬍子的馬偕，最有名的是幫大家做什麼？","o":["剪頭髮","拔牙","算命"],"why":"馬偕從加拿大來，想在北部傳教。","what":"他幫人拔牙、看病，又創辦學校，連女生都能到淡水女學堂讀書。","so":"大家從害怕變成信任，西方的醫療和教育也在北部傳開。","m":"北馬偕：加拿大、淡水、拔牙、女學堂。","t":"馬偕|從|*英國|來到淡水傳教","r":"加拿大","x":"英國來的是馬雅各。兩個人名字像，國家和地點都不同。","h":"和拔牙的傳教士有關。","mk":[["淡水","馬偕的家，也是他長眠的地方",[121.4,25.17],"L"]],"a":1},{"y":"1874","w":"f","i":"⚔️","k":"牡丹社事件：日本出兵","q":"日本拿什麼事當藉口，派兵到臺灣南部？","o":["有琉球人在臺灣被殺","清帝國不肯開港","臺灣的茶葉太貴"],"why":"三年前，一船琉球人遇到風浪，漂到臺灣後有人被殺，日本拿這件事當藉口。","what":"日軍在南部上岸。清帝國派沈葆楨來談判，最後付了錢，日軍才走。","so":"沈葆楨蓋億載金城、恆春城，又增設臺北府，加強防守。","m":"74 沈、84 劉：剛好差十年。","t":"沈葆楨|來臺灣的時候，|要對付的是|*法國軍隊","r":"日本軍隊","x":"法國是十年後劉銘傳的對手。先看年代，再想對手是誰。","h":"日本第一次派兵來。","path":{"i":"⛵","p":[[122.95,24.6],[122.2,23.4],[121.4,22.1],[120.85,21.78],[120.6,21.95]]},"mk":[["牡丹社","屏東",[120.8,22.15],"R"],["億載金城","臺灣第一座西式炮臺",[120.15,22.98],"L"]],"a":0},{"y":"1875","ex":1,"w":"q","i":"🥾","k":"取消限制，開路進入山區","q":"外國盯上臺灣以後，清帝國對「進山開墾」改成什麼態度？","o":["鼓勵漢人進去","禁止得更嚴","請日本人去開墾"],"why":"日本出兵後，清帝國怕山區和東部被別人占走。","what":"廢除渡臺限制和界線，開通八通關古道，從西部走到東部。","so":"漢人進入山區，衝突變多，例如花蓮阿美族的大港口事件。","m":"古道是「橫」的，穿過中央山脈。","t":"從南投的竹山出發，|沿著八通關古道一直走，|最後會走到|*屏東的恆春","r":"東部的花蓮","x":"中央山脈把臺灣分成東西兩邊，最缺的是橫著走的路。","h":"界線被取消了。","path":{"i":"🥾","p":[[120.68,23.75],[120.95,23.52],[121.3,23.33]]},"mk":[["大港口","花蓮，阿美族的家鄉",[121.5,23.47],"R"]],"a":0},{"y":"1884","w":"f","i":"💥","k":"清法戰爭：法軍攻打北部和澎湖","q":"法國軍隊來了，清帝國派誰防守臺灣？","o":["劉銘傳","朱一貴","沈葆楨"],"why":"清帝國和法國在越南起衝突，戰火燒到臺灣。","what":"法軍侵擾基隆、淡水和澎湖，劉銘傳負責防守，又增建炮臺。","so":"清帝國更確定臺灣很重要，不能只當福建的一部分。","m":"「法」來「劉」守：基隆、淡水、澎湖。","t":"清法戰爭時，|法軍侵擾了基隆、淡水|和|*蘭嶼","r":"澎湖","x":"法軍想控制的是港口和航道，澎湖正好在臺灣海峽中間。","h":"歐洲國家的軍隊打到基隆。","path":{"i":"⛵","p":[[119.3,25.35],[120.4,25.5],[121.3,25.45],[121.75,25.3]]},"mk":[["二沙灣炮臺","基隆",[121.78,25.12],"D"],["淡水","新北市淡水區",[121.4,25.17],"L"],["澎湖","澎湖縣",[119.58,23.56],"D"]],"a":0},{"y":"1885","w":"q","i":"🏛️","k":"臺灣建省，劉銘傳當第一任巡撫","q":"打完清法戰爭的隔年，臺灣有什麼改變？","o":["變成法國的殖民地","從福建分出來，自己成為一省","恢復限制漢人來臺"],"why":"兩次外國出兵，讓清帝國知道臺灣要有自己的大官和經費。","what":"臺灣建省，劉銘傳是第一任巡撫。","so":"鐵路、電報線、新式學堂一項一項開始；為了採樟腦，也和泰雅族發生大嵙崁戰役。","m":"84 打、85 建省：打完才知道重要。","t":"臺灣建省，|是在|*牡丹社事件|結束後的隔年","r":"清法戰爭","x":"牡丹社事件在 1874 年，離建省還有十一年。","h":"臺灣的地位升高了。","mk":[["臺北府城","當時的行政中心，今天的臺北市",[121.51,25.04],"L"],["大嵙崁","桃園大溪",[121.33,24.78],"R"]],"a":1},{"y":"1893","ex":1,"w":"q","i":"🚂","k":"鐵路從基隆通到新竹","q":"清帝國時期的鐵路，從基隆蓋到哪裡就停了？","o":["花蓮","新竹","高雄"],"why":"運兵、運貨都要快，劉銘傳開始蓋鐵路。","what":"火車先通到臺北，後來再通到新竹。","so":"坐船、走路以外，多了一種又快又能載貨的方法。再往南的鐵路，要等日治時期才完成。","m":"清到新竹，日治到高雄。","t":"劉銘傳的建設，|有鐵路、電報線，|還有|*曹公圳","r":"新式學堂","x":"水圳是漢人移民時期就有的，不是現代化建設。","h":"和火車有關。","path":{"i":"🚂","p":[[121.74,25.13],[121.52,25.05],[121.2,24.95],[120.97,24.8]]},"mk":[["新竹","清帝國時期鐵路的終點",[120.97,24.8],"L"]],"a":1}],"MORE":[{"t":"開港以前，|臺灣賣到中國最多的是|*茶葉和樟腦","r":"稻米和蔗糖","x":"茶葉和樟腦是開港後才大量出口的。"},{"t":"外國商人|把|*樟腦|賣進臺灣，傷害人的健康","r":"鴉片","x":"樟腦是臺灣賣出去的，方向相反。"},{"t":"「一府二鹿三艋舺」|的「二鹿」，|在今天的|*屏東","r":"彰化","x":"就是彰化縣的鹿港鎮，有名的是不見天街。"},{"t":"清帝國時期的三大水圳|是瑠公圳、八堡圳和|*嘉南大圳","r":"曹公圳","x":"嘉南大圳在日治時期才蓋。"},{"t":"大港口事件|發生在花蓮，|站出來反抗的是|*排灣族","r":"阿美族","x":"排灣族的家鄉在南部。花蓮靠海的平地住著阿美族。"},{"t":"大嵙崁戰役|是為了開採|*煤礦|引起的","r":"樟腦","x":"樟樹長在泰雅族生活的山區。"},{"t":"億載金城|是沈葆楨蓋的，|位置在|*基隆","r":"臺南安平","x":"基隆的是二沙灣炮臺。"},{"t":"馬偕想讓女生也能讀書，|在|*臺南|開了一所女學堂","r":"淡水","x":"臺南是馬雅各的故事。馬偕的故事幾乎都在淡水。"},{"t":"水圳蓋好，稻田愈來愈多，|住在附近的平埔族群|*分到更多獵場","r":"能打獵的地方變少了","x":"土地就那麼多，這邊變成田，那邊的獵場就少了。"},{"t":"洋行|是|*清帝國的官員|開的商店","r":"外國商人","x":"「洋」就是從海外來的意思。"}]};
+var $=function(i){return document.getElementById(i)},KEY="soc52-02-timeline-site-v1",P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+P.g=P.g||{};P.t=P.t||{};P.miss=P.miss||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function ok(){if(window.SFX)SFX.ok()}function no(){if(window.SFX)SFX.no()}function win(){if(window.SFX)SFX.win()}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+var EV=D.EV,MORE=D.MORE,CAUSE=D.CAUSE,CLS=D.CLS,C={},W={};Object.keys(D.W).forEach(function(k){W[k]=D.W[k][0];C[k]="var("+D.W[k][1]+")"});
+function parse(t){return t.split("|").map(function(s){return s[0]==="*"?[s.slice(1),1]:[s,0]})}
+var NS="http://www.w3.org/2000/svg",map=$("map");
+function xy(p){return [(p[0]-118.8)*91.6,(25.6-p[1])*100]}
+function pts(a){return a.map(function(p){return xy(p).map(function(v){return v.toFixed(1)}).join(",")}).join(" ")}
+var TW=[[121.55,25.3],[122,25],[121.85,24.6],[121.6,24],[121.4,23.2],[121,22.6],[120.88,21.9],[120.7,22],[120.6,22.35],[120.28,22.6],[120.05,23.05],[120.15,23.6],[120.4,24.1],[120.8,24.7],[121.05,25.05]],
+ CN=[[118.7,25.7],[119.75,25.7],[119.4,25.25],[119.05,24.95],[118.7,24.55]];
+map.innerHTML='<defs><clipPath id="tw"><polygon points="'+pts(TW)+'"/></clipPath></defs><polygon points="'+pts(CN)+'" fill="var(--land)"/><text x="8" y="36" font-size="14" fill="var(--ink)">福建</text>'+
+ '<polygon points="'+pts(TW)+'" fill="var(--tw)"/><g id="feat" clip-path="url(#tw)"></g><polygon points="'+pts(TW)+'" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="71" cy="204" r="5" fill="var(--tw)" stroke="var(--ink)" stroke-width="1.5"/>'+
+ '<text x="380" y="330" text-anchor="end" font-size="13" fill="var(--muted)">太平洋</text><text x="380" y="24" text-anchor="end" font-size="13" fill="var(--muted)">往日本 ↗</text>'+
+ '<path id="route" fill="none" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><g id="mks"></g><text id="ship" font-size="25" text-anchor="middle" dominant-baseline="central" opacity="0"></text>';
+var raf=0;
+function feats(n){$("feat").innerHTML=D.FEAT.filter(function(f){return n>=f.a&&(f.b==null||n<f.b)}).map(function(f){var c="var("+f.c+")";
+ return f.k==="area"?'<polygon points="'+pts(f.p)+'" fill="'+c+'" opacity="'+f.o+'"/>':'<polyline points="'+pts(f.p)+'" fill="none" stroke="'+c+'" stroke-width="3.5"'+(f.d?' stroke-dasharray="8 5"':'')+'/>'}).join("")}
+var OFF={L:[-11,5,"end"],R:[11,5,"start"],U:[0,-11,"middle"],D:[0,23,"middle"]};
+function marks(n){var g=$("mks");g.innerHTML="";$("cap").textContent=n>=0&&EV[n].mk?"📍 點地圖上的圓點，看那裡是什麼地方。":n>=0?"📍 "+EV[n].cap:"";var seen={};
+ if(n>=0&&EV[n].mk)EV[n].mk.forEach(function(m){seen[m[0]]=1});
+ for(var i=0;i<=n;i++)(EV[i].mk||[]).forEach(function(m){if(i<n){if(seen[m[0]])return;seen[m[0]]=1}var q=xy(m[2]),now=i===n,o=OFF[m[3]],c=C[EV[i].w],e=document.createElementNS(NS,"g");
+  e.setAttribute("class","castle"+(now?" new":""));e.setAttribute("tabindex","0");e.setAttribute("role","button");e.setAttribute("aria-label",m[0]+"："+m[1]);
+  e.innerHTML='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(now?16:9)+'" fill="transparent"/><circle class="ico" cx="'+q[0]+'" cy="'+q[1]+'" r="'+(now?7:3.5)+'" fill="'+c+'" stroke="var(--paper)" stroke-width="'+(now?2.5:1.2)+'"/>'+
+   (now?'<text x="'+(q[0]+o[0])+'" y="'+(q[1]+o[1])+'" text-anchor="'+o[2]+'" font-size="14.5" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">'+m[0]+'</text>':'');
+  function f(){$("cap").textContent="📍 "+m[0]+" → "+m[1]}e.onclick=f;e.onkeydown=function(v){if(v.key==="Enter"||v.key===" "){v.preventDefault();f()}};g.insertBefore(e,now?null:g.firstChild)})}
+function draw(i,shown){var n=shown?i:i-1;feats(n);marks(n);sail(shown?EV[i]:null)}
+function sail(e){cancelAnimationFrame(raf);var r=$("route"),s=$("ship");if(!e||!e.path){r.removeAttribute("d");s.setAttribute("opacity",0);return}
+ var a=e.path.p.map(xy);r.setAttribute("d","M"+a.map(function(p){return p.join(" ")}).join(" L"));r.setAttribute("stroke",C[e.w]);s.textContent=e.path.i;s.setAttribute("opacity",1);
+ var L=r.getTotalLength(),t0=0;function put(f){var p=r.getPointAtLength(L*f);s.setAttribute("x",p.x);s.setAttribute("y",p.y-8)}
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||document.hidden){put(1);return}
+ put(0);raf=requestAnimationFrame(function step(t){t0=t0||t;var f=Math.min(1,(t-t0)/2200);put(f);if(f<1)raf=requestAnimationFrame(step)})}
+var cur=0;
+function stars(i){return (P.g[i]?(P.g[i]===2?"★":"☆"):"")+(P.t[i]?(P.t[i]===2?"★":"☆"):"")}
+function rail(){var r=$("rail");r.innerHTML="";EV.forEach(function(e,i){var b=el("button","stop"+(i===cur?" cur":""),'<b>'+(P.g[i]?e.i:"？")+'</b>'+(e.s||e.y)+'<small>'+stars(i)+'</small>');
+ b.style.setProperty("--c",P.g[i]?C[e.w]:"var(--line)");b.setAttribute("aria-label",e.y+(P.g[i]?" "+e.k:" 還沒猜"));b.onclick=function(){go(i)};r.appendChild(b)});
+ var c=r.children[cur];r.scrollLeft=c.offsetLeft-r.clientWidth/2+c.clientWidth/2}
+function go(i){cur=Math.max(0,Math.min(EV.length-1,i));rail();panel();draw(cur,!!P.g[cur]);$("prev").disabled=cur===0;$("next").disabled=cur===EV.length-1;$("replay").disabled=!(P.g[cur]&&EV[cur].path)}
+function panel(){var e=EV[cur],p=$("panel");p.style.setProperty("--c",C[e.w]);p.innerHTML="";
+ if(!P.g[cur]){p.appendChild(el("div","",'<span class="yr">'+e.y+(/\d$/.test(e.y)?" 年":"")+'</span>'+(e.ex?'<span class="ex">📎 課外年代，不用背</span>':'')+''));p.appendChild(el("h2","","🔮 猜一猜："+e.q));var first=true;
+  e.o.forEach(function(t,k){var b=el("button","opt",t);b.onclick=function(){if(k===e.a){ok();b.classList.add("ok");P.g[cur]=first?2:1;save();go(cur)}else{first=false;no();b.classList.add("no");b.disabled=true}};p.appendChild(b)});return}
+ p.appendChild(el("div","",'<span class="yr">'+e.y+(/\d$/.test(e.y)?" 年":"")+'</span>'+(e.ex?'<span class="ex">📎 課外年代，不用背</span>':'')+'<span class="who">'+W[e.w]+'</span>'));
+ p.appendChild(el("h2","",e.i+" "+e.k));
+ p.appendChild(el("div","chain",'<div><b>為什麼</b>'+e.why+'</div><span>▼</span><div><b>發生</b>'+e.what+'</div><span>▼</span><div><b>結果</b>'+e.so+'</div>'));
+ p.appendChild(el("div","mem","🧠 "+e.m));
+ var t=el("div","trap","<h3>🪤 小心陷阱：這句話有一塊被換掉了，點出來</h3>"),i=cur;
+ if(P.t[i])t.appendChild(sentence(e,true));
+ t.appendChild(P.t[i]?el("div","msg ok","✅ 正確是「<b>"+e.r+"</b>」。"+e.y0):sentence(e,false,function(f){P.t[i]=f?2:1;if(!f)P.miss[e.t]=1;save();rail();panel();if(EV.every(function(_,k){return P.g[k]&&P.t[k]}))win()}));
+ p.appendChild(t)}
+function sentence(e,solved,cb){var box=el("div","sen"),first=true;parse(e.t).forEach(function(s){var b=el("button","seg"+(solved&&s[1]?" hit":""),solved&&s[1]?"<s>"+s[0]+"</s> → "+e.r:s[0]);
+ if(solved)b.disabled=true;else b.onclick=function(){if(s[1]){ok();b.className="seg hit";b.innerHTML="<s>"+s[0]+"</s> → "+e.r;[].forEach.call(box.children,function(x){x.disabled=true});cb(first)}else{first=false;no();b.classList.add("no");b.disabled=true}};box.appendChild(b)});return box}
+$("prev").onclick=function(){go(cur-1)};$("next").onclick=function(){go(cur+1)};$("replay").onclick=function(){sail(EV[cur])};
+var sq=[],sn=0,sbad=0;
+function newSort(){var a=shuf(EV.map(function(_,i){return i})).slice(0,6);sq=a.slice().sort(function(x,y){return x-y});sn=0;sbad=0;$("sDone").innerHTML="";$("sPool").innerHTML="";$("sMsg").textContent="";$("sMsg").className="msg";$("sFin").textContent="";
+ a.forEach(function(i){var e=EV[i],b=el("button","ev",e.i+" "+e.k);b.onclick=function(){if(i===sq[sn]){sn++;ok();b.remove();var d=el("div","","<b>"+e.y+"</b>"+e.k);d.style.setProperty("--c",C[e.w]);$("sDone").appendChild(d);$("sMsg").textContent="";
+   if(sn===6){win();$("sFin").textContent=sbad?"排好了！點錯 "+sbad+" 次，再換一組試試。":"🏆 一次都沒錯！"}}
+  else{sbad++;no();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("sMsg").className="msg no";$("sMsg").textContent="還有更早的。線索："+EV[sq[sn]].h}};$("sPool").appendChild(b)})}
+$("sNew").onclick=newSort;
+var tq=[],tn=0,tok=0,ALL=EV.concat(MORE);
+ALL.forEach(function(e){e.y0=e.x});
+function newTrap(){var m=shuf(ALL.filter(function(e){return P.miss[e.t]})),r=shuf(ALL.filter(function(e){return !P.miss[e.t]}));tq=shuf(m.slice(0,5).concat(r).slice(0,8));tn=0;tok=0;showTrap()}
+function showTrap(){var e=tq[tn],m=$("tMsg"),n=$("tNext");$("tBox").innerHTML="";m.innerHTML="";m.className="msg";$("tScore").textContent="第 "+(tn+1)+" / "+tq.length+" 句　一次點對 "+tok+" 句";n.disabled=true;n.textContent=tn===tq.length-1?"看結果":"下一句 ▶";
+ $("tBox").appendChild(sentence(e,false,function(f){if(f){tok++;delete P.miss[e.t]}else P.miss[e.t]=1;save();m.className="msg ok";m.innerHTML="✅ 正確是「<b>"+e.r+"</b>」。"+e.y0;n.disabled=false}))}
+$("tNext").onclick=function(){if(tn>=tq.length){newTrap();return}tn++;if(tn<tq.length)showTrap();else{win();$("tBox").innerHTML='<div class="fin">8 句裡一次點對 '+tok+' 句'+(tok===8?" 🏆":"。點錯的句子，下一輪會再出現。")+'</div>';$("tMsg").innerHTML="";$("tScore").textContent="";this.textContent="再來 8 句"}};
+var sel=null,lleft=0;
+function newLink(){var a=shuf(CAUSE).slice(0,5);lleft=5;sel=null;$("lA").innerHTML="";$("lB").innerHTML="";$("lMsg").innerHTML="";$("lMsg").className="msg";$("lFin").textContent="";
+ a.forEach(function(c){var b=el("button","pair","因為 "+c[0]);b.onclick=function(){[].forEach.call($("lA").children,function(x){x.classList.remove("sel")});b.classList.add("sel");sel=[c,b]};$("lA").appendChild(b)});
+ shuf(a).forEach(function(c){var b=el("button","pair","所以 "+c[1]);b.onclick=function(){var m=$("lMsg");if(!sel){m.className="msg no";m.textContent="先點左邊的一個原因。";return}
+  if(sel[0]===c){ok();[b,sel[1]].forEach(function(x){x.classList.remove("sel");x.classList.add("ok");x.disabled=true});m.className="msg ok";m.textContent="✅ 因為"+c[0]+"，所以"+c[1]+"。";sel=null;if(!--lleft){win();$("lFin").textContent="🏆 全部連起來了！試著用自己的話說一遍。"}}
+  else{no();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");m.className="msg no";m.textContent="這兩件事接不起來。想想：誰做的？為了解決什麼問題？"}};$("lB").appendChild(b)})}
+$("lNew").onclick=newLink;
+var ci=0,cq=[],cok=0,cmiss={};
+CLS.forEach(function(c,i){var b=el("button","btn",c[0]);b.onclick=function(){newCls(i)};$("cSets").appendChild(b)});
+function newCls(i){ci=i;var c=CLS[i];cq=shuf(c[2]);cok=0;cmiss={};[].forEach.call($("cSets").children,function(b,k){b.setAttribute("aria-pressed",k===i)});$("cMsg").innerHTML="";$("cMsg").className="msg";$("cFin").textContent="";$("cBks").innerHTML="";$("cCard").hidden=false;
+ c[1].forEach(function(n,k){var d=el("div"),b=el("button","btn bk",n),box=el("div","in");b.onclick=function(){put(k,box,b)};d.appendChild(b);d.appendChild(box);$("cBks").appendChild(d)});show()}
+function show(){var n=CLS[ci][2].length;$("cScore").textContent="放好 "+(n-cq.length)+" / "+n+"　一次放對 "+cok;if(cq.length)$("cCard").textContent=cq[0][0]}
+function put(k,box,b){if(!cq.length)return;var x=cq.shift(),m=$("cMsg");if(x[1]===k){ok();if(!cmiss[x[0]])cok++;box.appendChild(el("div","",x[0]));m.className="msg ok";m.textContent="✅ "+x[0]+"："+x[2]}
+ else{no();cmiss[x[0]]=1;cq.push(x);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");m.className="msg no";m.textContent="「"+x[0]+"」不在這一邊。"+x[2]+(cq.length>1?"等一下會再出現。":"")}
+ show();if(!cq.length){win();$("cCard").hidden=true;var n=CLS[ci][2].length;$("cFin").textContent=cok===n?"🏆 全部一次放對！":"完成！一次放對 "+cok+" / "+n+" 張，再玩一次試試。"}}
+$("cNew").onclick=function(){newCls(ci)};
+function tab(t){["walk","sort","cls","trap","link"].forEach(function(k){$(k).hidden=k!==t});[].forEach.call(document.querySelectorAll("nav button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});if(t==="walk")go(cur)}
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
+function theme(v){document.documentElement.dataset.theme=v}
+theme(P.th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("theme").onclick=function(){P.th=document.documentElement.dataset.theme==="dark"?"light":"dark";theme(P.th);save()};
+$("reset").onclick=function(){if(confirm("確定要清除時間線的進度嗎？")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+newSort();newTrap();newLink();newCls(0);
+for(var f=0;f<EV.length&&P.g[f]&&P.t[f];f++);cur=Math.min(f,EV.length-1);tab("walk");
+})();
+</script>
+</body>
+</html>
