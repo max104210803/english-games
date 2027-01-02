@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電流會生磁｜電流的磁效應 3D 動畫（含進階）</title>
+<!-- 電流的磁效應觀念動畫（基礎 6 幕＋進階 3 幕＋整理）：厄斯特的發現、直導線的同心圓磁場與安培右手定則、磁針往哪邊偏（北上東）、導線東西向、線圈像棒形磁鐵、電磁鐵；進階 磁場和電流成正比、和距離成反比，兩條導線的磁場相加，偏轉角；另有「自己試」（導線方向、電流大小、磁針位置）與 6 題自編例題。手只是示意；線圈外面的磁力線用「兩端當成磁極」的簡化模型，只表示方向和疏密。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目皆自編，方向與數字驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#vbtn{position:absolute;right:10px;top:10px;padding:7px 13px;font-size:15px;line-height:1.2;border-radius:999px;background:rgba(16,19,26,.8);color:#e9edf3;border:1px solid rgba(255,255,255,.35)}#vbtn[aria-pressed=true]{background:#e9edf3;color:#10131a}
+@media(max-width:760px){#vbtn{right:5px;top:5px;padding:3px 9px;font-size:11px;min-height:0;min-width:0}}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5em 1fr 6.2em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+#ex{margin-top:30px}#ex h2{font-size:1.25rem;margin:0 0 6px}.ex{margin:12px 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.ex h3{margin:0 0 6px;font-size:1rem;color:#cbb0ff}.ex .q{margin:0 0 8px;line-height:1.7}.ex ol{margin:0 0 8px;padding-left:1.5em}.ex li{margin:5px 0;color:#9fe8b8;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="電流會生磁">電流會生磁</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><a class="home" href="#ex" data-t="例題">例題</a><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button><button id="vbtn" aria-pressed="false">🔈 語音旁白：關</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false">🔈 語音旁白：關</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="電流方向">電流方向</span> <input id="iP" type="range" min="0" max="3" step="1" value="0"><output id="oP"></output></label>
+    <label><span data-t="電流大小">電流大小</span> <input id="iK" type="range" min="0" max="6" step="1" value="2"><output id="oK"></output></label>
+    <label><span data-t="磁針位置">磁針位置</span> <input id="iS" type="range" min="0" max="1" step="1" value="1"><output id="oS"></output></label>
+    <p class="hint" data-t="假設電流 1 安培時，磁針那裡的電流磁場剛好和地球磁場一樣大。拉動滑桿，看磁針往哪邊偏、偏幾度。再把導線改成東西向，把電流加大試試看。"></p>
+  </div>
+  <div id="info"></div>
+</div>
+<section id="ex">
+<h2 data-t="例題：一步一步解">例題：一步一步解</h2>
+<p class="hint" data-t="先自己算，再按「看下一步」對答案。題目和數字都是自編的。">先自己算，再按「看下一步」對答案。題目和數字都是自編的。</p>
+<div class="ex"><h3 data-t="例題 1｜鉛直導線旁邊的磁針">例題 1｜鉛直導線旁邊的磁針</h3><p class="q" data-t="一條鉛直的導線，電流由下往上流，而且電流很大（不考慮地球磁場）。(1) 磁針放在導線的東邊，N 極指向哪裡？(2) 磁針改放在導線的西邊，N 極指向哪裡？">一條鉛直的導線，電流由下往上流，而且電流很大（不考慮地球磁場）。(1) 磁針放在導線的東邊，N 極指向哪裡？(2) 磁針改放在導線的西邊，N 極指向哪裡？</p><ol><li hidden data-t="右手握住導線，拇指向上，四指彎曲的方向就是磁場方向。從上面往下看，是逆時針繞。">右手握住導線，拇指向上，四指彎曲的方向就是磁場方向。從上面往下看，是逆時針繞。</li><li hidden data-t="(1) 逆時針繞到東邊的時候，正在往北走，所以 N 極指向北。">(1) 逆時針繞到東邊的時候，正在往北走，所以 N 極指向北。</li><li hidden data-t="(2) 西邊和東邊的方向相反，所以 N 極指向南。">(2) 西邊和東邊的方向相反，所以 N 極指向南。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 2｜先找電流方向">例題 2｜先找電流方向</h3><p class="q" data-t="一條導線南北向，架在磁針的正上方。電池的正極接在導線的北端，負極接在南端。(1) 導線裡的電流向哪裡流？(2) 磁針的 N 極往哪邊偏？(3) 把電池反接，磁針往哪邊偏？">一條導線南北向，架在磁針的正上方。電池的正極接在導線的北端，負極接在南端。(1) 導線裡的電流向哪裡流？(2) 磁針的 N 極往哪邊偏？(3) 把電池反接，磁針往哪邊偏？</p><ol><li hidden data-t="(1) 電流從正極流出來，所以在導線裡由北端流向南端：電流向南。">(1) 電流從正極流出來，所以在導線裡由北端流向南端：電流向南。</li><li hidden data-t="(2) 磁針在導線的下方。口訣「北上東」改了兩個條件（電流向南、磁針在下），結果不變：往東偏。">(2) 磁針在導線的下方。口訣「北上東」改了兩個條件（電流向南、磁針在下），結果不變：往東偏。</li><li hidden data-t="(3) 反接以後電流向北，只改了一個條件（磁針在下），所以往西偏。">(3) 反接以後電流向北，只改了一個條件（磁針在下），所以往西偏。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 3｜進階：比磁場強弱">例題 3｜進階：比磁場強弱</h3><p class="q" data-t="一條很長的直導線通有 2 安培的電流，距離導線 3 公分的地方磁場大小是 B。(1) 距離 6 公分的地方，磁場是多少？(2) 電流改成 6 安培，距離 3 公分的地方是多少？(3) 電流 6 安培、距離 9 公分的地方是多少？">一條很長的直導線通有 2 安培的電流，距離導線 3 公分的地方磁場大小是 B。(1) 距離 6 公分的地方，磁場是多少？(2) 電流改成 6 安培，距離 3 公分的地方是多少？(3) 電流 6 安培、距離 9 公分的地方是多少？</p><ol><li hidden data-t="直導線的磁場和電流成正比、和距離成反比，所以比「電流 ÷ 距離」。原來是 2 ÷ 3。">直導線的磁場和電流成正比、和距離成反比，所以比「電流 ÷ 距離」。原來是 2 ÷ 3。</li><li hidden data-t="(1) 距離變 2 倍，磁場剩 1/2：B/2。">(1) 距離變 2 倍，磁場剩 1/2：B/2。</li><li hidden data-t="(2) 電流變 3 倍，磁場變 3 倍：3B。">(2) 電流變 3 倍，磁場變 3 倍：3B。</li><li hidden data-t="(3) 電流 3 倍、距離也 3 倍，6 ÷ 9 ＝ 2 ÷ 3，剛好和原來一樣：B。">(3) 電流 3 倍、距離也 3 倍，6 ÷ 9 ＝ 2 ÷ 3，剛好和原來一樣：B。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 4｜進階：偏轉角">例題 4｜進階：偏轉角</h3><p class="q" data-t="南北向的導線通電以後，導線上方的磁針偏了 45°。(1) 這時候電流磁場和地球磁場哪個大？(2) 把電流加到 2 倍，磁針會偏 90° 嗎？(3) 電流不變，把磁針拿高，到導線的距離變成 2 倍，偏轉角變大還是變小？">南北向的導線通電以後，導線上方的磁針偏了 45°。(1) 這時候電流磁場和地球磁場哪個大？(2) 把電流加到 2 倍，磁針會偏 90° 嗎？(3) 電流不變，把磁針拿高，到導線的距離變成 2 倍，偏轉角變大還是變小？</p><ol><li hidden data-t="磁針指向地球磁場（向北）和電流磁場（向東或向西）合起來的方向。">磁針指向地球磁場（向北）和電流磁場（向東或向西）合起來的方向。</li><li hidden data-t="(1) 偏 45° 剛好在正中間，表示兩個磁場一樣大。">(1) 偏 45° 剛好在正中間，表示兩個磁場一樣大。</li><li hidden data-t="(2) 不會。電流磁場變成地球磁場的 2 倍，合起來的方向大約偏 63°。只要地球磁場還在，就到不了 90°。">(2) 不會。電流磁場變成地球磁場的 2 倍，合起來的方向大約偏 63°。只要地球磁場還在，就到不了 90°。</li><li hidden data-t="(3) 距離 2 倍，電流磁場剩 1/2，變成地球磁場的一半，偏轉角變小，大約 27°。">(3) 距離 2 倍，電流磁場剩 1/2，變成地球磁場的一半，偏轉角變小，大約 27°。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 5｜線圈的磁極">例題 5｜線圈的磁極</h3><p class="q" data-t="一個螺旋形線圈水平放置。從線圈的右端看進去，電流是順時針方向繞。(1) 哪一端是 N 極？(2) 把磁針放在線圈右端的外面，N 極指向哪一邊？(3) 把磁針放進線圈裡面，N 極指向哪一邊？">一個螺旋形線圈水平放置。從線圈的右端看進去，電流是順時針方向繞。(1) 哪一端是 N 極？(2) 把磁針放在線圈右端的外面，N 極指向哪一邊？(3) 把磁針放進線圈裡面，N 極指向哪一邊？</p><ol><li hidden data-t="右手四指順著電流方向握住線圈。從右端看是順時針，拇指就指向遠離你的方向，也就是左邊。">右手四指順著電流方向握住線圈。從右端看是順時針，拇指就指向遠離你的方向，也就是左邊。</li><li hidden data-t="(1) 拇指指的左端是 N 極，右端是 S 極。">(1) 拇指指的左端是 N 極，右端是 S 極。</li><li hidden data-t="(2) 線圈外面的磁場朝向 S 極，所以磁針的 N 極指向左（指向線圈）。">(2) 線圈外面的磁場朝向 S 極，所以磁針的 N 極指向左（指向線圈）。</li><li hidden data-t="(3) 線圈裡面的磁場由 S 極端走向 N 極端，所以 N 極也是指向左。">(3) 線圈裡面的磁場由 S 極端走向 N 極端，所以 N 極也是指向左。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 6｜電磁鐵的強弱">例題 6｜電磁鐵的強弱</h3><p class="q" data-t="有四個電磁鐵：甲 50 圈、1 安培、有軟鐵棒；乙 100 圈、1 安培、有軟鐵棒；丙 100 圈、2 安培、有軟鐵棒；丁 100 圈、2 安培、沒有鐵心。(1) 甲、乙、丙誰吸起的迴紋針最多？(2) 丙和丁誰比較強？(3) 把丙的電池反接，吸起的數量會變嗎？">有四個電磁鐵：甲 50 圈、1 安培、有軟鐵棒；乙 100 圈、1 安培、有軟鐵棒；丙 100 圈、2 安培、有軟鐵棒；丁 100 圈、2 安培、沒有鐵心。(1) 甲、乙、丙誰吸起的迴紋針最多？(2) 丙和丁誰比較強？(3) 把丙的電池反接，吸起的數量會變嗎？</p><ol><li hidden data-t="電磁鐵變強的三個方法：電流加大、圈數變多、放進軟鐵棒。一次只比一個條件。">電磁鐵變強的三個方法：電流加大、圈數變多、放進軟鐵棒。一次只比一個條件。</li><li hidden data-t="(1) 甲和乙只差圈數，乙比較強；乙和丙只差電流，丙比較強。所以丙最多，甲最少。">(1) 甲和乙只差圈數，乙比較強；乙和丙只差電流，丙比較強。所以丙最多，甲最少。</li><li hidden data-t="(2) 丙和丁只差鐵心，有軟鐵棒的丙比較強。">(2) 丙和丁只差鐵心，有軟鐵棒的丙比較強。</li><li hidden data-t="(3) 不會變。反接只讓 N 極和 S 極對調，強弱不變。">(3) 不會變。反接只讓 N 極和 S 極對調，強弱不變。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+</section>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "電流會生磁":"Current Makes Magnetism",
+ "電流方向":"Current",
+ "電流大小":"Amount",
+ "磁針位置":"Needle",
+ "假設電流 1 安培時，磁針那裡的電流磁場剛好和地球磁場一樣大。拉動滑桿，看磁針往哪邊偏、偏幾度。再把導線改成東西向，把電流加大試試看。":"Assume that at 1 ampere the wire's field at the needle equals Earth's field. Move the sliders to see which way the needle turns and by how much. Then lay the wire east-west and raise the current.",
+ "北":"N",
+ "南":"S",
+ "東":"E",
+ "西":"W",
+ "＋":"+",
+ "電流讓磁針轉了":"A current turns a needle",
+ "1820 年，厄斯特做實驗的時候發現：導線一通電，旁邊的磁針竟然轉動了。":"In 1820, Oersted noticed that a compass needle turned when a nearby wire carried a current.",
+ "磁針原本指向北方，導線架在磁針上方，也順著南北方向。一通電，磁針就偏到旁邊。":"The needle points north. The wire runs north-south above it. Switch on, and the needle swings aside.",
+ "把電流切斷，磁針又轉回北方。":"Switch the current off, and the needle swings back to north.",
+ "這表示電流會在周圍產生磁場，叫做電流的磁效應。沒有電流，這個磁場就消失。":"So a current makes a magnetic field around it. No current, no field.",
+ "通電":"Current on",
+ "沒有電流":"No current",
+ "沒有電流：磁針指向北方":"No current: needle points north",
+ "通電：磁針偏到旁邊":"Current on: needle swings aside",
+ "斷電：磁針轉回北方":"Current off: back to north",
+ "電流會在周圍產生磁場":"A current makes a magnetic field",
+ "這叫做「電流的磁效應」":"The magnetic effect of a current",
+ "直導線：磁場繞著導線":"Straight wire: field circles",
+ "把導線豎起來，穿過一張紙，在紙上放一圈磁針。還沒通電，磁針都指向北方。":"Stand the wire up through a sheet of paper with a ring of needles. With no current, they all point north.",
+ "通上很大的電流，磁針就繞著導線排成一圈。磁力線是以導線為中心的同心圓。":"Send a large current through. The needles form a ring: the field lines are circles around the wire.",
+ "方向用右手找：右手握住導線，拇指指向電流的方向，四指彎曲的方向就是磁場方向。這叫安培右手定則。":"Right hand: grip the wire, thumb along the current. The fingers curl the way the field goes.",
+ "電流反過來，拇指也反過來，磁場就繞另一個方向。":"Reverse the current, flip the thumb, and the field circles the other way.",
+ "電流越大、離導線越近，磁場越強。導線兩側距離相同的地方，強度相同、方向相反。":"More current, or closer, means a stronger field. Opposite sides at equal distance: equal but opposite.",
+ "電流":"Current",
+ "拇指：電流":"Thumb: current",
+ "四指：磁場":"Fingers: field",
+ "近：強":"Near: strong",
+ "遠：弱":"Far: weak",
+ "還沒通電：磁針都指向北方":"No current: all point north",
+ "通電：磁力線是同心圓":"Current on: circular field lines",
+ "（電流很大，先不管地球磁場）":"(large current; ignore Earth's field)",
+ "安培右手定則（直導線）":"Right-hand rule (straight wire)",
+ "拇指 ＝ 電流，四指 ＝ 磁場":"Thumb = current, fingers = field",
+ "電流反向 → 磁場也反向":"Reverse current → reverse field",
+ "電流越大、越近 → 磁場越強":"More current, closer → stronger",
+ "兩側等距：一樣強、方向相反":"Two sides: equal, opposite",
+ "磁針往哪邊偏":"Which way does it turn?",
+ "回到平放的導線。第一步，找電流方向：在電池外面，電流從正極流出來，回到負極。這裡電流向北。":"Step one: find the current. Outside the battery it flows from plus to minus. Here, north.",
+ "第二步，右手握住導線，拇指向北。導線上方，四指指向東；導線下方，四指指向西。":"Step two: grip the wire, thumb pointing north. Above the wire your fingers point east; below, west.",
+ "第三步，和地球磁場合起來。磁針在導線上方：地球磁場向北，電流磁場向東，磁針就往東偏。":"Step three: add Earth's field. Above the wire: Earth's is north, the wire's east. The needle turns east.",
+ "把磁針移到導線下方，電流磁場變成向西，磁針就往西偏。":"Move the needle below the wire. The wire's field is now west, so the needle turns west.",
+ "口訣「北上東」：電流向北、磁針在上，偏東。改一個條件就相反，改兩個就不變。":"Remember: current north, needle above, turns east. Change one condition: flips. Change two: same.",
+ "上方：向東":"Above: east",
+ "下方：向西":"Below: west",
+ "電流向北":"Current north",
+ "① 找電流：正極 → 負極":"① Find the current: + → −",
+ "② 右手：上方向東，下方向西":"② Right hand: east above, west below",
+ "③ 和地球磁場（向北）合起來":"③ Add Earth's field (north)",
+ "磁針在上方：偏東":"Needle above: turns east",
+ "磁針在下方：偏西":"Needle below: turns west",
+ "口訣「北上東」":"North · above · east",
+ "改一個條件就相反，改兩個不變":"Change one: flips. Change two: same.",
+ "導線擺成東西向":"An east-west wire",
+ "如果導線是東西方向呢？電流向東的時候，導線上方的磁場向南，下方的磁場向北。":"What if the wire runs east-west? With the current flowing east, the field is south above, north below.",
+ "電流的磁場和地球磁場在同一條南北線上。磁針不會往東或往西偏，看起來就像沒通電。":"The wire's field lies along the same north-south line as Earth's. The needle doesn't turn east or west.",
+ "所以磁針沒有偏，不代表沒有電流。做實驗的時候，要把導線擺成南北向。":"So a still needle doesn't prove there is no current. In experiments, lay the wire north-south.",
+ "上方：向南":"Above: south",
+ "下方：向北":"Below: north",
+ "地球磁場":"Earth's field",
+ "電流磁場":"Wire's field",
+ "電流向東":"Current east",
+ "電流向東：上方向南，下方向北":"Current east: south above, north below",
+ "和地球磁場在同一條南北線上":"Same N-S line as Earth's field",
+ "磁針不會往東、西偏":"No turn to east or west",
+ "磁針沒偏 ≠ 沒有電流":"Still needle ≠ no current",
+ "實驗時導線要擺成南北向":"Lay the wire north-south",
+ "線圈：像一根棒形磁鐵":"A coil acts like a bar magnet",
+ "把導線彎成一個圓圈。每一小段導線的磁場，在圈圈裡面都朝同一邊，所以圈圈中央的磁場特別強。":"Bend the wire into a loop. Inside, every bit of wire gives a field the same way: a strong centre.",
+ "繞很多圈，變成螺旋形線圈。通電以後，它的磁力線和棒形磁鐵很像，一端是 N 極，一端是 S 極。":"Wind many turns to make a coil. Its field lines look like a bar magnet's: one end N, the other S.",
+ "找 N 極也用右手，但是角色對調：四指順著電流方向握住線圈，拇指指的那一端就是 N 極。":"Right hand again, roles swapped: fingers curl with the current, and the thumb points to the N end.",
+ "線圈裡面的磁場，從 S 極那一端走向 N 極那一端，和磁鐵裡面一樣。":"Inside the coil the field runs from the S end to the N end, just like inside a magnet.",
+ "記住：直導線，拇指是電流；線圈，四指是電流。":"Remember: straight wire, thumb is current. Coil, fingers are current.",
+ "圈圈中央的磁場":"Field at the centre",
+ "四指：電流":"Fingers: current",
+ "拇指：N 極":"Thumb: N pole",
+ "裡面：S → N":"Inside: S → N",
+ "圓形線圈：中央的磁場特別強":"Loop: strong field at centre",
+ "螺旋形線圈 ≈ 棒形磁鐵":"Coil ≈ bar magnet",
+ "安培右手定則（線圈）":"Right-hand rule (coil)",
+ "四指 ＝ 電流，拇指 ＝ N 極":"Fingers = current, thumb = N",
+ "線圈裡面：S 極端 → N 極端":"Inside the coil: S end → N end",
+ "直導線：拇指是電流":"Straight wire: thumb = current",
+ "線　圈：四指是電流":"Coil: fingers = current",
+ "電磁鐵":"Electromagnet",
+ "在螺旋形線圈裡放進一根軟鐵棒。軟鐵被磁化，磁場強很多，這就是電磁鐵。":"Slide a soft iron bar into the coil. The iron is magnetised and the field gets much stronger.",
+ "要讓它更強，有三個方法：電流加大、線圈的圈數變多、放進軟鐵棒。":"Three ways to make it stronger: more current, more turns, and a soft iron core.",
+ "把電池反接，電流反向，N 極和 S 極對調，但是強弱不變。":"Reverse the battery and the current reverses. N and S swap, but the strength stays the same.",
+ "切斷電流，軟鐵的磁性幾乎立刻消失，東西就掉下來。所以鐵心用軟鐵，不用鋼。電磁起重機就是這樣放下鐵塊的。":"Cut the current: soft iron loses its magnetism at once, things drop. So cores are soft iron, not steel.",
+ "軟鐵棒":"Soft iron bar",
+ "放進軟鐵棒：磁場強很多":"Iron core: much stronger",
+ "變強 ① 電流加大":"Stronger ① more current",
+ "變強 ② 圈數變多":"Stronger ② more turns",
+ "變強 ③ 放進軟鐵棒":"Stronger ③ soft iron core",
+ "電池反接：N、S 對調，強弱不變":"Reverse battery: poles swap only",
+ "斷電：磁性幾乎消失":"Current off: magnetism gone",
+ "鐵心用軟鐵，不用鋼":"Core: soft iron, not steel",
+ "應用：電磁起重機、電鈴、喇叭":"Uses: cranes, bells, speakers",
+ "進階：磁場有多強":"Advanced: how strong?",
+ "進階一，磁場到底多強。很長的直導線，磁場和電流成正比：電流變 2 倍，每個地方的磁場都變 2 倍。":"Advanced one: how strong? For a long straight wire, double the current and the field doubles everywhere.",
+ "磁場和距離成反比：距離變 2 倍，磁場剩二分之一；距離變 3 倍，剩三分之一。":"The field is inversely proportional to distance: twice as far, half; three times as far, one third.",
+ "注意，這裡不是平方。靜電力是距離 2 倍剩四分之一，直導線的磁場是剩二分之一。":"Careful: no square here. At twice the distance, electric force drops to a quarter; this field, to a half.",
+ "所以要比兩個地方的磁場，就比電流除以距離。":"So to compare the field at two places, compare current divided by distance.",
+ "1/2 倍":"1/2",
+ "1/3 倍":"1/3",
+ "2 倍":"×2",
+ "1 倍":"×1",
+ "距離 1":"Distance 1",
+ "距離 2":"Distance 2",
+ "距離 3":"Distance 3",
+ "磁場":"Field",
+ "電流 2 倍 → 磁場 2 倍":"Current ×2 → field ×2",
+ "距離 2 倍 → 磁場 1/2":"Distance ×2 → field 1/2",
+ "距離 3 倍 → 磁場 1/3":"Distance ×3 → field 1/3",
+ "不是平方！":"Not squared!",
+ "靜電力：距離 2 倍 → 1/4":"Electric force: distance ×2 → 1/4",
+ "直導線的磁場：距離 2 倍 → 1/2":"Wire's field: distance ×2 → 1/2",
+ "比磁場：比「電流 ÷ 距離」":"Compare current ÷ distance",
+ "進階：兩條導線":"Advanced: two wires",
+ "進階二，兩條平行導線。每一條都有自己的磁場，兩個磁場要合起來看。先看電流同方向的。":"Advanced two: two parallel wires. Their fields add up. First, currents in the same direction.",
+ "在兩條導線的正中間，左邊導線的磁場和右邊導線的磁場方向相反，剛好抵消，磁場是零。":"Midway between the wires, the two fields point opposite ways and cancel exactly. The field there is zero.",
+ "把右邊的電流反過來。這時候在正中間，兩個磁場方向相同，合起來變成 2 倍。":"Now reverse the right-hand current. Midway, the two fields point the same way and add up to double.",
+ "下一支動畫會看到：電流同向的兩條導線互相吸引，反向的互相排斥。":"Next video: wires with currents the same way attract each other; opposite currents repel.",
+ "左邊導線的磁場":"Left wire's field",
+ "右邊導線的磁場":"Right wire's field",
+ "兩條導線的磁場要合起來看":"Add the two wires' fields",
+ "電流同向：正中間方向相反":"Same direction: opposite at the middle",
+ "→ 剛好抵消，磁場 ＝ 0":"→ they cancel: field = 0",
+ "電流反向：正中間方向相同":"Opposite: same way at the middle",
+ "→ 合起來變成 2 倍":"→ they add: double",
+ "同向相吸、反向相斥（下一支）":"Same attract, opposite repel (next video)",
+ "進階：偏轉角有多大":"Advanced: how big an angle?",
+ "進階三，磁針到底偏幾度。磁針指的是地球磁場和電流磁場合起來的方向。":"Advanced three: how many degrees? The needle points along Earth's field plus the wire's field.",
+ "電流磁場和地球磁場一樣大的時候，合起來剛好在正中間，磁針偏 45 度。":"When the wire's field equals Earth's field, the sum lies exactly halfway: the needle turns 45 degrees.",
+ "電流加到 2 倍，電流磁場變 2 倍，但是角度不是 90 度，大約是 63 度。3 倍的時候大約 72 度。":"Double the current: the wire's field doubles, but the angle is about 63 degrees, not 90. Triple: 72.",
+ "電流再大，磁針也只會越來越接近 90 度，到不了。所以偏轉角變大，不是和電流成正比。":"However large the current, the needle only approaches 90 degrees. The angle isn't proportional to it.",
+ "磁針指向「合起來」的方向":"Needle points along the sum",
+ "一樣大 → 偏 45°":"Equal fields → 45°",
+ "2 倍 → 大約 63°（不是 90°）":"×2 → about 63° (not 90°)",
+ "3 倍 → 大約 72°":"×3 → about 72°",
+ "再大也到不了 90°":"Never reaches 90°",
+ "偏轉角和電流不成正比":"Angle is not proportional to current",
+ "整理一下。第一，電流會在周圍產生磁場。電流沒了，磁場就消失。":"To sum up. One: a current makes a magnetic field around it. No current, no field.",
+ "第二，直導線，拇指是電流、四指是磁場。線圈，四指是電流、拇指是 N 極。":"Two: straight wire, thumb is current and fingers are field. Coil, fingers are current and thumb is N.",
+ "第三，導線南北向，口訣北上東。導線東西向，磁針看不出偏轉。":"Three: north-south wire, current north, needle above: east. East-west wire: no visible turn.",
+ "第四，電磁鐵要變強：電流加大、圈數變多、放進軟鐵棒。":"Four: a stronger electromagnet needs more current, more turns, and a soft iron core.",
+ "① 電流周圍有磁場（電流的磁效應）":"① A current has a magnetic field",
+ "② 直導線：拇指電流；線圈：四指電流":"② Wire: thumb = current; coil: fingers",
+ "③ 南北向「北上東」；東西向看不出偏轉":"③ N-S wire: north·above·east",
+ "④ 電磁鐵變強：大電流、多圈數、軟鐵棒":"④ Stronger: current, turns, iron core",
+ "電流向南":"Current south",
+ "電流向西":"Current west",
+ "導線上方":"Above wire",
+ "導線下方":"Below wire",
+ "電流向北、磁針在導線下方：用右手比，電流磁場向西。":"Current north, needle below the wire: by the right hand, the wire's field points west.",
+ "電流向北、磁針在導線上方：用右手比，電流磁場向東。":"Current north, needle above the wire: by the right hand, the wire's field points east.",
+ "電流向南、磁針在導線下方：用右手比，電流磁場向東。":"Current south, needle below the wire: by the right hand, the wire's field points east.",
+ "電流向南、磁針在導線上方：用右手比，電流磁場向西。":"Current south, needle above the wire: by the right hand, the wire's field points west.",
+ "電流向東、磁針在導線下方：用右手比，電流磁場向北。":"Current east, needle below the wire: by the right hand, the wire's field points north.",
+ "電流向東、磁針在導線上方：用右手比，電流磁場向南。":"Current east, needle above the wire: by the right hand, the wire's field points south.",
+ "電流向西、磁針在導線下方：用右手比，電流磁場向南。":"Current west, needle below the wire: by the right hand, the wire's field points south.",
+ "電流向西、磁針在導線上方：用右手比，電流磁場向北。":"Current west, needle above the wire: by the right hand, the wire's field points north.",
+ "沒有電流：只有地球磁場，磁針指向北方。":"No current: only Earth's field, so the needle points north.",
+ "合起來偏向東邊：磁針的 N 極往東偏 ":"The sum leans east: the needle's N end turns east by ",
+ "合起來偏向西邊：磁針的 N 極往西偏 ":"The sum leans west: the needle's N end turns west by ",
+ "電流磁場和地球磁場同方向：磁針還是指向北方，看不出有電流。":"The wire's field points the same way as Earth's: the needle still points north and shows nothing.",
+ "電流磁場向南，但是比地球磁場弱：磁針還是指向北方。":"The wire's field points south but is weaker than Earth's: the needle still points north.",
+ "兩個磁場一樣大、方向相反，剛好抵消：磁針沒有固定的方向。":"The two fields are equal and opposite and cancel: the needle has no fixed direction.",
+ "電流磁場向南，而且比地球磁場強：磁針反過來指向南方。":"The wire's field points south and beats Earth's: the needle flips to point south.",
+ "地球磁場向北；電流磁場 ＝ 地球磁場的 ":"Earth's field points north; wire's field = Earth's field × ",
+ " 倍":"",
+ "例題 1｜鉛直導線旁邊的磁針":"Example 1 | Needle beside a vertical wire",
+ "一條鉛直的導線，電流由下往上流，而且電流很大（不考慮地球磁場）。(1) 磁針放在導線的東邊，N 極指向哪裡？(2) 磁針改放在導線的西邊，N 極指向哪裡？":"A vertical wire carries a large current upward (ignore Earth's field). (1) A needle is placed east of the wire. Where does its N end point? (2) The needle is moved to the west side. Where does it point now?",
+ "右手握住導線，拇指向上，四指彎曲的方向就是磁場方向。從上面往下看，是逆時針繞。":"Grip the wire with the right hand, thumb up. The fingers curl along the field: anticlockwise when seen from above.",
+ "(1) 逆時針繞到東邊的時候，正在往北走，所以 N 極指向北。":"(1) Going anticlockwise, the field is heading north on the east side, so the N end points north.",
+ "(2) 西邊和東邊的方向相反，所以 N 極指向南。":"(2) The west side is opposite to the east side, so the N end points south.",
+ "例題 2｜先找電流方向":"Example 2 | Find the current first",
+ "一條導線南北向，架在磁針的正上方。電池的正極接在導線的北端，負極接在南端。(1) 導線裡的電流向哪裡流？(2) 磁針的 N 極往哪邊偏？(3) 把電池反接，磁針往哪邊偏？":"A north-south wire is held right above a needle. The battery's plus terminal is joined to the wire's north end and the minus terminal to the south end. (1) Which way does the current flow in the wire? (2) Which way does the needle's N end turn? (3) The battery is reversed. Which way now?",
+ "(1) 電流從正極流出來，所以在導線裡由北端流向南端：電流向南。":"(1) Current leaves the plus terminal, so in the wire it flows from the north end to the south end: southward.",
+ "(2) 磁針在導線的下方。口訣「北上東」改了兩個條件（電流向南、磁針在下），結果不變：往東偏。":"(2) The needle is below the wire. Compared with north-above-east, two conditions changed (current south, needle below), so the result is the same: east.",
+ "(3) 反接以後電流向北，只改了一個條件（磁針在下），所以往西偏。":"(3) After reversing, the current flows north. Only one condition differs (needle below), so it turns west.",
+ "例題 3｜進階：比磁場強弱":"Example 3 | Advanced: comparing field strength",
+ "一條很長的直導線通有 2 安培的電流，距離導線 3 公分的地方磁場大小是 B。(1) 距離 6 公分的地方，磁場是多少？(2) 電流改成 6 安培，距離 3 公分的地方是多少？(3) 電流 6 安培、距離 9 公分的地方是多少？":"A long straight wire carries 2 A. At 3 cm from the wire the field strength is B. (1) What is the field at 6 cm? (2) The current is changed to 6 A. What is the field at 3 cm? (3) With 6 A, what is the field at 9 cm?",
+ "直導線的磁場和電流成正比、和距離成反比，所以比「電流 ÷ 距離」。原來是 2 ÷ 3。":"The field is proportional to the current and inversely proportional to the distance, so compare current ÷ distance. Originally it is 2 ÷ 3.",
+ "(1) 距離變 2 倍，磁場剩 1/2：B/2。":"(1) Twice the distance gives half the field: B/2.",
+ "(2) 電流變 3 倍，磁場變 3 倍：3B。":"(2) Three times the current gives three times the field: 3B.",
+ "(3) 電流 3 倍、距離也 3 倍，6 ÷ 9 ＝ 2 ÷ 3，剛好和原來一樣：B。":"(3) Current ×3 and distance ×3: 6 ÷ 9 = 2 ÷ 3, the same as before: B.",
+ "例題 4｜進階：偏轉角":"Example 4 | Advanced: the angle",
+ "南北向的導線通電以後，導線上方的磁針偏了 45°。(1) 這時候電流磁場和地球磁場哪個大？(2) 把電流加到 2 倍，磁針會偏 90° 嗎？(3) 電流不變，把磁針拿高，到導線的距離變成 2 倍，偏轉角變大還是變小？":"A north-south wire is switched on and a needle above it turns 45°. (1) Which is larger now, the wire's field or Earth's? (2) If the current is doubled, will the needle turn 90°? (3) With the original current, the needle is raised to twice the distance from the wire. Does the angle grow or shrink?",
+ "磁針指向地球磁場（向北）和電流磁場（向東或向西）合起來的方向。":"The needle points along the sum of Earth's field (north) and the wire's field (east or west).",
+ "(1) 偏 45° 剛好在正中間，表示兩個磁場一樣大。":"(1) 45° is exactly halfway, so the two fields are equal.",
+ "(2) 不會。電流磁場變成地球磁場的 2 倍，合起來的方向大約偏 63°。只要地球磁場還在，就到不了 90°。":"(2) No. The wire's field becomes twice Earth's, and the sum points about 63° off north. While Earth's field is there, it can never reach 90°.",
+ "(3) 距離 2 倍，電流磁場剩 1/2，變成地球磁場的一半，偏轉角變小，大約 27°。":"(3) At twice the distance the wire's field halves, to half of Earth's. The angle shrinks to about 27°.",
+ "例題 5｜線圈的磁極":"Example 5 | Poles of a coil",
+ "一個螺旋形線圈水平放置。從線圈的右端看進去，電流是順時針方向繞。(1) 哪一端是 N 極？(2) 把磁針放在線圈右端的外面，N 極指向哪一邊？(3) 把磁針放進線圈裡面，N 極指向哪一邊？":"A coil lies horizontally. Looking into it from the right end, the current goes round clockwise. (1) Which end is the N pole? (2) A needle is placed just outside the right end. Which way does its N end point? (3) A needle is placed inside the coil. Which way does it point?",
+ "右手四指順著電流方向握住線圈。從右端看是順時針，拇指就指向遠離你的方向，也就是左邊。":"Curl the right-hand fingers with the current. Clockwise as seen from the right end means the thumb points away from you: to the left.",
+ "(1) 拇指指的左端是 N 極，右端是 S 極。":"(1) The thumb points to the left end, so left is N and right is S.",
+ "(2) 線圈外面的磁場朝向 S 極，所以磁針的 N 極指向左（指向線圈）。":"(2) Outside, the field points toward the S pole, so the needle's N end points left (toward the coil).",
+ "(3) 線圈裡面的磁場由 S 極端走向 N 極端，所以 N 極也是指向左。":"(3) Inside the coil the field runs from the S end to the N end, so the N end also points left.",
+ "例題 6｜電磁鐵的強弱":"Example 6 | Electromagnet strength",
+ "有四個電磁鐵：甲 50 圈、1 安培、有軟鐵棒；乙 100 圈、1 安培、有軟鐵棒；丙 100 圈、2 安培、有軟鐵棒；丁 100 圈、2 安培、沒有鐵心。(1) 甲、乙、丙誰吸起的迴紋針最多？(2) 丙和丁誰比較強？(3) 把丙的電池反接，吸起的數量會變嗎？":"Four electromagnets: A has 50 turns, 1 A, iron core; B has 100 turns, 1 A, iron core; C has 100 turns, 2 A, iron core; D has 100 turns, 2 A, no core. (1) Of A, B and C, which picks up the most paper clips? (2) Which is stronger, C or D? (3) If C's battery is reversed, does the number change?",
+ "電磁鐵變強的三個方法：電流加大、圈數變多、放進軟鐵棒。一次只比一個條件。":"Three ways to strengthen an electromagnet: more current, more turns, a soft iron core. Compare one condition at a time.",
+ "(1) 甲和乙只差圈數，乙比較強；乙和丙只差電流，丙比較強。所以丙最多，甲最少。":"(1) A and B differ only in turns, so B is stronger. B and C differ only in current, so C is stronger. C picks up the most, A the fewest.",
+ "(2) 丙和丁只差鐵心，有軟鐵棒的丙比較強。":"(2) C and D differ only in the core, so C, with the iron bar, is stronger.",
+ "(3) 不會變。反接只讓 N 極和 S 極對調，強弱不變。":"(3) No. Reversing only swaps the N and S poles; the strength is the same.",
+ "回學習小站":"Home",
+ "看動畫":"Watch",
+ "自己試":"Try it",
+ "例題":"Examples",
+ "播放":"Play",
+ "暫停":"Pause",
+ "重播":"Replay",
+ "語音旁白":"Narration",
+ "全螢幕":"Full screen",
+ "速度":"Speed",
+ "片長":"Length",
+ "時間軸":"Timeline",
+ "3D 動畫畫面":"3D animation",
+ "拉動下面的滑桿試試看。":"Move the sliders below.",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag to rotate the view. Double-click to reset.",
+ "整理":"Summary",
+ "例題：一步一步解":"Worked examples",
+ "先自己算，再按「看下一步」對答案。題目和數字都是自編的。":"Try it yourself first, then press 'Next step' to check. All questions and numbers are original.",
+ "看下一步":"Next step"
+};
+const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const lin=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+/* ============ 場景 ============ */
+// 座標：東 = +x，上 = +y，南 = +z（北 = −z，離鏡頭遠的那一邊）
+const NC=[.88,.24,.2],SCL=[.2,.42,.92],PAP=[.27,.3,.33],GRY=[.36,.39,.43],WHT=[.92,.93,.95],IRON=[.62,.65,.7],COP=[.86,.52,.26],SKIN=[.95,.74,.58],BEAD=[1,.86,.3],DRK=[.16,.17,.19],GLS=[.6,.78,.9],TX=1010,BGL="rgba(20,28,32,.82)",LNB="#a8dcff",LNY="#ffd866",LNO="#ffab7a",LNW="#e8edf2",BGN="rgba(165,48,38,.92)",BGS="rgba(40,80,170,.92)";
+const NV=[0,0,-1],SV=[0,0,1],EV=[1,0,0],WV=[-1,0,0],UPV=[0,1,0],DNV=[0,-1,0];
+const box=(c,w,h,d,col,op=1)=>solid(CUBE,mm(T4(c),S4(w,h,d)),col,0,.35,op);
+const row=(s,i,al,col=CW,size=42)=>txt(s,TX,280+i*80,{size,al,col}),L=(s,p,o={})=>lab(s,p,{size:32,bg:BGL,...o});
+const PY=Y0+.05,HW=Y0+.8,YC=Y0+1.7,FP=(x,z)=>[x,PY,z];
+const paper=(w=7.6,d=6.2,x=0)=>box([x,Y0+.02,0],w,.04,d,PAP);
+const CAMP=(t,d,D=12.5,p=44,x=0,y=.2)=>kf(t,[[0,{yaw:-7,pitch:p,dist:D,at:[x,Y0+y,0],ox:-.44}],[d,{yaw:6,pitch:p,dist:D,at:[x,Y0+y,0],ox:-.44}]]);
+function obox(c,u,v,n,w,h,d,col,op=1,emi=0){solid(CUBE,basis(mul(u,w),mul(v,h),mul(n,d),c),col,emi,.35,op)}
+// 磁針：紅色一端是 N 極
+function needle(p,d,al=1,k=1){if(al<.02)return;const h=.3*k,a=add(p,mul(d,h)),b=add(p,mul(d,-h));rod(p,a,.05*k,NC,.5,.3,al);rod(p,b,.05*k,WHT,.3,.3,al);ball(a,.05*k,NC,.5,.3,al);ball(b,.05*k,WHT,.3,.3,al);ball(p,.075*k,GRY,.1,.3,al)}
+// 在水平面上，把方向 d0 轉到 d1（k 由 0 到 1）
+const turnTo=(d0,d1,k)=>{const a0=Math.atan2(d0[2],d0[0]);let d=Math.atan2(d1[2],d1[0])-a0;d=Math.atan2(Math.sin(d),Math.cos(d));return[Math.cos(a0+d*k),0,Math.sin(a0+d*k)]};
+// 導線和沿著導線跑的亮點（亮點往電流的方向跑）
+function wirePath(p,al=1,r=.055){if(al<.02)return;for(let i=1;i<p.length;i++){rod(p[i-1],p[i],r,COP,.18,.5,al);ball(p[i],r,COP,.18,.5,al)}}
+function beads(P,ph,al=1,gap=.6,r=.1){if(al<.02)return;const c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+len(sub(P[i],P[i-1])));const S=c[c.length-1];let i=1;
+  for(let d=((ph%gap)+gap)%gap;d<S;d+=gap){while(c[i]<d)i++;ball(mix3(P[i-1],P[i],(d-c[i-1])/(c[i]-c[i-1])),r,BEAD,.9,.3,al)}}
+// 一圈電路：主導線在高度 h，電流沿著 w 的方向流；電池放在旁邊，正極在電流流出的那一頭
+function circuit(w,ph,on=1,o={}){const s=cross(UPV,w),h=o.h??HW,Lh=2.5,Sd=2.7,yT=Y0+.09,P=(a,b,y=yT)=>[w[0]*a+s[0]*b,y,w[2]*a+s[2]*b],op=o.op??1,
+  path=[P(-.45,Sd),P(-Lh,Sd),P(-Lh,0),P(-Lh,0,h),P(Lh,0,h),P(Lh,0),P(Lh,Sd),P(.45,Sd)];
+  wirePath(path,op);obox(P(0,Sd,Y0+.24),w,UPV,s,.92,.4,.4,DRK);obox(P(-.5,Sd,Y0+.24),w,UPV,s,.1,.2,.2,[.85,.72,.3]);
+  if(on>.02)beads(path,ph,on);return{plus:P(-.62,Sd,Y0+.5),minus:P(.62,Sd,Y0+.5),mid:P(0,0,h)}}
+// 右手（示意）：c 握住的中心、ax 拇指的方向、ref 由中心指向手掌、R 握的半徑。四指彎曲的方向 = ax × 半徑方向
+function hand(c,ax,ref,R,al=1,k=1,tf=-15){if(al<.02)return;const w=cross(ax,ref),dir=f=>add(mul(ref,Math.cos(f*D2R)),mul(w,Math.sin(f*D2R))),P=(f,h,rr=R)=>add(c,add(mul(ax,h*k),mul(dir(f),rr)));
+  for(let i=0;i<4;i++){const h=-.3+i*.19;let p=P(38,h);ball(p,.08*k,SKIN,.12,.3,al);for(let j=1;j<=7;j++){const q=P(38+j*30,h);rod(p,q,.08*k,SKIN,.12,.3,al);ball(q,.08*k,SKIN,.12,.3,al);p=q}}
+  obox(P(12,-.02,R+.03),dir(102),ax,dir(12),R*1.05,.8*k,.16*k,SKIN,al,.12);
+  const a=P(tf,.3,R*.95),b=add(a,mul(ax,.62*k));rod(a,b,.095*k,SKIN,.12,.3,al);ball(b,.095*k,SKIN,.12,.3,al);ball(a,.095*k,SKIN,.12,.3,al)}
+// 2D 層的箭頭（a、b 是立體座標）
+function arw(a,b,col=LNY,w=7,al=1,hs=22){if(al<.02)return;const p=proj(a),q=proj(b),an=Math.atan2(q[1]-p[1],q[0]-p[0]);if(Math.hypot(q[0]-p[0],q[1]-p[1])<10)return;cx.save();cx.globalAlpha=al;cx.strokeStyle=cx.fillStyle=col;cx.lineWidth=w;cx.lineCap="round";
+  cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0]-Math.cos(an)*hs*.7,q[1]-Math.sin(an)*hs*.7);cx.stroke();cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(q[0]+Math.cos(an+2.6)*hs,q[1]+Math.sin(an+2.6)*hs);cx.lineTo(q[0]+Math.cos(an-2.6)*hs,q[1]+Math.sin(an-2.6)*hs);cx.fill();cx.restore()}
+// 把一組折線畫在 2D 層：F 把（u, v）變成立體座標。rev 畫到幾成；箭頭在線的中間
+function drawLines(LN,F,o={}){const al=o.al??1,rev=o.rev??1;if(al<.01||rev<=0)return;cx.save();cx.lineJoin="round";cx.lineCap="butt";cx.strokeStyle=cx.fillStyle=o.col||LNB;cx.lineWidth=o.w||4;
+  for(const ln of LN){const n=Math.max(2,Math.ceil(ln.length*rev));const q=[];for(let i=0;i<n;i++)q.push(proj(F(ln[i][0],ln[i][1])));
+    for(let i=0;i<n-1;i+=6){const e=Math.min(n-1,i+6);cx.globalAlpha=al*(o.R?1-ss(o.R-1.1,o.R,Math.hypot(ln[i][0],ln[i][1]))*.92:1);cx.beginPath();cx.moveTo(q[i][0],q[i][1]);for(let j=i+1;j<=e;j++)cx.lineTo(q[j][0],q[j][1]);cx.stroke()}
+    const k=Math.floor(ln.length*(o.head||.5));if(o.head!==0&&k+1<n){const a=q[k],b=q[k+1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),s=o.hs||17;cx.globalAlpha=al*(o.R?1-ss(o.R-1.1,o.R,Math.hypot(ln[k][0],ln[k][1]))*.92:1);
+      cx.beginPath();cx.moveTo(a[0]+Math.cos(an)*s,a[1]+Math.sin(an)*s);cx.lineTo(a[0]+Math.cos(an+2.5)*s*.8,a[1]+Math.sin(an+2.5)*s*.8);cx.lineTo(a[0]+Math.cos(an-2.5)*s*.8,a[1]+Math.sin(an-2.5)*s*.8);cx.fill()}}cx.restore()}
+function ring(p,r=34,col=LNY,al=1){if(al<.02)return;const q=proj(p);cx.save();cx.globalAlpha=al;cx.strokeStyle=col;cx.lineWidth=5;cx.beginPath();cx.ellipse(q[0],q[1],r,r*.62,0,0,7);cx.stroke();cx.restore()}
+// 圓：分成 n 段弧，每段一個箭頭。參數增加的方向是由 u 軸轉向 v 軸
+const CIR=(r,n=2,N=48)=>Array.from({length:n},(_,k)=>Array.from({length:N/n+1},(_,i)=>{const a=(k*N/n+i)/N*2*Math.PI;return[r*Math.cos(a),r*Math.sin(a)]}));
+// 直導線的磁力線：半徑成等比，越靠近導線越密（磁場和距離成反比）
+const WLN=[.45,.7,1.1,1.7,2.65].flatMap(r=>CIR(r,r>1?3:2)),Fu=(u,v)=>[u,PY,-v],Fd=(u,v)=>[u,PY,v],VRING=CIR(.62,2);
+// 兩條鉛直導線合起來的磁場：W 的每一項是 [x, 電流方向（向上 +1、向下 −1）]。磁場 = 電流 × 半徑方向 ÷ 距離
+const wB=(W,x,z)=>{let bx=0,bz=0;for(const[wx,s]of W){const dx=x-wx,r2=dx*dx+z*z+1e-9;bx+=s*z/r2;bz-=s*dx/r2}return[bx,bz]};
+function wline(W,x0,z0){const h=.03,go=dir=>{let x=x0,z=z0;const p=[ [x,z] ];for(let i=0;i<3000;i++){let[bx,bz]=wB(W,x,z),m=Math.hypot(bx,bz);if(m<1e-7)break;[bx,bz]=wB(W,x+dir*h/2*bx/m,z+dir*h/2*bz/m);m=Math.hypot(bx,bz);if(m<1e-7)break;
+    x+=dir*h*bx/m;z+=dir*h*bz/m;p.push([x,z]);if(i>20&&Math.hypot(x-x0,z-z0)<.04)return{p,closed:1};if(Math.abs(x)>4.3||Math.abs(z)>2.95)break}return{p,closed:0}};
+  const f=go(1);let pts=f.p;if(!f.closed)pts=go(-1).p.reverse().concat(f.p.slice(1));return pts.filter((q,i,A)=>i%2==0||i==A.length-1)}
+const W_SAME=[[-1.2,1],[1.2,1]],W_OPP=[[-1.2,1],[1.2,-1]];
+const LW_SAME=[1.42,1.62,-1.42,-1.62,2.1,2.7,3.5].map(x=>wline(W_SAME,x,0)),LW_OPP=[.25,.6,.9,-.25,-.6,-.9,0].map(x=>wline(W_OPP,x,0));
+// 螺旋形線圈：軸在 x 方向。靠近鏡頭的那一側電流向下，N 極在右端
+function helix(N,r=.5,x0=-1.3,x1=1.3,seg=14){const n=Math.round(N*seg),p=[[x0-.35,Y0+.05,0],[x0-.35,YC+r,0]];for(let i=0;i<=n;i++){const th=i/seg*2*Math.PI;p.push([x0+(x1-x0)*i/n,YC+r*Math.cos(th),r*Math.sin(th)])}p.push([x1+.35,YC+r,0],[x1+.35,Y0+.05,0]);return p}
+const HX8=helix(8),HX6=helix(6),HX10=helix(10),RG=Array.from({length:29},(_,i)=>{const th=i/28*2*Math.PI;return[0,YC+.9*Math.cos(th),.9*Math.sin(th)]});
+// 線圈外面的磁力線：把兩端當成兩個磁極（兩個磁極的簡化模型）
+const fieldAt=(P,x,z)=>{let bx=0,bz=0;for(const q of P){const dx=x-q[0],dz=z-q[1],r=Math.hypot(dx,dz)+1e-6,k=q[2]/(r*r*r);bx+=dx*k;bz+=dz*k}return[bx,bz]};
+function fline(P,x,z,dir,R){const pts=[ [x,z] ];let hit=0,lx=0,lz=0;for(let i=0;i<2400&&!hit;i++){let[bx,bz]=fieldAt(P,x,z),m=Math.hypot(bx,bz);if(m<1e-6)break;const h=.03;[bx,bz]=fieldAt(P,x+dir*h/2*bx/m,z+dir*h/2*bz/m);m=Math.hypot(bx,bz);if(m<1e-6)break;
+    const ux=dir*bx/m,uz=dir*bz/m;if(ux*lx+uz*lz<-.3)break;lx=ux;lz=uz;x+=h*ux;z+=h*uz;pts.push([x,z]);if(Math.hypot(x,z)>R)break;for(const q of P)if(q[2]*dir<0&&Math.hypot(x-q[0],z-q[1])<.1)hit=1}return{pts,hit}}
+function mkLines(P,o={}){const R=o.R||3.3,out=[],B=o.body||[],ins=p=>B.some(([x0,x1,hz])=>p[0]>x0&&p[0]<x1&&Math.abs(p[1])<hz);
+  for(const q of P){const b0=Math.atan2(q[1]-q[4],q[0]-q[3]);for(const a of o.ang||[0,30,55,75,90,105,120])for(const sg of a?[1,-1]:[1]){const th=b0+sg*a*D2R,r=fline(P,q[0]+.12*Math.cos(th),q[1]+.12*Math.sin(th),q[2],R);
+    if(q[2]>0||!r.hit){const pts=(q[2]>0?r.pts:r.pts.reverse()).filter(p=>!ins(p)).filter((p,i,A)=>i%2==0||i==A.length-1);if(pts.length>4)out.push(pts)}}}return out}
+const LSO=mkLines([[1.3,0,1,-1.3,0],[-1.3,0,-1,1.3,0]],{R:3.5,body:[ [-1.42,1.42,.6] ],ang:[30,55,80,105]}),LSOU=LSO.filter(l=>l[l.length>>1][1]>0),
+  INS=[-.26,0,.26].map(z=>Array.from({length:14},(_,i)=>[-1.3+i*.2,z])),FH=(x,z)=>[x,YC,z],FV=(x,z)=>[x,YC+z,0];
+// 方位標示：放在紙的右前角
+const nesw=(x=2.75,z=2.45)=>{const o={size:26,col:CD};arw([x,PY,z+.3],[x,PY,z-.42],"#bccad0",4,1,14);L("北",[x,PY,z-.72],o);L("南",[x,PY,z+.62],o);L("東",[x+.72,PY,z],o);L("西",[x-.72,PY,z],o)};
+// 數值的關鍵影格（kf 只處理物件）
+const kfn=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],ss(k[i-1][0],k[i][0],t));return k[k.length-1][1]};
+const pm=c=>{L("＋",c.plus,{size:34,col:"#ff8f6b"});L("−",c.minus,{size:34,col:"#9db8ff"})};
+const plate=(y,al=1)=>{if(al>.02)box([0,y,0],1.7,.04,1.7,GLS,.24*al)};
+const CAMT=(t,d,x=-1.1,p=40,D=13.5)=>{const o={pitch:p,dist:D,at:[x,Y0+.5,0],ox:-.44};return kf(t,[[0,{yaw:-9,...o}],[d,{yaw:7,...o}]])};
+const CAMC=(t,d)=>{const o={pitch:22,dist:12.5,at:[0,Y0+1.7,0],ox:-.44};return kf(t,[[0,{yaw:-18,...o}],[d,{yaw:2,...o}]])};
+function clips(n,fall){for(const s of[1,-1])for(let k=0;k<10;k++){const a=cl(n-k);if(a<.02)continue;const p=[s*(1.66+.1*(k%2)+.1*Math.floor(k/4)),YC-.15+.15*(k%3),((k%4)-1.5)*.13];
+  ball([p[0]+s*.25*fall*(k%3),mix(p[1],Y0+.1,fall),p[2]*(1+fall)],.085,IRON,.1,.8,a)}}
+
+const SC=[
+{n:"電流讓磁針轉了",d:24,c:[[.4,6.2,"1820 年，厄斯特做實驗的時候發現：導線一通電，旁邊的磁針竟然轉動了。"],[6.4,12.4,"磁針原本指向北方，導線架在磁針上方，也順著南北方向。一通電，磁針就偏到旁邊。"],[12.6,18,"把電流切斷，磁針又轉回北方。"],[18.2,23.6,"這表示電流會在周圍產生磁場，叫做電流的磁效應。沒有電流，這個磁場就消失。"]],
+ f(t){setCam(CAMT(t,24));paper();const on=ss(7.6,8.2,t)*(1-ss(12.8,13.4,t))+ss(18.6,19.2,t),k=1.2*(ss(7.8,9.4,t)*(1-ss(13,14.6,t))+ss(18.8,20.4,t));
+  const c=circuit(NV,t*1.5,on);needle([0,PY+.14,0],norm(add(NV,mul(cross(NV,DNV),k))),1,1.5);flush(FL);nesw();pm(c);L(on>.5?"通電":"沒有電流",c.mid,{dy:-56,col:on>.5?LNY:CD,size:34});flushLabels();
+  row("沒有電流：磁針指向北方",0,ss(1,1.6,t),CD);row("通電：磁針偏到旁邊",1,ss(8.6,9.2,t),LNY);row("斷電：磁針轉回北方",2,ss(13.6,14.2,t),CD);row("電流會在周圍產生磁場",3.1,ss(18.6,19.2,t),CG,46);row("這叫做「電流的磁效應」",4.1,ss(20.4,21,t),CB)}},
+{n:"直導線：磁場繞著導線",d:34,cut:1,c:[[.4,6.6,"把導線豎起來，穿過一張紙，在紙上放一圈磁針。還沒通電，磁針都指向北方。"],[6.8,13.4,"通上很大的電流，磁針就繞著導線排成一圈。磁力線是以導線為中心的同心圓。"],[13.6,20.6,"方向用右手找：右手握住導線，拇指指向電流的方向，四指彎曲的方向就是磁場方向。這叫安培右手定則。"],[20.8,27,"電流反過來，拇指也反過來，磁場就繞另一個方向。"],[27.2,33.6,"電流越大、離導線越近，磁場越強。導線兩側距離相同的地方，強度相同、方向相反。"]],
+ f(t){const o={pitch:34,dist:10.8,at:[0,Y0+1.5,0],ox:-.44};setCam(kf(t,[[0,{yaw:-8,...o}],[34,{yaw:8,...o}]]));paper();const up=t<21,on=ss(6.8,7.4,t),top=[0,Y0+4.3,0],bot=[0,Y0,0];rod(bot,top,.06,COP,.18,.5);beads(up?[bot,top]:[top,bot],t*1.8,on);
+  const k1=ss(7,9,t),k2=ss(21,23,t);for(let i=0;i<8;i++){const a=i*45*D2R,tn=[Math.sin(a),0,-Math.cos(a)];needle([1.4*Math.cos(a),PY+.12,1.4*Math.sin(a)],k2>0?turnTo(tn,mul(tn,-1),k2):turnTo(NV,tn,k1))}
+  const ha=ss(13.8,14.8,t)*(1-ss(20.2,20.8,t)),hb=ss(23,23.8,t)*(1-ss(26.6,27.2,t));hand([0,Y0+2.6,0],UPV,norm([.8,0,.6]),.3,ha,1.25);hand([0,Y0+2.6,0],DNV,norm([-.8,0,.6]),.3,hb,1.25);flush(FL);
+  drawLines(WLN,Fu,{rev:ss(9,13,t),al:1-ss(20.6,21.2,t),w:3.5,hs:15});drawLines(WLN,Fd,{rev:ss(23,25.5,t),al:ss(23,23.4,t),w:3.5,hs:15});
+  if(on>.5)up?arw([.55,Y0+3.3,0],[.55,Y0+4.2,0],LNY,8,on):arw([.55,Y0+4.2,0],[.55,Y0+3.3,0],LNY,8,on);L("電流",[.55,Y0+3.75,0],{dx:70,col:LNY,al:on});
+  L("拇指：電流",[0,Y0+3.5,0],{dx:-150,dy:0,col:LNY,al:ha+hb});L("四指：磁場",[0,Y0+2.6,0],{dx:-170,dy:20,col:LNB,al:ha+hb});
+  const sa=ss(27.4,28.2,t);L("近：強",[.58,PY,0],{dy:-40,col:CR,al:sa,size:30});L("遠：弱",[-2.65,PY,0],{dy:-40,col:CB,al:sa,size:30});flushLabels();
+  row("還沒通電：磁針都指向北方",0,ss(1.4,2,t)*(1-ss(6.8,7.4,t)),CD);row("通電：磁力線是同心圓",0,ss(8,8.6,t));row("（電流很大，先不管地球磁場）",.8,ss(8.6,9.2,t),CD,32);row("安培右手定則（直導線）",1.9,ss(14,14.6,t),LNY,44);row("拇指 ＝ 電流，四指 ＝ 磁場",2.8,ss(15.6,16.2,t),LNY);row("電流反向 → 磁場也反向",3.8,ss(21.4,22,t),CB);row("電流越大、越近 → 磁場越強",4.8,ss(27.4,28,t),CR);row("兩側等距：一樣強、方向相反",5.7,ss(30.4,31,t),CG)}},
+{n:"磁針往哪邊偏",d:34,cut:1,c:[[.4,6.6,"回到平放的導線。第一步，找電流方向：在電池外面，電流從正極流出來，回到負極。這裡電流向北。"],[6.8,13.6,"第二步，右手握住導線，拇指向北。導線上方，四指指向東；導線下方，四指指向西。"],[13.8,20.8,"第三步，和地球磁場合起來。磁針在導線上方：地球磁場向北，電流磁場向東，磁針就往東偏。"],[21,27,"把磁針移到導線下方，電流磁場變成向西，磁針就往西偏。"],[27.2,33.6,"口訣「北上東」：電流向北、磁針在上，偏東。改一個條件就相反，改兩個就不變。"]],
+ f(t){setCam(CAMT(t,34));paper();const c=circuit(NV,t*1.5,1),p=ss(21,23,t),na=ss(13.8,14.4,t),kk=ss(14.4,16,t)*mix(1,-1,ss(21.4,22.8,t)),pN=[Math.sin(p*Math.PI)*1.1,mix(HW+.46,PY+.14,p),0];
+  plate(HW+.34,na*(1-ss(21,21.6,t)));needle(pN,norm(add(NV,mul(EV,kk))),na,1.5);const ha=ss(7,8,t)*(1-ss(13,13.6,t));hand([0,HW,-1.25],NV,DNV,.3,ha,1.2);flush(FL);
+  const ra=ss(7.4,8.2,t)*(1-.6*ss(13.8,14.6,t));drawLines(VRING,(u,v)=>[-u,HW+v,1.3],{al:ra,rev:ss(7.4,9.4,t),w:4.5});L("上方：向東",[0,HW+.62,1.3],{dy:-40,col:LNB,al:ra,size:30});L("下方：向西",[0,HW-.62,1.3],{dy:44,col:LNB,al:ra,size:30});
+  arw([.4,HW+.1,1.6],[.4,HW+.1,-1.6],LNY,8,ss(2.4,3.2,t)*(1-ss(6.4,7,t)));L("電流向北",[.4,HW+.1,0],{dx:110,col:LNY,al:ss(2.4,3.2,t)*(1-ss(6.4,7,t))});
+  const aa=ss(15,15.8,t),p0=add(pN,[0,.12,0]);arw(p0,add(p0,mul(NV,1.15)),LNW,7,aa);arw(p0,add(p0,mul(EV,kk*1.15)),LNB,7,aa);arw(p0,add(p0,mul(add(NV,mul(EV,kk)),1.15)),LNY,8,aa);
+  nesw();pm(c);flushLabels();
+  row("① 找電流：正極 → 負極",0,ss(1.4,2,t));row("② 右手：上方向東，下方向西",1,ss(7.6,8.2,t),LNB);row("③ 和地球磁場（向北）合起來",2,ss(14.2,14.8,t),LNW);row("磁針在上方：偏東",3,ss(17,17.6,t),LNY,44);row("磁針在下方：偏西",3.9,ss(23.4,24,t),LNY,44);row("口訣「北上東」",5,ss(27.6,28.2,t),CG,46);row("改一個條件就相反，改兩個不變",5.8,ss(29.6,30.2,t),CD,34)}},
+{n:"導線擺成東西向",d:20,cut:1,c:[[.4,6.6,"如果導線是東西方向呢？電流向東的時候，導線上方的磁場向南，下方的磁場向北。"],[6.8,13,"電流的磁場和地球磁場在同一條南北線上。磁針不會往東或往西偏，看起來就像沒通電。"],[13.2,19.6,"所以磁針沒有偏，不代表沒有電流。做實驗的時候，要把導線擺成南北向。"]],
+ f(t){setCam(CAMT(t,20,0));paper();const c=circuit(EV,t*1.5,1),na=ss(6.8,7.6,t);needle([0,PY+.14,0],NV,na,1.5);flush(FL);
+  const ra=ss(1.4,2.2,t);drawLines(VRING,(u,v)=>[1.3,HW+v,-u],{al:ra,rev:ss(1.4,3.4,t),w:4.5});L("上方：向南",[1.3,HW+.62,0],{dy:-40,col:LNB,al:ra,size:30});L("下方：向北",[1.3,HW-.62,0],{dy:44,col:LNB,al:ra,size:30});
+  const aa=ss(8,8.8,t);arw([-.22,PY+.26,0],[-.22,PY+.26,-1.15],LNW,7,aa);arw([.22,PY+.26,0],[.22,PY+.26,-1.15],LNB,7,aa);L("地球磁場",[-.22,PY+.26,-1.15],{dx:-90,dy:-30,col:LNW,al:aa,size:28});L("電流磁場",[.22,PY+.26,-1.15],{dx:90,dy:-30,col:LNB,al:aa,size:28});
+  nesw();pm(c);L("電流向東",[2.1,HW,0],{dy:-44,col:LNY,size:30});flushLabels();
+  row("電流向東：上方向南，下方向北",0,ss(1.6,2.2,t),LNB);row("和地球磁場在同一條南北線上",1,ss(7.4,8,t));row("磁針不會往東、西偏",2,ss(9.6,10.2,t),LNY,44);row("磁針沒偏 ≠ 沒有電流",3.1,ss(13.6,14.2,t),CR,46);row("實驗時導線要擺成南北向",4.1,ss(16,16.6,t),CG)}},
+{n:"線圈：像一根棒形磁鐵",d:32,cut:1,c:[[.4,6.4,"把導線彎成一個圓圈。每一小段導線的磁場，在圈圈裡面都朝同一邊，所以圈圈中央的磁場特別強。"],[6.6,13,"繞很多圈，變成螺旋形線圈。通電以後，它的磁力線和棒形磁鐵很像，一端是 N 極，一端是 S 極。"],[13.2,20.6,"找 N 極也用右手，但是角色對調：四指順著電流方向握住線圈，拇指指的那一端就是 N 極。"],[20.8,26,"線圈裡面的磁場，從 S 極那一端走向 N 極那一端，和磁鐵裡面一樣。"],[26.2,31.6,"記住：直導線，拇指是電流；線圈，四指是電流。"]],
+ f(t){setCam(CAMC(t,32));paper();const r1=1-ss(6.6,7.4,t),s1=ss(7,8,t);wirePath(RG,r1);beads(RG,t*1.5,r1);wirePath(HX8,s1,.045);beads(HX8,t*1.8,s1,1.7,.075);
+  const ha=ss(13.4,14.4,t)*(1-ss(20.2,20.8,t));hand([0,YC,0],EV,[0,0,-1],.68,ha,1.25,70);flush(FL);
+  arw([-1.5,YC,0],[1.5,YC,0],LNY,9,r1*ss(2.4,3.2,t));L("圈圈中央的磁場",[0,YC,0],{dy:-150,col:LNY,al:r1*ss(2.6,3.4,t)});L("電流",[0,YC-.9,0],{dy:44,col:"#ffd866",al:r1*ss(1,1.8,t),size:28});
+  const la=(1-.55*ha)*s1;drawLines(LSO,FH,{rev:ss(8.4,12.4,t),al:la*.8,R:3.5,w:3.5,hs:15});drawLines(LSOU,FV,{rev:ss(8.4,12.4,t),al:la,R:3.5,w:3.5,hs:15});drawLines(INS,FH,{col:LNY,w:6,rev:ss(21,24,t),hs:22});
+  const pa=ss(10.6,11.4,t);L("N",[1.75,YC,0],{dy:-70,size:36,col:"#fff",bg:BGN,al:pa});L("S",[-1.75,YC,0],{dy:-70,size:36,col:"#fff",bg:BGS,al:pa});
+  L("四指：電流",[0,YC+.7,0],{dy:-70,dx:-120,col:LNY,al:ha});L("拇指：N 極",[1.1,YC+.5,-.5],{dy:-64,dx:90,col:CR,al:ha});L("裡面：S → N",[0,YC,0],{dy:100,col:LNY,al:ss(21.4,22.2,t)});flushLabels();
+  row("圓形線圈：中央的磁場特別強",0,ss(1.6,2.2,t));row("螺旋形線圈 ≈ 棒形磁鐵",1,ss(8.6,9.2,t),CB,44);row("安培右手定則（線圈）",2.1,ss(13.6,14.2,t),LNY,44);row("四指 ＝ 電流，拇指 ＝ N 極",3,ss(15.6,16.2,t),LNY);row("線圈裡面：S 極端 → N 極端",4,ss(21.2,21.8,t),CG);row("直導線：拇指是電流",5.1,ss(26.4,27,t),CD,36);row("線　圈：四指是電流",5.8,ss(28.4,29,t),CD,36)}},
+{n:"電磁鐵",d:32,cut:1,c:[[.4,7,"在螺旋形線圈裡放進一根軟鐵棒。軟鐵被磁化，磁場強很多，這就是電磁鐵。"],[7.2,14,"要讓它更強，有三個方法：電流加大、線圈的圈數變多、放進軟鐵棒。"],[14.2,21,"把電池反接，電流反向，N 極和 S 極對調，但是強弱不變。"],[21.2,31.6,"切斷電流，軟鐵的磁性幾乎立刻消失，東西就掉下來。所以鐵心用軟鐵，不用鋼。電磁起重機就是這樣放下鐵塊的。"]],
+ f(t){setCam(CAMC(t,32));paper();const hx=t<11?HX6:HX10,wa=1-ss(10.7,11,t)+ss(11,11.3,t),on=1-ss(22.2,22.8,t),rv=t>15.6,ph=t*1.5+1.3*Math.max(0,t-8.6);wirePath(hx,wa,.045);beads(rv?hx.slice().reverse():hx,ph,on*wa,1.7,t>9?.1:.075);
+  box([mix(-5.5,0,ss(1.6,4.4,t)),YC,0],3.1,.46,.46,IRON);const nf=kfn(t,[[0,1],[4.4,1],[5.2,4],[9,4],[9.8,6],[11.4,6],[12.2,8]]);clips(nf,ss(22.6,23.8,t));flush(FL);
+  const pa=ss(5,5.8,t)*on,sw=ss(15.4,15.6,t)*(1-ss(15.6,15.8,t));if(pa*(1-sw*4)>.02){L(rv?"S":"N",[1.75,YC,0],{dy:-76,size:36,col:"#fff",bg:rv?BGS:BGN,al:pa});L(rv?"N":"S",[-1.75,YC,0],{dy:-76,size:36,col:"#fff",bg:rv?BGN:BGS,al:pa})}
+  L("軟鐵棒",[0,YC,0],{dy:96,size:28,al:ss(2,2.8,t)});L("沒有電流",[0,YC+.6,0],{dy:-70,col:CD,al:1-on});flushLabels();
+  row("放進軟鐵棒：磁場強很多",0,ss(4.6,5.2,t));row("變強 ① 電流加大",1,ss(8.6,9.2,t),LNY);row("變強 ② 圈數變多",1.8,ss(11,11.6,t),LNY);row("變強 ③ 放進軟鐵棒",2.6,ss(12.8,13.4,t),LNY);row("電池反接：N、S 對調，強弱不變",3.6,ss(15.8,16.4,t),CB,38);row("斷電：磁性幾乎消失",4.6,ss(22.8,23.4,t),CR);row("鐵心用軟鐵，不用鋼",5.4,ss(25.6,26.2,t),CG,44);row("應用：電磁起重機、電鈴、喇叭",6.2,ss(28.4,29,t),CD,34)}},
+{n:"進階：磁場有多強",d:26,cut:1,c:[[.4,7,"進階一，磁場到底多強。很長的直導線，磁場和電流成正比：電流變 2 倍，每個地方的磁場都變 2 倍。"],[7.2,14.6,"磁場和距離成反比：距離變 2 倍，磁場剩二分之一；距離變 3 倍，剩三分之一。"],[14.8,20.4,"注意，這裡不是平方。靜電力是距離 2 倍剩四分之一，直導線的磁場是剩二分之一。"],[20.6,25.6,"所以要比兩個地方的磁場，就比電流除以距離。"]],
+ f(t){const o={pitch:30,dist:12.5,at:[0,Y0+1.3,0],ox:-.44};setCam(kf(t,[[0,{yaw:-8,...o}],[26,{yaw:6,...o}]]));paper();const xw=-2.3,I=kfn(t,[[0,1],[3.4,1],[4.8,2],[6.2,2],[7.2,1]]);rod([xw,Y0,0],[xw,Y0+4.3,0],.06,COP,.18,.5);beads([[xw,Y0,0],[xw,Y0+4.3,0]],t*1.5+Math.max(0,Math.min(t,6.6)-4)*1.5,1,.6,.08+.03*I);
+  const ba=[1,ss(7.6,8.4,t),ss(10.8,11.6,t)];for(let i=0;i<3;i++){const h=1.7*I/(i+1);if(ba[i]>.02)box([xw+1.3*(i+1),Y0+.05+h/2,0],.34,h,.34,[.3,.62,.95],ba[i])}flush(FL);
+  drawLines(CIR(1.3,2),(u,v)=>[xw+u,PY,-v],{al:.5,w:3,hs:13});arw([xw,PY,.75],[xw+3.9,PY,.75],"#9aa7b0",4,ss(7.4,8.2,t),16);
+  for(let i=0;i<3;i++){const h=1.7*I/(i+1),x=xw+1.3*(i+1);L(i?["","1/2 倍","1/3 倍"][i]:I>1.5?"2 倍":"1 倍",[x,Y0+.05+h,0],{dy:-36,col:LNB,al:ba[i],size:30});L(["距離 1","距離 2","距離 3"][i],[x,PY,.75],{dy:40,col:CD,al:ba[i],size:26})}
+  L("磁場",[xw+1.3,Y0+1,0],{dx:-76,col:LNB,al:ss(.8,1.6,t)*(1-ss(7,7.6,t)),size:28});flushLabels();
+  row("電流 2 倍 → 磁場 2 倍",0,ss(3.6,4.2,t),LNY);row("距離 2 倍 → 磁場 1/2",1,ss(8,8.6,t),LNB);row("距離 3 倍 → 磁場 1/3",2,ss(11.2,11.8,t),LNB);row("不是平方！",3.1,ss(15,15.6,t),CR,46);row("靜電力：距離 2 倍 → 1/4",3.9,ss(16.4,17,t),CD,34);row("直導線的磁場：距離 2 倍 → 1/2",4.6,ss(18,18.6,t),CD,34);row("比磁場：比「電流 ÷ 距離」",5.7,ss(20.8,21.4,t),CG,44)}},
+{n:"進階：兩條導線",d:28,cut:1,c:[[.4,7.4,"進階二，兩條平行導線。每一條都有自己的磁場，兩個磁場要合起來看。先看電流同方向的。"],[7.6,14,"在兩條導線的正中間，左邊導線的磁場和右邊導線的磁場方向相反，剛好抵消，磁場是零。"],[14.2,21,"把右邊的電流反過來。這時候在正中間，兩個磁場方向相同，合起來變成 2 倍。"],[21.2,27.6,"下一支動畫會看到：電流同向的兩條導線互相吸引，反向的互相排斥。"]],
+ f(t){const o={pitch:40,dist:13,at:[0,Y0+1,0],ox:-.44};setCam(kf(t,[[0,{yaw:-7,...o}],[28,{yaw:6,...o}]]));paper(9,6.2);const up=t<15,wa=1-ss(14.6,15,t)+ss(15,15.4,t);
+  for(const s of[-1,1]){const a=[s*1.2,Y0,0],b=[s*1.2,Y0+3.6,0];rod(a,b,.06,COP,.18,.5);beads(s<0||up?[a,b]:[b,a],t*1.8,s<0?1:wa)}flush(FL);
+  drawLines(LW_SAME,FP,{rev:ss(1.6,6.6,t),al:1-ss(14.2,15,t),w:3.5,hs:15});drawLines(LW_OPP,FP,{rev:ss(15.6,19.6,t),al:ss(15.6,16,t),w:3.5,hs:15});
+  const aa=ss(8,8.8,t),sg=mix(1,-1,ss(15,16.2,t)),pl=[-.14,PY+.3,0],pr=[.14,PY+.3,0];arw(pl,add(pl,mul(NV,.95)),LNB,8,aa);arw(pr,add(pr,mul(SV,.95*sg)),LNO,8,aa);
+  L("左邊導線的磁場",add(pl,mul(NV,.95)),{dx:-150,dy:-34,col:LNB,al:aa,size:28});L("右邊導線的磁場",add(pr,mul(SV,.95*sg)),{dx:170,dy:sg>0?40:-34,col:LNO,al:aa*(Math.abs(sg)>.6?1:0),size:28});
+  L("電流",[-1.2,Y0+3.6,0],{dy:-34,col:LNY,size:28});L("電流",[1.2,Y0+3.6,0],{dy:-34,col:LNY,size:28});arw([-1.55,Y0+2.6,0],[-1.55,Y0+3.5,0],LNY,7);up?arw([1.55,Y0+2.6,0],[1.55,Y0+3.5,0],LNY,7,wa):arw([1.55,Y0+3.5,0],[1.55,Y0+2.6,0],LNY,7,wa);flushLabels();
+  row("兩條導線的磁場要合起來看",0,ss(1.6,2.2,t));row("電流同向：正中間方向相反",1,ss(8,8.6,t),LNB);row("→ 剛好抵消，磁場 ＝ 0",1.9,ss(10.4,11,t),CG,44);row("電流反向：正中間方向相同",3,ss(16.2,16.8,t),LNO);row("→ 合起來變成 2 倍",3.9,ss(18,18.6,t),CG,44);row("同向相吸、反向相斥（下一支）",5,ss(21.6,22.2,t),CD,34)}},
+{n:"進階：偏轉角有多大",d:30,cut:1,c:[[.4,7,"進階三，磁針到底偏幾度。磁針指的是地球磁場和電流磁場合起來的方向。"],[7.2,13.6,"電流磁場和地球磁場一樣大的時候，合起來剛好在正中間，磁針偏 45 度。"],[13.8,21,"電流加到 2 倍，電流磁場變 2 倍，但是角度不是 90 度，大約是 63 度。3 倍的時候大約 72 度。"],[21.2,29.6,"電流再大，磁針也只會越來越接近 90 度，到不了。所以偏轉角變大，不是和電流成正比。"]],
+ f(t){const o={pitch:56,dist:12.5,at:[-.3,Y0+.6,0],ox:-.44};setCam(kf(t,[[0,{yaw:-5,...o}],[30,{yaw:5,...o}]]));paper();const k=kfn(t,[[0,0],[7.4,0],[9.2,1],[13.8,1],[15.4,2],[17.6,2],[19,3],[21.4,3],[24,6],[30,6]]),c=circuit(NV,t*1.5+Math.max(0,t-7.4)*.12*k,ss(7.2,7.8,t),{op:.5}),yN=HW+.46,d=norm(add(NV,mul(EV,k)));
+  plate(HW+.34);needle([0,yN,0],d,1,1.6);flush(FL);const sc=Math.min(.75,2.25/Math.max(k,1e-3)),p0=[0,yN+.12,0],e=add(p0,mul(NV,sc)),f=add(p0,mul(EV,k*sc)),g=add(p0,mul(add(NV,mul(EV,k)),sc));
+  arw(p0,e,LNW,7);arw(p0,f,LNB,7,ss(7.6,8.2,t));arw(p0,g,LNY,8,ss(7.6,8.2,t));L("地球磁場",e,{dx:-96,dy:-10,col:LNW,size:28});L("電流磁場",f,{dy:44,col:LNB,size:28,al:ss(8.4,9.2,t)});
+  L(Math.round(Math.atan(k)/D2R)+"°",p0,{dx:-150,dy:90,size:60,col:LNY,al:ss(8.4,9.2,t)});nesw(2.75,1.8);pm(c);flushLabels();
+  row("磁針指向「合起來」的方向",0,ss(1.6,2.2,t));row("一樣大 → 偏 45°",1,ss(9.4,10,t),LNY,44);row("2 倍 → 大約 63°（不是 90°）",2,ss(15.6,16.2,t),LNB);row("3 倍 → 大約 72°",2.9,ss(19.2,19.8,t),LNB);row("再大也到不了 90°",4,ss(22,22.6,t),CR,46);row("偏轉角和電流不成正比",4.9,ss(26,26.6,t),CG,44)}},
+{n:"整理",d:22,cut:1,c:[[.4,5.4,"整理一下。第一，電流會在周圍產生磁場。電流沒了，磁場就消失。"],[5.6,10.8,"第二，直導線，拇指是電流、四指是磁場。線圈，四指是電流、拇指是 N 極。"],[11,16.2,"第三，導線南北向，口訣北上東。導線東西向，磁針看不出偏轉。"],[16.4,21.6,"第四，電磁鐵要變強：電流加大、圈數變多、放進軟鐵棒。"]],
+ f(t){const o={pitch:34,dist:10.8,at:[0,Y0+1.5,0],ox:-.44};setCam(kf(t,[[0,{yaw:-8,...o}],[22,{yaw:8,...o}]]));paper();const top=[0,Y0+4.3,0],bot=[0,Y0,0];rod(bot,top,.06,COP,.18,.5);beads([bot,top],t*1.8,1);
+  for(let i=0;i<8;i++){const a=i*45*D2R;needle([1.4*Math.cos(a),PY+.12,1.4*Math.sin(a)],[Math.sin(a),0,-Math.cos(a)])}flush(FL);drawLines(WLN,Fu,{w:3.5,hs:15});flushLabels();
+  ["① 電流周圍有磁場（電流的磁效應）","② 直導線：拇指電流；線圈：四指電流","③ 南北向「北上東」；東西向看不出偏轉","④ 電磁鐵變強：大電流、多圈數、軟鐵棒"].forEach((s,i)=>txt(s,TX-40,300+i*100,{size:38,al:ss(.6+i*5.3,1.2+i*5.3,t),col:[CW,LNY,CB,CG][i]}))}}
+];
+const POSTER=42;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：導線方向、電流大小、磁針在上方或下方，看磁針偏向哪裡 ============ */
+// 假設：電流 1 安培時，磁針那裡的電流磁場剛好和地球磁場一樣大
+const $=id=>document.getElementById(id);
+let labS=0,lAng=-Math.PI/2;
+const LABW=[NV,SV,EV,WV];
+const LABS=[["電流向北、磁針在導線下方：用右手比，電流磁場向西。","電流向北、磁針在導線上方：用右手比，電流磁場向東。"],["電流向南、磁針在導線下方：用右手比，電流磁場向東。","電流向南、磁針在導線上方：用右手比，電流磁場向西。"],
+  ["電流向東、磁針在導線下方：用右手比，電流磁場向北。","電流向東、磁針在導線上方：用右手比，電流磁場向南。"],["電流向西、磁針在導線下方：用右手比，電流磁場向南。","電流向西、磁針在導線上方：用右手比，電流磁場向北。"]];
+function labGeo(){const d=+$("iP").value,I=+$("iK").value/2,ab=+$("iS").value,w=LABW[d],bd=cross(w,ab?UPV:DNV),tot=add(NV,mul(bd,I));return{d,I,ab,w,bd,tot,e:tot[0],n:-tot[2],zero:len(tot)<1e-6}}
+function labDraw(){const g=labGeo(),now=performance.now()/1000;let d=Math.atan2(g.tot[2],g.tot[0])-lAng;d=Math.atan2(Math.sin(d),Math.cos(d));lAng+=d*.15;const an=g.zero?now*1.4:lAng,yN=g.ab?HW+.46:PY+.14;
+  setCam({yaw:-4+Math.sin(labS*2*Math.PI)*4,pitch:50,dist:12,at:[0,Y0+.5,0]});paper();const c=circuit(g.w,now*(.8+g.I*.7),g.I>0?1:0,{op:g.ab?.55:1});if(g.ab)plate(HW+.34);
+  needle([0,yN,0],[Math.cos(an),0,Math.sin(an)],1,1.6);flush(FL);const p0=[0,yN+.12,0],sc=.8;arw(p0,add(p0,mul(NV,sc)),LNW,7);
+  if(g.I>0){arw(p0,add(p0,mul(g.bd,g.I*sc)),LNB,7);if(!g.zero&&Math.abs(g.e)>1e-6)arw(p0,add(p0,mul(g.tot,sc)),LNY,8)}nesw(3.1,2.2);pm(c);flushLabels()}
+function labList(){const g=labGeo();$("oP").value=tr(["電流向北","電流向南","電流向東","電流向西"][g.d]);$("oK").value=g.I.toFixed(1)+" A";$("oS").value=tr(g.ab?"導線上方":"導線下方");
+  let rows;if(g.I==0)rows=[[CD,tr("沒有電流：只有地球磁場，磁針指向北方。")]];else{let r;
+    if(g.d<2)r=tr(g.e>0?"合起來偏向東邊：磁針的 N 極往東偏 ":"合起來偏向西邊：磁針的 N 極往西偏 ")+"<b>"+Math.round(Math.atan(g.I)/D2R)+"°</b>";
+    else if(g.n>1)r=tr("電流磁場和地球磁場同方向：磁針還是指向北方，看不出有電流。");
+    else r=tr(g.I<1?"電流磁場向南，但是比地球磁場弱：磁針還是指向北方。":g.I==1?"兩個磁場一樣大、方向相反，剛好抵消：磁針沒有固定的方向。":"電流磁場向南，而且比地球磁場強：磁針反過來指向南方。");
+    rows=[[LNB,tr(LABS[g.d][g.ab])],[LNW,tr("地球磁場向北；電流磁場 ＝ 地球磁場的 ")+"<b>"+g.I+"</b>"+tr(" 倍")],[LNY,r]]}
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){vUI();$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+/* 旁白開關有兩顆：畫面右上角 #vbtn（全螢幕也在）和下方 #voice。手機瀏覽器要在點按的當下先發聲一次，之後才准自動念，所以開啟時立刻念一句。 */
+function vUI(){const s=lang=="en"?(talk?"🔊 Narration: on":"🔈 Narration: off"):(talk?"🔊 語音旁白：開":"🔈 語音旁白：關");for(const id of["voice","vbtn"]){const e=$(id);if(e&&e.textContent!=s){e.textContent=s;e.setAttribute("aria-pressed",talk)}}}
+function vSet(on){if(on&&!synth){alert(lang=="en"?"This browser has no built-in voice. Please open this page in Chrome or Safari.":"這個瀏覽器沒有內建語音，請改用 Chrome 或 Safari 開啟這一頁。");return}talk=on;if(synth)synth.cancel();
+  if(talk){if(playing&&cue)say(cue);else{const u=new SpeechSynthesisUtterance(lang=="en"?"Narration on":"語音旁白已開啟");u.lang=lang=="en"?"en-US":"zh-TW";u.rate=rate;synth.speak(u)}}vUI()}
+for(const id of["voice","vbtn"]){const e=$(id);if(e)e.onclick=()=>vSet(!talk)}
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK","iS"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+document.querySelectorAll(".ex").forEach(x=>{const b=x.querySelector(".nx");b.onclick=()=>{const h=x.querySelector("li[hidden]");if(h)h.hidden=false;if(!x.querySelector("li[hidden]"))b.hidden=true}});
+</script>
+</body>
+</html>
