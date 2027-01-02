@@ -120,6 +120,20 @@ const EN={
  "繞著圓的外面滾，會多轉 1 圈；在裡面滾，就少 1 圈。":"Rolling around the outside of a circle adds 1 turn. Rolling inside takes 1 away.",
  "月球和地球也一樣，繞一圈，就差這 1 圈。":"The Moon and Earth are the same: one orbit makes a difference of 1 turn.",
  "① 轉幾圈：看圓心走多遠":"① Spins: follow the center","② 外面多 1 圈，裡面少 1 圈":"② Outside +1, inside −1","③ 月球、地球也差這 1 圈":"③ Moon and Earth: off by 1 too",
+ "月球：同一面":"The Moon: one face",
+ "月球那一句，換個方式看。就像你繞著椅子走一圈，臉一直朝著椅子。":"Look at the Moon another way. Walk once around a chair, always facing the chair.",
+ "在月球上插一支小旗子，永遠指著地球。繞一圈，旗子的方向也剛好轉了一整圈。":"Plant a flag on the Moon that always points at Earth. In one orbit, the flag's direction turns once too.",
+ "假如月球完全不自轉呢？旗子永遠指同一個方向。繞到對面，旗子就背對地球，地球看到的是月球的背面。":"What if the Moon didn't spin? The flag keeps one way, and on the far side Earth sees the Moon's back.",
+ "所以，永遠同一面對著地球，表示月球自轉一圈和繞地球一圈一樣久，大約 27 天。":"So one face always toward Earth means the Moon spins once in the time it orbits once: about 27 days.",
+ "月球":"Moon","旗子背對地球":"Flag points away","像繞著椅子走，臉一直朝著椅子":"Like circling a chair, facing it","小旗子：永遠指著地球":"Flag: always points at Earth","旗子的方向轉了：":"Flag direction turned: ",
+ "假如不自轉：繞到對面就背對地球":"No spin: it faces away on the far side","同一面 ＝ 自轉和繞一圈一樣久":"One face = spin time equals orbit time","（大約 27 天）":"(about 27 days)",
+ "進階：不是巧合":"Advanced: not a coincidence",
+ "進階。月球自轉一圈和繞一圈剛好一樣久，這不是巧合，是地球的引力造成的。":"Advanced. The Moon's spin and orbit take the same time. That is no coincidence: Earth's gravity did it.",
+ "地球的引力把月球拉長了一點點，這裡畫得很誇張。很久以前，月球自轉比現在快。":"Earth's gravity stretches the Moon a little (exaggerated here). Long ago, the Moon spun faster.",
+ "拉長的那一頭轉離地球時，引力就把它往回拉，像煞車一樣。月球越轉越慢。":"When the stretched end turns away from Earth, gravity pulls it back like a brake. The spin slows.",
+ "慢到和繞一圈一樣久，拉長的那一頭就一直對著地球，不再被煞車。這叫潮汐鎖定，很多衛星都是這樣。":"Once spin matches orbit, the stretched end keeps facing Earth: tidal locking. Many moons are like this.",
+ "引力往回拉":"Gravity pulls back","鎖住了":"Locked","不是巧合：是地球的引力造成的":"No coincidence: Earth's gravity","月球被拉長一點點（畫得很誇張）":"The Moon is stretched a little (exaggerated)",
+ "自轉的速度：繞一圈的 ":"Spin rate: "," 倍":" × the orbit rate","引力把拉長的一頭往回拉 → 越轉越慢":"Gravity pulls the stretched end back → slower","一樣久以後就鎖住：潮汐鎖定":"Equal times: tidally locked","木星的四顆大衛星也是這樣":"Jupiter's four big moons too",
 };
 const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
 /* ============ 向量、矩陣、四元數 ============ */
@@ -289,6 +303,17 @@ const SC=[
   if(p>0&&m<.02)arc(o,R+r,-H90,-H90+p*TAU,ORG,1,.035,0,.07);if(q>0)arc(o,R-r,-H90,-H90+q*TAU,ORG,1,.035,0,.1);flush({...FL,sh:[0,0,0,0]});
   L("3",[o[0],Y0+TH+.1,o[2]],{al:rest});L("1",[c[0],Y0+TH+.3,c[2]],{dy:-52,col:CY,al:rest});flushLabels();
   row("大的半徑 3，小的半徑 1",0,ss(1,1.6,t));row("外面：3 + 1 = 4，轉 4 圈",1,ss(6,6.6,t),CY);row("裡面：3 − 1 = 2，轉 2 圈",2,ss(18,18.6,t),CB);row(spin(t<12.8?4*p:2*q),3.1,ss(5.8,6.4,t),CR,50);row("外面多 1 圈，裡面少 1 圈",4.2,ss(23.8,24.4,t),CG,50);row("1982 年的大考題：答案少算 1 圈",5.2,ss(27.2,27.8,t),CD,36)}},
+{n:"月球：同一面",d:30,cut:1,c:[[.4,6.4,"月球那一句，換個方式看。就像你繞著椅子走一圈，臉一直朝著椅子。"],[6.6,13.6,"在月球上插一支小旗子，永遠指著地球。繞一圈，旗子的方向也剛好轉了一整圈。"],[13.8,21.6,"假如月球完全不自轉呢？旗子永遠指同一個方向。繞到對面，旗子就背對地球，地球看到的是月球的背面。"],[21.8,29.6,"所以，永遠同一面對著地球，表示月球自轉一圈和繞地球一圈一樣久，大約 27 天。"]],
+ f(t){setCam(CAM(t,30));const o=[-1.8,Y0+.55,.25],RM=2.3,ph2=t>=13.8&&t<21.8,p=t<13.8?lin(t,[[0,0],[7,0],[13.2,1],[30,1]]):ph2?lin(t,[[0,0],[14.8,0],[17.2,.5],[19,.5],[21.2,1],[30,1]]):(t-21.8)/7.8,
+  moon=(q,op,fix)=>{const th=-H90+q*TAU,m=P2(o,RM,th),a=fix?H90:th+Math.PI,tip=P2(m,.8,a);ball(m,.36,WHT,.15,.3,op);rod(m,tip,.045,ORG,.5,.3,op);ball(tip,.1,ORG,.5,.3,op);return m};
+  ball(o,.6,BLU,.15,.4);arc([o[0],Y0,o[2]],RM,0,TAU,GRY,.6,.014,1,.55);if(t<21.8)for(const q of[.25,.5,.75])if(p>q+.03)moon(q,.4,ph2);const m=moon(p,1,ph2);flush({...FL,sh:[0,0,0,0]});
+  L("地球",o,{dy:-70,size:30});L("月球",m,{dy:-56,size:30});if(ph2&&p>.45&&p<.55)L("旗子背對地球",m,{dy:62,size:30,col:CR,al:ss(17.2,17.6,t)});flushLabels();
+  row("像繞著椅子走，臉一直朝著椅子",0,ss(1.6,2.2,t),CW,38);row("小旗子：永遠指著地球",1,ss(6.8,7.4,t),CR);row(tr("旗子的方向轉了：")+n1(t<13.8?p:1)+tr(" 圈"),2,ss(7.4,8,t),CY);row("假如不自轉：繞到對面就背對地球",3.1,ss(14,14.6,t),CD,38);row("同一面 ＝ 自轉和繞一圈一樣久",4.2,ss(22,22.6,t),CG,44);row("（大約 27 天）",5,ss(25,25.6,t),CD,36)}},
+{n:"進階：不是巧合",d:30,cut:1,c:[[.4,6.6,"進階。月球自轉一圈和繞一圈剛好一樣久，這不是巧合，是地球的引力造成的。"],[6.8,13.4,"地球的引力把月球拉長了一點點，這裡畫得很誇張。很久以前，月球自轉比現在快。"],[13.6,20.6,"拉長的那一頭轉離地球時，引力就把它往回拉，像煞車一樣。月球越轉越慢。"],[20.8,29.6,"慢到和繞一圈一樣久，拉長的那一頭就一直對著地球，不再被煞車。這叫潮汐鎖定，很多衛星都是這樣。"]],
+ f(t){setCam(CAM(t,30));const o=[-1.8,Y0+.55,.25],RM=2.3,W=12*Math.PI/17.2,OR=1.2*TAU/30,u=cl(t-13.6,0,7.2),ex=W*Math.min(t,13.6)+W*(u-u*u/14.4),w=t<13.6?W:W*(1-u/7.2),th=-H90+OR*t,m=P2(o,RM,th),a=th+Math.PI+ex,l=[Math.cos(a),0,Math.sin(a)],tip=add(m,mul(l,.62)),brake=t>13.6&&t<20.8;
+  ball(o,.6,BLU,.15,.4);arc([o[0],Y0,o[2]],RM,0,TAU,GRY,.6,.014,1,.55);solid(BALL,[l[0]*.62,0,l[2]*.62,0,0,.36,0,0,-l[2]*.36,0,l[0]*.36,0,m[0],m[1],m[2],1],WHT,.15,.3);ball(add(tip,[0,.3,0]),.13,ORG,.6,.3);if(brake)rod(tip,P2(o,.6,th),.02,YEL,.9,.2,.8);flush({...FL,sh:[0,0,0,0]});
+  L("地球",o,{dy:-70,size:30});L("月球",m,{dy:-66,size:30});if(brake)L("引力往回拉",mix3(tip,o,.45),{dy:34,size:28,col:CY});if(t>21.4)L("鎖住了",m,{dy:66,size:30,col:CG,al:ss(21.4,22,t)});flushLabels();
+  row("不是巧合：是地球的引力造成的",0,ss(1.6,2.2,t),CW,40);row("月球被拉長一點點（畫得很誇張）",1,ss(7,7.6,t),CD,36);row(tr("自轉的速度：繞一圈的 ")+n1(1+w/OR)+tr(" 倍"),2,ss(9.6,10.2,t),CR);row("引力把拉長的一頭往回拉 → 越轉越慢",3.1,ss(13.8,14.4,t),CY,38);row("一樣久以後就鎖住：潮汐鎖定",4.2,ss(21,21.6,t),CG,44);row("木星的四顆大衛星也是這樣",5.1,ss(25.6,26.2,t),CD,36)}},
 {n:"地球的一年",d:26,cut:1,c:[[.4,5.6,"地球繞太陽也一樣。這裡把一年縮短：繞一圈，剛好自轉 5 圈。"],[5.8,13.4,"小旗子每次正對太陽，就是一次中午。數數看有幾次。"],[13.6,18.4,"自轉 5 圈，中午只有 4 次，少了 1 次。"],[18.6,25.6,"真正的地球也一樣：一年大約有 365 個白天，其實自轉了大約 366 圈。"]],
  f(t){setCam(CAM(t,26));const o=[-1.8,Y0+.55,.25],p=lin(t,[[0,0],[5.8,0],[13.4,1],[26,1]]),th=-H90+p*TAU,e=P2(o,2.3,th),a=H90+5*p*TAU,tip=P2(e,.72,a),f=(4*p)%1,noon=p>0&&(f<.05||f>.95),cnt=Math.floor(4*p+1e-6);
   ball(o,.6,YEL,.9,.2);ball(e,.34,BLU,.1,.4);rod(e,tip,.04,ORG,.5,.3);ball(tip,.09,ORG,.5,.3);arc([o[0],Y0,o[2]],2.3,0,TAU,GRY,.6,.014,1,.55);if(noon||p==0)rod(tip,P2(o,.6,th),.022,YEL,.9,.2,.9);flush({...FL,sh:[0,0,0,0]});
