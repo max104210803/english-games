@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>細胞呼吸與血糖恆定（選修生物版）</title>
+<meta name="description" content="高中選修生物：有氧呼吸、無氧呼吸、發酵與血糖恆定的互動動畫講解">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7faf6,#121614);--ink:light-dark(#1b2420,#e8eeea);--mut:light-dark(#56635c,#a2afa8);--card:light-dark(#ffffff,#1a201d);--line:light-dark(#c6d0ca,#3f4a44);--band:light-dark(#e8f0ea,#18201c);--ac:#1d8a62;--fuel:#e8962a;--oaa:#5b4fc7;--nadh:#2f7fc6;--co2:light-dark(#7a837e,#9aa39e);--gtp:#2e9d57;--lac:#d4553a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.15;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+svg text{font-family:inherit}
+.t{fill:var(--ink);font-size:13px;font-weight:500}.s{fill:var(--mut);font-size:11px}.w{fill:#fff;font-size:11px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+section{padding:22px 0 30px}
+section+section{border-top:1px solid var(--line)}
+section h2{font-size:clamp(21px,4.4vw,28px);margin-bottom:8px}
+section>.wrap>p{margin:0 0 14px;max-width:66ch}
+.fig{background:var(--band);border-radius:18px;padding:12px}
+.box{cursor:zoom-in}
+.box svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.zoomb{margin-left:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.panel .k{font-size:13px;color:var(--mut)}
+.panel h3{margin:2px 0 6px;font-size:19px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:13px;padding:3px 10px;border-radius:12px;color:#fff}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tally div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.tally b{display:block;font-size:22px;color:var(--ink)}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:800;background:var(--band)}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.big b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.bar{height:12px;border-radius:6px;margin-top:8px;background:var(--band);overflow:hidden}
+.bar i{display:block;height:100%}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+</style>
+<style>
+:root{--el:light-dark(#534AB7,#9a92f2)}
+header{padding:28px 0 6px}
+header h1{font-size:clamp(27px,6vw,42px)}
+header p{color:var(--mut);margin:10px 0 0;max-width:62ch}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:500;line-height:1.6;padding:1px 9px;border-radius:10px;color:#fff;background:var(--ac);vertical-align:middle;margin-left:8px}
+.tag.ex{background:#a85f10}
+h3.sub{font-size:19px;font-weight:800;margin:24px 0 6px}
+.say{margin-top:10px;font-size:15px;min-height:4.9em}
+.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stack+p,.fig+p,.steps+p{margin-top:14px}
+.quiz{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q h3{font-size:17px;margin:0 0 10px;line-height:1.5}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:left;border-radius:12px;min-height:44px;padding:8px 14px;line-height:1.45}
+.q .opts button.ok{border-color:#2e9d57;background:light-dark(#e7f6ec,#163322)}
+.q .opts button.no{border-color:#d4553a;background:light-dark(#fbe9e5,#3a1d17)}
+.q .why{margin:10px 0 0;color:var(--mut);font-size:15px}
+.score{color:var(--mut);margin:0 0 6px}
+</style>
+<header class="wrap">
+<a href="../index.html" style="font-size:14px;font-weight:800;color:inherit;text-decoration:none">← 回學習小站</a>
+<h1>細胞呼吸與血糖恆定</h1>
+<p>高中選修生物版。先看細胞怎麼從葡萄糖拿到能量，再看身體怎麼讓血糖保持穩定。標「課綱」的是選修生物會學的內容，標「延伸」的是幫助理解的補充。每張圖都可以暫停、點開放大。</p>
+<ul class="toc"><li><a href="#map">呼吸作用全圖</a></li><li><a href="#krebs">克氏循環</a></li><li><a href="#etc">電子傳遞鏈</a></li><li><a href="#ferm">無氧呼吸與發酵</a></li><li><a href="#fuel">其他燃料</a></li><li><a href="#sugar">血糖恆定</a></li><li><a href="#quiz1">自我檢查</a></li></ul>
+</header>
+
+<section id="map"><div class="wrap">
+<h2>有氧呼吸：葡萄糖的四站旅程<span class="tag">課綱</span></h2>
+<p><b>一句話：把葡萄糖一步步拆開，先收集電子，最後用電子的能量大量製造 ATP。</b></p>
+<p>葡萄糖像一根大木頭，直接燒掉只會變成熱。細胞把它拆成很多小步，每一步放出一點能量，才來得及存進 ATP。</p>
+<div class="fig">
+<div class="box"><svg id="s1" viewBox="0 0 420 352" role="img" aria-label="細胞地圖：糖解在細胞質，丙酮酸進入粒線體變成乙醯 CoA，克氏循環在基質，電子傳遞鏈在內膜"></svg></div>
+<div class="ctl"><button id="b1">上一站</button><button id="n1">下一站</button><button id="p1">暫停</button><button class="zoomb">放大查看</button></div>
+<div class="say" id="t1"></div>
+</div>
+<table class="stack">
+<thead><tr><th>站</th><th>場所</th><th>進去</th><th>出來</th><th>ATP</th></tr></thead>
+<tbody>
+<tr><td>1. 糖解作用</td><td>細胞質</td><td>葡萄糖（6 碳）</td><td>2 個丙酮酸（3 碳）、NADH</td><td>少量</td></tr>
+<tr><td>2. 丙酮酸氧化</td><td>粒線體基質</td><td>丙酮酸</td><td>乙醯 CoA（2 碳）、CO₂、NADH</td><td>沒有</td></tr>
+<tr><td>3. 克氏循環</td><td>粒線體基質</td><td>乙醯 CoA</td><td>CO₂、NADH、FADH₂</td><td>少量</td></tr>
+<tr><td>4. 電子傳遞鏈</td><td>粒線體內膜</td><td>NADH、FADH₂、O₂</td><td>水、NAD⁺、FAD</td><td><b>大量</b></td></tr>
+</tbody></table>
+<p class="note">只有第 4 站直接用到氧氣，但沒有氧氣時，第 2、3 站也會跟著停，因為 NADH 卸不了貨，NAD⁺ 就不夠用。課綱說明「不涉及 ATP 數量的計算」，所以這裡只比多少，不背數字。</p>
+<h3 class="sub">能量從哪裡來，到哪裡去？</h3>
+<ul class="steps">
+<li><b>來源</b>：食物裡有機分子的化學能，最早來自植物光合作用固定的光能。</li>
+<li><b>流轉</b>：有機分子 → NADH、FADH₂ 帶著的電子 → 膜兩側的 H⁺ 濃度差 → ATP。</li>
+<li><b>去處</b>：ATP 供應主動運輸、合成分子、肌肉收縮等工作；其餘變成熱散失。</li>
+</ul>
+</div></section>
+
+<section id="krebs"><div class="wrap">
+<h2>克氏循環：把最後的碳拆成 CO₂<span class="tag">課綱</span></h2>
+<p><b>一句話：2 個碳進來，2 個碳變成 CO₂ 出去，能量留在 NADH 和 FADH₂ 上。</b></p>
+<p>乙醯 CoA 的 2 個碳要先接上 4 個碳的草醯乙酸，變成 6 個碳，才能開始轉。轉完一圈，草醯乙酸又回來，所以叫「循環」。</p>
+<div class="fig">
+<div class="box"><svg id="s2" viewBox="0 0 420 312" role="img" aria-label="克氏循環數碳動畫：4 碳加 2 碳變 6 碳，放出 2 個 CO₂ 後回到 4 碳"></svg></div>
+<div class="ctl"><button id="p2">暫停</button><button class="zoomb">放大查看</button></div>
+</div>
+<p class="note">一個圓點是一個碳，只算數目，沒有追蹤是哪一個碳離開。看懂「4＋2＝6，再放掉 2 個」和「電子交給 NADH、FADH₂」就夠了，中間每個分子的名字屬於大學內容。1 個葡萄糖會產生 2 個乙醯 CoA，所以要轉 2 圈。</p>
+</div></section>
+
+<section id="etc"><div class="wrap">
+<h2>電子傳遞鏈：大部分 ATP 在這裡做出來<span class="tag">課綱</span></h2>
+<p><b>一句話：電子一路往下傳，放出的能量把 H⁺ 打到膜的另一側；H⁺ 流回來時，推動 ATP 合成酶。</b></p>
+<p>可以想成水力發電：電子的能量是抽水機，H⁺ 是被抽到高處的水，ATP 合成酶是水車。氧氣站在終點，負責把用過的電子接走。</p>
+<div class="fig">
+<div class="box"><svg id="s3" viewBox="0 0 420 296" role="img" aria-label="粒線體內膜上的電子傳遞鏈：電子傳遞、H⁺ 被打到膜間腔、經 ATP 合成酶流回基質製造 ATP，氧氣接走電子變成水"></svg></div>
+<div class="ctl"><button id="oy" class="on">有氧氣</button><button id="on">沒有氧氣</button><button id="p3">暫停</button><button class="zoomb">放大查看</button></div>
+<div class="say" id="t3"></div>
+</div>
+<ul class="steps">
+<li><b>氧氣的角色</b>：最終電子接受者。它接下電子，和 H⁺ 結合成水。呼吸作用的水就是在這裡產生的。</li>
+<li><b>容易寫錯</b>：吸進來的 O₂ 變成<b>水</b>，不是變成 CO₂。呼出的 CO₂，碳來自葡萄糖。</li>
+</ul>
+</div></section>
+
+<section id="ferm"><div class="wrap">
+<h2>無氧呼吸和發酵，不是同一件事<span class="tag">課綱</span></h2>
+<p><b>一句話：無氧呼吸還是有電子傳遞鏈，只是終點不用氧氣；發酵沒有電子傳遞鏈，只靠糖解。</b></p>
+<p>糖解要一直進行，就得有空的 NAD⁺ 來接電子。四種方式的差別，在於 NADH 最後把電子交給誰。</p>
+<div class="fig">
+<div class="box"><svg id="s4" viewBox="0 0 420 226" role="img" aria-label="NADH 與 NAD⁺ 的循環：比較有氧呼吸、無氧呼吸、乳酸發酵、酒精發酵"></svg></div>
+<div class="ctl"><button data-f="0" class="on">有氧呼吸</button><button data-f="1">無氧呼吸</button><button data-f="2">乳酸發酵</button><button data-f="3">酒精發酵</button><button id="p4">暫停</button><button class="zoomb">放大查看</button></div>
+<div class="say" id="t4"></div>
+</div>
+<table class="stack">
+<thead><tr><th>比一比</th><th>有氧呼吸</th><th>無氧呼吸</th><th>發酵</th></tr></thead>
+<tbody>
+<tr><td>電子傳遞鏈</td><td>有</td><td>有</td><td><b>沒有</b></td></tr>
+<tr><td>電子最後交給誰</td><td>O₂</td><td>O₂ 以外的物質，例如硝酸鹽、硫酸鹽</td><td>有機物，例如丙酮酸、乙醛</td></tr>
+<tr><td>葡萄糖拆得乾淨嗎</td><td>乾淨，變成 CO₂ 和水</td><td>多半可以拆得相當完全</td><td>不乾淨，乳酸、酒精裡還有很多能量</td></tr>
+<tr><td>ATP</td><td>最多</td><td>通常比有氧呼吸少</td><td>最少，只有糖解那一點</td></tr>
+<tr><td>例子</td><td>多數動物、植物、真菌</td><td>某些細菌，例如泥土裡的脫氮細菌</td><td>乳酸菌、缺氧的肌肉（乳酸）；酵母菌（酒精＋CO₂）</td></tr>
+</tbody></table>
+<p class="note">國中和不少參考書會把乳酸發酵、酒精發酵也叫「無氧呼吸」。選修生物的課綱把三者分開列：有氧呼吸、無氧呼吸、發酵。作答時先看題目怎麼定義。</p>
+<h3 class="sub">探討活動：什麼會影響酵母菌的發酵速率？</h3>
+<p>量 CO₂ 產生的快慢，就能比較發酵速率。每次只改一個變因：</p>
+<ul class="steps">
+<li><b>溫度</b>：適當升溫會變快；太熱時酶失去活性，反而變慢或停止。</li>
+<li><b>糖的濃度</b>：從很低增加時會變快；太濃時細胞失水，反而受抑制。</li>
+<li><b>對照組</b>：放煮過的酵母菌。沒有產生氣體，才能說明 CO₂ 來自活的酵母菌。</li>
+</ul>
+</div></section>
+
+<section id="fuel"><div class="wrap">
+<h2>脂肪和蛋白質也能當燃料<span class="tag ex">延伸</span></h2>
+<p><b>一句話：不同的木頭，都能劈成爐子認得的小柴塊。</b></p>
+<p>脂肪酸每次剪下 2 個碳，變成乙醯 CoA。胺基酸先拿掉含氮的胺基（在肝臟做成尿素），剩下的碳骨架再變成丙酮酸、乙醯 CoA，或直接從克氏循環中途加入。</p>
+<div class="fig">
+<div class="box"><svg id="s9" viewBox="0 0 420 330" role="img" aria-label="葡萄糖和脂肪酸拆成相同的乙醯 CoA，再進入克氏循環的動畫"></svg></div>
+<div class="ctl"><button id="p9">暫停</button><button class="zoomb">放大查看</button></div>
+</div>
+<p class="note">缺氧時，脂肪酸不能當燃料，因為它沒有像糖解那樣不需要氧氣也能產生 ATP 的步驟。</p>
+</div></section>
+
+<section id="sugar"><div class="wrap">
+<h2>血糖恆定：用負回饋保持穩定<span class="tag">課綱</span></h2>
+<p><b>一句話：血糖偏高，胰島素把它降下來；血糖偏低，升糖素把它升上去。</b></p>
+<p>細胞呼吸需要葡萄糖持續供應，腦尤其依賴它，所以血糖不能忽高忽低。調節的結果會抵消原本的變化，就叫<b>負回饋</b>。</p>
+<div class="fig">
+<div class="box"><svg id="s6" viewBox="0 0 420 300" role="img" aria-label="血糖濃度隨時間變化的模擬，顯示胰島素與升糖素的分泌量和肝臟的反應"></svg></div>
+<div class="ctl"><button id="eat">吃一餐</button><button id="ex">運動一下</button><button id="df">胰島素不足</button><button id="p6">暫停</button><button class="zoomb">放大查看</button></div>
+<div class="say" id="t6"></div>
+</div>
+<table class="stack">
+<thead><tr><th>激素</th><th>誰分泌</th><th>什麼時候增加</th><th>主要作用</th></tr></thead>
+<tbody>
+<tr><td>胰島素</td><td>胰島 β 細胞</td><td>血糖升高</td><td>促進肌肉、脂肪細胞吸收葡萄糖；促進肝臟、肌肉合成肝醣</td></tr>
+<tr><td>升糖素</td><td>胰島 α 細胞</td><td>血糖降低</td><td>促進肝臟分解肝醣、把胺基酸等原料做成葡萄糖</td></tr>
+<tr><td>腎上腺素</td><td>腎上腺髓質</td><td>緊張、運動</td><td>促進肝醣分解，血糖上升</td></tr>
+</tbody></table>
+<p class="note">圖中的數字和速度是示意，不是真實病人的資料。粗略的分類：第 1 型糖尿病是 β 細胞被破壞，胰島素分泌不足；第 2 型主要是細胞對胰島素反應變差，之後分泌也可能不足。</p>
+
+<h3 class="sub">肝臟：有時用糖，有時做糖<span class="tag ex">延伸</span></h3>
+<p>吃飽時，肝臟把葡萄糖存成肝醣。餓的時候先分解肝醣，再用胺基酸、乳酸等原料做出新的葡萄糖，送給腦和紅血球，自己則改燒脂肪酸。所以「呼吸作用會拆葡萄糖」和「肝臟會做葡萄糖」並不矛盾，只是時機不同。</p>
+
+<h3 class="sub">再想深一點：酮酸中毒<span class="tag ex">超出課綱</span></h3>
+<p>嚴重缺胰島素時，身體會大量拆脂肪。肝臟裡的乙醯 CoA 太多，克氏循環處理不完，就轉做<b>酮體</b>。酮體是腦和肌肉的備用燃料，但它是酸性的，累積太多會讓血液變酸，這就是酮酸中毒。這個例子剛好把脂肪代謝、克氏循環和激素調節串在一起，考試不需要背。</p>
+</div></section>
+
+<section id="quiz1"><div class="wrap">
+<h2>自我檢查</h2>
+<p class="score" id="score">8 題，點選答案，馬上看說明。</p>
+<div class="quiz" id="quiz"></div>
+<h3 class="sub">對照課綱</h3>
+<table class="stack">
+<thead><tr><th>課綱條目</th><th>內容</th><th>本頁位置</th></tr></thead>
+<tbody>
+<tr><td>BDa-Ⅴa-4（細胞與遺傳）</td><td>呼吸作用包括有氧呼吸、無氧呼吸及發酵</td><td>全圖、克氏循環、電子傳遞鏈、無氧呼吸與發酵</td></tr>
+<tr><td>BDa-Ⅴa-5（細胞與遺傳）</td><td>能量流轉與生命維持的關係</td><td>「能量從哪裡來，到哪裡去？」</td></tr>
+<tr><td>BDb-Ⅴa-3（動物體的構造與功能）</td><td>體內恆定的意義；以血糖為例，說明回饋控制</td><td>血糖恆定</td></tr>
+<tr><td>BDb-Ⅴa-6（動物體的構造與功能）</td><td>激素對生理作用的調節</td><td>血糖恆定的激素表</td></tr>
+</tbody></table>
+<p class="note">依據：教育部十二年國教自然科學領域課程綱要（加深加廣選修生物）。課綱沒有逐一列出糖解、克氏循環等名詞，各版本課本寫到的深度不同，考前以學校課本為準。題目為自編。</p>
+</div></section>
+
+<style>
+#ov{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;padding:10px}
+#ov[hidden]{display:none}
+#ov .top{display:flex;gap:8px;flex-wrap:wrap}
+#stage{flex:1;overflow:hidden;touch-action:none;display:grid;place-items:center;cursor:grab}
+#zw{width:min(100%,900px);transform-origin:50% 50%}
+#zw svg{display:block;width:100%;height:auto;max-height:76dvh}
+#ov .zoomb{display:none}
+#ov .hint{color:var(--mut);font-size:13px;margin:4px 0 0;text-align:center}
+</style>
+<div id="ov" hidden role="dialog" aria-label="放大查看">
+<div class="top"><button data-z="in">放大 +</button><button data-z="out">縮小 −</button><button data-z="re">還原</button><button data-z="x" style="margin-left:auto">關閉</button></div>
+<div id="stage"><div id="zw"></div></div>
+<div id="octl"></div>
+<p class="hint">雙指或滾輪縮放，單指拖動移動</p>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.8em;color:var(--mut);white-space:normal}.stack td:first-child{padding-inline-start:10px;font-weight:800}.stack td:first-child::before{display:none}}</style>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const mk=(p,tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u),L=(a,b,u)=>a+(b-a)*u;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box=(p,x,y,w,h,st,fill)=>mk(p,'rect',{x,y,width:w,height:h,rx:10,fill:fill||'var(--card)',stroke:st||'var(--line)','stroke-width':1.5});
+const tx=(p,x,y,s,c='t',an='middle')=>mk(p,'text',{x,y,'text-anchor':an,class:c},s);
+const dots=(p,cx,cy,n,col)=>{for(let i=0;i<n;i++)mk(p,'circle',{cx:cx+(i-(n-1)/2)*10.5,cy,r:4,fill:col})};
+const setT=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+const TICK=[];
+/* 每張圖一個暫停鍵；減少動態效果時預設暫停 */
+const anim=(btn,fn)=>{const o={run:!reduce},b=$(btn),lab=()=>{b.textContent=o.run?'暫停':'播放'};b.onclick=()=>{o.run=!o.run;lab()};lab();TICK.push(dt=>{if(o.run)fn(dt)});return o};
+/* 帶箭頭的路徑，可沿線放移動的點 */
+const edge=(p,d,col,w=2.5,dash)=>{const g=mk(p,'g',{}),e=mk(g,'path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':dash||'none'}),len=e.getTotalLength(),a=e.getPointAtLength(len),b=e.getPointAtLength(len-3);
+ mk(g,'path',{d:'M-8 -5 L0 0 L-8 5',fill:'none',stroke:col,'stroke-width':w,transform:`translate(${a.x} ${a.y}) rotate(${Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI})`});return{g,e,len}};
+const on=(E,u)=>E.e.getPointAtLength(Math.max(0,Math.min(1,u))*E.len);
+const put=(c,x,y,o=1)=>{c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('opacity',(+o).toFixed(2))};
+const fade=u=>Math.min(1,u*8,(1-u)*8);
+
+/* ===== 圖 1：細胞地圖 ===== */
+{
+const s=$('s1');
+mk(s,'rect',{x:4,y:4,width:412,height:344,rx:18,fill:'none',stroke:'var(--mut)','stroke-width':1.5,'stroke-dasharray':'6 5'});
+mk(s,'rect',{x:92,y:104,width:318,height:238,rx:54,fill:'var(--card)',stroke:'var(--ac)','stroke-width':2,opacity:.7});
+mk(s,'rect',{x:104,y:116,width:292,height:214,rx:46,fill:'var(--band)',stroke:'var(--ac)','stroke-width':2});
+tx(s,16,122,'細胞質','s','start');tx(s,30,232,'粒線體','s','start');mk(s,'path',{d:'M66 228 L90 228',stroke:'var(--mut)','stroke-width':1.2});tx(s,116,208,'基質','s','start');
+const E=[edge(s,'M112 51 L157 51','var(--fuel)'),edge(s,'M215 74 L215 143','var(--fuel)'),edge(s,'M215 190 L215 217','var(--fuel)'),edge(s,'M257 250 L319 236','var(--nadh)'),edge(s,'M270 51 L363 51 L363 173','var(--nadh)')];
+tx(s,316,44,'NADH','s');tx(s,268,290,'NADH、FADH₂','s','start');
+const N=[];
+const node=(f)=>{const g=mk(s,'g',{});f(g);N.push(g)};
+node(g=>{box(g,18,28,94,46,'var(--fuel)');tx(g,65,47,'葡萄糖');dots(g,65,62,6,'var(--fuel)');box(g,160,28,110,46,'var(--fuel)');tx(g,215,47,'丙酮酸 ×2');dots(g,196,62,3,'var(--fuel)');dots(g,235,62,3,'var(--fuel)')});
+node(g=>{box(g,160,146,110,44,'var(--fuel)');tx(g,215,164,'乙醯 CoA');dots(g,215,179,2,'var(--fuel)')});
+node(g=>{mk(g,'circle',{cx:215,cy:262,r:42,fill:'var(--card)',stroke:'var(--ac)','stroke-width':2.5});tx(g,215,266,'克氏循環')});
+node(g=>{box(g,322,176,82,100,'var(--el)');tx(g,363,204,'電子');tx(g,363,221,'傳遞鏈');tx(g,363,242,'O₂ → 水','s');tx(g,363,260,'（在內膜）','s')});
+const A=[tx(s,135,92,'少量 ATP'),null,tx(s,215,322,'少量 ATP'),tx(s,363,302,'大量 ATP')];A.forEach(e=>e&&e.setAttribute('style','fill:var(--gtp);font-size:12px;font-weight:800'));
+const co=[0,1].map(()=>tx(s,0,0,'CO₂','s'));
+const tk=[0,1,2].map(()=>mk(s,'circle',{r:5.5,stroke:'var(--card)','stroke-width':1.5,opacity:0}));
+const T=['<b>第 1 站：糖解作用（細胞質）。</b>葡萄糖劈成 2 個丙酮酸，產生少量 ATP 和 NADH。這一站不需要氧氣，幾乎所有生物都會做。',
+ '<b>第 2 站：丙酮酸氧化（粒線體基質）。</b>丙酮酸進入粒線體，拆掉 1 個碳變成 CO₂，剩下 2 個碳做成乙醯 CoA，同時產生 NADH。',
+ '<b>第 3 站：克氏循環（粒線體基質）。</b>乙醯 CoA 的 2 個碳全部變成 CO₂。這一站的重點不是 ATP，而是裝滿 NADH 和 FADH₂。',
+ '<b>第 4 站：電子傳遞鏈（粒線體內膜）。</b>NADH 和 FADH₂ 交出電子，放出的能量用來製造大量 ATP，最後由氧氣接走電子，變成水。'];
+let k=0,t=0;
+const col=['var(--fuel)','var(--fuel)','var(--fuel)','var(--nadh)'];
+function draw(){N.forEach((g,i)=>g.setAttribute('opacity',i===k||(k===1&&i===0)?1:.38));
+ [0,1,2,3,3].forEach((q,i)=>E[i].g.setAttribute('opacity',q===k?1:.25));A.forEach((e,i)=>e&&e.setAttribute('opacity',i===k?1:.3));
+ tk.forEach((c,j)=>{const u=(t/1.8+j/3)%1,P=k===3?(j===1?E[4]:E[3]):E[k],a=on(P,u);c.setAttribute('fill',col[k]);put(c,a.x,a.y,k===2&&j?0:fade(u))});
+ co.forEach((e,j)=>{const u=(t/2.4+j*.5)%1,show=k===1&&!j||k===2;const [x0,y0,x1,y1]=k===1?[232,104,290,96]:[172,268,132,296];e.setAttribute('x',L(x0,x1,u).toFixed(1));e.setAttribute('y',L(y0,y1,u).toFixed(1));e.setAttribute('opacity',show?fade(u).toFixed(2):0)});}
+function go(i){k=(i+4)%4;t=reduce?.9:0;$('t1').innerHTML=T[k];draw()}
+anim('p1',dt=>{t+=dt;if(t>7)go(k+1);else draw()});
+$('n1').onclick=()=>go(k+1);$('b1').onclick=()=>go(k-1);go(0);
+}
+
+/* ===== 圖 2：克氏循環數碳 ===== */
+{
+const s=$('s2'),CX=214,CY=146,R=82;
+mk(s,'circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'var(--ac)','stroke-width':3,opacity:.55});
+const c1=tx(s,CX,CY-6,''),c2=tx(s,CX,CY+16,'','s');
+box(s,6,CY-34,86,40,'var(--fuel)');tx(s,49,CY-10,'乙醯 CoA');
+const pt=(v,r=R)=>{const a=Math.PI*(1+2*v);return[CX+r*Math.cos(a),CY+r*Math.sin(a)]};
+/* 每一站放出的東西；CO₂ 之外的都是「裝車」 */
+const TG=[[.34,'CO₂＋NADH','start'],[.5,'CO₂＋NADH','start'],[.63,'ATP','start'],[.76,'FADH₂','middle'],[.88,'NADH','end']].map(([v,l,an])=>{const [x,y]=pt(v,R+20);const e=tx(s,x,y+4,l,'t',an);e.setAttribute('style',`font-size:12px;fill:${l==='ATP'?'var(--gtp)':'var(--nadh)'}`);return{v,e}});
+const cl=[...Array(6)].map((_,i)=>mk(s,'circle',{r:5.2,fill:i<4?'var(--oaa)':'var(--fuel)',stroke:'var(--card)','stroke-width':1}));
+const OF=[[-6,-6],[-6,6],[6,-6],[6,6],[18,-6],[18,6]];
+let t=0;const P=8;
+function draw(){const u=(t%P)/P,v=Math.max(0,(u-.16)/.8);const j=ease(u/.14);const [x,y]=pt(Math.min(1,v));
+ cl.forEach((c,i)=>{let X=x+OF[i][0],Y=y+OF[i][1],o=1;if(i>3){if(u<.16){X=L(49,x+18,j)}else{const q=i===5?.34:.5;o=v<q?1:Math.max(0,1-(v-q)*12);X+=Math.max(0,v-q)*200}}put(c,X,Y,o)});
+ TG.forEach(({v:q,e})=>e.setAttribute('opacity',v>=q?1:.22));
+ setT(c1,u<.14?'4 碳＋2 碳':v<.34?'6 碳':v<.5?'5 碳':'4 碳');
+ setT(c2,u<.14?'草醯乙酸接上乙醯 CoA':v<.34?'檸檬酸，開始轉':v<.5?'放出第 1 個 CO₂':v<.63?'放出第 2 個 CO₂':v<.97?'重新排列，繼續裝車':'回到草醯乙酸')}
+if(reduce)t=4.6;anim('p2',dt=>{t+=dt;draw()});draw();
+tx(s,CX,302,'紫點：草醯乙酸的碳　橘點：乙醯 CoA 的碳','s');
+}
+
+/* ===== 圖 3：電子傳遞鏈 ===== */
+{
+const s=$('s3'),CXS=[92,166,240];
+tx(s,10,20,'膜間腔（H⁺ 多）','s','start');
+mk(s,'rect',{x:0,y:126,width:420,height:40,fill:'var(--ac)',opacity:.22});tx(s,8,150,'內膜','s','start');tx(s,10,288,'基質（H⁺ 少）','s','start');
+const path=edge(s,'M50 212 L50 146 L240 146 L240 176 L268 176 L268 207','var(--el)',2,'4 4');
+CXS.forEach(x=>mk(s,'rect',{x:x-20,y:114,width:40,height:64,rx:14,fill:'var(--card)',stroke:'var(--el)','stroke-width':2}));
+CXS.forEach((x,i)=>tx(s,x,106,['傳遞者','傳遞者','傳遞者'][i],'s'));
+box(s,14,214,72,36,'var(--nadh)');tx(s,50,237,'NADH');
+box(s,214,210,108,42,'var(--ac)');const o1=tx(s,268,228,''),o2=tx(s,268,244,'','s');
+mk(s,'path',{d:'M340 112 h48 v44 l12 28 h-72 l12 -28 z',fill:'var(--card)',stroke:'var(--gtp)','stroke-width':2});tx(s,364,196,'ATP 合成酶','s');
+const atp=tx(s,364,240,'ATP');atp.setAttribute('style','fill:var(--gtp);font-size:16px;font-weight:800');const an=tx(s,364,262,'','s');
+const H=()=>{const g=mk(s,'g',{opacity:0});mk(g,'circle',{r:9,fill:'var(--card)',stroke:'var(--fuel)','stroke-width':1.8});const e=mk(g,'text',{y:3.5,'text-anchor':'middle',class:'s'},'H⁺');e.setAttribute('style','font-size:9px;fill:var(--ink)');return g};
+const at=(g,x,y,o=1)=>{g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);g.setAttribute('opacity',(+o).toFixed(2))};
+const pool=[...Array(14)].map((_,i)=>{const g=H();at(g,128+(i%7)*25,34+Math.floor(i/7)*25,0);return g});
+const up=CXS.map(H),dn=[H(),H()],el=[0,1,2,3].map(()=>mk(s,'circle',{r:5,fill:'var(--el)',stroke:'var(--card)','stroke-width':1.5}));
+let ox=true,t=0,hp=8,made=0,spin=0;
+const TX={y:'<b>有氧氣：</b>電子一路傳到終點，由 O₂ 接走變成水。沿路放出的能量把 H⁺ 打到膜間腔，H⁺ 再經 ATP 合成酶流回基質，不斷做出 ATP。',
+ n:'<b>沒有氧氣：</b>終點沒人接電子，整條鏈塞住。H⁺ 不再被打出去，濃度差慢慢消失，ATP 合成酶也停下來。NADH 卸不了貨，NAD⁺ 不夠，克氏循環跟著停。'};
+const JAM=[.29,.5,.7,.05];
+function step(dt){t+=ox?dt:0;const f=ox?1:Math.max(0,(hp-1.5)/6);spin+=dt*f;hp+=ox?(9-hp)*dt*.8:-hp*dt*.28;made+=dt*f*1.2}
+function draw(){el.forEach((c,j)=>{const u=ox?(t/5+j/4)%1:JAM[j],a=on(path,u);put(c,a.x,a.y,ox?fade(u):1)});
+ up.forEach((g,j)=>{const u=(t/1.6+j/3)%1;at(g,CXS[j],L(196,84,u),ox?fade(u):0)});
+ dn.forEach((g,j)=>{const u=(spin/1.6+j/2)%1;at(g,364,L(84,208,u),hp>1.8?fade(u):0)});
+ pool.forEach((g,i)=>g.setAttribute('opacity',i<Math.round(hp)?1:0));
+ setT(o1,ox?'O₂ → H₂O':'沒有 O₂');setT(o2,ox?'接走電子，變成水':'電子沒地方去');
+ const stop=!ox&&hp<=1.8;setT(an,stop?'停止':ox?'持續製造':'越來越慢');atp.setAttribute('opacity',stop?.3:1)}
+const o=anim('p3',dt=>{step(dt);draw()});
+const set=v=>{ox=v;$('oy').classList.toggle('on',v);$('on').classList.toggle('on',!v);$('t3').innerHTML=TX[v?'y':'n'];if(!o.run)for(let i=0;i<200;i++)step(.05);draw()};
+$('oy').onclick=()=>set(true);$('on').onclick=()=>set(false);t=1.3;set(true);
+}
+
+/* ===== 圖 4：NADH 交給誰 ===== */
+{
+const s=$('s4');
+edge(s,'M102 42 L157 42','var(--fuel)');edge(s,'M252 42 L307 42','var(--fuel)');
+box(s,10,20,92,44,'var(--fuel)');tx(s,56,47,'葡萄糖');box(s,160,20,92,44,'var(--fuel)');tx(s,206,47,'丙酮酸');
+const pb=box(s,310,20,102,44,'var(--lac)'),p1=tx(s,361,39,''),p2=tx(s,361,55,'','s');
+const g2=mk(s,'g',{}),E3=edge(g2,'M361 64 L361 97','var(--el)');box(g2,310,100,102,44,'var(--el)');const f1=tx(g2,361,119,''),f2=tx(g2,361,135,'電子的終點','s');
+const E1=edge(s,'M136 48 L136 112 L272 112 L272 50','var(--nadh)'),E2=edge(s,'M288 48 L288 176 L120 176 L120 50','var(--mut)');
+tx(s,204,104,'NADH：載著電子','s');tx(s,204,194,'NAD⁺：空車，回去再用','s');
+tx(s,130,14,'少量 ATP','s').setAttribute('style','fill:var(--gtp);font-weight:800');const a2=tx(s,280,14,'','s');
+const amt=tx(s,204,218,'');
+const M=[['電子傳遞鏈','有',true,'O₂','經克氏循環','ATP：最多','var(--el)','<b>有氧呼吸：</b>NADH 把電子交給電子傳遞鏈，終點是 O₂。葡萄糖拆得最乾淨，ATP 最多。'],
+ ['電子傳遞鏈','有',true,'硝酸鹽等','經克氏循環','ATP：通常比有氧呼吸少','var(--el)','<b>無氧呼吸：</b>某些細菌也有電子傳遞鏈，只是終點換成硝酸鹽、硫酸鹽等物質。沒有用到氧氣，但仍然是「呼吸」。'],
+ ['乳酸','3 個碳',false,'','','ATP：最少，只有糖解','var(--lac)','<b>乳酸發酵：</b>丙酮酸直接接下 NADH 的電子，變成乳酸。沒有放出 CO₂。目的不是做乳酸，而是換回 NAD⁺，讓糖解繼續。'],
+ ['酒精','2 個碳',false,'','放出 CO₂','ATP：最少，只有糖解','var(--lac)','<b>酒精發酵：</b>丙酮酸先放出 CO₂ 變成乙醛，乙醛再接下電子變成酒精（乙醇）。麵包會膨起來，就是因為這裡的 CO₂。']];
+const tk=[0,1].map(()=>mk(s,'circle',{r:6,fill:'var(--nadh)',stroke:'var(--card)','stroke-width':1.5})),tn=[0,1].map(()=>mk(s,'circle',{r:6,fill:'var(--card)',stroke:'var(--mut)','stroke-width':2})),te=mk(g2,'circle',{r:5,fill:'var(--el)'});
+let t=.6,m=0;
+function draw(){tk.forEach((c,j)=>{const u=(t/3+j/2)%1,a=on(E1,u);put(c,a.x,a.y,fade(u))});tn.forEach((c,j)=>{const u=(t/3.6+j/2)%1,a=on(E2,u);put(c,a.x,a.y,fade(u))});const u=(t/1.2)%1,a=on(E3,u);put(te,a.x,a.y,fade(u))}
+function set(i){m=i;const q=M[i];setT(p1,q[0]);setT(p2,q[1]==='有'?'（在膜上）':q[1]);g2.setAttribute('opacity',q[2]?1:0);setT(f1,q[3]);setT(a2,q[4]);setT(amt,q[5]);pb.setAttribute('stroke',q[6]);$('t4').innerHTML=q[7];document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===i));draw()}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>set(+b.dataset.f));
+anim('p4',dt=>{t+=dt;draw()});set(0);
+}
+
+{
+let o9={run:!reduce};
+/* ===== 圖 9：脂肪和葡萄糖都拆成乙醯 CoA ===== */
+const s9=$('s9');
+box(s9,10,10,150,92,'var(--fuel)');tx(s9,85,30,'葡萄糖');const g9=tx(s9,85,92,'','s');
+box(s9,176,10,234,92,'var(--fuel)');tx(s9,293,30,'脂肪酸');const f9=tx(s9,293,92,'','s');
+mk(s9,'path',{d:'M85 102 L85 146 M80 139 l5 7 l5 -7 M293 102 L293 146 M288 139 l5 7 l5 -7',fill:'none',stroke:'var(--mut)','stroke-width':2});
+tx(s9,95,126,'糖解等步驟','s','start');tx(s9,303,126,'β-氧化','s','start');
+box(s9,40,150,340,66,'var(--fuel)');tx(s9,210,170,'乙醯 CoA：一模一樣的小柴塊');
+mk(s9,'path',{d:'M210 216 L210 242 M205 235 l5 7 l5 -7',fill:'none',stroke:'var(--ac)','stroke-width':2});
+mk(s9,'circle',{cx:210,cy:284,r:38,fill:'var(--card)',stroke:'var(--ac)','stroke-width':2.5});tx(s9,210,282,'克氏循環','s');tx(s9,210,298,'（爐子）','s');
+const c9=tx(s9,262,288,'','s','start');
+const dot9=()=>mk(s9,'circle',{r:4.6,fill:'var(--fuel)'});
+const GL=[...Array(6)].map(dot9),FA=[...Array(16)].map(dot9),co9=[0,1].map(()=>tx(s9,0,0,'CO₂','s'));
+const slot=i=>58+i*33.8,P9=9;let t9=0;
+const put9=(e,x,y,o=1)=>{e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',y.toFixed(1));e.setAttribute('opacity',o.toFixed(2))};
+function draw9(){const c=o9.run?t9%P9:4.6,cut=ease((c-1)/1),dr=ease((c-2.4)/1.4),go=i=>ease((c-5-i*.22)/1);
+ /* 葡萄糖：劈成 3＋3，各丟掉 1 個碳，剩 2＋2 */
+ GL.forEach((e,j)=>{const h=j<3?0:1,k=j%3,x0=85+(j-2.5)*12+(h?9:-9)*cut,y0=60;
+  if(k===(h?2:0)){const q=ease((c-2)/1);e.setAttribute('fill',q>.05?'var(--mut)':'var(--fuel)');put9(e,x0+(h?6:-6)*q,y0-6*q,1-q);co9[h].setAttribute('x',85+(h?52:-52));co9[h].setAttribute('y',56);co9[h].setAttribute('opacity',Math.max(0,Math.min(1,q*2)-ease((c-4.2)/.6)).toFixed(2));return}
+  const m=h?k:k-1,tx9=slot(h)+(m?5.5:-5.5),u=go(h);let x=L(x0,tx9,dr),y=L(y0,194,dr);put9(e,L(x,210,u),L(y,262,u),u>.98?0:1)});
+ FA.forEach((e,j)=>{const p=j>>1,m=j%2,x0=293+(j-7.5)*11+(p-3.5)*3.6*cut,u=go(p+2),tx9=slot(p+2)+(m?5.5:-5.5);const x=L(x0,tx9,dr),y=L(60,194,dr);put9(e,L(x,210,u),L(y,262,u),u>.98?0:1)});
+ const S=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+ S(g9,c<1?'6 個碳連在一起':c<2?'劈成 3＋3（丙酮酸）':'剩 2＋2，做出 2 塊');S(f9,c<1?'16 個碳連成一長串':'每 2 個碳剪一刀，做出 8 塊');
+ S(c9,c<5?'只認小柴塊':'不管從哪來，都能燒')}
+draw9();
+o9=anim('p9',dt=>{t9+=dt;draw9()});draw9();
+}
+
+
+/* ===== 圖 6：血糖負回饋 ===== */
+{
+const s=$('s6'),X0=44,X1=274,Y=g=>192-(Math.max(40,Math.min(260,g))-40)/220*168,NP=140;
+mk(s,'rect',{x:X0,y:Y(100),width:X1-X0,height:Y(70)-Y(100),fill:'var(--ac)',opacity:.22});tx(s,X1-4,Y(76),'空腹時的正常範圍','s','end');
+[70,100,180].forEach(g=>{tx(s,X0-6,Y(g)+4,g,'s','end');mk(s,'path',{d:`M${X0} ${Y(g)} L${X1} ${Y(g)}`,stroke:'var(--line)','stroke-width':1,'stroke-dasharray':'3 4'})});
+mk(s,'path',{d:`M${X0} 18 L${X0} 192 L${X1} 192`,fill:'none',stroke:'var(--mut)','stroke-width':1.5});tx(s,X0,12,'血糖（mg/dL）','s','start');tx(s,X1,206,'時間 →','s','end');
+const ln=mk(s,'path',{fill:'none',stroke:'var(--fuel)','stroke-width':3,'stroke-linejoin':'round'}),hd=mk(s,'circle',{r:6,fill:'var(--fuel)',stroke:'var(--card)','stroke-width':2});
+tx(s,292,26,'胰臟分泌','s','start');
+const bar=(y,l,c)=>{tx(s,292,y,l,'t','start');mk(s,'rect',{x:292,y:y+8,width:116,height:14,rx:7,fill:'var(--line)'});return mk(s,'rect',{x:292,y:y+8,width:0,height:14,rx:7,fill:c})};
+const bi=bar(50,'胰島素','var(--nadh)'),bg=bar(100,'升糖素','var(--lac)');
+const kd=tx(s,292,154,'','s','start');
+box(s,14,222,394,66,'var(--ac)');const a1=tx(s,211,248,''),a2=tx(s,211,271,'','s');
+let g=88,meal=0,use=0,def=false,h=Array(NP).fill(88),acc=0,ins=0,glu=0;
+const cl=v=>Math.max(0,Math.min(1,v));
+function step(dt){ins=cl((g-92)/45)*(def?.06:1);glu=Math.max(cl((86-g)/18),def?.4:0);
+ const inn=meal*.55,out=use*.55;meal-=inn*dt;use-=out*dt;
+ g+=dt*(inn-out-20*ins+16*glu-(g>180?(g-180)*.3:0)-(def?0:(g-88)*.05));acc+=dt;if(acc>.1){acc=0;h.push(g);h.shift()}}
+function draw(){ln.setAttribute('d','M'+h.map((v,i)=>`${(X0+(X1-X0)*i/(NP-1)).toFixed(1)} ${Y(v).toFixed(1)}`).join(' L'));hd.setAttribute('cx',X1);hd.setAttribute('cy',Y(h[NP-1]).toFixed(1));
+ bi.setAttribute('width',(116*ins).toFixed(1));bg.setAttribute('width',(116*glu).toFixed(1));setT(kd,g>182?'尿中出現葡萄糖':'');
+ const q=def?['血糖降不下來，肝臟還一直放出葡萄糖','胰島素不足，負回饋失效；過多的葡萄糖從尿液排出']:g>104?['肌肉、脂肪細胞吸收葡萄糖，肝臟存成肝醣','胰島素增加 → 血糖下降，抵消原本的上升']:g<80?['肝臟分解肝醣，放出葡萄糖','升糖素增加 → 血糖上升，抵消原本的下降']:['血糖穩定','兩種激素都只維持少量'];setT(a1,q[0]);setT(a2,q[1])}
+const o=anim('p6',dt=>{step(dt);draw()});
+const T={e:'<b>吃一餐：</b>血糖上升 → 胰島素增加 → 細胞吸收、肝臟儲存 → 血糖回到原本範圍。',x:'<b>運動一下：</b>肌肉用掉葡萄糖，血糖下降 → 升糖素增加 → 肝臟放出葡萄糖 → 血糖回升。',d:'<b>胰島素不足：</b>吃飯後血糖升高卻降不下來。血糖太高時，腎臟來不及全部回收，葡萄糖會出現在尿液裡，還會帶走水分，所以多尿、口渴。',o:'按「吃一餐」或「運動一下」，看兩種激素怎麼把血糖拉回來。'};
+const skip=n=>{if(!o.run)for(let i=0;i<n;i++)step(.05);draw()};
+$('eat').onclick=()=>{meal+=110;$('t6').innerHTML=def?T.d:T.e;skip(60)};
+$('ex').onclick=()=>{use+=70;$('t6').innerHTML=def?T.d:T.x;skip(50)};
+$('df').onclick=()=>{def=!def;$('df').classList.toggle('on',def);$('t6').innerHTML=def?T.d:'<b>恢復胰島素：</b>負回饋重新運作，血糖慢慢回到正常範圍。';skip(200)};
+$('t6').innerHTML=T.o;draw();
+}
+
+/* ===== 自我檢查 ===== */
+{
+const QS=[
+ ['葡萄糖在有氧呼吸中產生的 CO₂，是在哪裡放出來的？',['細胞質，糖解作用時','粒線體基質，丙酮酸氧化和克氏循環時','粒線體內膜，電子傳遞鏈時','ATP 合成酶轉動時'],1,'糖解把 6 碳劈成兩個 3 碳，沒有放出 CO₂。之後丙酮酸氧化放出 1 個碳，克氏循環再放出其餘的碳，都在粒線體基質。'],
+ ['有氧呼吸中，吸進來的 O₂ 最後變成什麼？',['CO₂','水','ATP','葡萄糖'],1,'O₂ 是電子傳遞鏈的最終電子接受者，接下電子並和 H⁺ 結合成水。CO₂ 的碳來自葡萄糖。'],
+ ['ATP 合成酶製造 ATP 時，直接的能量來源是什麼？',['膜兩側的 H⁺ 濃度差','氧氣和葡萄糖直接燃燒','CO₂ 離開粒線體','克氏循環轉動的力量'],0,'電子傳遞時放出的能量，先用來把 H⁺ 打到膜間腔；H⁺ 順著濃度差流回基質，才推動 ATP 合成酶。'],
+ ['某種細菌在沒有氧氣時，利用電子傳遞鏈把電子交給硝酸鹽。這屬於哪一種？',['乳酸發酵','酒精發酵','有氧呼吸','無氧呼吸'],3,'有電子傳遞鏈，但最終電子接受者不是 O₂，就是無氧呼吸。發酵沒有電子傳遞鏈。'],
+ ['肌肉細胞缺氧時把丙酮酸變成乳酸，對細胞最直接的好處是什麼？',['乳酸本身含有大量 ATP','重新得到 NAD⁺，讓糖解可以繼續','產生 CO₂ 刺激呼吸','製造氧氣'],1,'乳酸發酵這一步本身不產生 ATP，它的作用是讓 NADH 變回 NAD⁺，糖解才能繼續產生少量 ATP。'],
+ ['比較酒精發酵和人體肌肉的乳酸發酵，哪一項正確？',['兩者都放出 CO₂','只有酒精發酵放出 CO₂','只有乳酸發酵放出 CO₂','兩者都需要氧氣'],1,'丙酮酸（3 碳）變成酒精（2 碳）時少了 1 個碳，變成 CO₂；變成乳酸時仍是 3 個碳，沒有放出 CO₂。'],
+ ['吃完飯後血糖上升，接著胰島素增加，使血糖下降。這為什麼叫「負」回饋？',['因為血糖變成負值','因為胰島素對身體有害','因為調節的結果抵消了原本的變化','因為胰臟停止工作'],2,'「負」指的是結果和原本的變化方向相反：血糖上升，調節後使它下降。'],
+ ['空腹一整晚後，下列哪一項最符合身體的狀況？',['胰島素大量增加，肝臟合成肝醣','升糖素增加，肝臟分解肝醣並放出葡萄糖','細胞停止呼吸作用以節省葡萄糖','腎臟把葡萄糖大量排出'],1,'空腹時血糖有下降的趨勢，升糖素增加，肝臟分解肝醣、做出葡萄糖，維持腦的供應。']];
+const bx=$('quiz'),sc=$('score');let done=0,right=0;
+QS.forEach(([q,opts,ans,why],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<h3>${i+1}. ${q}</h3><div class="opts"></div><p class="why" hidden></p>`;
+ const o=d.querySelector('.opts'),w=d.querySelector('.why');
+ opts.forEach((t,j)=>{const b=document.createElement('button');b.textContent='ABCD'[j]+'. '+t;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;if(j===ans){b.classList.add('ok');right++}else{b.classList.add('no');o.children[ans].classList.add('ok')}
+  w.innerHTML=(j===ans?'答對了！':'正解是 '+'ABCD'[ans]+'。')+why;w.hidden=false;sc.textContent=done<QS.length?`已作答 ${done} 題，答對 ${right} 題`:`全部完成：${QS.length} 題答對 ${right} 題`};o.appendChild(b)});bx.appendChild(d)});
+}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;TICK.forEach(f=>f(dt));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+{
+/* ===== zoom ===== */
+const ov=$('ov'),stage=$('stage'),zw=$('zw'),octl=$('octl');
+let cur=null,s=1,tx=0,ty=0;
+const apply=()=>{zw.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
+const clamp=v=>Math.min(6,Math.max(1,v));
+function open(fig){const box=fig.querySelector('.box'),ctl=fig.querySelector('.ctl');cur={fig,box,ctl,svg:box.querySelector('svg')};zw.appendChild(cur.svg);octl.appendChild(ctl);s=1;tx=0;ty=0;apply();ov.hidden=false;document.body.style.overflow='hidden'}
+function close(){if(!cur)return;cur.box.appendChild(cur.svg);cur.fig.insertBefore(cur.ctl,cur.fig.children[1]||null);cur=null;ov.hidden=true;document.body.style.overflow=''}
+document.querySelectorAll('.fig').forEach(f=>{f.querySelector('.box').addEventListener('click',()=>open(f));f.querySelector('.zoomb').addEventListener('click',()=>open(f))});
+ov.querySelector('.top').addEventListener('click',e=>{const z=e.target.dataset&&e.target.dataset.z;if(!z)return;if(z==='x')return close();if(z==='re'){s=1;tx=0;ty=0}else s=clamp(s*(z==='in'?1.4:1/1.4));if(s===1){tx=0;ty=0}apply()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const pts=new Map();let d0=0,s0=1;
+const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();s0=s}});
+stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(pts.size===1){tx+=dx;ty+=dy}else if(pts.size===2&&d0){s=clamp(s0*dist()/d0)}apply()});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();s=clamp(s*(e.deltaY<0?1.15:1/1.15));if(s===1){tx=0;ty=0}apply()},{passive:false});
+
+}
+
+}
+</script>
+</body>
+</html>
