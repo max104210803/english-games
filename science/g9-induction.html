@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>磁變了才有電｜電磁感應 3D 動畫（含進階）</title>
+<!-- 電磁感應的觀念動畫（基礎 5 幕＋進階 3 幕＋整理）：磁鐵插進線圈、重點是「變」、電流有多大、電流往哪邊流、發電機；進階 來拒去留（冷次定律）、交流電的波形、變壓器；另有「自己試」（拉動磁鐵看檢流計）與 6 題自編例題。感應電流的大小只是示意。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目皆自編，方向驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#vbtn{position:absolute;right:10px;top:10px;padding:7px 13px;font-size:15px;line-height:1.2;border-radius:999px;background:rgba(16,19,26,.8);color:#e9edf3;border:1px solid rgba(255,255,255,.35)}#vbtn[aria-pressed=true]{background:#e9edf3;color:#10131a}
+@media(max-width:760px){#vbtn{right:5px;top:5px;padding:3px 9px;font-size:11px;min-height:0;min-width:0}}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5em 1fr 6.2em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+#ex{margin-top:30px}#ex h2{font-size:1.25rem;margin:0 0 6px}.ex{margin:12px 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.ex h3{margin:0 0 6px;font-size:1rem;color:#cbb0ff}.ex .q{margin:0 0 8px;line-height:1.7}.ex ol{margin:0 0 8px;padding-left:1.5em}.ex li{margin:5px 0;color:#9fe8b8;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="磁變了才有電">磁變了才有電</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><a class="home" href="#ex" data-t="例題">例題</a><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button><button id="vbtn" aria-pressed="false">🔈 語音旁白：關</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false">🔈 語音旁白：關</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="磁鐵位置">磁鐵位置</span> <input id="iP" type="range" min="0" max="40" step="1" value="0"><output id="oP"></output></label>
+    <label><span data-t="磁極">磁極</span> <input id="iK" type="range" min="0" max="1" step="1" value="0"><output id="oK"></output></label>
+    <label><span data-t="圈數">圈數</span> <input id="iS" type="range" min="0" max="2" step="1" value="1"><output id="oS"></output></label>
+    <p class="hint" data-t="拉動「磁鐵位置」，把磁鐵插進或抽出線圈。拉得快，指針偏得多；停下來，指針就回到中間。再換磁極、換圈數比較。"></p>
+  </div>
+  <div id="info"></div>
+</div>
+<section id="ex">
+<h2 data-t="例題：一步一步解">例題：一步一步解</h2>
+<p class="hint" data-t="先自己算，再按「看下一步」對答案。題目和數字都是自編的。">先自己算，再按「看下一步」對答案。題目和數字都是自編的。</p>
+<div class="ex"><h3 data-t="例題 1｜指針往哪邊偏">例題 1｜指針往哪邊偏</h3><p class="q" data-t="某個線圈接上檢流計。磁鐵的 N 極從線圈抽出時，指針向左偏。(1) N 極插入，指針往哪邊偏？(2) S 極抽出呢？(3) S 極插入呢？(4) 磁鐵的 N 極朝著線圈不動，把線圈移過去套住磁鐵呢？">某個線圈接上檢流計。磁鐵的 N 極從線圈抽出時，指針向左偏。(1) N 極插入，指針往哪邊偏？(2) S 極抽出呢？(3) S 極插入呢？(4) 磁鐵的 N 極朝著線圈不動，把線圈移過去套住磁鐵呢？</p><ol><li hidden data-t="方向看兩件事：哪一個磁極、插入還是抽出。改一個就相反，改兩個就相同。">方向看兩件事：哪一個磁極、插入還是抽出。改一個就相反，改兩個就相同。</li><li hidden data-t="(1) 和已知比，只改了「插入」：向右。">(1) 和已知比，只改了「插入」：向右。</li><li hidden data-t="(2) 和已知比，只改了磁極：向右。">(2) 和已知比，只改了磁極：向右。</li><li hidden data-t="(3) 磁極和動作都改了：和已知相同，向左。">(3) 磁極和動作都改了：和已知相同，向左。</li><li hidden data-t="(4) 線圈靠過去，等於 N 極插入：向右。">(4) 線圈靠過去，等於 N 極插入：向右。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 2｜有沒有感應電流">例題 2｜有沒有感應電流</h3><p class="q" data-t="判斷下面五種情況，線圈有沒有感應電流。甲：強力磁鐵放在線圈裡不動。乙：磁鐵不動，線圈遠離磁鐵。丙：磁鐵和線圈都以每秒 8 公分向左移動。丁：磁鐵每秒 12 公分向右，線圈每秒 12 公分向左。戊：磁鐵插入線圈，但是線圈的導線沒有接成迴路。">判斷下面五種情況，線圈有沒有感應電流。甲：強力磁鐵放在線圈裡不動。乙：磁鐵不動，線圈遠離磁鐵。丙：磁鐵和線圈都以每秒 8 公分向左移動。丁：磁鐵每秒 12 公分向右，線圈每秒 12 公分向左。戊：磁鐵插入線圈，但是線圈的導線沒有接成迴路。</p><ol><li hidden data-t="只看一件事：線圈裡的磁場有沒有在變。另外，線圈要接成封閉的迴路。">只看一件事：線圈裡的磁場有沒有在變。另外，線圈要接成封閉的迴路。</li><li hidden data-t="甲：磁鐵再強，不動就沒有變化：沒有。">甲：磁鐵再強，不動就沒有變化：沒有。</li><li hidden data-t="乙：線圈在動，兩個有相對運動：有。">乙：線圈在動，兩個有相對運動：有。</li><li hidden data-t="丙：速度和方向都一樣，沒有相對運動：沒有。">丙：速度和方向都一樣，沒有相對運動：沒有。</li><li hidden data-t="丁：方向相反，每秒互相靠近或遠離 24 公分：有。">丁：方向相反，每秒互相靠近或遠離 24 公分：有。</li><li hidden data-t="戊：迴路沒有接通，電流流不起來：沒有。">戊：迴路沒有接通，電流流不起來：沒有。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 3｜進階：誰感應的電壓大">例題 3｜進階：誰感應的電壓大</h3><p class="q" data-t="同一個磁鐵插到線圈裡同樣的位置。甲：200 圈，用 0.4 秒。乙：200 圈，用 0.1 秒。丙：600 圈，用 0.4 秒。把感應電壓當成和「圈數 × 磁場變化的快慢」成正比，乙、丙各是甲的幾倍？誰最大？">同一個磁鐵插到線圈裡同樣的位置。甲：200 圈，用 0.4 秒。乙：200 圈，用 0.1 秒。丙：600 圈，用 0.4 秒。把感應電壓當成和「圈數 × 磁場變化的快慢」成正比，乙、丙各是甲的幾倍？誰最大？</p><ol><li hidden data-t="磁場變化的量相同，時間越短，變化越快。">磁場變化的量相同，時間越短，變化越快。</li><li hidden data-t="乙：圈數和甲相同，時間是 1/4，變化快慢是 4 倍：4 倍。">乙：圈數和甲相同，時間是 1/4，變化快慢是 4 倍：4 倍。</li><li hidden data-t="丙：時間和甲相同，圈數是 3 倍：3 倍。">丙：時間和甲相同，圈數是 3 倍：3 倍。</li><li hidden data-t="乙 ＞ 丙 ＞ 甲，乙最大。">乙 ＞ 丙 ＞ 甲，乙最大。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 4｜進階：來拒去留">例題 4｜進階：來拒去留</h3><p class="q" data-t="磁鐵的 S 極從線圈的右邊靠近線圈。(1) 線圈的右端變成什麼極？(2) 接著把磁鐵往右抽走，線圈的右端變成什麼極？(3) 兩種情況下，拿磁鐵的手感覺到的力各往哪邊？這些力說明了什麼？">磁鐵的 S 極從線圈的右邊靠近線圈。(1) 線圈的右端變成什麼極？(2) 接著把磁鐵往右抽走，線圈的右端變成什麼極？(3) 兩種情況下，拿磁鐵的手感覺到的力各往哪邊？這些力說明了什麼？</p><ol><li hidden data-t="感應電流的磁場總是反抗變化：靠近就推開，離開就拉住。">感應電流的磁場總是反抗變化：靠近就推開，離開就拉住。</li><li hidden data-t="(1) 要推開靠近的 S 極，右端變成 S 極。">(1) 要推開靠近的 S 極，右端變成 S 極。</li><li hidden data-t="(2) 要拉住離開的 S 極，右端變成 N 極。">(2) 要拉住離開的 S 極，右端變成 N 極。</li><li hidden data-t="(3) 靠近時被往右推，抽走時被往左拉，都和手的動作相反。所以手要出力做功，力學能變成電能。">(3) 靠近時被往右推，抽走時被往左拉，都和手的動作相反。所以手要出力做功，力學能變成電能。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 5｜進階：發電機">例題 5｜進階：發電機</h3><p class="q" data-t="發電機的線圈每秒轉 5 圈。(1) 電流的方向每秒改變幾次？(2) 線圈轉到什麼位置，電流最大？(3) 轉速加倍成每秒 10 圈，電流會怎麼變？">發電機的線圈每秒轉 5 圈。(1) 電流的方向每秒改變幾次？(2) 線圈轉到什麼位置，電流最大？(3) 轉速加倍成每秒 10 圈，電流會怎麼變？</p><ol><li hidden data-t="線圈每轉半圈，電流方向改變一次。">線圈每轉半圈，電流方向改變一次。</li><li hidden data-t="(1) 每圈改變 2 次，5 圈就是 10 次。">(1) 每圈改變 2 次，5 圈就是 10 次。</li><li hidden data-t="(2) 線圈平面和磁場平行的時候，線圈裡的磁場變化最快，電流最大。">(2) 線圈平面和磁場平行的時候，線圈裡的磁場變化最快，電流最大。</li><li hidden data-t="(3) 磁場變化得更快，電流變大；方向每秒改變 20 次。">(3) 磁場變化得更快，電流變大；方向每秒改變 20 次。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 6｜進階：變壓器">例題 6｜進階：變壓器</h3><p class="q" data-t="一個理想的變壓器，輸入端的線圈 200 圈，輸出端的線圈 50 圈。輸入端接 120 伏特的交流電，電流 0.5 安培。(1) 輸出的電壓是多少？(2) 輸出的電流是多少？(3) 輸入端改接 120 伏特的電池，穩定以後輸出的電壓是多少？">一個理想的變壓器，輸入端的線圈 200 圈，輸出端的線圈 50 圈。輸入端接 120 伏特的交流電，電流 0.5 安培。(1) 輸出的電壓是多少？(2) 輸出的電流是多少？(3) 輸入端改接 120 伏特的電池，穩定以後輸出的電壓是多少？</p><ol><li hidden data-t="電壓比 ＝ 圈數比；理想的變壓器，兩邊的電功率相同。">電壓比 ＝ 圈數比；理想的變壓器，兩邊的電功率相同。</li><li hidden data-t="(1) 圈數是 50 ÷ 200 ＝ 1/4 倍，電壓也是 1/4 倍：30 伏特。">(1) 圈數是 50 ÷ 200 ＝ 1/4 倍，電壓也是 1/4 倍：30 伏特。</li><li hidden data-t="(2) 輸入的電功率是 120 × 0.5 ＝ 60 瓦特。輸出 60 ÷ 30 ＝ 2 安培。">(2) 輸入的電功率是 120 × 0.5 ＝ 60 瓦特。輸出 60 ÷ 30 ＝ 2 安培。</li><li hidden data-t="(3) 電池是直流電，鐵心的磁場不變，沒有電磁感應：0 伏特。">(3) 電池是直流電，鐵心的磁場不變，沒有電磁感應：0 伏特。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+</section>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "北":"N",
+ "南":"S",
+ "東":"E",
+ "西":"W",
+ "＋":"+",
+ "磁場":"Field",
+ "受力":"Force",
+ "磁變了才有電":"A Changing Field Makes Current",
+ "磁鐵位置":"Magnet position",
+ "磁極":"Pole",
+ "圈數":"Turns",
+ "拉動「磁鐵位置」，把磁鐵插進或抽出線圈。拉得快，指針偏得多；停下來，指針就回到中間。再換磁極、換圈數比較。":"Drag the magnet position to push the magnet into the coil or pull it out. Drag fast and the needle swings further; stop and it returns to the middle. Then try the other pole and other numbers of turns.",
+ "檢流計":"Galvanometer",
+ "向右":"Right",
+ "向左":"Left",
+ "磁鐵插進線圈":"A magnet enters a coil",
+ "前兩支動畫說，電流會產生磁場，磁場又會推通電的導線。反過來，磁能不能生電？":"So far: a current makes a field, and a field pushes a live wire. Can magnetism make electricity?",
+ "把線圈接上檢流計，沒有電池。把磁鐵的 N 極插進線圈，指針偏了，線圈裡有電流。":"Connect a coil to a galvanometer, with no battery. Push a magnet's N pole in: the needle swings.",
+ "磁鐵停在線圈裡，指針回到中間。再把磁鐵抽出來，指針偏向另一邊。":"With the magnet at rest inside, the needle returns to the middle. Pull it out: it swings the other way.",
+ "線圈裡的磁場一改變，線圈就產生電流。這叫電磁感應，產生的電流叫感應電流。":"When the field in a coil changes, a current appears. This is electromagnetic induction.",
+ "線圈接檢流計，沒有電池":"Coil + galvanometer, no battery",
+ "N 極插入：指針偏轉":"N pole in: needle swings",
+ "停在裡面：指針回到中間":"At rest inside: back to the middle",
+ "抽出：偏向另一邊":"Pulled out: the other way",
+ "電磁感應":"Electromagnetic induction",
+ "產生的電流叫感應電流":"The current is an induced current",
+ "重點是「變」":"The key word is change",
+ "換一個更強的磁鐵，放在線圈裡不動。指針還是不動。磁鐵再強，磁場沒有變化，就沒有電流。":"Put a stronger magnet in the coil and hold it still. No swing. No change means no current.",
+ "磁鐵不動，改成移動線圈去套住磁鐵，指針也會偏。重點是兩個有沒有相對運動。":"Keep the magnet still and slide the coil over it: the needle swings too. Relative motion is what counts.",
+ "如果磁鐵和線圈用一樣的速度一起移動，線圈裡的磁場不變，就沒有電流。":"If the magnet and coil move together at the same speed, the field in the coil stays the same: no current.",
+ "還有一個條件：線圈要接成封閉的迴路。導線斷開了，就算磁鐵在動，也沒有電流。":"One more condition: the coil must be a closed loop. With a break, a moving magnet gives no current.",
+ "強力磁鐵":"Strong magnet",
+ "斷開":"Break",
+ "強力磁鐵不動 → 沒有電流":"Strong magnet at rest → no current",
+ "移動線圈 → 有電流":"Move the coil → current",
+ "一起移動 → 沒有電流":"Move together → no current",
+ "重點：磁場有沒有在「變」":"Key: is the field changing?",
+ "還要接成封閉的迴路":"And it must be a closed loop",
+ "導線斷開 → 沒有電流":"Broken wire → no current",
+ "電流有多大":"How big a current?",
+ "感應電流有多大？先慢慢插入，指針只偏一點點。":"How big is the induced current? Push the magnet in slowly: the needle barely moves.",
+ "同一個磁鐵插得快一點，磁場變化得快，指針偏得多。":"Push the same magnet in faster. The field changes faster, and the needle swings further.",
+ "換成圈數比較多的線圈，用同樣慢的速度插入，電流也比原來大。":"Use a coil with more turns at the same slow speed: the current is also larger than before.",
+ "所以磁場變化越快、圈數越多、磁鐵越強，感應電流越大。":"So a faster change, more turns or a stronger magnet all give a larger induced current.",
+ "慢":"Slow",
+ "快":"Fast",
+ "慢，圈數多":"Slow, more turns",
+ "慢慢插入：電流小":"Slowly: small current",
+ "插得快：電流大":"Faster: large current",
+ "圈數多：電流大":"More turns: large current",
+ "變化越快、圈數越多、磁鐵越強":"Faster change, more turns, stronger magnet",
+ "→ 感應電流越大":"→ larger induced current",
+ "電流往哪邊流":"Which way does it flow?",
+ "感應電流往哪邊流？N 極插入，指針向右。N 極抽出，指針向左。":"Which way does the current flow? N pole in: needle right. N pole out: needle left.",
+ "換成 S 極。S 極插入，指針向左。S 極抽出，指針向右。":"Now the S pole. S pole in: needle left. S pole out: needle right.",
+ "插入和抽出相反，N 極和 S 極相反。改一個就相反，改兩個就相同。":"In and out are opposite; N and S are opposite. Change one and it flips; change both and it is the same.",
+ "讓磁鐵一直來回動，電流的方向就一直改變。這就是交流電的概念。":"Keep the magnet moving to and fro and the current keeps reversing: the idea of alternating current.",
+ "N 極插入 → 向右":"N in → right",
+ "N 極抽出 → 向左":"N out → left",
+ "S 極插入 → 向左":"S in → left",
+ "S 極抽出 → 向右":"S out → right",
+ "改一個相反，改兩個相同":"Change one: flips. Change two: same",
+ "來回一直動 → 交流電":"To and fro → alternating current",
+ "發電機":"The generator",
+ "發電機的構造和馬達很像，也是磁鐵和線圈。差別是沒有電池，改接一個燈泡。":"A generator is built like a motor: magnets and a coil. But there is no battery. It is wired to a bulb.",
+ "用外力轉動線圈。線圈裡的磁場一直改變，就一直有感應電流，燈泡亮了。":"Turn the coil by hand. The field through it keeps changing, so current flows and the bulb lights.",
+ "馬達是先通電才會轉，把電能變成力學能。發電機是先轉動才有電，把力學能變成電能。":"A motor takes current and turns: electrical to mechanical. A generator is turned and gives current.",
+ "水力、風力、火力發電，都是先推動葉片，再帶動發電機。差別只在用什麼來推。":"Hydro, wind and thermal power all push blades that drive a generator. Only what does the pushing differs.",
+ "燈泡":"Bulb",
+ "用外力轉動":"Turned by a force",
+ "構造：磁鐵 ＋ 線圈（和馬達很像）":"Parts: magnets + coil (like a motor)",
+ "沒有電池，接燈泡":"No battery; wired to a bulb",
+ "轉動 → 磁場一直變 → 感應電流":"Turning → changing field → current",
+ "馬達：電能 → 力學能":"Motor: electrical → mechanical",
+ "發電機：力學能 → 電能":"Generator: mechanical → electrical",
+ "水力、風力、火力：推動葉片帶動發電機":"Hydro, wind, thermal: blades drive it",
+ "進階：來拒去留":"Advanced: Lenz's law",
+ "進階一，為什麼插入和抽出的方向相反？感應電流也會產生磁場，這個磁場總是反抗磁鐵帶來的變化。":"Advanced one: why opposite for in and out? The induced current makes its own field, opposing the change.",
+ "N 極靠近的時候，線圈靠近磁鐵的那一端變成 N 極，把磁鐵往外推。":"As the N pole approaches, the near end of the coil becomes an N pole and pushes the magnet away.",
+ "N 極離開的時候，那一端變成 S 極，把磁鐵拉住。口訣是來拒去留，這叫冷次定律。":"As the N pole leaves, that end becomes an S pole and holds it back. This is Lenz's law.",
+ "知道線圈的磁極，再用右手握拳：拇指指向線圈的 N 極，四指就是感應電流的方向。":"Knowing the coil's poles, grip with the right hand: thumb to the coil's N pole, fingers give the current.",
+ "所以推磁鐵要出力。你做的功，就變成了電能。":"So moving the magnet takes effort. The work you do becomes electrical energy.",
+ "被推開":"Pushed away",
+ "被拉住":"Held back",
+ "感應電流的磁場：反抗變化":"The induced field opposes the change",
+ "N 極靠近 → 近端變 N 極：推開":"N approaches → near end N: repels",
+ "N 極離開 → 近端變 S 極：拉住":"N leaves → near end S: attracts",
+ "來拒去留（冷次定律）":"Oppose the change (Lenz's law)",
+ "握拳：拇指 N 極，四指電流":"Grip: thumb N pole, fingers current",
+ "推磁鐵要做功 → 變成電能":"Work on the magnet → electrical energy",
+ "進階：交流電的波形":"Advanced: the AC wave",
+ "進階二，發電機的電流怎麼變。線圈平面和磁場平行的時候，線圈裡的磁場變化最快，電流最大。":"Advanced two: a generator's current. Coil parallel to the field: fastest change, peak current.",
+ "轉到和磁場垂直的時候，穿過線圈的磁力線最多，可是這一瞬間幾乎沒有在變，電流是零。":"At right angles to the field, most lines pass through, but for an instant nothing changes: zero.",
+ "再轉過去，電流的方向反過來。線圈每轉半圈，電流方向就改變一次。":"Turning on, the current reverses. Every half turn of the coil, the current changes direction.",
+ "把電流畫成圖，是一條上下起伏的波。這種大小和方向一直改變的電，就是交流電。":"Plot the current: a wave. A current that keeps changing size and direction is alternating current.",
+ "線圈 ∥ 磁場：變化最快，電流最大":"Coil ∥ field: fastest change, peak current",
+ "線圈 ⊥ 磁場：瞬間不變，電流 ＝ 0":"Coil ⊥ field: no change, current = 0",
+ "每轉半圈，電流反向一次":"Current reverses every half turn",
+ "電流":"Current",
+ "交流電：大小和方向一直改變":"AC: size and direction keep changing",
+ "進階：變壓器":"Advanced: the transformer",
+ "進階三，變壓器。兩個線圈繞在同一個鐵心上。左邊接交流電，鐵心裡的磁場就一直改變。":"Advanced three: the transformer. Two coils share an iron core. AC on the left keeps its field changing.",
+ "右邊的線圈雖然沒有接電源，裡面的磁場一直在變，所以感應出電壓，燈泡亮了。":"The right coil has no supply, but its field keeps changing. A voltage is induced: the bulb lights.",
+ "電壓和圈數成正比。左邊 100 圈、10 伏特，右邊 400 圈，就是 40 伏特。":"Voltage is proportional to turns. 100 turns at 10 V on the left; 400 turns on the right give 40 V.",
+ "但是能量不會變多。理想的情況下，電壓變成 4 倍，電流就剩四分之一。":"But energy is not created. Ideally, four times the voltage means one quarter of the current.",
+ "如果左邊換成電池的直流電，磁場穩定不變，右邊就沒有電。變壓器只能用在交流電。":"With a battery's direct current the field is steady, so the right side gets nothing. AC only.",
+ "電池（直流）":"Battery (DC)",
+ "交流電源":"AC supply",
+ "鐵心":"Iron core",
+ "100 圈":"100 turns",
+ "400 圈":"400 turns",
+ "兩個線圈繞在同一個鐵心":"Two coils on one iron core",
+ "交流電 → 鐵心的磁場一直變":"AC → the core's field keeps changing",
+ "右邊線圈感應出電壓":"Voltage induced in the right coil",
+ "電壓比 ＝ 圈數比":"Voltage ratio = turns ratio",
+ "100 圈：400 圈 ＝ 10 V：40 V":"100 : 400 turns = 10 V : 40 V",
+ "電壓 4 倍 → 電流 1/4 倍":"Voltage ×4 → current ×1/4",
+ "直流電：磁場不變 → 沒有輸出":"DC: steady field → no output",
+ "整理一下。第一，線圈裡的磁場有變化，才有感應電流。磁鐵不動就沒有。":"To sum up. One: only a changing field in the coil gives an induced current. A magnet at rest gives none.",
+ "第二，磁場變化越快、線圈圈數越多，感應電流越大。":"Two: the faster the field changes and the more turns the coil has, the larger the current.",
+ "第三，插入和抽出的方向相反，N 極和 S 極的方向也相反。":"Three: pushing in and pulling out give opposite directions, and so do the N and S poles.",
+ "第四，發電機靠電磁感應，把力學能變成電能。":"Four: a generator uses induction to turn mechanical energy into electrical energy.",
+ "① 線圈內的磁場改變 → 感應電流":"① Changing field in the coil → current",
+ "② 變化越快、圈數越多 → 電流越大":"② Faster change, more turns → larger",
+ "③ 插入和抽出相反，N 極和 S 極相反":"③ In vs out, N vs S: opposite",
+ "④ 發電機：電磁感應，力學能 → 電能":"④ Generator: mechanical → electrical",
+ "剛才：":"Just now: ",
+ "插入":" in",
+ "抽出":" out",
+ "在線圈裡":"inside the coil",
+ "在線圈口":"at the mouth",
+ "在外面":"outside",
+ "N 極":"N pole",
+ "S 極":"S pole",
+ " 圈":" turns",
+ "磁鐵沒有在動：線圈裡的磁場不變，指針停在中間。":"The magnet is not moving: the field in the coil is steady and the needle rests in the middle.",
+ "拉動「磁鐵位置」試試看。拉快一點、慢一點，比較指針偏多少。":"Drag the magnet position. Try faster and slower, and compare how far the needle swings.",
+ "磁鐵正在插入：線圈裡的磁場變強。":"The magnet is going in: the field in the coil is getting stronger.",
+ "磁鐵正在抽出：線圈裡的磁場變弱。":"The magnet is coming out: the field in the coil is getting weaker.",
+ "指針向右偏":"The needle swings right",
+ "指針向左偏":"The needle swings left",
+ "進階：線圈靠近磁鐵的那一端變成 ":"Advanced: the end of the coil nearest the magnet becomes an ",
+ " 極，把磁鐵往外推（來拒）。":" pole and pushes the magnet away.",
+ " 極，把磁鐵拉住（去留）。":" pole and holds the magnet back.",
+ "例題 1｜指針往哪邊偏":"Example 1 | Which way does the needle swing?",
+ "某個線圈接上檢流計。磁鐵的 N 極從線圈抽出時，指針向左偏。(1) N 極插入，指針往哪邊偏？(2) S 極抽出呢？(3) S 極插入呢？(4) 磁鐵的 N 極朝著線圈不動，把線圈移過去套住磁鐵呢？":"A coil is connected to a galvanometer. When a magnet's N pole is pulled out of the coil, the needle swings left. (1) Which way does it swing when the N pole is pushed in? (2) When the S pole is pulled out? (3) When the S pole is pushed in? (4) When the magnet is held still with its N pole facing the coil, and the coil is slid over it?",
+ "方向看兩件事：哪一個磁極、插入還是抽出。改一個就相反，改兩個就相同。":"The direction depends on two things: which pole, and in or out. Change one and it flips; change both and it is the same.",
+ "(1) 和已知比，只改了「插入」：向右。":"(1) Compared with the given case, only the motion changed: right.",
+ "(2) 和已知比，只改了磁極：向右。":"(2) Compared with the given case, only the pole changed: right.",
+ "(3) 磁極和動作都改了：和已知相同，向左。":"(3) Both the pole and the motion changed: same as the given case, left.",
+ "(4) 線圈靠過去，等於 N 極插入：向右。":"(4) The coil moving over is the same as the N pole going in: right.",
+ "例題 2｜有沒有感應電流":"Example 2 | Is there an induced current?",
+ "判斷下面五種情況，線圈有沒有感應電流。甲：強力磁鐵放在線圈裡不動。乙：磁鐵不動，線圈遠離磁鐵。丙：磁鐵和線圈都以每秒 8 公分向左移動。丁：磁鐵每秒 12 公分向右，線圈每秒 12 公分向左。戊：磁鐵插入線圈，但是線圈的導線沒有接成迴路。":"Decide whether the coil has an induced current in each case. A: a strong magnet rests inside the coil. B: the magnet is still and the coil moves away. C: the magnet and the coil both move left at 8 cm/s. D: the magnet moves right at 12 cm/s and the coil moves left at 12 cm/s. E: the magnet is pushed into the coil, but the coil's wire is not joined into a loop.",
+ "只看一件事：線圈裡的磁場有沒有在變。另外，線圈要接成封閉的迴路。":"Only one thing matters: is the field in the coil changing? Also, the coil must be a closed loop.",
+ "甲：磁鐵再強，不動就沒有變化：沒有。":"A: however strong, a magnet at rest gives no change: no.",
+ "乙：線圈在動，兩個有相對運動：有。":"B: the coil is moving, so there is relative motion: yes.",
+ "丙：速度和方向都一樣，沒有相對運動：沒有。":"C: same speed and direction, no relative motion: no.",
+ "丁：方向相反，每秒互相靠近或遠離 24 公分：有。":"D: opposite directions, so they close or separate at 24 cm/s: yes.",
+ "戊：迴路沒有接通，電流流不起來：沒有。":"E: the loop is not complete, so no current can flow: no.",
+ "例題 3｜進階：誰感應的電壓大":"Example 3 | Advanced: which induced voltage is largest?",
+ "同一個磁鐵插到線圈裡同樣的位置。甲：200 圈，用 0.4 秒。乙：200 圈，用 0.1 秒。丙：600 圈，用 0.4 秒。把感應電壓當成和「圈數 × 磁場變化的快慢」成正比，乙、丙各是甲的幾倍？誰最大？":"The same magnet is pushed to the same position in a coil. A: 200 turns, in 0.4 s. B: 200 turns, in 0.1 s. C: 600 turns, in 0.4 s. Take the induced voltage as proportional to turns × rate of change of the field. How many times A's voltage are B's and C's? Which is largest?",
+ "磁場變化的量相同，時間越短，變化越快。":"The change in field is the same, so a shorter time means a faster change.",
+ "乙：圈數和甲相同，時間是 1/4，變化快慢是 4 倍：4 倍。":"B: same turns as A, 1/4 of the time, so 4 times the rate: 4 times.",
+ "丙：時間和甲相同，圈數是 3 倍：3 倍。":"C: same time as A, 3 times the turns: 3 times.",
+ "乙 ＞ 丙 ＞ 甲，乙最大。":"B > C > A. B is the largest.",
+ "例題 4｜進階：來拒去留":"Example 4 | Advanced: Lenz's law",
+ "磁鐵的 S 極從線圈的右邊靠近線圈。(1) 線圈的右端變成什麼極？(2) 接著把磁鐵往右抽走，線圈的右端變成什麼極？(3) 兩種情況下，拿磁鐵的手感覺到的力各往哪邊？這些力說明了什麼？":"A magnet's S pole approaches a coil from the right. (1) Which pole does the right end of the coil become? (2) The magnet is then pulled away to the right. Which pole does the right end become? (3) In each case, which way is the force felt by the hand holding the magnet? What do these forces tell us?",
+ "感應電流的磁場總是反抗變化：靠近就推開，離開就拉住。":"The induced current's field always opposes the change: it repels what approaches and holds back what leaves.",
+ "(1) 要推開靠近的 S 極，右端變成 S 極。":"(1) To repel the approaching S pole, the right end becomes an S pole.",
+ "(2) 要拉住離開的 S 極，右端變成 N 極。":"(2) To hold back the leaving S pole, the right end becomes an N pole.",
+ "(3) 靠近時被往右推，抽走時被往左拉，都和手的動作相反。所以手要出力做功，力學能變成電能。":"(3) Pushed to the right while approaching, pulled to the left while leaving: always against the hand's motion. So the hand must do work, and mechanical energy becomes electrical energy.",
+ "例題 5｜進階：發電機":"Example 5 | Advanced: the generator",
+ "發電機的線圈每秒轉 5 圈。(1) 電流的方向每秒改變幾次？(2) 線圈轉到什麼位置，電流最大？(3) 轉速加倍成每秒 10 圈，電流會怎麼變？":"A generator's coil makes 5 turns per second. (1) How many times per second does the current change direction? (2) At what position of the coil is the current greatest? (3) The speed is doubled to 10 turns per second. How does the current change?",
+ "線圈每轉半圈，電流方向改變一次。":"The current changes direction once every half turn.",
+ "(1) 每圈改變 2 次，5 圈就是 10 次。":"(1) Twice per turn, so 10 times for 5 turns.",
+ "(2) 線圈平面和磁場平行的時候，線圈裡的磁場變化最快，電流最大。":"(2) When the plane of the coil is parallel to the field, the field through it changes fastest and the current is greatest.",
+ "(3) 磁場變化得更快，電流變大；方向每秒改變 20 次。":"(3) The field changes faster, so the current is larger; it changes direction 20 times per second.",
+ "例題 6｜進階：變壓器":"Example 6 | Advanced: the transformer",
+ "一個理想的變壓器，輸入端的線圈 200 圈，輸出端的線圈 50 圈。輸入端接 120 伏特的交流電，電流 0.5 安培。(1) 輸出的電壓是多少？(2) 輸出的電流是多少？(3) 輸入端改接 120 伏特的電池，穩定以後輸出的電壓是多少？":"An ideal transformer has 200 turns on the input coil and 50 turns on the output coil. The input is 120 V AC at 0.5 A. (1) What is the output voltage? (2) What is the output current? (3) The input is connected to a 120 V battery instead. Once steady, what is the output voltage?",
+ "電壓比 ＝ 圈數比；理想的變壓器，兩邊的電功率相同。":"Voltage ratio = turns ratio; in an ideal transformer the power is the same on both sides.",
+ "(1) 圈數是 50 ÷ 200 ＝ 1/4 倍，電壓也是 1/4 倍：30 伏特。":"(1) The turns are 50 ÷ 200 = 1/4, so the voltage is 1/4 too: 30 V.",
+ "(2) 輸入的電功率是 120 × 0.5 ＝ 60 瓦特。輸出 60 ÷ 30 ＝ 2 安培。":"(2) The input power is 120 × 0.5 = 60 W. Output: 60 ÷ 30 = 2 A.",
+ "(3) 電池是直流電，鐵心的磁場不變，沒有電磁感應：0 伏特。":"(3) A battery gives direct current, so the core's field is steady and nothing is induced: 0 V.",
+ "回學習小站":"Home",
+ "看動畫":"Watch",
+ "自己試":"Try it",
+ "例題":"Examples",
+ "播放":"Play",
+ "暫停":"Pause",
+ "重播":"Replay",
+ "語音旁白":"Narration",
+ "全螢幕":"Full screen",
+ "速度":"Speed",
+ "片長":"Length",
+ "時間軸":"Timeline",
+ "3D 動畫畫面":"3D animation",
+ "拉動下面的滑桿試試看。":"Move the sliders below.",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag to rotate the view. Double-click to reset.",
+ "整理":"Summary",
+ "例題：一步一步解":"Worked examples",
+ "先自己算，再按「看下一步」對答案。題目和數字都是自編的。":"Try it yourself first, then press 'Next step' to check. All questions and numbers are original.",
+ "看下一步":"Next step"
+};
+const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const lin=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+/* ============ 場景 ============ */
+// 座標：東 = +x，上 = +y，南 = +z（北 = −z，離鏡頭遠的那一邊）
+const NC=[.88,.24,.2],SCL=[.2,.42,.92],PAP=[.27,.3,.33],GRY=[.36,.39,.43],WHT=[.92,.93,.95],IRON=[.62,.65,.7],COP=[.86,.52,.26],SKIN=[.95,.74,.58],BEAD=[1,.86,.3],DRK=[.16,.17,.19],GLS=[.6,.78,.9],TX=1010,BGL="rgba(20,28,32,.82)",LNB="#a8dcff",LNY="#ffd866",LNO="#ffab7a",LNW="#e8edf2",BGN="rgba(165,48,38,.92)",BGS="rgba(40,80,170,.92)";
+const NV=[0,0,-1],SV=[0,0,1],EV=[1,0,0],WV=[-1,0,0],UPV=[0,1,0],DNV=[0,-1,0];
+const box=(c,w,h,d,col,op=1)=>solid(CUBE,mm(T4(c),S4(w,h,d)),col,0,.35,op);
+const row=(s,i,al,col=CW,size=42)=>txt(s,TX,280+i*80,{size,al,col}),L=(s,p,o={})=>lab(s,p,{size:32,bg:BGL,...o});
+const PY=Y0+.05,HW=Y0+.8,YC=Y0+1.7,FP=(x,z)=>[x,PY,z];
+const paper=(w=7.6,d=6.2,x=0)=>box([x,Y0+.02,0],w,.04,d,PAP);
+const CAMP=(t,d,D=12.5,p=44,x=0,y=.2)=>kf(t,[[0,{yaw:-7,pitch:p,dist:D,at:[x,Y0+y,0],ox:-.44}],[d,{yaw:6,pitch:p,dist:D,at:[x,Y0+y,0],ox:-.44}]]);
+function obox(c,u,v,n,w,h,d,col,op=1,emi=0){solid(CUBE,basis(mul(u,w),mul(v,h),mul(n,d),c),col,emi,.35,op)}
+// 磁針：紅色一端是 N 極
+function needle(p,d,al=1,k=1){if(al<.02)return;const h=.3*k,a=add(p,mul(d,h)),b=add(p,mul(d,-h));rod(p,a,.05*k,NC,.5,.3,al);rod(p,b,.05*k,WHT,.3,.3,al);ball(a,.05*k,NC,.5,.3,al);ball(b,.05*k,WHT,.3,.3,al);ball(p,.075*k,GRY,.1,.3,al)}
+// 在水平面上，把方向 d0 轉到 d1（k 由 0 到 1）
+const turnTo=(d0,d1,k)=>{const a0=Math.atan2(d0[2],d0[0]);let d=Math.atan2(d1[2],d1[0])-a0;d=Math.atan2(Math.sin(d),Math.cos(d));return[Math.cos(a0+d*k),0,Math.sin(a0+d*k)]};
+// 導線和沿著導線跑的亮點（亮點往電流的方向跑）
+function wirePath(p,al=1,r=.055){if(al<.02)return;for(let i=1;i<p.length;i++){rod(p[i-1],p[i],r,COP,.18,.5,al);ball(p[i],r,COP,.18,.5,al)}}
+function beads(P,ph,al=1,gap=.6,r=.1){if(al<.02)return;const c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+len(sub(P[i],P[i-1])));const S=c[c.length-1];let i=1;
+  for(let d=((ph%gap)+gap)%gap;d<S;d+=gap){while(c[i]<d)i++;ball(mix3(P[i-1],P[i],(d-c[i-1])/(c[i]-c[i-1])),r,BEAD,.9,.3,al)}}
+// 一圈電路：主導線在高度 h，電流沿著 w 的方向流；電池放在旁邊，正極在電流流出的那一頭
+function circuit(w,ph,on=1,o={}){const s=cross(UPV,w),h=o.h??HW,Lh=2.5,Sd=2.7,yT=Y0+.09,P=(a,b,y=yT)=>[w[0]*a+s[0]*b,y,w[2]*a+s[2]*b],op=o.op??1,
+  path=[P(-.45,Sd),P(-Lh,Sd),P(-Lh,0),P(-Lh,0,h),P(Lh,0,h),P(Lh,0),P(Lh,Sd),P(.45,Sd)];
+  wirePath(path,op);obox(P(0,Sd,Y0+.24),w,UPV,s,.92,.4,.4,DRK);obox(P(-.5,Sd,Y0+.24),w,UPV,s,.1,.2,.2,[.85,.72,.3]);
+  if(on>.02)beads(path,ph,on);return{plus:P(-.62,Sd,Y0+.5),minus:P(.62,Sd,Y0+.5),mid:P(0,0,h)}}
+// 右手（示意）：c 握住的中心、ax 拇指的方向、ref 由中心指向手掌、R 握的半徑。四指彎曲的方向 = ax × 半徑方向
+function hand(c,ax,ref,R,al=1,k=1,tf=-15){if(al<.02)return;const w=cross(ax,ref),dir=f=>add(mul(ref,Math.cos(f*D2R)),mul(w,Math.sin(f*D2R))),P=(f,h,rr=R)=>add(c,add(mul(ax,h*k),mul(dir(f),rr)));
+  for(let i=0;i<4;i++){const h=-.3+i*.19;let p=P(38,h);ball(p,.08*k,SKIN,.12,.3,al);for(let j=1;j<=7;j++){const q=P(38+j*30,h);rod(p,q,.08*k,SKIN,.12,.3,al);ball(q,.08*k,SKIN,.12,.3,al);p=q}}
+  obox(P(12,-.02,R+.03),dir(102),ax,dir(12),R*1.05,.8*k,.16*k,SKIN,al,.12);
+  const a=P(tf,.3,R*.95),b=add(a,mul(ax,.62*k));rod(a,b,.095*k,SKIN,.12,.3,al);ball(b,.095*k,SKIN,.12,.3,al);ball(a,.095*k,SKIN,.12,.3,al)}
+// 2D 層的箭頭（a、b 是立體座標）
+function arw(a,b,col=LNY,w=7,al=1,hs=22){if(al<.02)return;const p=proj(a),q=proj(b),an=Math.atan2(q[1]-p[1],q[0]-p[0]);if(Math.hypot(q[0]-p[0],q[1]-p[1])<10)return;cx.save();cx.globalAlpha=al;cx.strokeStyle=cx.fillStyle=col;cx.lineWidth=w;cx.lineCap="round";
+  cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0]-Math.cos(an)*hs*.7,q[1]-Math.sin(an)*hs*.7);cx.stroke();cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(q[0]+Math.cos(an+2.6)*hs,q[1]+Math.sin(an+2.6)*hs);cx.lineTo(q[0]+Math.cos(an-2.6)*hs,q[1]+Math.sin(an-2.6)*hs);cx.fill();cx.restore()}
+// 把一組折線畫在 2D 層：F 把（u, v）變成立體座標。rev 畫到幾成；箭頭在線的中間
+function drawLines(LN,F,o={}){const al=o.al??1,rev=o.rev??1;if(al<.01||rev<=0)return;cx.save();cx.lineJoin="round";cx.lineCap="butt";cx.strokeStyle=cx.fillStyle=o.col||LNB;cx.lineWidth=o.w||4;
+  for(const ln of LN){const n=Math.max(2,Math.ceil(ln.length*rev));const q=[];for(let i=0;i<n;i++)q.push(proj(F(ln[i][0],ln[i][1])));
+    for(let i=0;i<n-1;i+=6){const e=Math.min(n-1,i+6);cx.globalAlpha=al*(o.R?1-ss(o.R-1.1,o.R,Math.hypot(ln[i][0],ln[i][1]))*.92:1);cx.beginPath();cx.moveTo(q[i][0],q[i][1]);for(let j=i+1;j<=e;j++)cx.lineTo(q[j][0],q[j][1]);cx.stroke()}
+    const k=Math.floor(ln.length*(o.head||.5));if(o.head!==0&&k+1<n){const a=q[k],b=q[k+1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),s=o.hs||17;cx.globalAlpha=al*(o.R?1-ss(o.R-1.1,o.R,Math.hypot(ln[k][0],ln[k][1]))*.92:1);
+      cx.beginPath();cx.moveTo(a[0]+Math.cos(an)*s,a[1]+Math.sin(an)*s);cx.lineTo(a[0]+Math.cos(an+2.5)*s*.8,a[1]+Math.sin(an+2.5)*s*.8);cx.lineTo(a[0]+Math.cos(an-2.5)*s*.8,a[1]+Math.sin(an-2.5)*s*.8);cx.fill()}}cx.restore()}
+function ring(p,r=34,col=LNY,al=1){if(al<.02)return;const q=proj(p);cx.save();cx.globalAlpha=al;cx.strokeStyle=col;cx.lineWidth=5;cx.beginPath();cx.ellipse(q[0],q[1],r,r*.62,0,0,7);cx.stroke();cx.restore()}
+// 圓：分成 n 段弧，每段一個箭頭。參數增加的方向是由 u 軸轉向 v 軸
+const CIR=(r,n=2,N=48)=>Array.from({length:n},(_,k)=>Array.from({length:N/n+1},(_,i)=>{const a=(k*N/n+i)/N*2*Math.PI;return[r*Math.cos(a),r*Math.sin(a)]}));
+// 直導線的磁力線：半徑成等比，越靠近導線越密（磁場和距離成反比）
+const WLN=[.45,.7,1.1,1.7,2.65].flatMap(r=>CIR(r,r>1?3:2)),Fu=(u,v)=>[u,PY,-v],Fd=(u,v)=>[u,PY,v],VRING=CIR(.62,2);
+// 兩條鉛直導線合起來的磁場：W 的每一項是 [x, 電流方向（向上 +1、向下 −1）]。磁場 = 電流 × 半徑方向 ÷ 距離
+const wB=(W,x,z)=>{let bx=0,bz=0;for(const[wx,s]of W){const dx=x-wx,r2=dx*dx+z*z+1e-9;bx+=s*z/r2;bz-=s*dx/r2}return[bx,bz]};
+function wline(W,x0,z0){const h=.03,go=dir=>{let x=x0,z=z0;const p=[ [x,z] ];for(let i=0;i<3000;i++){let[bx,bz]=wB(W,x,z),m=Math.hypot(bx,bz);if(m<1e-7)break;[bx,bz]=wB(W,x+dir*h/2*bx/m,z+dir*h/2*bz/m);m=Math.hypot(bx,bz);if(m<1e-7)break;
+    x+=dir*h*bx/m;z+=dir*h*bz/m;p.push([x,z]);if(i>20&&Math.hypot(x-x0,z-z0)<.04)return{p,closed:1};if(Math.abs(x)>4.3||Math.abs(z)>2.95)break}return{p,closed:0}};
+  const f=go(1);let pts=f.p;if(!f.closed)pts=go(-1).p.reverse().concat(f.p.slice(1));return pts.filter((q,i,A)=>i%2==0||i==A.length-1)}
+const W_SAME=[[-1.2,1],[1.2,1]],W_OPP=[[-1.2,1],[1.2,-1]];
+const LW_SAME=[1.42,1.62,-1.42,-1.62,2.1,2.7,3.5].map(x=>wline(W_SAME,x,0)),LW_OPP=[.25,.6,.9,-.25,-.6,-.9,0].map(x=>wline(W_OPP,x,0));
+// 螺旋形線圈：軸在 x 方向。靠近鏡頭的那一側電流向下，N 極在右端
+function helix(N,r=.5,x0=-1.3,x1=1.3,seg=14){const n=Math.round(N*seg),p=[[x0-.35,Y0+.05,0],[x0-.35,YC+r,0]];for(let i=0;i<=n;i++){const th=i/seg*2*Math.PI;p.push([x0+(x1-x0)*i/n,YC+r*Math.cos(th),r*Math.sin(th)])}p.push([x1+.35,YC+r,0],[x1+.35,Y0+.05,0]);return p}
+const HX8=helix(8),HX6=helix(6),HX10=helix(10),RG=Array.from({length:29},(_,i)=>{const th=i/28*2*Math.PI;return[0,YC+.9*Math.cos(th),.9*Math.sin(th)]});
+// 線圈外面的磁力線：把兩端當成兩個磁極（兩個磁極的簡化模型）
+const fieldAt=(P,x,z)=>{let bx=0,bz=0;for(const q of P){const dx=x-q[0],dz=z-q[1],r=Math.hypot(dx,dz)+1e-6,k=q[2]/(r*r*r);bx+=dx*k;bz+=dz*k}return[bx,bz]};
+function fline(P,x,z,dir,R){const pts=[ [x,z] ];let hit=0,lx=0,lz=0;for(let i=0;i<2400&&!hit;i++){let[bx,bz]=fieldAt(P,x,z),m=Math.hypot(bx,bz);if(m<1e-6)break;const h=.03;[bx,bz]=fieldAt(P,x+dir*h/2*bx/m,z+dir*h/2*bz/m);m=Math.hypot(bx,bz);if(m<1e-6)break;
+    const ux=dir*bx/m,uz=dir*bz/m;if(ux*lx+uz*lz<-.3)break;lx=ux;lz=uz;x+=h*ux;z+=h*uz;pts.push([x,z]);if(Math.hypot(x,z)>R)break;for(const q of P)if(q[2]*dir<0&&Math.hypot(x-q[0],z-q[1])<.1)hit=1}return{pts,hit}}
+function mkLines(P,o={}){const R=o.R||3.3,out=[],B=o.body||[],ins=p=>B.some(([x0,x1,hz])=>p[0]>x0&&p[0]<x1&&Math.abs(p[1])<hz);
+  for(const q of P){const b0=Math.atan2(q[1]-q[4],q[0]-q[3]);for(const a of o.ang||[0,30,55,75,90,105,120])for(const sg of a?[1,-1]:[1]){const th=b0+sg*a*D2R,r=fline(P,q[0]+.12*Math.cos(th),q[1]+.12*Math.sin(th),q[2],R);
+    if(q[2]>0||!r.hit){const pts=(q[2]>0?r.pts:r.pts.reverse()).filter(p=>!ins(p)).filter((p,i,A)=>i%2==0||i==A.length-1);if(pts.length>4)out.push(pts)}}}return out}
+const LSO=mkLines([[1.3,0,1,-1.3,0],[-1.3,0,-1,1.3,0]],{R:3.5,body:[ [-1.42,1.42,.6] ],ang:[30,55,80,105]}),LSOU=LSO.filter(l=>l[l.length>>1][1]>0),
+  INS=[-.26,0,.26].map(z=>Array.from({length:14},(_,i)=>[-1.3+i*.2,z])),FH=(x,z)=>[x,YC,z],FV=(x,z)=>[x,YC+z,0];
+// 方位標示：放在紙的右前角
+const nesw=(x=2.75,z=2.45)=>{const o={size:26,col:CD};arw([x,PY,z+.3],[x,PY,z-.42],"#bccad0",4,1,14);L("北",[x,PY,z-.72],o);L("南",[x,PY,z+.62],o);L("東",[x+.72,PY,z],o);L("西",[x-.72,PY,z],o)};
+// 數值的關鍵影格（kf 只處理物件）
+const kfn=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],ss(k[i-1][0],k[i][0],t));return k[k.length-1][1]};
+const pm=c=>{L("＋",c.plus,{size:34,col:"#ff8f6b"});L("−",c.minus,{size:34,col:"#9db8ff"})};
+const plate=(y,al=1)=>{if(al>.02)box([0,y,0],1.7,.04,1.7,GLS,.24*al)};
+const CAMT=(t,d,x=-1.1,p=40,D=13.5)=>{const o={pitch:p,dist:D,at:[x,Y0+.5,0],ox:-.44};return kf(t,[[0,{yaw:-9,...o}],[d,{yaw:7,...o}]])};
+const CAMC=(t,d)=>{const o={pitch:22,dist:12.5,at:[0,Y0+1.7,0],ox:-.44};return kf(t,[[0,{yaw:-18,...o}],[d,{yaw:2,...o}]])};
+function clips(n,fall){for(const s of[1,-1])for(let k=0;k<10;k++){const a=cl(n-k);if(a<.02)continue;const p=[s*(1.66+.1*(k%2)+.1*Math.floor(k/4)),YC-.15+.15*(k%3),((k%4)-1.5)*.13];
+  ball([p[0]+s*.25*fall*(k%3),mix(p[1],Y0+.1,fall),p[2]*(1+fall)],.085,IRON,.1,.8,a)}}
+
+/* ---- 這一頁新增：受力 = 電流 × 磁場（右手開掌定則）---- */
+const LNR="#ff8f6b",GOLD=[.92,.76,.3],SILV=[.8,.82,.86];
+// 折線上的直線內插（關鍵影格）
+const plk=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+// 攤平的右手（示意）：th 拇指、fi 四指，掌心朝 th × fi
+function fhand(c,th,fi,al=1,k=1){if(al<.02)return;const n=cross(th,fi);obox(c,fi,th,n,.8*k,.74*k,.16*k,SKIN,al,.12);
+  for(let i=0;i<4;i++){const a=add(c,add(mul(fi,.4*k),mul(th,(.28-i*.187)*k))),b=add(a,mul(fi,(.72-(i==3?.14:i==0?.07:0))*k));rod(a,b,.085*k,SKIN,.12,.3,al);ball(b,.085*k,SKIN,.12,.3,al)}
+  const a=add(c,add(mul(fi,-.2*k),mul(th,.37*k))),b=add(a,mul(th,.55*k));rod(a,b,.1*k,SKIN,.12,.3,al);ball(b,.1*k,SKIN,.12,.3,al)}
+// 鞦韆：磁場方向 bs（−1 向下：N 極在上），導線沿前後方向，電流 is（−1 流進去），ang 擺開的角度
+const SP=Y0+3.95,SG=Y0+1.55,SL=SP-SG;
+function swing(bs,is,ang,on,ph){const top=bs<0?NC:SCL,bot=bs<0?SCL:NC;box([.2,Y0+2.8,0],2.6,.5,1.5,top);box([.2,Y0+.3,0],2.6,.5,1.5,bot);box([1.75,Y0+1.55,0],.5,3,1.5,GRY);
+  rod([0,SP,-1.6],[0,SP,1.6],.05,GRY,.1,.3);rod([0,SP,-1.6],[0,Y0,-1.6],.05,GRY,.1,.3);rod([0,SP,1.6],[0,Y0,1.6],.05,GRY,.1,.3);
+  const x=SL*Math.sin(ang),y=SP-SL*Math.cos(ang),path=[[0,SP,1.3],[x,y,1.3],[x,y,-1.3],[0,SP,-1.3]];wirePath(path.slice(0,2),1,.03);wirePath(path.slice(2),1,.03);rod(path[1],path[2],.07,COP,.18,.5);ball(path[1],.07,COP,.18,.5);ball(path[2],.07,COP,.18,.5);
+  beads(is<0?path:path.slice().reverse(),ph,on,.55,.09);return{w:[x,y,0],x,y}}
+const swLab=bs=>{L(bs<0?"N":"S",[.2,Y0+2.8,.75],{size:34,col:"#fff",bg:bs<0?BGN:BGS});L(bs<0?"S":"N",[.2,Y0+.3,.75],{size:34,col:"#fff",bg:bs<0?BGS:BGN})};
+const swField=(bs,al=1)=>{for(const x of[-.75,.95])bs<0?arw([x,Y0+2.45,.78],[x,Y0+.65,.78],LNB,4,al*.85,15):arw([x,Y0+.65,.78],[x,Y0+2.45,.78],LNB,4,al*.85,15)};
+const CAMS=(t,d,y0=-34,y1=-20)=>{const o={pitch:18,dist:11.5,at:[-.3,Y0+1.9,0],ox:-.44};return kf(t,[[0,{yaw:y0,...o}],[d,{yaw:y1,...o}]])};
+// 馬達：轉軸在前後方向（+z 朝向鏡頭），磁場 bs（+1：N 極在左，磁場向右）。th 線圈平面的角度（從前面看逆時針為正）
+// sR：轉到右邊的那一條導線的電流方向（−1 流進去）。o.fixed：沒有集電環，電流方向固定
+const MY=Y0+1.9,MR=1.15,MLC=1.1,MZC=1.75,MRC=.3;
+function motor(th,sR,o={}){const bs=o.bs??1,u=[Math.cos(th),Math.sin(th),0],c=Math.cos(th),com=o.com??1,on=o.on??1;
+  box([-2.75,MY,0],1.1,2.2,2.2,bs>0?NC:SCL);box([2.75,MY,0],1.1,2.2,2.2,bs>0?SCL:NC);rod([0,MY,-MLC-.5],[0,MY,MZC+.45],.035,GRY,.1,.3);
+  const A=mul(u,MR),B=mul(u,-MR),P=(v,z)=>[v[0],MY+v[1],z],path=[P(mul(u,MRC),MZC),P(A,MLC),P(A,-MLC),P(B,-MLC),P(B,MLC),P(mul(u,-MRC),MZC)];wirePath(path,1,.06);ball(path[0],.06,COP,.18,.5);
+  const sA=on<.02?0:o.fixed?sR:Math.abs(c)<.12?0:c>0?sR:-sR;if(sA)beads(sA<0?path:path.slice().reverse(),o.ph||0,on,.5,.085);
+  if(com>.02){for(const[k,col]of[[0,GOLD],[1,SILV]])for(let i=0;i<8;i++){const a0=th+k*Math.PI+(-80+i*20)*D2R,a1=a0+20*D2R;rod([MRC*Math.cos(a0),MY+MRC*Math.sin(a0),MZC],[MRC*Math.cos(a1),MY+MRC*Math.sin(a1),MZC],.075,col,.35,.6,com);ball([MRC*Math.cos(a1),MY+MRC*Math.sin(a1),MZC],.075,col,.35,.6,com)}
+    box([MRC+.2,MY,MZC],.22,.18,.22,DRK,com);box([-MRC-.2,MY,MZC],.22,.18,.22,DRK,com);
+    wirePath([[MRC+.3,MY,MZC],[1,MY,MZC],[1,Y0+.08,MZC],[.5,Y0+.08,MZC+.9]],com,.04);wirePath([[-MRC-.3,MY,MZC],[-1,MY,MZC],[-1,Y0+.08,MZC],[-.5,Y0+.08,MZC+.9]],com,.04);obox([0,Y0+.24,MZC+.9],[1,0,0],UPV,[0,0,1],.92,.4,.4,DRK,com)}
+  return{A:P(A,0),B:P(B,0),sA,fA:sA*bs,c,bs,sR,com}}
+// 馬達的標示：磁極、受力箭頭、磁場箭頭、電池正負
+function mLab(m,o={}){const fl=o.f??1,al=o.al??1;L(m.bs>0?"N":"S",[-2.75,MY+1.1,0],{dy:-30,size:34,col:"#fff",bg:m.bs>0?BGN:BGS});L(m.bs>0?"S":"N",[2.75,MY+1.1,0],{dy:-30,size:34,col:"#fff",bg:m.bs>0?BGS:BGN});
+  if(o.field!==0)for(const y of[MY+.85,MY-.85])m.bs>0?arw([-2.1,y,1.12],[2.1,y,1.12],LNB,3,.5,13):arw([2.1,y,1.12],[-2.1,y,1.12],LNB,3,.5,13);
+  if(m.sA&&fl>0){arw(m.A,add(m.A,[0,m.fA*fl,0]),LNR,9,al);arw(m.B,add(m.B,[0,-m.fA*fl,0]),LNR,9,al)}
+  if(m.com>.5){L(m.sR<0?"＋":"−",[.55,Y0+.5,MZC+.9],{size:30,col:m.sR<0?"#ff8f6b":"#9db8ff"});L(m.sR<0?"−":"＋",[-.55,Y0+.5,MZC+.9],{size:30,col:m.sR<0?"#9db8ff":"#ff8f6b"})}}
+const CAMM=(t,d,y0=-24,y1=-12,p=16,x=.3)=>{const o={pitch:p,dist:15.5,at:[x,MY-.2,.3],ox:-.44};return kf(t,[[0,{yaw:y0,...o}],[d,{yaw:y1,...o}]])};
+
+/* ---- 這一頁新增：電磁感應 ---- */
+const GZ=2.5,XO=2.3,XI=.1,CYT=Y0+1.9;
+// 線圈：軸在 x 方向，中心 [ox,YC,0]，兩端的導線接到前面的檢流計。路徑順向（左 → 右）的電流讓線圈右端變成 N 極
+function coilPath(N,ox=0,r=.62,x0=-1.1,x1=1.1,seg=14){const n=Math.round(N*seg),p=[[-.45,Y0+.06,GZ],[ox+x0-.35,Y0+.06,GZ],[ox+x0-.35,Y0+.06,0],[ox+x0-.35,YC+r,0]];
+  for(let i=0;i<=n;i++){const th=i/seg*2*Math.PI;p.push([ox+x0+(x1-x0)*i/n,YC+r*Math.cos(th),r*Math.sin(th)])}
+  p.push([ox+x1+.35,YC+r,0],[ox+x1+.35,Y0+.06,0],[ox+x1+.35,Y0+.06,GZ],[.45,Y0+.06,GZ]);return p}
+// 檢流計：I > 0 指針向右
+function galv(I){box([0,Y0+.62,GZ],1.5,1.1,.35,DRK);box([0,Y0+.68,GZ+.18],1.3,.8,.02,WHT);const a=Math.max(-1,Math.min(1,I))*42*D2R,p=[0,Y0+.36,GZ+.21],q=add(p,[Math.sin(a)*.62,Math.cos(a)*.62,0]);rod(p,q,.024,NC,.5,.3);ball(q,.024,NC,.5,.3);ball(p,.055,DRK,0,.3)}
+// 整組裝置：I 感應電流（正：順向）。o.N 圈數、o.ox 線圈位移、o.open 導線斷開
+function rig(I,o={}){const p=coilPath(o.N||8,o.ox||0),a=Math.min(1,Math.abs(I)*1.3);
+  if(o.open){const i=p.length-3,u=p[i],v=p[i+1];wirePath(p.slice(0,i+1),1,.045);wirePath([u,mix3(u,v,.4)],1,.045);wirePath([mix3(u,v,.62),v,p[i+2]],1,.045)}else wirePath(p,1,.045);
+  if(a>.04)beads(I>0?p:p.slice().reverse(),o.ph||0,a,1.5,.085);galv(I);return p}
+const rigLab=()=>{L("檢流計",[0,Y0+1.17,GZ],{dy:-22,size:26,col:CD})};
+// 磁鐵：xe 是朝向線圈那一端的位置，pole 是那一端的磁極（+1：N 極）
+function mag(xe,pole,al=1,h=.42,len=2){if(al<.02)return;box([xe+len/4,YC,0],len/2,h,h,pole>0?NC:SCL,al);box([xe+len*3/4,YC,0],len/2,h,h,pole>0?SCL:NC,al)}
+const magLab=(xe,pole,al=1,len=2)=>{if(al<.5)return;L(pole>0?"N":"S",[xe+len/4,YC+.21,0],{dy:-28,size:30,col:"#fff",bg:pole>0?BGN:BGS});L(pole>0?"S":"N",[xe+len*3/4,YC+.21,0],{dy:-28,size:30,col:"#fff",bg:pole>0?BGS:BGN})};
+// 感應電流（示意）：和磁鐵的速度成正比，磁極在線圈口附近時最大
+const wgt=x=>Math.exp(-(((x-.7)/1.25)**2)),indI=(xf,t,pole,k=.3)=>-pole*(xf(t+.03)-xf(t-.03))/.06*wgt(xf(t))*k;
+const fadeAt=(t,b)=>1-ss(b-.3,b,t)+ss(b,b+.3,t);
+const CAMI=(t,d)=>{const o={pitch:20,dist:12.4,at:[1.2,Y0+1.1,.7],ox:-.44};return kf(t,[[0,{yaw:-13,...o}],[d,{yaw:-1,...o}]])};
+const stage=()=>paper(8.2,6.8,1.5);
+const ends=(I,ox=0)=>{if(Math.abs(I)<.12)return;const r=I>0;L(r?"N":"S",[ox+1.25,YC+.62,0],{dy:-30,size:30,col:"#fff",bg:r?BGN:BGS});L(r?"S":"N",[ox-1.25,YC+.62,0],{dy:-30,size:30,col:"#fff",bg:r?BGS:BGN})};
+// 發電機：沿用馬達的磁鐵和線圈，集電環換成兩個完整的滑環，接燈泡。順時針轉動時，轉到右邊的那一條導線電流流出來
+function gen(th,spin=1,ph=0){const I=spin*Math.cos(th),m=motor(th,1,{com:0,on:Math.min(1,Math.abs(I)*1.3),ph});
+  rod([0,MY,MZC-.02],[0,MY,MZC+.12],.3,SILV,.3,.6);rod([0,MY,MZC+.2],[0,MY,MZC+.34],.3,GOLD,.3,.6);
+  wirePath([[.3,MY,MZC+.05],[1,MY,MZC+.05],[1,Y0+.08,MZC+.05],[1,Y0+.08,MZC+1.1],[.25,Y0+.08,MZC+1.1]],1,.04);wirePath([[-.3,MY,MZC+.27],[-1,MY,MZC+.27],[-1,Y0+.08,MZC+.27],[-1,Y0+.08,MZC+1.1],[-.25,Y0+.08,MZC+1.1]],1,.04);
+  box([0,Y0+.14,MZC+1.1],.5,.2,.4,DRK);ball([0,Y0+.52,MZC+1.1],.3,mix3([.42,.42,.4],[1,.9,.5],Math.min(1,Math.abs(I)*1.5)),Math.min(1.2,1.3*Math.abs(I)),.6);return{m,I}}
+// 變壓器的線圈：繞在鉛直的鐵心上
+function vhelix(cx,sg,N,seg=14){const n=Math.round(N*seg),r=.5,p=[ [cx+sg*1.2,CYT-.6,0] ];for(let i=0;i<=n;i++){const th=i/seg*2*Math.PI;p.push([cx+sg*r*Math.cos(th),CYT-.6+1.2*i/n,r*Math.sin(th)])}p.push([cx+sg*1.2,CYT+.6,0]);return p}
+const VH1=vhelix(-1.65,-1,3),VH2=vhelix(1.65,1,12);
+function core(){box([-1.65,CYT,0],.5,2.8,.5,IRON);box([1.65,CYT,0],.5,2.8,.5,IRON);box([0,CYT+1.15,0],2.8,.5,.5,IRON);box([0,CYT-1.15,0],2.8,.5,.5,IRON)}
+
+const SC=[
+{n:"磁鐵插進線圈",d:26,c:[[.4,7,"前兩支動畫說，電流會產生磁場，磁場又會推通電的導線。反過來，磁能不能生電？"],[7.2,13.4,"把線圈接上檢流計，沒有電池。把磁鐵的 N 極插進線圈，指針偏了，線圈裡有電流。"],[13.6,19.4,"磁鐵停在線圈裡，指針回到中間。再把磁鐵抽出來，指針偏向另一邊。"],[19.6,25.6,"線圈裡的磁場一改變，線圈就產生電流。這叫電磁感應，產生的電流叫感應電流。"]],
+ f(t){setCam(CAMI(t,26));stage();const xf=u=>kfn(u,[[9.5,XO],[11.5,XI],[15.5,XI],[17.5,XO],[21,XO],[22.6,XI],[23.2,XI],[24.8,XO]]),I=indI(xf,t,1);rig(I,{ph:t*1.8});mag(xf(t),1);flush(FL);rigLab();magLab(xf(t),1);flushLabels();
+  row("線圈接檢流計，沒有電池",0,ss(7.4,8,t));row("N 極插入：指針偏轉",1,ss(10.4,11,t),LNY);row("停在裡面：指針回到中間",1.8,ss(13.8,14.4,t),CD);row("抽出：偏向另一邊",2.6,ss(16.4,17,t),LNY);row("電磁感應",3.7,ss(20,20.6,t),CG,48);row("產生的電流叫感應電流",4.6,ss(22.4,23,t),CB,38)}},
+{n:"重點是「變」",d:28,cut:1,c:[[.4,6.6,"換一個更強的磁鐵，放在線圈裡不動。指針還是不動。磁鐵再強，磁場沒有變化，就沒有電流。"],[6.8,13,"磁鐵不動，改成移動線圈去套住磁鐵，指針也會偏。重點是兩個有沒有相對運動。"],[13.2,19.4,"如果磁鐵和線圈用一樣的速度一起移動，線圈裡的磁場不變，就沒有電流。"],[19.6,27.6,"還有一個條件：線圈要接成封閉的迴路。導線斷開了，就算磁鐵在動，也沒有電流。"]],
+ f(t){setCam(CAMI(t,28));stage();const oxf=u=>u<13.2?kfn(u,[[8.4,0],[10.2,2],[11.4,2],[12.8,0]]):kfn(u,[[14,0],[15.4,-.6],[17.4,.3],[18.8,0]]),ox=oxf(t),p2=t>=6.8&&t<13.2,
+  I=p2?indI(u=>2.4-oxf(u),t,1):0,xm=t<6.8?XI:t<13.2?2.4:t<19.6?2.4+ox:kfn(t,[[21.4,2.4],[23,XI],[24.2,XI],[25.8,2.4]]),open=t>=19.6,big=t<6.8,ma=fadeAt(t,6.8);
+  rig(I,{ox,open,ph:t*1.8});mag(xm,1,ma,big?.56:.42);flush(FL);rigLab();magLab(xm,1,ma);L("強力磁鐵",[xm+1,YC-.3,0],{dy:34,col:CD,size:26,al:big?ma:0});L("斷開",[1.45,Y0+.06,GZ*.51],{dx:70,col:CR,size:30,al:open?ss(19.8,20.4,t):0});flushLabels();
+  row("強力磁鐵不動 → 沒有電流",0,ss(1.4,2,t),CR);row("移動線圈 → 有電流",.9,ss(8.8,9.4,t),CG);row("一起移動 → 沒有電流",1.8,ss(14.2,14.8,t),CR);row("重點：磁場有沒有在「變」",2.9,ss(16.6,17.2,t),LNY,46);row("還要接成封閉的迴路",4,ss(19.8,20.4,t));row("導線斷開 → 沒有電流",4.8,ss(23,23.6,t),CR)}},
+{n:"電流有多大",d:24,cut:1,c:[[.4,6.6,"感應電流有多大？先慢慢插入，指針只偏一點點。"],[6.8,12.4,"同一個磁鐵插得快一點，磁場變化得快，指針偏得多。"],[12.6,18.4,"換成圈數比較多的線圈，用同樣慢的速度插入，電流也比原來大。"],[18.6,23.6,"所以磁場變化越快、圈數越多、磁鐵越強，感應電流越大。"]],
+ f(t){setCam(CAMI(t,24));stage();const sg=t<6.8?0:t<12.6?1:2,xf=[u=>kfn(u,[[1,XO],[5.6,XI]]),u=>kfn(u,[[7.8,XO],[9,XI]]),u=>kfn(u,[[13.6,XO],[18.2,XI]])][sg],N=sg==2?14:8,I=indI(xf,t,1,sg==2?.5:.28),ma=fadeAt(t,6.8)*fadeAt(t,12.6);
+  rig(I,{N,ph:t*1.8});mag(xf(t),1,ma);flush(FL);rigLab();magLab(xf(t),1,ma);L(sg==0?"慢":sg==1?"快":"慢，圈數多",[xf(t)+1,YC-.25,0],{dy:34,col:LNY,size:30,al:ma});flushLabels();
+  row("慢慢插入：電流小",0,ss(1.6,2.2,t),CD);row("插得快：電流大",.9,ss(8.4,9,t),LNY);row("圈數多：電流大",1.8,ss(14.4,15,t),LNY);row("變化越快、圈數越多、磁鐵越強",3,ss(18.8,19.4,t),CG,38);row("→ 感應電流越大",3.8,ss(20.4,21,t),CG,46)}},
+{n:"電流往哪邊流",d:26,cut:1,c:[[.4,6.4,"感應電流往哪邊流？N 極插入，指針向右。N 極抽出，指針向左。"],[6.6,12.8,"換成 S 極。S 極插入，指針向左。S 極抽出，指針向右。"],[13,19,"插入和抽出相反，N 極和 S 極相反。改一個就相反，改兩個就相同。"],[19.2,25.6,"讓磁鐵一直來回動，電流的方向就一直改變。這就是交流電的概念。"]],
+ f(t){setCam(CAMI(t,26));stage();const pole=t<6.6?1:t<16?-1:1,xf=u=>u<6.6?kfn(u,[[1,XO],[2.4,XI],[3.6,XI],[5,XO]]):u<19.2?kfn(u,[[7.4,XO],[8.8,XI],[10,XI],[11.4,XO]]):1.2+1.1*Math.cos((u-19.2)*2.6),I=indI(xf,t,pole),ma=fadeAt(t,6.6)*fadeAt(t,16);
+  rig(I,{ph:t*1.8});mag(xf(t),pole,ma);flush(FL);rigLab();magLab(xf(t),pole,ma);L(I>.12?"向右":I<-.12?"向左":"",[0,Y0+1.17,GZ],{dy:-56,col:LNY,size:34});flushLabels();
+  row("N 極插入 → 向右",0,ss(1.6,2.2,t),"#ff9d8c");row("N 極抽出 → 向左",.8,ss(4,4.6,t),"#ff9d8c");row("S 極插入 → 向左",1.6,ss(8,8.6,t),"#9db8ff");row("S 極抽出 → 向右",2.4,ss(10.4,11,t),"#9db8ff");row("改一個相反，改兩個相同",3.5,ss(13.4,14,t),CG,44);row("來回一直動 → 交流電",4.5,ss(19.6,20.2,t),LNY,44)}},
+{n:"發電機",d:30,cut:1,c:[[.4,7.4,"發電機的構造和馬達很像，也是磁鐵和線圈。差別是沒有電池，改接一個燈泡。"],[7.6,14.6,"用外力轉動線圈。線圈裡的磁場一直改變，就一直有感應電流，燈泡亮了。"],[14.8,22,"馬達是先通電才會轉，把電能變成力學能。發電機是先轉動才有電，把力學能變成電能。"],[22.2,29.6,"水力、風力、火力發電，都是先推動葉片，再帶動發電機。差別只在用什麼來推。"]],
+ f(t){setCam(CAMM(t,30));paper(8.4,7.4);const th=-(t<8?0:t<9?60*(t-8)**2:60+120*(t-9))*D2R,g=gen(th,ss(8,9,t),t*1.8);flush(FL);mLab(g.m,{f:0});L("燈泡",[0,Y0+.52,MZC+1.1],{dx:70,col:CD,size:26});L("用外力轉動",[0,MY+1.25,0],{dy:-50,col:LNY,size:32,al:ss(8,8.6,t)});flushLabels();
+  row("構造：磁鐵 ＋ 線圈（和馬達很像）",0,ss(1.4,2,t),CW,38);row("沒有電池，接燈泡",.8,ss(4.4,5,t),CD,38);row("轉動 → 磁場一直變 → 感應電流",1.8,ss(8.6,9.2,t),LNY,38);row("馬達：電能 → 力學能",2.9,ss(15,15.6,t),CD);row("發電機：力學能 → 電能",3.7,ss(18,18.6,t),CG,46);row("水力、風力、火力：推動葉片帶動發電機",4.8,ss(22.4,23,t),CB,32)}},
+{n:"進階：來拒去留",d:32,cut:1,c:[[.4,7.4,"進階一，為什麼插入和抽出的方向相反？感應電流也會產生磁場，這個磁場總是反抗磁鐵帶來的變化。"],[7.6,14.6,"N 極靠近的時候，線圈靠近磁鐵的那一端變成 N 極，把磁鐵往外推。"],[14.8,21.6,"N 極離開的時候，那一端變成 S 極，把磁鐵拉住。口訣是來拒去留，這叫冷次定律。"],[21.8,27,"知道線圈的磁極，再用右手握拳：拇指指向線圈的 N 極，四指就是感應電流的方向。"],[27.2,31.6,"所以推磁鐵要出力。你做的功，就變成了電能。"]],
+ f(t){setCam(CAMI(t,32));stage();const xf=u=>u<21.8?kfn(u,[[8,XO],[11.6,.6],[15.4,.6],[19,XO]]):1.45+.85*Math.cos((u-21.8)*1.1),I=indI(xf,t,1,.75),x=xf(t),ha=ss(22.2,22.8,t)*(1-ss(24.2,24.6,t));rig(I,{ph:t*1.8});mag(x,1);hand([0,YC,0],EV,[0,0,-1],.8,ha,1.25,70);flush(FL);rigLab();magLab(x,1);ends(I);
+  const a=Math.min(1,Math.abs(I)*2.5),c=[x+1,YC-.5,0];if(I>.12){arw(c,add(c,[.9,0,0]),LNR,8,a);L("被推開",add(c,[.9,0,0]),{dy:34,col:LNR,size:28,al:a})}else if(I<-.12){arw(c,add(c,[-.9,0,0]),LNB,8,a);L("被拉住",add(c,[-.9,0,0]),{dy:34,col:LNB,size:28,al:a})}flushLabels();
+  row("感應電流的磁場：反抗變化",0,ss(1.6,2.2,t),LNY);row("N 極靠近 → 近端變 N 極：推開",1,ss(8.6,9.2,t),"#ff9d8c",38);row("N 極離開 → 近端變 S 極：拉住",1.8,ss(16,16.6,t),"#9db8ff",38);row("來拒去留（冷次定律）",2.8,ss(18.6,19.2,t),CG,46);row("握拳：拇指 N 極，四指電流",3.9,ss(22.2,22.8,t),CD,36);row("推磁鐵要做功 → 變成電能",4.7,ss(27.4,28,t),LNY,40)}},
+{n:"進階：交流電的波形",d:30,cut:1,c:[[.4,7.4,"進階二，發電機的電流怎麼變。線圈平面和磁場平行的時候，線圈裡的磁場變化最快，電流最大。"],[7.6,14.6,"轉到和磁場垂直的時候，穿過線圈的磁力線最多，可是這一瞬間幾乎沒有在變，電流是零。"],[14.8,22,"再轉過去，電流的方向反過來。線圈每轉半圈，電流方向就改變一次。"],[22.2,29.6,"把電流畫成圖，是一條上下起伏的波。這種大小和方向一直改變的電，就是交流電。"]],
+ f(t){setCam(CAMM(t,30,-9,5,9));paper(8.4,7.4);const A=t<19?kfn(t,[[7.6,0],[9.6,90],[14.8,90],[16.8,180]]):180+110*(t-19),g=gen(-A*D2R,1,t*1.8);flush(FL);mLab(g.m,{f:0});flushLabels();
+  row("線圈 ∥ 磁場：變化最快，電流最大",0,ss(1.6,2.2,t),LNY,36);row("線圈 ⊥ 磁場：瞬間不變，電流 ＝ 0",.8,ss(8.6,9.2,t),CB,36);row("每轉半圈，電流反向一次",1.6,ss(15.4,16,t),CR,40);
+  const ga=ss(17,18,t);if(ga>.02){const x0=TX,x1=1760,y0=730,am=120;cx.save();cx.globalAlpha=ga;cx.strokeStyle="#8fa0a8";cx.lineWidth=3;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y0);cx.moveTo(x0,y0-am-20);cx.lineTo(x0,y0+am+20);cx.stroke();
+   cx.strokeStyle=LNY;cx.lineWidth=6;cx.lineJoin="round";cx.beginPath();let st=0;for(let x=x0;x<=x1;x+=4){const an=A-(x1-x)/(x1-x0)*720;if(an<0)continue;const y=y0-am*Math.cos(an*D2R);st?cx.lineTo(x,y):cx.moveTo(x,y);st=1}cx.stroke();cx.fillStyle="#fff";cx.beginPath();cx.arc(x1,y0-am*Math.cos(A*D2R),11,0,7);cx.fill();cx.restore();
+   txt("電流",x0+14,y0-am-30,{size:28,al:ga,col:CD});txt("0",x0-30,y0+10,{size:28,al:ga,col:CD});txt("交流電：大小和方向一直改變",x0,y0+am+70,{size:36,al:ss(22.4,23,t),col:CG})}}},
+{n:"進階：變壓器",d:34,cut:1,c:[[.4,7.4,"進階三，變壓器。兩個線圈繞在同一個鐵心上。左邊接交流電，鐵心裡的磁場就一直改變。"],[7.6,14.6,"右邊的線圈雖然沒有接電源，裡面的磁場一直在變，所以感應出電壓，燈泡亮了。"],[14.8,20.6,"電壓和圈數成正比。左邊 100 圈、10 伏特，右邊 400 圈，就是 40 伏特。"],[20.8,26.6,"但是能量不會變多。理想的情況下，電壓變成 4 倍，電流就剩四分之一。"],[26.8,33.6,"如果左邊換成電池的直流電，磁場穩定不變，右邊就沒有電。變壓器只能用在交流電。"]],
+ f(t){const o={pitch:12,dist:15.5,at:[.3,CYT-.3,0],ox:-.44};setCam(kf(t,[[0,{yaw:-12,...o}],[34,{yaw:4,...o}]]));paper(8.4,5);const dc=ss(26.8,27.6,t),w=Math.sin(t*2.4),on=ss(3.4,4.2,t);core();wirePath(VH1,1,.05);wirePath(VH2,1,.035);
+  box([-3.05,CYT,0],.5,1.5,.5,DRK);const bl=(1-dc)*on*Math.abs(w);ball([2.85,CYT,0],.34,mix3([.42,.42,.4],[1,.9,.5],Math.min(1,bl*1.5)),Math.min(1.2,1.2*bl),.6);
+  beads(VH1,dc>.5?t*1.6:1.6*w,on,1.1,.085);beads(VH2,1.6*w,on*(1-dc),.9,.06);flush(FL);
+  const fa=on*(dc>.5?1:Math.abs(w)),dir=dc>.5?1:Math.sign(w)||1,z=.27,P=[[-1.65,CYT-.7,z],[-1.65,CYT+.7,z],[-.9,CYT+1.15,z],[.9,CYT+1.15,z],[1.65,CYT+.7,z],[1.65,CYT-.7,z],[.9,CYT-1.15,z],[-.9,CYT-1.15,z]];for(let i=0;i<8;i+=2)dir>0?arw(P[i],P[i+1],LNB,6,fa,16):arw(P[i+1],P[i],LNB,6,fa,16);
+  L(dc>.5?"電池（直流）":"交流電源",[-3.05,CYT+.75,0],{dy:-28,col:dc>.5?CR:LNY,size:28});L("鐵心",[0,CYT+1.4,0],{dy:-24,col:CD,size:26});L("100 圈",[-1.65,CYT-.6,0],{dy:44,dx:-30,col:CW,size:28,al:ss(15,15.6,t)});L("400 圈",[1.65,CYT-.6,0],{dy:44,dx:30,col:CW,size:28,al:ss(16.6,17.2,t)});L("10 V",[-3.05,CYT-.75,0],{dy:34,col:LNY,size:30,al:ss(15.6,16.2,t)*(1-dc)});L(dc>.5?"0 V":"40 V",[2.5,CYT+.6,0],{dy:-32,col:dc>.5?CR:LNY,size:30,al:ss(17.6,18.2,t)});flushLabels();
+  row("兩個線圈繞在同一個鐵心",0,ss(1.6,2.2,t));row("交流電 → 鐵心的磁場一直變",.8,ss(4,4.6,t),LNB,38);row("右邊線圈感應出電壓",1.6,ss(8.6,9.2,t),LNY);row("電壓比 ＝ 圈數比",2.6,ss(15,15.6,t),CG,46);row("100 圈：400 圈 ＝ 10 V：40 V",3.4,ss(17.6,18.2,t),CG,38);row("電壓 4 倍 → 電流 1/4 倍",4.3,ss(21.2,21.8,t),CR,40);row("直流電：磁場不變 → 沒有輸出",5.1,ss(27.6,28.2,t),CD,36)}},
+{n:"整理",d:22,cut:1,c:[[.4,5.4,"整理一下。第一，線圈裡的磁場有變化，才有感應電流。磁鐵不動就沒有。"],[5.6,10.8,"第二，磁場變化越快、線圈圈數越多，感應電流越大。"],[11,16.2,"第三，插入和抽出的方向相反，N 極和 S 極的方向也相反。"],[16.4,21.6,"第四，發電機靠電磁感應，把力學能變成電能。"]],
+ f(t){setCam(CAMI(t,22));stage();const xf=u=>1.2+1.1*Math.cos(u*1.5),I=indI(xf,t,1,.5);rig(I,{ph:t*1.8});mag(xf(t),1);flush(FL);rigLab();magLab(xf(t),1);flushLabels();
+  ["① 線圈內的磁場改變 → 感應電流","② 變化越快、圈數越多 → 電流越大","③ 插入和抽出相反，N 極和 S 極相反","④ 發電機：電磁感應，力學能 → 電能"].forEach((s,i)=>txt(s,TX-40,300+i*100,{size:38,al:ss(.6+i*5.3,1.2+i*5.3,t),col:[CW,LNY,CB,CG][i]}))}}
+];
+const POSTER=11;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：拉動磁鐵，看指針。磁鐵的速度由滑桿移動的快慢算出來 ============ */
+const $=id=>document.getElementById(id);
+let labS=0;const LB={x:null,t:0,I:0,st:0,mv:0};
+function labGeo(){return{xe:XO-(+$("iP").value)*(XO-XI)/40,pole:+$("iK").value?-1:1,N:[5,10,15][+$("iS").value]}}
+function labDraw(){const g=labGeo(),now=performance.now()/1000,dt=Math.min(.1,Math.max(.001,now-LB.t));LB.t=now;if(LB.x==null)LB.x=g.xe;
+  const nx=LB.x+(g.xe-LB.x)*Math.min(1,dt*9),v=(nx-LB.x)/dt;LB.x=nx;const raw=-g.pole*v*wgt(nx)*.3*g.N/10;LB.I+=(raw-LB.I)*Math.min(1,dt*10);
+  const st=LB.I>.06?1:LB.I<-.06?-1:0;if(st){LB.mv=v<0?1:-1;LB.last={ins:LB.mv>0,st,pole:g.pole}}if(st!=LB.st){LB.st=st;labList()}
+  setCam({yaw:-8+Math.sin(labS*2*Math.PI)*4,pitch:20,dist:12,at:[1.4,Y0+1.1,.8],ox:0});stage();rig(LB.I,{N:g.N,ph:now*1.8});mag(nx,g.pole);flush(FL);rigLab();magLab(nx,g.pole);ends(LB.I);
+  L(st>0?"向右":st<0?"向左":"",[0,Y0+1.17,GZ],{dy:-56,col:LNY,size:34});flushLabels()}
+function labList(){const g=labGeo(),st=LB.st,ins=LB.mv>0;$("oP").value=tr(g.xe<.9?"在線圈裡":g.xe<1.9?"在線圈口":"在外面");$("oK").value=tr(g.pole>0?"N 極":"S 極");$("oS").value=g.N+tr(" 圈");
+  const near=ins?(g.pole>0?"N":"S"):(g.pole>0?"S":"N"),
+  rows=st==0?[[CD,tr("磁鐵沒有在動：線圈裡的磁場不變，指針停在中間。")],[LNB,tr("拉動「磁鐵位置」試試看。拉快一點、慢一點，比較指針偏多少。")]].concat(LB.last?[[LNY,tr("剛才：")+tr(LB.last.pole>0?"N 極":"S 極")+tr(LB.last.ins?"插入":"抽出")+" → <b>"+tr(LB.last.st>0?"指針向右偏":"指針向左偏")+"</b>"]]:[]):
+   [[LNY,tr(ins?"磁鐵正在插入：線圈裡的磁場變強。":"磁鐵正在抽出：線圈裡的磁場變弱。")],[LNR,"<b>"+tr(st>0?"指針向右偏":"指針向左偏")+"</b>"],
+    [LNB,tr("進階：線圈靠近磁鐵的那一端變成 ")+"<b>"+near+"</b>"+tr(ins?" 極，把磁鐵往外推（來拒）。":" 極，把磁鐵拉住（去留）。")]];
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){vUI();$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+/* 旁白開關有兩顆：畫面右上角 #vbtn（全螢幕也在）和下方 #voice。手機瀏覽器要在點按的當下先發聲一次，之後才准自動念，所以開啟時立刻念一句。 */
+function vUI(){const s=lang=="en"?(talk?"🔊 Narration: on":"🔈 Narration: off"):(talk?"🔊 語音旁白：開":"🔈 語音旁白：關");for(const id of["voice","vbtn"]){const e=$(id);if(e&&e.textContent!=s){e.textContent=s;e.setAttribute("aria-pressed",talk)}}}
+function vSet(on){if(on&&!synth){alert(lang=="en"?"This browser has no built-in voice. Please open this page in Chrome or Safari.":"這個瀏覽器沒有內建語音，請改用 Chrome 或 Safari 開啟這一頁。");return}talk=on;if(synth)synth.cancel();
+  if(talk){if(playing&&cue)say(cue);else{const u=new SpeechSynthesisUtterance(lang=="en"?"Narration on":"語音旁白已開啟");u.lang=lang=="en"?"en-US":"zh-TW";u.rate=rate;synth.speak(u)}}vUI()}
+for(const id of["voice","vbtn"]){const e=$(id);if(e)e.onclick=()=>vSet(!talk)}
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK","iS"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+document.querySelectorAll(".ex").forEach(x=>{const b=x.querySelector(".nx");b.onclick=()=>{const h=x.querySelector("li[hidden]");if(h)h.hidden=false;if(!x.querySelector("li[hidden]"))b.hidden=true}});
+</script>
+</body>
+</html>
