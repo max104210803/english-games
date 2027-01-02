@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div class="top"><a class="back" href="../index.html">← 回學習小站</a><button id="theme" class="btn ghost small" type="button"></button></div>
 <span class="badge">國文＋英語・名言佳句</span>
 <h1>中英名言佳句記憶卡</h1>
-<p class="lead">26 句常用的中文名言，各配一句意思相近的英文諺語。翻卡、配對、填空、想情境，四種方法幫你記住。</p>
+<p class="lead">45 句常用的中文名言，各配一句意思相近的英文諺語。翻卡、配對、填空、想情境，四種方法幫你記住。</p>
 <div class="muted" id="prog"></div><div class="bar"><i id="bar"></i></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div id="view"></div>
@@ -96,7 +96,7 @@ function say(t,lang){var sy=window.speechSynthesis;if(!sy||!window.SpeechSynthes
 function spk(t,en){var b=el("button","spk",en?"🔈 EN":"🔈");b.type="button";b.setAttribute("aria-label",en?"朗讀英文":"朗讀中文");b.onclick=function(ev){ev.stopPropagation();if(!say(t,en?"en-US":"zh-TW"))b.textContent="🔇"};return b}
 if(window.speechSynthesis)speechSynthesis.getVoices();
 
-var TH=["努力堅持","珍惜時間","學習","品格","與人相處","面對困難"];
+var TH=["努力堅持","珍惜時間","學習","品格","與人相處","面對困難","團結合作","謙虛反省"];
 var D=[
  {th:0,zh:"不積跬步，無以至千里。",src:"《荀子・勸學》",mean:"不一小步一小步的走，就到不了遠方。",en:"Rome wasn't built in a day.",lit:"羅馬不是一天蓋好的。",a:"不積跬步，",b:"無以至千里",ew:"built",use:"弟弟想一個晚上背完整本單字本，你想告訴他要慢慢累積。"},
  {th:0,zh:"千里之行，始於足下。",src:"《老子》",mean:"再遠的路，也是從腳下的第一步開始。",en:"A journey of a thousand miles begins with a single step.",lit:"千里的旅程，從一小步開始。這句英文就是從《老子》翻譯過去的。",a:"千里之行，",b:"始於足下",ew:"step",use:"同學覺得目標太大、不敢開始，你想鼓勵他先踏出第一步。"},
@@ -115,15 +115,34 @@ var D=[
  {th:3,zh:"紙包不住火。",src:"俗語",mean:"事情再怎麼藏，總有一天會被發現。",en:"The truth will out.",lit:"真相終究會顯露出來。",a:"紙包",b:"不住火",ew:"truth",use:"有人打破東西，想瞞著不說。"},
  {th:3,zh:"己所不欲，勿施於人。",src:"《論語・衛靈公》",mean:"自己不想要的，就不要加在別人身上。",en:"Treat others as you want to be treated.",lit:"你希望別人怎麼對你，就怎麼對別人。",a:"己所不欲，",b:"勿施於人",ew:"others",use:"你不喜歡被取綽號，所以也不替別人取綽號。"},
  {th:3,zh:"坐而言不如起而行。",src:"俗語",mean:"光坐著說，不如站起來去做。",en:"Actions speak louder than words.",lit:"行動比說話更大聲。",a:"坐而言",b:"不如起而行",ew:"Actions",use:"有人一直說要整理房間，卻從來不動手。"},
- {th:3,zh:"過而能改，善莫大焉。",src:"《左傳》",mean:"做錯了能改過來，是最好的事。",en:"It is never too late to mend.",lit:"改過永遠不嫌晚。",a:"過而能改，",b:"善莫大焉",ew:"mend",use:"同學向你道歉，而且真的不再犯同樣的錯。"},
- {th:4,zh:"三個臭皮匠，勝過一個諸葛亮。",src:"俗語",mean:"幾個普通人一起想，比一個聰明人想得周到。",en:"Two heads are better than one.",lit:"兩個腦袋勝過一個。",a:"三個臭皮匠，",b:"勝過一個諸葛亮",ew:"heads",use:"一題數學你想不出來，和同學討論後就解開了。"},
+ {th:7,zh:"過而能改，善莫大焉。",src:"《左傳》",mean:"做錯了能改過來，是最好的事。",en:"It is never too late to mend.",lit:"改過永遠不嫌晚。",a:"過而能改，",b:"善莫大焉",ew:"mend",use:"同學向你道歉，而且真的不再犯同樣的錯。"},
+ {th:6,zh:"三個臭皮匠，勝過一個諸葛亮。",src:"俗語",mean:"幾個普通人一起想，比一個聰明人想得周到。",en:"Two heads are better than one.",lit:"兩個腦袋勝過一個。",a:"三個臭皮匠，",b:"勝過一個諸葛亮",ew:"heads",use:"一題數學你想不出來，和同學討論後就解開了。"},
  {th:4,zh:"獨樂樂不如眾樂樂。",src:"俗語（典故出自《孟子》）",mean:"一個人開心，比不上大家一起開心。",en:"Sharing is caring.",lit:"分享就是關心。",a:"獨樂樂",b:"不如眾樂樂",ew:"caring",use:"你把帶來的餅乾分給同組的人。"},
  {th:4,zh:"良言一句三冬暖，惡語傷人六月寒。",src:"俗語",mean:"好話讓人在冬天也覺得溫暖，難聽的話讓人在夏天也心寒。",en:"Kind words cost nothing.",lit:"說好話不用花錢。",a:"良言一句三冬暖，",b:"惡語傷人六月寒",ew:"Kind",use:"隊友失誤時，你想提醒大家說話要小心。"},
  {th:4,zh:"患難見真情。",src:"俗語",mean:"遇到困難時，才看得出誰是真心的朋友。",en:"A friend in need is a friend indeed.",lit:"在你需要時出現的朋友，才是真朋友。",a:"患難",b:"見真情",ew:"friend",use:"你生病請假，好朋友每天幫你抄聯絡簿。"},
- {th:4,zh:"眾人拾柴火焰高。",src:"俗語",mean:"大家一起撿柴，火就燒得旺。人多力量大。",en:"Many hands make light work.",lit:"手多了，工作就輕鬆。",a:"眾人拾柴",b:"火焰高",ew:"hands",use:"全班一起大掃除，半小時就把教室打掃乾淨。"},
+ {th:6,zh:"眾人拾柴火焰高。",src:"俗語",mean:"大家一起撿柴，火就燒得旺。人多力量大。",en:"Many hands make light work.",lit:"手多了，工作就輕鬆。",a:"眾人拾柴",b:"火焰高",ew:"hands",use:"全班一起大掃除，半小時就把教室打掃乾淨。"},
  {th:5,zh:"失敗為成功之母。",src:"俗語",mean:"失敗的經驗，會帶來後面的成功。",en:"If at first you don't succeed, try, try again.",lit:"第一次沒成功，就一試再試。",a:"失敗為",b:"成功之母",ew:"succeed",use:"直笛的高音吹不好，練了一個星期終於吹出來。"},
  {th:5,zh:"塞翁失馬，焉知非福。",src:"典故出自《淮南子》",mean:"壞事也可能變成好事。",en:"Every cloud has a silver lining.",lit:"每一朵烏雲都鑲著銀邊。",a:"塞翁失馬，",b:"焉知非福",ew:"cloud",use:"比賽落選，卻因此多了時間練習，下一次拿到更好的成績。"},
- {th:5,zh:"三思而後行。",src:"《論語・公冶長》",mean:"做事之前要多想幾次。",en:"Look before you leap.",lit:"跳之前先看一看。",a:"三思",b:"而後行",ew:"leap",use:"你很生氣，想馬上回嘴，但先停下來想了想。"}
+ {th:7,zh:"三思而後行。",src:"《論語・公冶長》",mean:"做事之前要多想幾次。",en:"Look before you leap.",lit:"跳之前先看一看。",a:"三思",b:"而後行",ew:"leap",use:"你很生氣，想馬上回嘴，但先停下來想了想。"},
+ {th:2,zh:"學而不思則罔，思而不學則殆。",src:"《論語・為政》",mean:"只讀書不思考會越讀越迷糊；只空想不讀書會白費力氣。",en:"Learning without thought is labour lost.",lit:"學了卻不思考，是白費力氣。這句英文就是從《論語》翻譯過去的。",a:"學而不思則罔，",b:"思而不學則殆",ew:"labour",use:"哥哥把整本講義背得很熟，題目換個問法卻不會寫。"},
+ {th:5,zh:"歲寒，然後知松柏之後凋也。",src:"《論語・子罕》",mean:"天冷了，才知道松樹和柏樹最後才凋落。遇到考驗，才看得出誰能堅持。",en:"A smooth sea never made a skilled sailor.",lit:"平靜的海面，練不出厲害的水手。",a:"歲寒，然後知",b:"松柏之後凋也",ew:"sailor",use:"球隊連輸五場，很多人退出了，隊長還是每天準時來練球。"},
+ {th:5,zh:"生於憂患，死於安樂。",src:"《孟子・告子下》",mean:"在困難和憂慮中反而能成長；日子太安逸，反而容易失敗。",en:"What doesn't kill you makes you stronger.",lit:"打不倒你的事，會讓你變得更強。",a:"生於憂患，",b:"死於安樂",ew:"stronger",use:"表哥從小就幫忙家裡做事，長大後遇到難題一點也不慌張。"},
+ {th:3,zh:"富貴不能淫，貧賤不能移，威武不能屈。",src:"《孟子・滕文公下》",mean:"有錢有地位不亂來，貧窮不改變志向，被威脅也不低頭。",en:"Stick to your guns.",lit:"守住你的槍。比喻不管別人怎麼逼你，都堅持自己的立場。",a:"富貴不能淫，貧賤不能移，",b:"威武不能屈",ew:"guns",use:"有人想用零用錢請班長隱瞞作弊，還威脅要排擠他，班長還是照實告訴老師。"},
+ {th:0,zh:"一鼓作氣，再而衰，三而竭。",src:"《左傳・曹劌論戰》",mean:"第一次擊鼓時士氣最旺，第二次就弱了，第三次就沒了。做事要趁最有勁的時候一口氣完成。",en:"Strike while the iron is hot.",lit:"趁鐵還燒紅的時候打。",a:"一鼓作氣，",b:"再而衰，三而竭",ew:"iron",use:"大掃除剛開始大家最有精神，你建議趁現在一口氣擦完最難擦的窗戶，不要休息以後再做。"},
+ {th:5,zh:"不以物喜，不以己悲。",src:"范仲淹〈岳陽樓記〉",mean:"不因為環境的好壞或自己的得失，就特別高興或特別難過。",en:"Take the rough with the smooth.",lit:"粗糙的和平順的，都一起接受。",a:"不以物喜，",b:"不以己悲",ew:"rough",use:"這次考第一名，你提醒自己不要太得意；上次考差了，你也沒有一直難過。"},
+ {th:4,zh:"桃花潭水深千尺，不及汪倫送我情。",src:"李白〈贈汪倫〉",mean:"桃花潭的水再深，也比不上汪倫來送我的情意。",en:"Absence makes the heart grow fonder.",lit:"分開以後，心裡反而更想念。",a:"桃花潭水深千尺，",b:"不及汪倫送我情",ew:"heart",use:"好朋友要轉學了，全班到校門口送他，他說會永遠記得這一天。"},
+ {th:2,zh:"青出於藍而勝於藍。",src:"《荀子・勸學》",mean:"靛青是從藍草提煉出來的，顏色卻比藍草更深。比喻學生勝過老師。",en:"The student has become the master.",lit:"學生變成了師傅。",a:"青出於藍",b:"而勝於藍",ew:"master",use:"教你下圍棋的爺爺，現在已經下不贏你了，他笑得很開心。"},
+ {th:7,zh:"亡羊補牢，猶未為晚。",src:"《戰國策》",mean:"羊丟了才修羊圈，還不算太晚。出了錯要趕快補救。",en:"Better late than never.",lit:"晚做總比不做好。",a:"亡羊補牢，",b:"猶未為晚",ew:"Better",use:"腳踏車被偷以後，你馬上買了一把更堅固的鎖，從此都記得上鎖。"},
+ {th:6,zh:"同舟共濟。",src:"成語",mean:"一群人搭著同一艘船渡河。比喻碰到難關時，大家互相幫助。",en:"We are all in the same boat.",lit:"我們都在同一條船上。",a:"同舟",b:"共濟",ew:"boat",use:"露營時突然下大雨，兩個小隊原本在比賽，這時卻一起搭帳篷、分雨衣。"},
+ {th:6,zh:"眾志成城。",src:"成語",mean:"大家一條心，力量就像城牆一樣堅固。",en:"United we stand, divided we fall.",lit:"團結就站得住，分開就會倒下。",a:"眾志",b:"成城",ew:"stand",use:"拔河比賽時，全班喊著同一個口號一起用力，贏了比我們壯的班級。"},
+ {th:4,zh:"禮輕情重。",src:"成語",mean:"禮物雖然小，心意卻很深。",en:"It's the thought that counts.",lit:"重要的是那份心意。",a:"禮輕",b:"情重",ew:"counts",use:"妹妹用色紙摺了一顆星星，送你當生日禮物。"},
+ {th:7,zh:"自不量力。",src:"成語",mean:"沒有先估計自己的能力，就去做做不到的事。",en:"Don't bite off more than you can chew.",lit:"別咬下一口自己嚼不動的東西。",a:"自不",b:"量力",ew:"chew",use:"才剛學會漂浮的同學，沒有練習就想直接游過整條河，大家都替他捏一把冷汗。"},
+ {th:3,zh:"精打細算。",src:"成語",mean:"花錢或用東西的時候，算得很仔細，不浪費。",en:"A penny saved is a penny earned.",lit:"省下一分錢，就等於賺到一分錢。",a:"精打",b:"細算",ew:"saved",use:"媽媽買菜前先列清單、比價錢，每個月都能省下一些錢。"},
+ {th:4,zh:"苦口婆心。",src:"成語",mean:"像慈祥的老婆婆一樣，一次又一次耐心的勸。",en:"Good medicine tastes bitter.",lit:"好藥吃起來是苦的。比喻真心的勸告聽起來不舒服。",a:"苦口",b:"婆心",ew:"medicine",use:"老師一次又一次耐心的勸小明，不要再熬夜打電動。"},
+ {th:3,zh:"義不容辭。",src:"成語",mean:"這是自己分內該做的，沒有理由推開。",en:"Duty calls.",lit:"責任在呼喚。",a:"義不",b:"容辭",ew:"Duty",use:"你是今天的值日生，同學在樓梯跌倒了，你馬上扶他去保健室。"},
+ {th:3,zh:"勿以善小而不為，勿以惡小而為之。",src:"劉備留給兒子的話（《三國志》注）",mean:"不要因為好事很小就不做，也不要因為壞事很小就去做。",en:"Every little helps.",lit:"每一點小小的幫忙都有用。",a:"勿以善小而不為，",b:"勿以惡小而為之",ew:"little",use:"走廊上有一張紙屑，你覺得只是小事，還是彎腰把它撿起來。"},
+ {th:6,zh:"一個籬笆三個樁，一個好漢三個幫。",src:"俗語",mean:"籬笆要靠好幾根木樁才站得穩；再能幹的人，也需要別人幫忙。",en:"No man is an island.",lit:"沒有人是一座孤島。",a:"一個籬笆三個樁，",b:"一個好漢三個幫",ew:"island",use:"成績最好的同學做海報時，還是需要別人幫忙畫圖和查資料。"},
+ {th:7,zh:"滿招損，謙受益。",src:"《尚書》",mean:"自滿會帶來損失，謙虛能得到好處。",en:"Pride goes before a fall.",lit:"驕傲之後，接著就是跌倒。",a:"滿招損，",b:"謙受益",ew:"Pride",use:"小華贏了一次比賽就不再練習，還笑別人，下一次比賽就輸了。"}
 ];
 D.forEach(function(d,i){d.id="s"+i});
 function score(d){return S.sc[d.id]||0}
@@ -142,7 +161,7 @@ function again(label,i){var r=el("div","row"),b=el("button","btn",label);b.type=
 var F={th:-1,i:0,only:false,open:false};
 function stFlip(){
   head("翻卡","先看中文，在心裡想一想意思和英文怎麼說，再翻面對答案。記住的就按「我記住了」。");
-  var ch=el("div","chips");[-1,0,1,2,3,4,5].forEach(function(t){var b=el("button","chip"+(F.th===t?" on":""),t<0?"全部":TH[t]);b.type="button";b.onclick=function(){F.th=t;F.i=0;F.open=false;go(0)};ch.appendChild(b)});
+  var ch=el("div","chips");[-1].concat(TH.map(function(_,n){return n})).forEach(function(t){var b=el("button","chip"+(F.th===t?" on":""),t<0?"全部":TH[t]);b.type="button";b.onclick=function(){F.th=t;F.i=0;F.open=false;go(0)};ch.appendChild(b)});
   var o=el("button","chip"+(F.only?" on":""),"只看還沒記住的");o.type="button";o.onclick=function(){F.only=!F.only;F.i=0;F.open=false;go(0)};ch.appendChild(o);view.appendChild(ch);
   var list=D.filter(function(d){return (F.th<0||d.th===F.th)&&(!F.only||!known(d))});
   if(!list.length){view.appendChild(el("div","card","這一類都記住了。換一類，或關掉「只看還沒記住的」。"));return}
@@ -209,7 +228,7 @@ function stUse(){
 
 /* ---------- 5 總表 ---------- */
 function stList(){
-  head("總表","26 句依主題排好，可以整頁慢慢看、一句一句聽。圓點是記住的程度，三顆滿了就算記住。");
+  head("總表",D.length+" 句依主題排好，可以整頁慢慢看、一句一句聽。圓點是記住的程度，三顆滿了就算記住。");
   TH.forEach(function(t,n){view.appendChild(el("h3","",t));var c=el("div","card");D.filter(function(d){return d.th===n}).forEach(function(d){var x=pair(d);x.insertBefore(el("span","dots",dots(d)+" "),x.firstChild);c.appendChild(x)});view.appendChild(c)});
   var r=el("div","row"),b=el("button","btn ghost small","把記住的紀錄清掉，重新開始");b.type="button";b.onclick=function(){if(b.getAttribute("data-sure")){S.sc={};S.star={};save();prog();go(4)}else{b.setAttribute("data-sure","1");b.textContent="再按一次就清掉"}};r.appendChild(b);view.appendChild(r);
 }
@@ -228,11 +247,12 @@ prog();go(0);
  * - 頁面判斷對錯時呼叫 SFX.ok() / SFX.no() / SFX.judge(布林)；全對呼叫 SFX.win()
  *   同一次點擊若已判對錯，就不再出「嗒」聲（避免疊音）
  * - 右下角 🔊／🔇 切換，記在 localStorage（sfx-on）
+ * - 覺得太小聲的頁面，在內嵌區塊之前設 window.SFX_VOL（例如 2.5）放大音量；沒設就是 1。
  * 純 Web Audio 合成，不含音檔。
  */
 (function () {
   if (window.SFX) return;
-  var KEY = "sfx-on", on = true, ctx = null, judged = false;
+  var KEY = "sfx-on", on = true, ctx = null, judged = false, VOL = +window.SFX_VOL || 1;
   try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
 
   function play(type) {
@@ -244,7 +264,7 @@ prog();go(0);
       var tone = function (f, s, d, w, v) {
         var o = ctx.createOscillator(), g = ctx.createGain();
         o.type = w || "sine"; o.frequency.setValueAtTime(f, now + s);
-        g.gain.setValueAtTime(v || 0.07, now + s);
+        g.gain.setValueAtTime((v || 0.07) * VOL, now + s);
         g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
         o.connect(g); g.connect(ctx.destination);
         o.start(now + s); o.stop(now + s + d + 0.02);
