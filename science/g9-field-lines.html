@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看不見的磁力線｜磁鐵與磁場 3D 動畫（含進階）</title>
+<!-- 磁鐵與磁場的觀念動畫（基礎 6 幕＋進階 3 幕＋整理）：磁鐵有兩個極、切開還是兩個極、磁針指出磁場方向、把方向連成磁力線、磁力線是立體的封閉曲線、地球是大磁鐵；進階 兩個磁鐵的磁力線（N 對 S、N 對 N 與抵消點）、磁化、鐵粉和磁針；另有「自己試」（把磁針放到不同位置）與 6 題自編例題。磁力線由「磁極當成點」的簡化模型算出來，只用來表示方向和疏密。手寫單頁、中英切換（網址加 #en 直接開英文版）、不連網、不用外部函式庫（WebGL2）。文字、分鏡、題目皆自編，方向驗算見 LOG。 -->
+<style>
+:root{--bg:#1b2529;--panel:#26333a;--line:#3d4d55;--ink:#e9edf3;--dim:#9aa5b4;--red:#ff5d5d;--yel:#ffc94a;--blu:#56a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.home{color:var(--dim);padding:8px 10px;min-height:42px}.home:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#50607a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+button[aria-pressed=true]{background:#e9edf3;color:#10131a;border-color:#e9edf3}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:grab}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}
+#vbtn{position:absolute;right:10px;top:10px;padding:7px 13px;font-size:15px;line-height:1.2;border-radius:999px;background:rgba(16,19,26,.8);color:#e9edf3;border:1px solid rgba(255,255,255,.35)}#vbtn[aria-pressed=true]{background:#e9edf3;color:#10131a}
+@media(max-width:760px){#vbtn{right:5px;top:5px;padding:3px 9px;font-size:11px;min-height:0;min-width:0}}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;font-size:36px;background:#e9edf3;color:#10131a;border:0;padding:0 0 0 8px}
+#cap{display:none;min-height:3.4em;margin:10px 2px 0;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;min-width:140px}
+input[type=range]{accent-color:var(--blu);height:30px}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:6.2em;text-align:right}
+#chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chaps button{font-size:15px;padding:4px 11px;min-height:38px}
+#lab{margin-top:12px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:14px 28px}
+#lab label{display:grid;grid-template-columns:5em 1fr 6.2em;gap:10px;align-items:center}
+#lab output{font-variant-numeric:tabular-nums;text-align:right}
+.rt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:7px;border-left-width:6px}
+.rt b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt i{font-style:normal;font-size:14px;color:#10131a;background:#7fe0a0;border-radius:5px;padding:0 7px}
+.rt[aria-pressed=true]{background:#35464f;color:var(--ink);border-color:#7d929d}
+.rt i{white-space:nowrap}
+.sp{display:flex;gap:6px;align-items:center}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:4px 8px}select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+[hidden]{display:none!important}
+.hint{color:var(--dim);font-size:15px;margin:8px 2px 0}
+@media(max-width:760px){#cap{display:block}#lab{grid-template-columns:1fr}h1{font-size:19px}.rt{flex-wrap:wrap;gap:0 12px}.rt b{margin-left:0;font-size:16px}#cap{min-height:3.6em}}
+.row{margin:0 0 7px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+.row b{color:#7fe0a0;font-size:1.1em}
+#ex{margin-top:30px}#ex h2{font-size:1.25rem;margin:0 0 6px}.ex{margin:12px 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.ex h3{margin:0 0 6px;font-size:1rem;color:#cbb0ff}.ex .q{margin:0 0 8px;line-height:1.7}.ex ol{margin:0 0 8px;padding-left:1.5em}.ex li{margin:5px 0;color:#9fe8b8;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 data-t="看不見的磁力線">看不見的磁力線</h1>
+<div class="tabs"><a class="home" href="../index.html" data-t="回學習小站">回學習小站</a><button id="tabA" aria-pressed="true" data-t="看動畫">看動畫</button><button id="tabL" aria-pressed="false" data-t="自己試">自己試</button><a class="home" href="#ex" data-t="例題">例題</a><button id="lang" lang="en">English</button></div></header>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="3D 動畫畫面"></canvas><button id="big" aria-label="播放">▶</button><button id="vbtn" aria-pressed="false">🔈 語音旁白：關</button></div>
+<p id="cap" aria-live="off"></p>
+<div id="ctlA">
+  <div class="bar"><button id="play">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間軸"><span id="time"></span>
+  <label class="sp"><span data-t="速度">速度</span> <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="voice" aria-pressed="false">🔈 語音旁白：關</button><button id="full" data-t="全螢幕">全螢幕</button></div>
+  <div id="chaps"></div>
+  <p class="hint" data-t="拖曳畫面可以轉動視角，連點兩下恢復。"></p>
+</div>
+<div id="lab" hidden>
+  <div>
+    <label><span data-t="排法">排法</span> <input id="iP" type="range" min="0" max="2" step="1" value="0"><output id="oP"></output></label>
+    <label><span data-t="磁針左右">磁針左右</span> <input id="iK" type="range" min="-40" max="40" step="1" value="17"><output id="oK"></output></label>
+    <label><span data-t="磁針前後">磁針前後</span> <input id="iS" type="range" min="-26" max="26" step="1" value="13"><output id="oS"></output></label>
+    <p class="hint" data-t="拉動滑桿，把磁針移到不同的位置，看紅色的 N 極指向哪裡。再換成兩個磁鐵，找找看 N 對 N 的正中間。"></p>
+  </div>
+  <div id="info"></div>
+</div>
+<section id="ex">
+<h2 data-t="例題：一步一步解">例題：一步一步解</h2>
+<p class="hint" data-t="先自己算，再按「看下一步」對答案。題目和數字都是自編的。">先自己算，再按「看下一步」對答案。題目和數字都是自編的。</p>
+<div class="ex"><h3 data-t="例題 1｜磁針指哪裡">例題 1｜磁針指哪裡</h3><p class="q" data-t="一根磁鐵平放在桌上，N 極在左邊，S 極在右邊。(1) 磁針放在磁鐵旁邊、正中間的位置，N 極指向哪一邊？(2) 磁針放在 N 極左邊的延長線上，N 極指向哪一邊？（不考慮地球磁場）">一根磁鐵平放在桌上，N 極在左邊，S 極在右邊。(1) 磁針放在磁鐵旁邊、正中間的位置，N 極指向哪一邊？(2) 磁針放在 N 極左邊的延長線上，N 極指向哪一邊？（不考慮地球磁場）</p><ol><li hidden data-t="磁鐵外面的磁力線從 N 極出來，繞到 S 極。">磁鐵外面的磁力線從 N 極出來，繞到 S 極。</li><li hidden data-t="(1) 旁邊正中間：磁力線由左邊的 N 極往右邊的 S 極走，所以磁針的 N 極指向右。">(1) 旁邊正中間：磁力線由左邊的 N 極往右邊的 S 極走，所以磁針的 N 極指向右。</li><li hidden data-t="(2) N 極左邊的延長線上：磁力線剛從 N 極出來，往左走，所以磁針的 N 極指向左。">(2) N 極左邊的延長線上：磁力線剛從 N 極出來，往左走，所以磁針的 N 極指向左。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 2｜切成四段">例題 2｜切成四段</h3><p class="q" data-t="一根磁鐵左邊是 N 極、右邊是 S 極，平均切成四段。(1) 一共有幾個 N 極、幾個 S 極？(2) 把左邊數來第二段單獨拿出來，它的左端是什麼極？">一根磁鐵左邊是 N 極、右邊是 S 極，平均切成四段。(1) 一共有幾個 N 極、幾個 S 極？(2) 把左邊數來第二段單獨拿出來，它的左端是什麼極？</p><ol><li hidden data-t="每一段都是完整的磁鐵，都有一個 N 極和一個 S 極。">每一段都是完整的磁鐵，都有一個 N 極和一個 S 極。</li><li hidden data-t="(1) 四段，所以有 4 個 N 極、4 個 S 極。">(1) 四段，所以有 4 個 N 極、4 個 S 極。</li><li hidden data-t="(2) 每一段的方向都和原來一樣：左端是 N 極，右端是 S 極。">(2) 每一段的方向都和原來一樣：左端是 N 極，右端是 S 極。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 3｜哪一根是磁鐵">例題 3｜哪一根是磁鐵</h3><p class="q" data-t="甲、乙兩根金屬棒外觀一樣，一根是磁鐵，一根是沒有磁性的鐵棒。拿甲的一端去碰乙的正中間，吸得很緊；拿乙的一端去碰甲的正中間，幾乎吸不住。哪一根是磁鐵？">甲、乙兩根金屬棒外觀一樣，一根是磁鐵，一根是沒有磁性的鐵棒。拿甲的一端去碰乙的正中間，吸得很緊；拿乙的一端去碰甲的正中間，幾乎吸不住。哪一根是磁鐵？</p><ol><li hidden data-t="磁鐵兩極的磁性最強，中間最弱。鐵棒自己沒有磁性。">磁鐵兩極的磁性最強，中間最弱。鐵棒自己沒有磁性。</li><li hidden data-t="甲的一端碰乙的中間會吸緊：出力的是甲的端點，所以甲的端點是磁極。">甲的一端碰乙的中間會吸緊：出力的是甲的端點，所以甲的端點是磁極。</li><li hidden data-t="乙的一端碰甲的中間吸不住：甲的中間磁性很弱，乙的端點又沒有磁性。">乙的一端碰甲的中間吸不住：甲的中間磁性很弱，乙的端點又沒有磁性。</li><li hidden data-t="所以甲是磁鐵，乙是鐵棒。">所以甲是磁鐵，乙是鐵棒。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 4｜地球的磁極">例題 4｜地球的磁極</h3><p class="q" data-t="把地球想成裡面藏著一根大磁鐵。(1) 這根磁鐵的 N 極靠近地理的哪一極？(2) 一根可以自由轉動的磁針靜止以後，N 極大約指向哪個方向？">把地球想成裡面藏著一根大磁鐵。(1) 這根磁鐵的 N 極靠近地理的哪一極？(2) 一根可以自由轉動的磁針靜止以後，N 極大約指向哪個方向？</p><ol><li hidden data-t="磁針的 N 極指向北方，表示北方有吸引它的 S 極。">磁針的 N 極指向北方，表示北方有吸引它的 S 極。</li><li hidden data-t="(1) 地理北極附近是地磁 S 極，所以大磁鐵的 N 極靠近地理南極。">(1) 地理北極附近是地磁 S 極，所以大磁鐵的 N 極靠近地理南極。</li><li hidden data-t="(2) 磁針的 N 極大約指向北方，和真正的北方有一點偏差。">(2) 磁針的 N 極大約指向北方，和真正的北方有一點偏差。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 5｜看磁力線">例題 5｜看磁力線</h3><p class="q" data-t="某個磁鐵周圍的磁力線圖中，甲點附近的線很密，乙點附近的線很疏。(1) 哪一點的磁場比較強？(2) 有人畫的圖裡，兩條磁力線在丙點交叉。為什麼這張圖一定畫錯？(3) 磁力線到了 S 極就結束了嗎？">某個磁鐵周圍的磁力線圖中，甲點附近的線很密，乙點附近的線很疏。(1) 哪一點的磁場比較強？(2) 有人畫的圖裡，兩條磁力線在丙點交叉。為什麼這張圖一定畫錯？(3) 磁力線到了 S 極就結束了嗎？</p><ol><li hidden data-t="(1) 磁力線越密，磁場越強，所以甲點比較強。">(1) 磁力線越密，磁場越強，所以甲點比較強。</li><li hidden data-t="(2) 磁力線的方向就是磁場方向。交叉的話，丙點會有兩個磁場方向，不合理。">(2) 磁力線的方向就是磁場方向。交叉的話，丙點會有兩個磁場方向，不合理。</li><li hidden data-t="(3) 沒有。磁力線在磁鐵裡面從 S 極走回 N 極，是封閉的一圈。">(3) 沒有。磁力線在磁鐵裡面從 S 極走回 N 極，是封閉的一圈。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+<div class="ex"><h3 data-t="例題 6｜磁化">例題 6｜磁化</h3><p class="q" data-t="用磁鐵的 S 極吸起一根鐵釘，釘頭貼著磁鐵，釘尖朝下。(1) 釘頭和釘尖各變成什麼極？(2) 在同一個 S 極上再吸一根鐵釘，兩根並排垂下來。兩個釘尖會互相靠近還是分開？">用磁鐵的 S 極吸起一根鐵釘，釘頭貼著磁鐵，釘尖朝下。(1) 釘頭和釘尖各變成什麼極？(2) 在同一個 S 極上再吸一根鐵釘，兩根並排垂下來。兩個釘尖會互相靠近還是分開？</p><ol><li hidden data-t="鐵釘被磁化：靠近磁鐵的那一端變成相反的極。">鐵釘被磁化：靠近磁鐵的那一端變成相反的極。</li><li hidden data-t="(1) 釘頭靠近 S 極，變成 N 極；釘尖變成 S 極。">(1) 釘頭靠近 S 極，變成 N 極；釘尖變成 S 極。</li><li hidden data-t="(2) 兩個釘尖都是 S 極，同名極相斥，所以會互相分開。">(2) 兩個釘尖都是 S 極，同名極相斥，所以會互相分開。</li></ol><button class="nx" data-t="看下一步">看下一步</button></div>
+</section>
+</div>
+<script>
+"use strict";
+/* ============ 中英切換：所有顯示文字都經過 tr()；中文當鍵值，改中文句子時這裡要同步 ============ */
+let lang=location.hash=="#en"?"en":"zh";
+const EN={
+ "看不見的磁力線":"Invisible Field Lines",
+ "排法":"Layout",
+ "磁針左右":"Left / right",
+ "磁針前後":"Back / front",
+ "拉動滑桿，把磁針移到不同的位置，看紅色的 N 極指向哪裡。再換成兩個磁鐵，找找看 N 對 N 的正中間。":"Move the needle around and watch where its red N end points. Then switch to two magnets and find the dead centre of N facing N.",
+ "磁鐵有兩個極":"Two poles",
+ "切開還是兩個極":"Cut it: still two poles",
+ "磁針指出磁場方向":"A needle shows the field",
+ "把方向連成磁力線":"Joining up field lines",
+ "磁力線是立體的一整圈":"Closed loops in 3D",
+ "地球是大磁鐵":"Earth is a magnet",
+ "進階：兩個磁鐵":"Advanced: two magnets",
+ "進階：磁化":"Advanced: magnetising",
+ "進階：鐵粉和磁針":"Advanced: filings and needles",
+ "每個磁鐵都有兩個極：N 極和 S 極。兩極的磁性最強，中間最弱。":"Every magnet has two poles, N and S. It is strongest at the poles and weakest in the middle.",
+ "拿另一個磁鐵靠近。N 極對 S 極，互相吸引。":"Bring another magnet close. N pole facing S pole: they attract.",
+ "把它轉過來，變成 N 極對 N 極，就互相排斥。同名極相斥，異名極相吸。":"Turn it round so N faces N, and they repel. Like poles repel, unlike poles attract.",
+ "會被磁鐵吸引的常見金屬是鐵、鈷、鎳。銅和鋁不會。":"The common metals a magnet attracts are iron, cobalt and nickel. Copper and aluminium are not attracted.",
+ "相吸":"attract",
+ "相斥":"repel",
+ "兩極的磁性最強，中間最弱":"Strongest at the poles, weakest in the middle",
+ "N 對 S：互相吸引":"N facing S: attract",
+ "N 對 N：互相排斥":"N facing N: repel",
+ "同名極相斥，異名極相吸":"Like poles repel, unlike attract",
+ "會被吸引：鐵、鈷、鎳":"Attracted: iron, cobalt, nickel",
+ "不會被吸引：銅、鋁":"Not attracted: copper, aluminium",
+ "把磁鐵從中間切開，會得到一個 N 極和一個 S 極嗎？":"Cut a magnet in half. Do you get one N pole and one S pole?",
+ "不會。切開的地方會出現新的磁極，每一段都有 N 極和 S 極。":"No. New poles appear at the cut, so each piece has both an N and an S pole.",
+ "再切一次也一樣。不管切成幾段，每一段都是一個完整的小磁鐵。找不到只有一個極的磁鐵。":"Cut again and it is the same. Every piece is a complete small magnet. No magnet has only one pole.",
+ "切開以後，只剩 N 或只剩 S？":"After the cut: only N, or only S?",
+ "切成 2 段：2 個 N、2 個 S":"2 pieces: 2 N poles, 2 S poles",
+ "切成 4 段：4 個 N、4 個 S":"4 pieces: 4 N poles, 4 S poles",
+ "沒有只有一個極的磁鐵":"No magnet has just one pole",
+ "磁鐵不用碰到東西就能施力。磁力作用得到的空間，叫做磁場。":"A magnet can push or pull without touching. The space its force reaches is called the magnetic field.",
+ "磁場看不見，可以用小磁針來找。磁針紅色的一端是 N 極。":"You cannot see the field, but a small compass needle finds it. The red end of the needle is its N pole.",
+ "規定：磁針靜止的時候，N 極指的方向，就是那一點的磁場方向。":"The rule: where the needle's N pole points when it settles is the field direction at that spot.",
+ "在磁鐵外面，磁針的 N 極都背向磁鐵的 N 極，朝向 S 極。":"Outside the magnet, the needle's N pole points away from the magnet's N pole and towards its S pole.",
+ "磁場：磁力作用得到的空間":"Field: the space the force reaches",
+ "不用碰到就能施力（非接觸力）":"It acts without touching",
+ "磁針紅色的一端 ＝ N 極":"Red end of the needle = N pole",
+ "磁場方向 ＝ 磁針 N 極指的方向":"Field direction = where the needle's N points",
+ "磁鐵外面：背向 N 極，朝向 S 極":"Outside: away from N, towards S",
+ "順著每一根磁針指的方向，一小段一小段連起來，就畫出磁力線。":"Follow each needle's direction and join the short pieces together. That draws the field lines.",
+ "磁力線上的箭頭，就是那裡的磁場方向。在磁鐵外面，從 N 極出來，回到 S 極。":"The arrow on a field line is the field direction there. Outside the magnet, lines leave N and return to S.",
+ "磁力線越密的地方，磁場越強。靠近兩極最密，離磁鐵越遠越疏。":"Where the lines are closer together the field is stronger. They crowd near the poles and spread out far away.",
+ "兩條磁力線不會相交。如果相交，同一個點就有兩個磁場方向，磁針不知道要指哪裡。":"Two field lines never cross. If they did, one point would have two field directions and a needle could not choose.",
+ "磁力線：把磁場方向連起來":"Field lines: join up the directions",
+ "箭頭 ＝ 磁場方向；外面 N → S":"Arrow = field direction; outside N → S",
+ "越密 → 磁場越強":"Closer lines → stronger field",
+ "兩條磁力線不會相交":"Field lines never cross",
+ "密：磁場強":"dense: strong",
+ "疏：磁場弱":"sparse: weak",
+ "剛才畫的只是紙上的一個平面。把磁鐵拿起來，它的上下前後都有磁場。":"That drawing was only one flat sheet. Lift the magnet: the field is above, below, in front and behind.",
+ "每一個方向都有同樣形狀的磁力線，像一層一層包住磁鐵。":"Every direction has field lines of the same shape, wrapping the magnet in layers.",
+ "還有，磁力線不是到 S 極就結束。它在磁鐵裡面，從 S 極走回 N 極。":"And the lines do not stop at the S pole. Inside the magnet they run from S back to N.",
+ "所以每一條磁力線都是封閉的一圈：外面從 N 到 S，裡面從 S 到 N。":"So every field line is a closed loop: N to S outside, S to N inside.",
+ "紙上只畫了一個平面":"Paper shows only one plane",
+ "磁場是立體的：上下前後都有":"The field is 3D: all around",
+ "磁鐵裡面：S → N":"Inside the magnet: S → N",
+ "磁力線是封閉曲線":"Field lines are closed loops",
+ "外面 N → S，裡面 S → N":"Outside N → S, inside S → N",
+ "裡面：S → N":"inside: S → N",
+ "磁針為什麼會指南北？因為地球本身就像一個大磁鐵。":"Why does a compass needle point north and south? Because the Earth itself is like a big magnet.",
+ "磁針的 N 極指向北方。異名極才會相吸，所以地理北極附近，其實是地磁的 S 極。":"The needle's N pole points north. Only unlike poles attract, so near the geographic North Pole lies a magnetic S pole.",
+ "地磁的 N 極在地理南極附近。磁力線從南邊出來，繞過地球外面，回到北邊。":"The magnetic N pole is near the geographic South Pole. Field lines leave the south, loop around, and return in the north.",
+ "地磁的兩極和地理的兩極沒有完全重合，所以磁針指的北方，和真正的北方差一點點。":"The magnetic and geographic poles do not quite coincide, so compass north is slightly off from true north.",
+ "地球像一個大磁鐵":"Earth is like a big magnet",
+ "磁針的 N 極指向北方":"The needle's N pole points north",
+ "地理北極附近 ＝ 地磁 S 極":"Near geographic north = magnetic S",
+ "地理南極附近 ＝ 地磁 N 極":"Near geographic south = magnetic N",
+ "兩極沒有完全重合：有一點偏差":"The poles do not quite coincide",
+ "地理北極":"geographic north",
+ "地理南極":"geographic south",
+ "地磁 S 極":"magnetic S",
+ "地磁 N 極":"magnetic N",
+ "磁針":"needle",
+ "進階一，兩個磁鐵放在一起。N 極對 S 極的時候，磁力線從這邊的 N 極直接連到那邊的 S 極。":"Advanced one: two magnets together. With N facing S, lines run straight from one magnet's N pole to the other's S pole.",
+ "中間的磁力線又直又密，磁場很強，兩個磁鐵互相吸引。":"In the gap the lines are straight and dense: a strong field, and the magnets attract.",
+ "換成 N 極對 N 極。兩邊的磁力線都從 N 極出來，碰在一起就互相擠開，往兩旁彎出去。":"Now N faces N. Lines leave both N poles, meet, push each other aside and bend away.",
+ "兩個磁鐵一樣強的時候，正中間那一點，兩個磁場大小相同、方向相反，剛好抵消。磁針放在那裡，不會固定指向哪一邊。":"At the exact centre the two equal fields point opposite ways and cancel. A needle there has no fixed direction.",
+ "N 對 S：磁力線直接連過去":"N facing S: lines run straight across",
+ "中間又直又密：磁場強，相吸":"Gap: straight, dense, strong; attract",
+ "N 對 N：磁力線互相擠開":"N facing N: lines push apart",
+ "正中間：兩個磁場抵消":"Dead centre: the fields cancel",
+ "（兩個磁鐵一樣強的時候）":"(when the magnets are equally strong)",
+ "這一點抵消":"cancels here",
+ "進階二，磁化。鐵釘本來沒有磁性。磁鐵靠近的時候，鐵釘暫時變成一個小磁鐵。":"Advanced two: magnetising. An iron nail is not magnetic, but near a magnet it becomes a small temporary magnet.",
+ "靠近磁鐵 N 極的那一端變成 S 極，遠的一端變成 N 極。異名極相吸，所以被吸住。":"The end near the magnet's N pole becomes an S pole, the far end an N pole. Unlike poles attract, so it sticks.",
+ "換成用 S 極靠近，鐵釘的兩極也跟著反過來。所以鐵釘不管遇到哪一極，都是被吸引。":"Bring the S pole instead and the nail's poles swap too. So whichever pole comes near, the nail is attracted.",
+ "因此，互相吸引不能證明兩個都是磁鐵。要看到互相排斥，才能確定兩個都是磁鐵。":"So attraction does not prove both are magnets. Only repulsion shows that both are magnets.",
+ "磁化：鐵釘暫時變成磁鐵":"Magnetising: a temporary magnet",
+ "近的一端變成相反的極：相吸":"Near end becomes the opposite pole: attract",
+ "換一極靠近，鐵釘的極也反過來":"Swap the pole and the nail's poles swap",
+ "鐵釘一定被吸，不會被推":"The nail is always pulled, never pushed",
+ "互相排斥，才能確定兩個都是磁鐵":"Only repulsion proves both are magnets",
+ "鐵釘":"iron nail",
+ "進階三，鐵粉和磁針。把鐵粉撒在磁鐵周圍，每一粒鐵粉都被磁化，像小磁針一樣排隊。":"Advanced three: filings and needles. Sprinkle iron filings round a magnet. Each grain is magnetised and lines up like a tiny needle.",
+ "鐵粉排出來的線，可以看出磁場的分布，哪裡密、哪裡疏。":"The filings show the pattern of the field: where it is dense and where it is sparse.",
+ "但是鐵粉兩頭長得一樣，看不出方向。要知道磁場方向，還是要放磁針。":"But both ends of a grain look alike, so they show no direction. For the direction you still need a needle.",
+ "鐵粉被磁化，像小磁針一樣排隊":"Filings are magnetised and line up",
+ "鐵粉：看得出分布（疏密）":"Filings: show the pattern",
+ "鐵粉看不出方向":"Filings show no direction",
+ "方向要用磁針":"Use a needle for direction",
+ "鐵粉：看分布":"filings: pattern",
+ "磁針：看方向":"needle: direction",
+ "整理一下。第一，磁鐵都有 N 極和 S 極，切開以後，每一段還是有兩個極。":"To sum up. One: every magnet has an N and an S pole, and so does each piece after cutting.",
+ "第二，磁場方向就是磁針 N 極指的方向。磁力線越密，磁場越強。":"Two: the field direction is where a needle's N pole points. Denser lines mean a stronger field.",
+ "第三，磁力線是封閉的一圈，外面從 N 到 S，裡面從 S 到 N，而且不會相交。":"Three: field lines are closed loops, N to S outside and S to N inside, and they never cross.",
+ "第四，地理北極附近是地磁的 S 極。互相排斥，才能確定兩個都是磁鐵。":"Four: a magnetic S pole lies near geographic north. Only repulsion proves both are magnets.",
+ "① 磁鐵都有 N、S 兩極，切開也一樣":"① Every magnet has N and S, even when cut",
+ "② 磁場方向 ＝ 磁針 N 極的指向；越密越強":"② Field direction = needle's N; denser = stronger",
+ "③ 磁力線是封閉曲線，不會相交":"③ Field lines are closed loops and never cross",
+ "④ 地理北極附近是地磁 S 極":"④ Near geographic north: magnetic S",
+ "一個磁鐵":"One magnet",
+ "N 對 S":"N facing S",
+ "N 對 N":"N facing N",
+ "中間":"centre",
+ "左 ":"L ",
+ "右 ":"R ",
+ "後 ":"back ",
+ "前 ":"front ",
+ "磁針壓到磁鐵了，往旁邊移一點。":"The needle is on top of the magnet. Move it aside a little.",
+ "幾乎是零":"almost zero",
+ "很強":"very strong",
+ "強":"strong",
+ "中等":"medium",
+ "弱":"weak",
+ "很弱":"very weak",
+ "正中間：兩個磁場剛好抵消，磁針沒有固定的方向。":"Dead centre: the two fields cancel, so the needle has no fixed direction.",
+ "兩個 N 極一樣近：兩邊都推，磁針指向旁邊。":"Two N poles equally near: both push, so the needle points sideways.",
+ "N 極和 S 極一樣近：一個推、一個吸，磁針指向 S 極那一邊。":"An N and an S pole equally near: one pushes, one pulls, so the needle points towards the S side.",
+ "最近的是 N 極：磁針的 N 極被推開。":"Nearest is an N pole: it pushes the needle's N end away.",
+ "最近的是 S 極：磁針的 N 極被吸過去。":"Nearest is an S pole: it pulls the needle's N end in.",
+ "磁針紅色的一端（N 極）指的方向 ＝ 這一點的磁場方向":"Where the red (N) end points = the field direction here",
+ "磁場強弱：":"Field strength: ",
+ "（越靠近磁極越強）":" (stronger nearer a pole)",
+ "例題 1｜磁針指哪裡":"Example 1 | Where the needle points",
+ "一根磁鐵平放在桌上，N 極在左邊，S 極在右邊。(1) 磁針放在磁鐵旁邊、正中間的位置，N 極指向哪一邊？(2) 磁針放在 N 極左邊的延長線上，N 極指向哪一邊？（不考慮地球磁場）":"A magnet lies on a table with its N pole on the left and S pole on the right. (1) A needle sits beside the magnet, level with its middle. Which way does its N end point? (2) The needle sits on the line beyond the N pole, to the left. Which way now? (Ignore the Earth's field.)",
+ "磁鐵外面的磁力線從 N 極出來，繞到 S 極。":"Outside the magnet, field lines leave the N pole and curve round to the S pole.",
+ "(1) 旁邊正中間：磁力線由左邊的 N 極往右邊的 S 極走，所以磁針的 N 極指向右。":"(1) Beside the middle: the lines run from N on the left to S on the right, so the N end points right.",
+ "(2) N 極左邊的延長線上：磁力線剛從 N 極出來，往左走，所以磁針的 N 極指向左。":"(2) Beyond the N pole: the lines have just left N and head left, so the N end points left.",
+ "例題 2｜切成四段":"Example 2 | Cut into four",
+ "一根磁鐵左邊是 N 極、右邊是 S 極，平均切成四段。(1) 一共有幾個 N 極、幾個 S 極？(2) 把左邊數來第二段單獨拿出來，它的左端是什麼極？":"A magnet with N on the left and S on the right is cut into four equal pieces. (1) How many N poles and S poles are there in all? (2) Take the second piece from the left on its own. Which pole is its left end?",
+ "每一段都是完整的磁鐵，都有一個 N 極和一個 S 極。":"Each piece is a complete magnet with one N pole and one S pole.",
+ "(1) 四段，所以有 4 個 N 極、4 個 S 極。":"(1) Four pieces, so 4 N poles and 4 S poles.",
+ "(2) 每一段的方向都和原來一樣：左端是 N 極，右端是 S 極。":"(2) Each piece points the same way as the original: N on the left, S on the right.",
+ "例題 3｜哪一根是磁鐵":"Example 3 | Which bar is the magnet",
+ "甲、乙兩根金屬棒外觀一樣，一根是磁鐵，一根是沒有磁性的鐵棒。拿甲的一端去碰乙的正中間，吸得很緊；拿乙的一端去碰甲的正中間，幾乎吸不住。哪一根是磁鐵？":"Bars A and B look the same. One is a magnet, the other a plain iron bar. Touch an end of A to the middle of B: it sticks firmly. Touch an end of B to the middle of A: it barely sticks. Which is the magnet?",
+ "磁鐵兩極的磁性最強，中間最弱。鐵棒自己沒有磁性。":"A magnet is strongest at its poles and weakest in the middle. The iron bar has no magnetism of its own.",
+ "甲的一端碰乙的中間會吸緊：出力的是甲的端點，所以甲的端點是磁極。":"A's end sticks firmly to B's middle: the pull comes from A's end, so A's end is a pole.",
+ "乙的一端碰甲的中間吸不住：甲的中間磁性很弱，乙的端點又沒有磁性。":"B's end barely sticks to A's middle: A's middle is weak, and B's end has no magnetism.",
+ "所以甲是磁鐵，乙是鐵棒。":"So A is the magnet and B is the iron bar.",
+ "例題 4｜地球的磁極":"Example 4 | Earth's magnetic poles",
+ "把地球想成裡面藏著一根大磁鐵。(1) 這根磁鐵的 N 極靠近地理的哪一極？(2) 一根可以自由轉動的磁針靜止以後，N 極大約指向哪個方向？":"Picture a big magnet hidden inside the Earth. (1) Which geographic pole is its N pole near? (2) When a freely turning needle settles, roughly which way does its N end point?",
+ "磁針的 N 極指向北方，表示北方有吸引它的 S 極。":"A needle's N end points north, so there must be an S pole in the north pulling it.",
+ "(1) 地理北極附近是地磁 S 極，所以大磁鐵的 N 極靠近地理南極。":"(1) A magnetic S pole lies near geographic north, so the big magnet's N pole is near the geographic South Pole.",
+ "(2) 磁針的 N 極大約指向北方，和真正的北方有一點偏差。":"(2) Its N end points roughly north, slightly off from true north.",
+ "例題 5｜看磁力線":"Example 5 | Reading field lines",
+ "某個磁鐵周圍的磁力線圖中，甲點附近的線很密，乙點附近的線很疏。(1) 哪一點的磁場比較強？(2) 有人畫的圖裡，兩條磁力線在丙點交叉。為什麼這張圖一定畫錯？(3) 磁力線到了 S 極就結束了嗎？":"In a field-line drawing, the lines are dense near point A and sparse near point B. (1) Where is the field stronger? (2) Someone's drawing has two lines crossing at point C. Why must it be wrong? (3) Do field lines end at the S pole?",
+ "(1) 磁力線越密，磁場越強，所以甲點比較強。":"(1) Denser lines mean a stronger field, so A is stronger.",
+ "(2) 磁力線的方向就是磁場方向。交叉的話，丙點會有兩個磁場方向，不合理。":"(2) A line's direction is the field direction. A crossing would give point C two directions, which is impossible.",
+ "(3) 沒有。磁力線在磁鐵裡面從 S 極走回 N 極，是封閉的一圈。":"(3) No. Inside the magnet they run from S back to N, making closed loops.",
+ "例題 6｜磁化":"Example 6 | Magnetising",
+ "用磁鐵的 S 極吸起一根鐵釘，釘頭貼著磁鐵，釘尖朝下。(1) 釘頭和釘尖各變成什麼極？(2) 在同一個 S 極上再吸一根鐵釘，兩根並排垂下來。兩個釘尖會互相靠近還是分開？":"A magnet's S pole picks up an iron nail: the head touches the magnet and the tip hangs down. (1) Which poles do the head and the tip become? (2) A second nail hangs from the same S pole beside the first. Do the two tips move together or apart?",
+ "鐵釘被磁化：靠近磁鐵的那一端變成相反的極。":"The nail is magnetised: the end near the magnet becomes the opposite pole.",
+ "(1) 釘頭靠近 S 極，變成 N 極；釘尖變成 S 極。":"(1) The head is near the S pole, so it becomes N; the tip becomes S.",
+ "(2) 兩個釘尖都是 S 極，同名極相斥，所以會互相分開。":"(2) Both tips are S poles. Like poles repel, so they move apart.",
+ "回學習小站":"Home",
+ "看動畫":"Watch",
+ "自己試":"Try it",
+ "例題":"Examples",
+ "播放":"Play",
+ "暫停":"Pause",
+ "重播":"Replay",
+ "語音旁白":"Narration",
+ "全螢幕":"Full screen",
+ "速度":"Speed",
+ "片長":"Length",
+ "時間軸":"Timeline",
+ "3D 動畫畫面":"3D animation",
+ "拉動下面的滑桿試試看。":"Move the sliders below.",
+ "拖曳畫面可以轉動視角，連點兩下恢復。":"Drag to rotate the view. Double-click to reset.",
+ "整理":"Summary",
+ "例題：一步一步解":"Worked examples",
+ "先自己算，再按「看下一步」對答案。題目和數字都是自編的。":"Try it yourself first, then press 'Next step' to check. All questions and numbers are original.",
+ "看下一步":"Next step"
+};
+const tr=s=>lang=="en"&&EN[s]!=null?EN[s]:s;
+/* ============ 向量、矩陣、四元數 ============ */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/(len(a)||1)),mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+const D2R=Math.PI/180;
+const I4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const mp=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const md=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+const T4=p=>[1,0,0,0,0,1,0,0,0,0,1,0,p[0],p[1],p[2],1],S4=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const basis=(x,y,z,p)=>[...x,0,...y,0,...z,0,...p,1];
+const qa=(ax,an)=>{const s=Math.sin(an/2);return[ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qm=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function qs(a,b,t){let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(d<0){b=b.map(v=>-v);d=-d}let u=1-t,v=t;if(d<.9995){const w=Math.acos(d),s=Math.sin(w);u=Math.sin(w*(1-t))/s;v=Math.sin(w*t)/s}const r=a.map((x,i)=>x*u+b[i]*v),l=Math.hypot(...r);return r.map(x=>x/l)}
+const q4=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),0,2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),0,2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y),0,0,0,0,1];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],Q0=[0,0,0,1];
+
+/* ============ WebGL ============ */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),VW=1920,VH=1080;
+const RS=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?.667:1;
+cv.width=VW*RS;cv.height=VH*RS;
+const glc=document.createElement("canvas");glc.width=cv.width;glc.height=cv.height;
+const gl=glc.getContext("webgl2",{antialias:true,alpha:false});
+if(!gl){document.getElementById("stage").innerHTML="<p style='padding:40px'>這個瀏覽器不支援 WebGL2，請改用新版 Chrome、Edge 或 Safari 開啟。</p>";throw Error("no webgl2")}
+const HEAD=`#version 300 es
+precision highp float;`;
+const ENV=`
+vec3 env(vec3 r){float a=atan(r.x,r.z);
+ float s1=smoothstep(.30,.12,abs(a-.95))*smoothstep(-.45,-.1,r.y)*smoothstep(.85,.5,r.y);
+ float s2=smoothstep(.20,.06,abs(a+1.15))*smoothstep(-.5,-.1,r.y)*smoothstep(.8,.5,r.y);
+ return vec3(.02,.026,.036)+smoothstep(.55,.92,r.y)*vec3(.55,.6,.68)+s1*vec3(1.1,1.05,.98)+s2*vec3(.45,.65,1.);}`;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,"P");gl.bindAttribLocation(p,1,"N");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+const VS=`
+in vec3 P;in vec3 N;uniform mat4 V,M;out vec3 w,n;out vec2 uv;
+void main(){vec4 q=M*vec4(P,1.);w=q.xyz;n=transpose(inverse(mat3(M)))*N;uv=P.xy;gl_Position=V*q;}`;
+const pSolid=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,col;uniform float emi,gloss,mir,fy,op;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec3 L=normalize(vec3(.5,.9,.6));
+ float d=max(dot(N,L),0.)*.75+.25*(N.y*.5+.5)+.12;float f=pow(1.-max(dot(N,E),0.),3.);
+ vec3 c=col*d+env(reflect(-E,N))*(gloss*(.12+.88*f))+col*f*.5*gloss;c=mix(c,col,emi);
+ if(mir>0.){if(w.y<fy)discard;c*=mir*exp(-(w.y-fy)*.42);o=vec4(c*op,op*min(1.,mir/.14));return;}o=vec4(c*op,op);}`);
+const pGlass=prog(VS,ENV+`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform vec3 eye,tint;uniform vec2 size;uniform float al,hi,mir,fy,grid,heat;
+void main(){vec3 N=normalize(n),E=normalize(eye-w);if(dot(N,E)<0.)N=-N;vec2 p=uv*size;
+ float f=.04+.96*pow(1.-max(dot(N,E),0.),4.);
+ vec2 e2=min(p,size-p);float e=min(e2.x,e2.y);float bd=exp(-e*5./max(1.,min(size.x,size.y)*.25));
+ vec2 fw=fwidth(p)*1.1,g=abs(fract(p+.5)-.5);float gr=max(1.-smoothstep(0.,fw.x+.008,g.x),1.-smoothstep(0.,fw.y+.008,g.y))*grid*smoothstep(.0,.05,e);
+ float a=.80;float lit=.60+.40*max(dot(N,normalize(vec3(.3,.9,.45))),0.);
+ vec3 c=tint*lit*(1.+.22*hi)*(1.-.16*gr)*(1.-.10*bd)*a+vec3(.02)*f;
+ if(heat>0.){float u=uv.x,v=uv.y;float d=sqrt(min(min(u*u+(2.+v)*(2.+v),v*v+(2.+u)*(2.+u)),min((1.+v)*(1.+v)+(3.-u)*(3.-u),(1.+u)*(1.+u)+(3.-v)*(3.-v))));
+  float t=clamp((d-2.)/.8504,0.,1.);vec3 h=mix(vec3(.06,.12,.38),vec3(.10,.55,.62),smoothstep(0.,.55,t));h=mix(h,vec3(1.,.72,.2),smoothstep(.5,.93,t));h=mix(h,vec3(1.,.5,.1),smoothstep(.88,.965,t));h=mix(h,vec3(.9,.05,.08),smoothstep(.966,.994,t));
+  float k=d*20.;float ln=1.-smoothstep(0.,fwidth(k)*1.4,abs(fract(k+.5)-.5));h=mix(h,h*.35,ln*.7*step(d,2.82));c=mix(c,h,heat);a=mix(a,.94,heat);}
+ if(mir>0.){if(w.y<fy)discard;float m=mir*exp(-(w.y-fy)*.42);c*=m;a*=m;}
+ o=vec4(c*al,a*al);}`);
+const pFloor=prog(VS,`
+in vec3 w,n;in vec2 uv;out vec4 o;uniform float al;uniform vec4 sh;
+void main(){float r=length(w.xz);float p=exp(-r*r/90.);vec2 q=max(abs(w.xz)-sh.xy,0.);float s=exp(-dot(q,q)*1.1)*sh.z;
+ vec3 c=vec3(.13,.115,.10)*p+vec3(.085,.105,.115);c*=1.-.6*s;float ed=1.-smoothstep(9.,34.,r);o=vec4(c*al*ed,al*ed*(.72+.28*smoothstep(4.,16.,r)));}`);
+const pBack=prog(`
+in vec3 P;in vec3 N;out vec2 uv;void main(){uv=P.xy*2.-1.;gl_Position=vec4(uv,.9999,1.);}`,`
+in vec2 uv;out vec4 o;void main(){float r=length(uv*vec2(1.,.8)-vec2(0.,.12));vec3 c=mix(vec3(.20,.27,.30),vec3(.075,.105,.12),smoothstep(0.,1.25,r));
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`);
+function mesh(P,N,I){const v=gl.createVertexArray();gl.bindVertexArray(v);[P,N].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{v,n:I.length}}
+const QUAD=mesh([0,0,0,1,0,0,1,1,0,0,1,0],[0,0,1,0,0,1,0,0,1,0,0,1],[0,1,2,0,2,3]);
+function grid(nu,nv,f){const P=[],N=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,n]=f(i/nu,j/nv);P.push(...p);N.push(...n);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,a+1,b,b,a+1,b+1)}}return mesh(P,N,I)}
+const BALL=grid(28,18,(u,v)=>{const a=u*2*Math.PI,b=v*Math.PI,p=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[p,p]});
+const ROD=grid(14,1,(u,v)=>{const a=u*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return[[c,s,v],[c,s,0]]});
+let solids=[],glass=[],labels=[],cam,VP,EYE;
+const solid=(m,M,col,emi=0,gloss=.6,op=1)=>solids.push({m,M,col,emi,gloss,op});
+function rod(a,b,r,col,emi,gloss,op){const d=sub(b,a),l=len(d);if(l<1e-5)return;const z=mul(d,1/l),x=norm(cross(Math.abs(z[1])<.9?Y:X,z)),y=cross(z,x);solid(ROD,basis(mul(x,r),mul(y,r),d,a),col,emi,gloss,op)}
+const ball=(p,r,col,emi,gloss,op)=>solid(BALL,mm(T4(p),S4(r)),col,emi,gloss,op);
+function setCam(c){const y=(c.yaw+view.yaw)*D2R,p=cl(c.pitch+view.pitch,-85,88)*D2R,t=c.at||[0,0,0];EYE=add(t,mul([Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)],c.dist));
+  const z=norm(sub(EYE,t)),x=norm(cross(Y,z)),u=cross(z,x),f=1/Math.tan(16*D2R),n=.3,fr=260;
+  const P=[f/(16/9),0,0,0,0,f,0,0,-(c.ox||0),-(c.oy||0),(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  VP=mm(P,[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,EYE),-dot(u,EYE),-dot(z,EYE),1]);cam=c}
+const view={yaw:0,pitch:0};
+function pass(V,eye,mir,fy){const U=(p)=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,V);gl.uniform3fv(p.u.eye,eye);gl.uniform1f(p.u.mir,mir);gl.uniform1f(p.u.fy,fy);return p.u};
+  let u=U(pSolid);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);mir>0?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.depthMask(true);
+  const one=s=>{gl.uniformMatrix4fv(u.M,false,s.M);gl.uniform3fv(u.col,s.col);gl.uniform1f(u.emi,s.emi??0);gl.uniform1f(u.gloss,s.gloss??.5);gl.uniform1f(u.op,s.op??1);gl.bindVertexArray(s.m.v);gl.drawElements(gl.TRIANGLES,s.m.n,gl.UNSIGNED_SHORT,0)};
+  for(const s of solids)if((s.op??1)>=.999)one(s);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  for(const s of solids)if((s.op??1)<.999)one(s);
+  u=U(pGlass);gl.bindVertexArray(QUAD.v);
+  for(const g of glass.slice().sort((a,b)=>len(sub(b.c,eye))-len(sub(a.c,eye)))){gl.uniformMatrix4fv(u.M,false,g.M);gl.uniform3fv(u.tint,g.tint);gl.uniform2fv(u.size,g.size);gl.uniform1f(u.al,g.al);gl.uniform1f(u.hi,g.hi);gl.uniform1f(u.grid,g.grid);gl.uniform1f(u.heat,g.heat);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+  gl.depthMask(true)}
+const bl=[4,16].map(k=>{const c=document.createElement("canvas");c.width=cv.width/k;c.height=cv.height/k;return[c,c.getContext("2d")]});
+function flush(fl){gl.viewport(0,0,glc.width,glc.height);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(pBack.p);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  if(fl&&fl.al>.01&&EYE[1]>fl.y){const m=I4();m[5]=-1;m[13]=2*fl.y;pass(mm(VP,m),[EYE[0],2*fl.y-EYE[1],EYE[2]],.14*fl.al,fl.y);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(pFloor.p);const u=pFloor.u;gl.uniformMatrix4fv(u.V,false,VP);gl.uniformMatrix4fv(u.M,false,[80,0,0,0,0,0,80,0,0,1,0,0,-40,fl.y,-40,1]);gl.uniform1f(u.al,fl.al);gl.uniform4fv(u.sh,fl.sh||[0,0,0,0]);gl.bindVertexArray(QUAD.v);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  pass(VP,EYE,0,0);solids=[];glass=[];
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.drawImage(glc,0,0);
+  const[a,ax]=bl[0],[b,bx]=bl[1];ax.globalCompositeOperation="source-over";ax.drawImage(glc,0,0,a.width,a.height);ax.globalCompositeOperation="multiply";ax.drawImage(a,0,0);
+  bx.globalCompositeOperation="copy";bx.drawImage(a,0,0,b.width,b.height);
+  cx.globalCompositeOperation="lighter";cx.imageSmoothingQuality="high";cx.globalAlpha=.30;cx.drawImage(a,0,0,cv.width,cv.height);cx.globalAlpha=.34;cx.drawImage(b,0,0,cv.width,cv.height);
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";cx.setTransform(RS,0,0,RS,0,0)}
+
+/* ============ 2D 文字層（座標一律 1920×1080） ============ */
+const FF='"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const css=(c,a=1)=>typeof c=="string"?c:`rgba(${c.map(v=>Math.round(v*255)).join()},${a})`;
+const CR="#ffa268",CY="#cbb0ff",CB="#6fdccb",CW="#eef2f7",CG="#7fe0a0",CD="#bccad0",COL={r:CR,y:CY,b:CB};
+function proj(p){const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],q=mp(m,p);return[(q[0]/w+1)*VW/2,(1-q[1]/w)*VH/2]}
+// txt：支援 √{…} 畫出根號橫線
+function txt(s,x,y,o={}){s=tr(s);const z=o.size||34,al=o.al??1;if(al<.01)return 0;cx.save();cx.globalAlpha=al;cx.font=`${o.w||600} ${z}px ${FF}`;cx.textBaseline="middle";cx.textAlign="left";
+  const parts=[];s.replace(/√\{([^}]*)\}|([^√]+)|√/g,(m,r,t)=>{parts.push(r!=null?{r}:{t:t||m});return""});
+  const W=parts.map(p=>cx.measureText(p.r??p.t).width+(p.r!=null?z*.62:0)),tot=W.reduce((a,b)=>a+b,0);
+  const room=o.align=="center"?2*Math.min(x,VW-x)-40:o.align=="right"?x-30:VW-30-x;if(tot>room&&room>200&&!o.fit){cx.restore();return txt(s,x,y,{...o,size:z*room/tot*.99,fit:1})}
+  x-=o.align=="center"?tot/2:o.align=="right"?tot:0;
+  if(o.bg){const px=z*.42,py=z*.70;cx.fillStyle=o.bg;cx.beginPath();cx.roundRect(x-px,y-py,tot+px*2,py*2,z*.28);cx.fill()}else{cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=z*.22}
+  cx.fillStyle=cx.strokeStyle=css(o.col||CW);cx.lineWidth=z*.065;cx.lineJoin="round";
+  parts.forEach((p,i)=>{if(p.r!=null){const w=cx.measureText(p.r).width;cx.beginPath();cx.moveTo(x+z*.04,y+z*.06);cx.lineTo(x+z*.16,y-z*.02);cx.lineTo(x+z*.30,y+z*.44);cx.lineTo(x+z*.48,y-z*.60);cx.lineTo(x+z*.56+w,y-z*.60);cx.stroke();cx.fillText(p.r,x+z*.52,y+z*.02)}else cx.fillText(p.t,x,y+z*.02);x+=W[i]});
+  cx.restore();return tot}
+const lab=(s,p,o={})=>labels.push([s,p,o]);
+function flushLabels(){for(const[s,p,o]of labels){const q=proj(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{align:"center",...o})}labels=[]}
+function cap(s,al=1){if(!s||al<.01)return;txt(s,VW/2,1002,{align:"center",size:46,al,bg:"rgba(8,10,14,.72)"})}
+
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],w=ss(a[0],b[0],t),o={};for(const n in b[1]){const p=a[1][n]??(n=="at"?[0,0,0]:0),q=b[1][n];o[n]=Array.isArray(q)?mix3(p,q,w):mix(p,q,w)}return o}return k[k.length-1][1]};
+const lin=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const H90=Math.PI/2,Y0=-2.4,FL={al:1,y:Y0-.03,sh:[4,3,.5,0]};
+const TRI=mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],[0,1,2]);
+const CUBE=(()=>{const P=[],N=[],I=[];[[X,Y,Z],[Y,Z,X],[Z,X,Y]].forEach(([n,u,v])=>{for(const s of[1,-1]){const b=P.length/3;for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(...add(mul(n,s*.5),add(mul(u,a*.5),mul(v,c*.5))));N.push(...mul(n,s))}I.push(b,b+1,b+2,b,b+2,b+3)}});return mesh(P,N,I)})();
+/* ============ 場景 ============ */
+const NC=[.88,.24,.2],SCL=[.2,.42,.92],PAP=[.27,.3,.33],GRY=[.36,.39,.43],WHT=[.92,.93,.95],IRON=[.62,.65,.7],EAR=[.18,.42,.72],TX=1010,BGL="rgba(20,28,32,.82)",LNB="#a8dcff",LNY="#ffd866",BGN="rgba(165,48,38,.92)",BGS="rgba(40,80,170,.92)";
+const box=(c,w,h,d,col,op=1)=>solid(CUBE,mm(T4(c),S4(w,h,d)),col,0,.35,op);
+const row=(s,i,al,col=CW,size=42)=>txt(s,TX,280+i*80,{size,al,col}),L=(s,p,o={})=>lab(s,p,{size:32,bg:BGL,...o});
+const PY=Y0+.05,MH=Y0+.27,FP=(x,z)=>[x,PY,z];
+const paper=(w=7.6,d=6.2,x=0)=>box([x,Y0+.02,0],w,.04,d,PAP);
+const CAMP=(t,d,D=12.5,p=44,x=0)=>kf(t,[[0,{yaw:-7,pitch:p,dist:D,at:[x,Y0+.2,0],ox:-.44}],[d,{yaw:6,pitch:p,dist:D,at:[x,Y0+.2,0],ox:-.44}]]);
+// 磁鐵：c 中心、ax 由 S 指向 N 的單位向量、hl 一半的長度。紅色是 N 極，藍色是 S 極
+function obox(c,u,v,n,w,h,d,col,op=1,emi=0){solid(CUBE,basis(mul(u,w),mul(v,h),mul(n,d),c),col,emi,.35,op)}
+function magnet(c,ax,hl,o={}){const th=o.th||.42,n=norm(cross(ax,Math.abs(ax[1])>.9?[1,0,0]:[0,1,0])),v=cross(n,ax),op=o.op??1;
+  obox(add(c,mul(ax,hl/2)),ax,v,n,hl,th,th,NC,op,.12);obox(add(c,mul(ax,-hl/2)),ax,v,n,hl,th,th,SCL,op,.12);
+  if(o.lab!==0){const s=o.ls||32,al=o.al??1,up=[0,th/2+.05,0];L("N",add(add(c,mul(ax,hl/2)),up),{size:s,col:"#fff",bg:BGN,al});L("S",add(add(c,mul(ax,-hl/2)),up),{size:s,col:"#fff",bg:BGS,al})}}
+// 磁針：紅色一端是 N 極
+function needle(p,d,al=1,k=1){if(al<.02)return;const h=.3*k,a=add(p,mul(d,h)),b=add(p,mul(d,-h));rod(p,a,.05*k,NC,.5,.3,al);rod(p,b,.05*k,WHT,.3,.3,al);ball(a,.05*k,NC,.5,.3,al);ball(b,.05*k,WHT,.3,.3,al);ball(p,.075*k,GRY,.1,.3,al)}
+// 磁場模型：每個磁極當成一個點，N 極往外、S 極往內，大小和距離平方成反比。P 的每一項是 [x, z, 正負, 同一個磁鐵另一極的 x, z]
+const fieldAt=(P,x,z)=>{let bx=0,bz=0;for(const q of P){const dx=x-q[0],dz=z-q[1],r=Math.hypot(dx,dz)+1e-6,k=q[2]/(r*r*r);bx+=dx*k;bz+=dz*k}return[bx,bz]};
+const needleAt=(P,x,z,al=1,k=1)=>{const[bx,bz]=fieldAt(P,x,z),m=Math.hypot(bx,bz)||1;needle([x,PY+.12,z],[bx/m,0,bz/m],al,k)};
+function fline(P,x,z,dir,R){const pts=[ [x,z] ];let hit=0,lx=0,lz=0;for(let i=0;i<2400&&!hit;i++){let[bx,bz]=fieldAt(P,x,z),m=Math.hypot(bx,bz);if(m<1e-6)break;const h=.03;[bx,bz]=fieldAt(P,x+dir*h/2*bx/m,z+dir*h/2*bz/m);m=Math.hypot(bx,bz);if(m<1e-6)break;
+    const ux=dir*bx/m,uz=dir*bz/m;if(ux*lx+uz*lz<-.3)break;lx=ux;lz=uz;x+=h*ux;z+=h*uz;pts.push([x,z]);if(Math.hypot(x,z)>R)break;for(const q of P)if(q[2]*dir<0&&Math.hypot(x-q[0],z-q[1])<.1)hit=1}return{pts,hit}}
+function mkLines(P,o={}){const R=o.R||3.3,out=[],B=o.body||[],ins=p=>B.some(([x0,x1,hz])=>p[0]>x0&&p[0]<x1&&Math.abs(p[1])<hz);
+  for(const q of P){const b0=Math.atan2(q[1]-q[4],q[0]-q[3]);for(const a of o.ang||[0,30,55,75,90,105,120])for(const sg of a?[1,-1]:[1]){const th=b0+sg*a*D2R,r=fline(P,q[0]+.12*Math.cos(th),q[1]+.12*Math.sin(th),q[2],R);
+    if(q[2]>0||!r.hit){const pts=(q[2]>0?r.pts:r.pts.reverse()).filter(p=>!ins(p)).filter((p,i,A)=>i%2==0||i==A.length-1);if(pts.length>4)out.push(pts)}}}return out}
+// 把磁力線畫在 2D 層：F 把（x, z）變成立體座標。rev 畫到幾成、R 邊緣淡出、depth 遠的比較淡
+function drawLines(LN,F,o={}){const al=o.al??1,rev=o.rev??1;if(al<.01||rev<=0)return;cx.save();cx.lineJoin="round";cx.lineCap="butt";cx.strokeStyle=cx.fillStyle=o.col||LNB;cx.lineWidth=o.w||4;
+  for(const ln of LN){const n=Math.max(2,Math.ceil(ln.length*rev));let fa=1;if(o.depth){const m=ln[ln.length>>1];fa=mix(1,.28,ss(o.depth[0],o.depth[1],len(sub(F(m[0],m[1]),EYE))))}
+    const q=[];for(let i=0;i<n;i++)q.push(proj(F(ln[i][0],ln[i][1])));
+    for(let i=0;i<n-1;i+=6){const e=Math.min(n-1,i+6);cx.globalAlpha=al*fa*(o.R?1-ss(o.R-1.1,o.R,Math.hypot(ln[i][0],ln[i][1]))*.92:1);cx.beginPath();cx.moveTo(q[i][0],q[i][1]);for(let j=i+1;j<=e;j++)cx.lineTo(q[j][0],q[j][1]);cx.stroke()}
+    const k=Math.floor(ln.length*(o.head||.5));if(o.head!==0&&k+1<n){const a=q[k],b=q[k+1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),s=o.hs||17;cx.globalAlpha=al*fa*(o.R?1-ss(o.R-1.1,o.R,Math.hypot(ln[k][0],ln[k][1]))*.92:1);
+      cx.beginPath();cx.moveTo(a[0]+Math.cos(an)*s,a[1]+Math.sin(an)*s);cx.lineTo(a[0]+Math.cos(an+2.5)*s*.8,a[1]+Math.sin(an+2.5)*s*.8);cx.lineTo(a[0]+Math.cos(an-2.5)*s*.8,a[1]+Math.sin(an-2.5)*s*.8);cx.fill()}}cx.restore()}
+function ring(p,r=34,col=LNY,al=1){const q=proj(p);cx.save();cx.globalAlpha=al;cx.strokeStyle=col;cx.lineWidth=5;cx.beginPath();cx.ellipse(q[0],q[1],r,r*.62,0,0,7);cx.stroke();cx.restore()}
+const P1=[[1,0,1,-1,0],[-1,0,-1,1,0]],P_NS=[[-.9,0,1,-2.5,0],[-2.5,0,-1,-.9,0],[.9,0,-1,2.5,0],[2.5,0,1,.9,0]],P_NN=[[-.9,0,1,-2.5,0],[-2.5,0,-1,-.9,0],[.9,0,1,2.5,0],[2.5,0,-1,.9,0]],PE=[[.45,0,1,-.45,0],[-.45,0,-1,.45,0]];
+const B1=[ [-1.15,1.15,.22] ],B2=[[-2.65,-.75,.22],[.75,2.65,.22]];
+const LN1=mkLines(P1,{R:3.3,body:B1}),LN3=mkLines(P1,{R:2.7,body:B1,ang:[55,75,95,115]}),LNS=mkLines(P_NS,{R:4.3,body:B2,ang:[0,30,60,90,120]}),LNN=mkLines(P_NN,{R:4.3,body:B2,ang:[0,30,60,90,120]}),
+  LNE=mkLines(PE,{R:3.1,ang:[25,40,55,66]}).map(l=>l.filter(p=>Math.hypot(p[0],p[1])>1.3)).filter(l=>l.length>4);
+const INNER=[Array.from({length:21},(_,i)=>[-1+i*.1,0])];
+const LOOP=[LN3.filter(l=>Math.hypot(l[0][0]-1,l[0][1])<.5&&Math.hypot(l[l.length-1][0]+1,l[l.length-1][1])<.5).sort((a,b)=>Math.max(...b.map(p=>p[1]))-Math.max(...a.map(p=>p[1])))[0]];
+const NPOS=[[2.3,0],[-2.3,0],[0,1.5],[0,-1.5],[1.7,1.3],[-1.7,1.3],[1.7,-1.3],[-1.7,-1.3],[0,2.5],[0,-2.5]];
+// 鐵粉：固定的亂數位置，越靠近磁極越多
+const FIL=(()=>{let s=12345;const rnd=()=>(s=(s*1103515245+12345)%2147483648)/2147483648,o=[];for(let i=0;i<1400&&o.length<340;i++){const x=(rnd()*2-1)*3.3,z=(rnd()*2-1)*2.7;if(Math.abs(x)<1.25&&Math.abs(z)<.3)continue;const[bx,bz]=fieldAt(P1,x,z),m=Math.hypot(bx,bz);if(rnd()<cl(Math.sqrt(m)*1.2,.1,1))o.push([x,z,bx/m,bz/m])}return o})();
+function drawFil(rev,al=1){const n=Math.floor(FIL.length*rev);if(n<1)return;cx.save();cx.strokeStyle="#c9d2da";cx.lineWidth=3.5;cx.lineCap="round";cx.globalAlpha=al;cx.beginPath();for(let i=0;i<n;i++){const[x,z,dx,dz]=FIL[i],a=proj(FP(x-dx*.1,z-dz*.1)),b=proj(FP(x+dx*.1,z+dz*.1));cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1])}cx.stroke();cx.restore()}
+const CE=[0,Y0+2.9,0],TE=11*D2R,AXE=[-Math.sin(TE),-Math.cos(TE),0],PZE=[Math.cos(TE),-Math.sin(TE),0];
+
+const SC=[
+{n:"磁鐵有兩個極",d:26,c:[[.4,6,"每個磁鐵都有兩個極：N 極和 S 極。兩極的磁性最強，中間最弱。"],[6.2,12.6,"拿另一個磁鐵靠近。N 極對 S 極，互相吸引。"],[12.8,19.6,"把它轉過來，變成 N 極對 N 極，就互相排斥。同名極相斥，異名極相吸。"],[19.8,25.6,"會被磁鐵吸引的常見金屬是鐵、鈷、鎳。銅和鋁不會。"]],
+ f(t){const o={pitch:42,dist:12,at:[-.6,Y0+1.3,0],ox:-.44};setCam(kf(t,[[0,{yaw:-7,...o}],[26,{yaw:6,...o}]]));paper(10.4,6.2,0);const A=[-2.2,MH,0];magnet(A,[1,0,0],1.15);
+  const ia=ss(1.6,2.6,t)*(1-ss(5.6,6.4,t));if(ia>.02)for(const s of[1,-1])for(let k=0;k<6;k++)ball([A[0]+s*(1.24+.1*(k%2)),MH-.1+.1*(k%3),(k-2.5)*.1],.075,IRON,.1,.8,ia);
+  const B=kf(t,[[6.6,{x:6,f:0}],[9,{x:1.6,f:0}],[10.2,{x:.1,f:0}],[12.8,{x:.1,f:0}],[13.6,{x:2.1,f:0}],[15.2,{x:2.1,f:1}],[15.6,{x:2.1,f:1}],[17,{x:1.35,f:1}],[18.6,{x:2.3,f:1}],[20,{x:2.3,f:1}],[21.6,{x:7.5,f:1}]]);
+  if(t>6.6&&t<21.6)magnet([B.x,MH,0],[Math.cos(B.f*Math.PI),0,Math.sin(B.f*Math.PI)],1.15);flush(FL);
+  if(t>10.2&&t<12.8)L("相吸",[-1.05,MH+.5,0],{dy:-70,col:CG,size:38,al:ss(10.2,10.8,t)*(1-ss(12.2,12.8,t))});if(t>16.6&&t<20)L("相斥",[.1,MH+.5,0],{dy:-70,col:CR,size:38,al:ss(16.6,17.2,t)*(1-ss(19.4,20,t))});flushLabels();
+  row("兩極的磁性最強，中間最弱",0,ss(1.6,2.2,t));row("N 對 S：互相吸引",1,ss(9.6,10.2,t),CG);row("N 對 N：互相排斥",2,ss(15.6,16.2,t),CR);row("同名極相斥，異名極相吸",3.1,ss(17.4,18,t),CY,46);row("會被吸引：鐵、鈷、鎳",4.2,ss(20,20.6,t),CB);row("不會被吸引：銅、鋁",5.2,ss(22.6,23.2,t),CD)}},
+{n:"切開還是兩個極",d:22,cut:1,c:[[.4,6.4,"把磁鐵從中間切開，會得到一個 N 極和一個 S 極嗎？"],[6.6,13,"不會。切開的地方會出現新的磁極，每一段都有 N 極和 S 極。"],[13.2,21.6,"再切一次也一樣。不管切成幾段，每一段都是一個完整的小磁鐵。找不到只有一個極的磁鐵。"]],
+ f(t){setCam(CAMP(t,22,11.5,42));paper();const s1=ss(6.6,8.2,t)*.35,s2=ss(14,15.4,t)*.17,cs=t<5.2?[ [0,1.6] ]:t<13.6?[[-.8-s1,.8],[.8+s1,.8]]:[-1.15,1.15].flatMap(c=>[[c-.4-s2,.4],[c+.4+s2,.4]]);
+  for(const[c,h]of cs)magnet([c,MH,0],[1,0,0],h,{ls:h<.5?26:32});
+  const kn=(x,a,b)=>{const k=ss(a,b,t)*(1-ss(b,b+.5,t));if(k>.02)box([x,MH+1.1-k*.8,0],.05,.9,.9,WHT,k)};kn(0,4.2,5.2);kn(-1.15,12.6,13.6);kn(1.15,12.6,13.6);flush(FL);flushLabels();
+  row("切開以後，只剩 N 或只剩 S？",0,ss(1.2,1.8,t),CD);row("切成 2 段：2 個 N、2 個 S",1,ss(8.2,8.8,t));row("切成 4 段：4 個 N、4 個 S",2,ss(15.4,16,t));row("沒有只有一個極的磁鐵",3.1,ss(18,18.6,t),CG,46)}},
+{n:"磁針指出磁場方向",d:26,cut:1,c:[[.4,6.6,"磁鐵不用碰到東西就能施力。磁力作用得到的空間，叫做磁場。"],[6.8,13.4,"磁場看不見，可以用小磁針來找。磁針紅色的一端是 N 極。"],[13.6,20,"規定：磁針靜止的時候，N 極指的方向，就是那一點的磁場方向。"],[20.2,25.6,"在磁鐵外面，磁針的 N 極都背向磁鐵的 N 極，朝向 S 極。"]],
+ f(t){setCam(CAMP(t,26));paper();magnet([0,MH,0],[1,0,0],1.15);const th=mix(-20,340,ss(7.4,13,t))*D2R,a1=ss(6.8,7.4,t)*(1-ss(13,13.6,t));needleAt(P1,2.3*Math.cos(th),1.7*Math.sin(th),a1,1.2);
+  const a2=ss(13.8,14.8,t);for(const[x,z]of NPOS)needleAt(P1,x,z,a2);flush(FL);flushLabels();
+  row("磁場：磁力作用得到的空間",0,ss(1.6,2.2,t));row("不用碰到就能施力（非接觸力）",1,ss(3.6,4.2,t),CD,36);row("磁針紅色的一端 ＝ N 極",2,ss(8,8.6,t),CR);row("磁場方向 ＝ 磁針 N 極指的方向",3.1,ss(14.4,15,t),CG,44);row("磁鐵外面：背向 N 極，朝向 S 極",4.2,ss(20.6,21.2,t),CB)}},
+{n:"把方向連成磁力線",d:28,c:[[.4,6.6,"順著每一根磁針指的方向，一小段一小段連起來，就畫出磁力線。"],[6.8,13.4,"磁力線上的箭頭，就是那裡的磁場方向。在磁鐵外面，從 N 極出來，回到 S 極。"],[13.6,20.4,"磁力線越密的地方，磁場越強。靠近兩極最密，離磁鐵越遠越疏。"],[20.6,27.6,"兩條磁力線不會相交。如果相交，同一個點就有兩個磁場方向，磁針不知道要指哪裡。"]],
+ f(t){setCam(CAMP(t,28));paper();magnet([0,MH,0],[1,0,0],1.15);const na=1-ss(6.8,8,t)*.8;for(const[x,z]of NPOS)needleAt(P1,x,z,na);flush(FL);drawLines(LN1,FP,{R:3.3,rev:ss(1.2,6.4,t)});
+  const da=ss(14,14.8,t)*(1-ss(20,20.6,t));if(da>.01){ring(FP(1.5,0),74,"#ff8f6b",da);ring(FP(0,2.5),74,"#8fd0ff",da);L("密：磁場強",[1.5,PY,0],{dx:150,dy:-40,col:CR,al:da});L("疏：磁場弱",[0,PY,2.5],{dy:70,col:CB,al:da})}flushLabels();
+  const ca=ss(20.8,21.6,t);if(ca>.01){cx.save();cx.globalAlpha=ca;cx.lineWidth=6;cx.lineCap="round";cx.strokeStyle=LNB;cx.beginPath();cx.moveTo(1180,770);cx.quadraticCurveTo(1340,700,1480,850);cx.stroke();cx.beginPath();cx.moveTo(1180,860);cx.quadraticCurveTo(1340,880,1480,730);cx.stroke();
+   cx.strokeStyle="#ff6b5a";cx.lineWidth=10;cx.beginPath();cx.moveTo(1560,750);cx.lineTo(1640,830);cx.moveTo(1640,750);cx.lineTo(1560,830);cx.stroke();cx.restore()}
+  row("磁力線：把磁場方向連起來",0,ss(1.6,2.2,t));row("箭頭 ＝ 磁場方向；外面 N → S",1,ss(7.4,8,t),CB);row("越密 → 磁場越強",2.1,ss(14.2,14.8,t),CR,46);row("兩條磁力線不會相交",3.2,ss(20.8,21.4,t),CG,46)}},
+{n:"磁力線是立體的一整圈",d:26,cut:1,c:[[.4,6.4,"剛才畫的只是紙上的一個平面。把磁鐵拿起來，它的上下前後都有磁場。"],[6.6,13,"每一個方向都有同樣形狀的磁力線，像一層一層包住磁鐵。"],[13.2,19.6,"還有，磁力線不是到 S 極就結束。它在磁鐵裡面，從 S 極走回 N 極。"],[19.8,25.6,"所以每一條磁力線都是封閉的一圈：外面從 N 到 S，裡面從 S 到 N。"]],
+ f(t){const H=mix(MH,Y0+2.75,ss(.6,3.4,t)),o={dist:12.5,ox:-.44};setCam(kf(t,[[0,{yaw:-7,pitch:44,at:[0,Y0+.2,0],...o}],[4,{yaw:0,pitch:20,at:[0,Y0+2.5,0],...o}],[26,{yaw:52,pitch:15,at:[0,Y0+2.5,0],...o}]]));
+  paper();if(H>MH+.3)rod([0,Y0,0],[0,H-.22,0],.04,GRY,.1,.3);magnet([0,H,0],[1,0,0],1.15,{op:1-.62*ss(13.2,14.2,t)});flush(FL);
+  const Fk=k=>(x,z)=>[x,H+z*Math.sin(k*Math.PI/4),z*Math.cos(k*Math.PI/4)];
+  for(let k=0;k<4;k++)drawLines(LN3,Fk(k),{R:2.7,al:(k?ss(5.4+k*1.3,6.6+k*1.3,t):1)*(1-.45*ss(19.8,20.6,t)),depth:[10.8,14.6],w:3.5,hs:15});
+  drawLines(INNER,Fk(0),{col:LNY,w:7,rev:ss(13.6,16,t),hs:24});drawLines(LOOP,Fk(2),{col:LNY,w:7,al:ss(19.8,20.6,t),hs:24});
+  L("裡面：S → N",[0,H,0],{dy:-52,col:LNY,al:ss(14.2,15,t)});flushLabels();
+  row("紙上只畫了一個平面",0,ss(1,1.6,t),CD);row("磁場是立體的：上下前後都有",1,ss(6.8,7.4,t));row("磁鐵裡面：S → N",2,ss(13.6,14.2,t),LNY);row("磁力線是封閉曲線",3.1,ss(20,20.6,t),CG,46);row("外面 N → S，裡面 S → N",4.2,ss(21.6,22.2,t),CB)}},
+{n:"地球是大磁鐵",d:28,cut:1,c:[[.4,6.6,"磁針為什麼會指南北？因為地球本身就像一個大磁鐵。"],[6.8,13.8,"磁針的 N 極指向北方。異名極才會相吸，所以地理北極附近，其實是地磁的 S 極。"],[14,20.4,"地磁的 N 極在地理南極附近。磁力線從南邊出來，繞過地球外面，回到北邊。"],[20.6,27.6,"地磁的兩極和地理的兩極沒有完全重合，所以磁針指的北方，和真正的北方差一點點。"]],
+ f(t){const o={pitch:8,dist:12.5,at:[0,Y0+2.7,0],ox:-.44};setCam(kf(t,[[0,{yaw:-8,...o}],[28,{yaw:10,...o}]]));
+  rod(add(CE,[0,-1.85,0]),add(CE,[0,1.85,0]),.025,WHT,.3,.3);if(t>1.4)magnet(CE,AXE,.55,{th:.3,lab:0,op:ss(1.4,2.8,t)});
+  const q=add(CE,mul([Math.cos(35*D2R),Math.sin(35*D2R),0],1.42)),r=sub(q,CE),[bx,bz]=fieldAt(PE,dot(r,AXE),dot(r,PZE)),m=Math.hypot(bx,bz),dn=add(mul(AXE,bx/m),mul(PZE,bz/m));needle(q,dn,ss(6.8,7.6,t),.9);
+  ball(CE,1.3,EAR,.08,.5,.42);flush(FL);
+  for(let k=0;k<3;k++){const c=Math.cos(k*Math.PI/3),s=Math.sin(k*Math.PI/3);drawLines(LNE,(x,z)=>add(CE,add(mul(AXE,x),mul([PZE[0]*c,PZE[1]*c,s],z))),{R:3.1,al:ss(14,15,t)*(k?.5:1),rev:ss(14,19,t),depth:[11,14.6],w:3.5,hs:14})}
+  L("地理北極",add(CE,[0,1.85,0]),{dy:-30,size:30});L("地理南極",add(CE,[0,-1.85,0]),{dy:34,size:30});L("地磁 S 極",add(CE,mul(AXE,-.55)),{dx:-120,dy:-46,size:30,col:"#9db8ff",al:ss(9.6,10.4,t)});L("地磁 N 極",add(CE,mul(AXE,.55)),{dx:170,dy:14,size:30,col:CR,al:ss(14,14.8,t)});L("磁針",q,{dx:78,dy:-34,size:28,al:ss(7,7.8,t)});flushLabels();
+  row("地球像一個大磁鐵",0,ss(1.6,2.2,t));row("磁針的 N 極指向北方",1,ss(7.2,7.8,t),CR);row("地理北極附近 ＝ 地磁 S 極",2.1,ss(10,10.6,t),CB,46);row("地理南極附近 ＝ 地磁 N 極",3.2,ss(14.2,14.8,t),CR,46);row("兩極沒有完全重合：有一點偏差",4.3,ss(21,21.6,t),CD,36)}},
+{n:"進階：兩個磁鐵",d:30,cut:1,c:[[.4,7,"進階一，兩個磁鐵放在一起。N 極對 S 極的時候，磁力線從這邊的 N 極直接連到那邊的 S 極。"],[7.2,12.4,"中間的磁力線又直又密，磁場很強，兩個磁鐵互相吸引。"],[12.6,19.6,"換成 N 極對 N 極。兩邊的磁力線都從 N 極出來，碰在一起就互相擠開，往兩旁彎出去。"],[19.8,29.6,"兩個磁鐵一樣強的時候，正中間那一點，兩個磁場大小相同、方向相反，剛好抵消。磁針放在那裡，不會固定指向哪一邊。"]],
+ f(t){setCam(CAMP(t,30,15,46));paper(10.4,6.8);const f=ss(12.6,14.2,t)*Math.PI,z=ss(19.8,20.6,t),w=t*1.3+Math.sin(t*2.1);magnet([-1.7,MH,0],[1,0,0],.95);magnet([1.7,MH,0],[Math.cos(f),0,Math.sin(f)],.95);needle([0,PY+.12,0],[Math.cos(w),0,Math.sin(w)],z);flush(FL);
+  drawLines(LNS,FP,{R:4.3,rev:ss(1,6,t),al:1-ss(12.4,13,t)});drawLines(LNN,FP,{R:4.3,rev:ss(14.2,18.6,t),al:ss(14.2,14.8,t)});if(z>.01){ring(FP(0,0),50,LNY,z);L("這一點抵消",[0,PY,0],{dy:-70,col:LNY,al:z})}flushLabels();
+  row("N 對 S：磁力線直接連過去",0,ss(1.6,2.2,t),CB);row("中間又直又密：磁場強，相吸",1,ss(7.6,8.2,t),CR);row("N 對 N：磁力線互相擠開",2.1,ss(13.6,14.2,t),CB);row("正中間：兩個磁場抵消",3.2,ss(20.2,20.8,t),CG,46);row("（兩個磁鐵一樣強的時候）",4.1,ss(21.6,22.2,t),CD,34)}},
+{n:"進階：磁化",d:28,cut:1,c:[[.4,7,"進階二，磁化。鐵釘本來沒有磁性。磁鐵靠近的時候，鐵釘暫時變成一個小磁鐵。"],[7.2,13.6,"靠近磁鐵 N 極的那一端變成 S 極，遠的一端變成 N 極。異名極相吸，所以被吸住。"],[13.8,20.4,"換成用 S 極靠近，鐵釘的兩極也跟著反過來。所以鐵釘不管遇到哪一極，都是被吸引。"],[20.6,27.6,"因此，互相吸引不能證明兩個都是磁鐵。要看到互相排斥，才能確定兩個都是磁鐵。"]],
+ f(t){setCam(CAMP(t,28,11,42,-1.3));paper(8.8,6.2,-1.3);const M=kf(t,[[.8,{x:-5,f:0}],[5,{x:-2.9,f:0}],[13.8,{x:-2.9,f:0}],[14.8,{x:-4,f:0}],[16.2,{x:-4,f:1}],[18,{x:-2.9,f:1}]]),g=mix(.75,0,ss(9,10,t)),a=[-1.68+g,MH,0],b=[-.1+g,MH,0];
+  magnet([M.x,MH,0],[Math.cos(M.f*Math.PI),0,Math.sin(M.f*Math.PI)],1.15);rod(a,b,.07,IRON,.1,.8);ball(b,.14,IRON,.1,.8);ball(a,.07,IRON,.1,.8);flush(FL);
+  const la=ss(7.2,8,t)*(1-ss(13.8,14.4,t))+ss(17.8,18.6,t),fl=t>16,pl=(s,p)=>L(s,p,{dy:-46,size:30,col:"#fff",bg:s=="N"?BGN:BGS,al:la});if(la>.02){pl(fl?"N":"S",a);pl(fl?"S":"N",b)}L("鐵釘",[(a[0]+b[0])/2,MH,0],{dy:50,size:28});flushLabels();
+  row("磁化：鐵釘暫時變成磁鐵",0,ss(1.6,2.2,t));row("近的一端變成相反的極：相吸",1,ss(7.6,8.2,t),CB);row("換一極靠近，鐵釘的極也反過來",2,ss(14.2,14.8,t),CY);row("鐵釘一定被吸，不會被推",3,ss(18.4,19,t),CR);row("互相排斥，才能確定兩個都是磁鐵",4.1,ss(21,21.6,t),CG,40)}},
+{n:"進階：鐵粉和磁針",d:20,cut:1,c:[[.4,6.6,"進階三，鐵粉和磁針。把鐵粉撒在磁鐵周圍，每一粒鐵粉都被磁化，像小磁針一樣排隊。"],[6.8,13,"鐵粉排出來的線，可以看出磁場的分布，哪裡密、哪裡疏。"],[13.2,19.6,"但是鐵粉兩頭長得一樣，看不出方向。要知道磁場方向，還是要放磁針。"]],
+ f(t){setCam(CAMP(t,20));paper();magnet([0,MH,0],[1,0,0],1.15);const na=ss(13.4,14.2,t);needleAt(P1,1.9,1.5,na,1.25);flush(FL);drawFil(ss(1.2,6.4,t));if(na>.01)ring(FP(1.9,1.5),54,LNY,na);
+  L("鐵粉：看分布",[-1.7,PY,-1.9],{dy:-44,col:CD,al:ss(7,7.8,t)});L("磁針：看方向",[1.9,PY,1.5],{dy:70,col:LNY,al:na});flushLabels();
+  row("鐵粉被磁化，像小磁針一樣排隊",0,ss(1.6,2.2,t),CW,40);row("鐵粉：看得出分布（疏密）",1,ss(7.2,7.8,t),CB);row("鐵粉看不出方向",2,ss(13.4,14,t),CR);row("方向要用磁針",3,ss(15.6,16.2,t),CG,46)}},
+{n:"整理",d:22,cut:1,c:[[.4,5.4,"整理一下。第一，磁鐵都有 N 極和 S 極，切開以後，每一段還是有兩個極。"],[5.6,10.6,"第二，磁場方向就是磁針 N 極指的方向。磁力線越密，磁場越強。"],[10.8,16.2,"第三，磁力線是封閉的一圈，外面從 N 到 S，裡面從 S 到 N，而且不會相交。"],[16.4,21.6,"第四，地理北極附近是地磁的 S 極。互相排斥，才能確定兩個都是磁鐵。"]],
+ f(t){setCam(CAMP(t,22));paper();magnet([0,MH,0],[1,0,0],1.15);flush(FL);drawLines(LN1,FP,{R:3.3});flushLabels();
+  ["① 磁鐵都有 N、S 兩極，切開也一樣","② 磁場方向 ＝ 磁針 N 極的指向；越密越強","③ 磁力線是封閉曲線，不會相交","④ 地理北極附近是地磁 S 極"].forEach((s,i)=>txt(s,TX-40,300+i*100,{size:38,al:ss(.6+i*5.3,1.2+i*5.3,t),col:[CW,CY,CR,CB][i]}))}}
+];
+const POSTER=88;
+let DUR=0;for(const s of SC){s.t0=DUR;DUR+=s.d}
+const CUES=SC.flatMap(s=>s.c.map(([a,b,x])=>({a:s.t0+a,b:s.t0+b,x})));
+const sceneAt=t=>SC.findIndex(s=>t<s.t0+s.d)<0?SC.length-1:SC.findIndex(s=>t<s.t0+s.d);
+function render(T){T=cl(T,0,DUR-.001);const i=sceneAt(T),s=SC[i],t=T-s.t0;s.f(t);
+  const c=CUES.find(c=>T>=c.a&&T<=c.b);if(c)cap(c.x,ss(c.a,c.a+.3,T)*(1-ss(c.b-.25,c.b,T)));
+  let k=0;if(i==0||s.cut)k=Math.max(k,1-ss(0,i?.45:1,t));const nx=SC[i+1];if(nx&&nx.cut)k=Math.max(k,ss(s.d-.4,s.d,t));if(!nx)k=ss(s.d-.6,s.d,t)*.0;
+  if(k>0){cx.globalAlpha=k;cx.fillStyle="#000";cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}return c}
+
+/* ============ 自己試：把磁針放到不同的位置（排法、左右、前後） ============ */
+const $=id=>document.getElementById(id);
+let labS=0,lAng=0;
+const CFG=[{P:P1,M:[ [0,1,1.15] ],LN:LN1,R:3.3},{P:P_NS,M:[[-1.7,1,.95],[1.7,1,.95]],LN:LNS,R:4.3},{P:P_NN,M:[[-1.7,1,.95],[1.7,-1,.95]],LN:LNN,R:4.3}];
+function labGeo(){const k=+$("iP").value,x=+$("iK").value/10,z=+$("iS").value/10,c=CFG[k],[bx,bz]=fieldAt(c.P,x,z),b=Math.hypot(bx,bz),ins=c.M.some(([mx,s,hl])=>Math.abs(x-mx)<hl+.15&&Math.abs(z)<.36);
+  const d=c.P.map(q=>Math.hypot(x-q[0],z-q[1])),i=d.indexOf(Math.min(...d)),j=d.findIndex((v,n)=>n!=i&&Math.abs(v-d[i])<.06);
+  return{k,x,z,c,bx,bz,b,ins,near:c.P[i][2],tie:j<0?0:c.P[j][2]==c.P[i][2]?2:1,zero:b<.03}}
+function labDraw(){const g=labGeo();let d=Math.atan2(g.bz,g.bx)-lAng;d=Math.atan2(Math.sin(d),Math.cos(d));lAng+=d*.15;const an=g.zero?performance.now()/700:lAng;
+  setCam({yaw:-4+Math.sin(labS*2*Math.PI)*4,pitch:50,dist:g.k?13.5:11.5,at:[0,Y0+.2,0]});paper(g.k?10.4:7.6,g.k?6.8:6.2);for(const[mx,s,hl]of g.c.M)magnet([mx,MH,0],[s,0,0],hl);
+  needle([g.x,PY+.14,g.z],[Math.cos(an),0,Math.sin(an)],1,1.35);flush(FL);drawLines(g.c.LN,FP,{R:g.c.R,al:.75});ring(FP(g.x,g.z),56);flushLabels()}
+function labList(){const g=labGeo(),f=v=>Math.abs(v).toFixed(1);$("oP").value=tr(["一個磁鐵","N 對 S","N 對 N"][g.k]);$("oK").value=g.x==0?tr("中間"):tr(g.x<0?"左 ":"右 ")+f(g.x);$("oS").value=g.z==0?tr("中間"):tr(g.z<0?"後 ":"前 ")+f(g.z);
+  let rows;if(g.ins)rows=[[CR,tr("磁針壓到磁鐵了，往旁邊移一點。")]];else{const w=g.zero?"幾乎是零":g.b>3?"很強":g.b>.8?"強":g.b>.25?"中等":g.b>.08?"弱":"很弱",
+    n=g.zero?"正中間：兩個磁場剛好抵消，磁針沒有固定的方向。":g.tie==2?"兩個 N 極一樣近：兩邊都推，磁針指向旁邊。":g.tie==1?"N 極和 S 極一樣近：一個推、一個吸，磁針指向 S 極那一邊。":g.near>0?"最近的是 N 極：磁針的 N 極被推開。":"最近的是 S 極：磁針的 N 極被吸過去。";
+    rows=[[CY,tr("磁針紅色的一端（N 極）指的方向 ＝ 這一點的磁場方向")],[CB,tr(n)],[CR,tr("磁場強弱：")+"<b>"+tr(w)+"</b>"+tr("（越靠近磁極越強）")]]}
+  $("info").innerHTML=rows.map(([c,s])=>`<p class="row" style="border-left-color:${c}">${s}</p>`).join("")}
+/* ============ 播放控制 ============ */
+let mode="A",T=POSTER,playing=false,rate=1,last=0,dirty=true,cue=null,talk=false,started=false;
+const synth=window.speechSynthesis;
+function say(c){if(!talk||!synth||!c)return;synth.cancel();const u=new SpeechSynthesisUtterance(tr(c.x).replace(/′/g,lang=="en"?" prime":"撇").replace(/×/g,lang=="en"?" by ":"成"/* 「乘」會被唸成ㄕㄥˋ，用同音字 */));u.lang=lang=="en"?"en-US":"zh-TW";const v=synth.getVoices().find(v=>(lang=="en"?/en[-_]US/i:/zh[-_]TW/i).test(v.lang));if(v)u.voice=v;u.rate=rate;synth.speak(u)}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function ui(){vUI();$("play").textContent=tr(playing?"暫停":T>=DUR-.01?"重播":"播放");$("big").hidden=started||mode!="A";$("seek").value=T/DUR*1000;$("time").textContent=started?`${fmt(T)} / ${fmt(DUR)}`:`${tr("片長")} ${fmt(DUR)}`;const i=sceneAt(T);[...$("chaps").children].forEach((b,j)=>b.setAttribute("aria-pressed",started&&i==j))}
+function go(t){T=cl(t,0,DUR);cue=null;if(synth)synth.cancel();view.yaw=view.pitch=0;started=true;dirty=true;ui()}
+function play(p){if(p&&!started)go(0);if(p&&T>=DUR-.01)go(0);playing=p;if(!p&&synth)synth.cancel();if(p)cue=null;ui()}
+SC.forEach(s=>{const b=document.createElement("button");b.dataset.t=s.n;b.onclick=()=>{go(s.t0);play(true)};$("chaps").append(b)});
+$("play").onclick=()=>play(!playing);$("big").onclick=()=>play(true);$("seek").oninput=e=>go(e.target.value/1000*DUR);
+$("rate").onchange=e=>{rate=+e.target.value;if(talk&&playing)cue=null};
+/* 旁白開關有兩顆：畫面右上角 #vbtn（全螢幕也在）和下方 #voice。手機瀏覽器要在點按的當下先發聲一次，之後才准自動念，所以開啟時立刻念一句。 */
+function vUI(){const s=lang=="en"?(talk?"🔊 Narration: on":"🔈 Narration: off"):(talk?"🔊 語音旁白：開":"🔈 語音旁白：關");for(const id of["voice","vbtn"]){const e=$(id);if(e&&e.textContent!=s){e.textContent=s;e.setAttribute("aria-pressed",talk)}}}
+function vSet(on){if(on&&!synth){alert(lang=="en"?"This browser has no built-in voice. Please open this page in Chrome or Safari.":"這個瀏覽器沒有內建語音，請改用 Chrome 或 Safari 開啟這一頁。");return}talk=on;if(synth)synth.cancel();
+  if(talk){if(playing&&cue)say(cue);else{const u=new SpeechSynthesisUtterance(lang=="en"?"Narration on":"語音旁白已開啟");u.lang=lang=="en"?"en-US":"zh-TW";u.rate=rate;synth.speak(u)}}vUI()}
+for(const id of["voice","vbtn"]){const e=$(id);if(e)e.onclick=()=>vSet(!talk)}
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();
+function setLang(l,keep){lang=l;document.documentElement.lang=l=="en"?"en":"zh-Hant";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));$("lang").textContent=l=="en"?"中文":"English";$("lang").lang=l=="en"?"zh-Hant":"en";
+  $("big").setAttribute("aria-label",tr("播放"));$("seek").setAttribute("aria-label",tr("時間軸"));cv.setAttribute("aria-label",tr("3D 動畫畫面"));$("cap").textContent=mode=="L"?tr("拉動下面的滑桿試試看。"):"";
+  if(synth)synth.cancel();cue=null;dirty=true;labList();ui();if(!keep)try{history.replaceState(null,"",l=="en"?"#en":"#")}catch(e){}}
+$("lang").onclick=()=>setLang(lang=="en"?"zh":"en");
+function setMode(m){mode=m;play(false);view.yaw=view.pitch=0;$("tabA").setAttribute("aria-pressed",m=="A");$("tabL").setAttribute("aria-pressed",m=="L");$("ctlA").hidden=m!="A";$("lab").hidden=m!="L";$("cap").textContent=m=="L"?tr("拉動下面的滑桿試試看。"):"";dirty=true;ui()}
+$("tabA").onclick=()=>setMode("A");$("tabL").onclick=()=>setMode("L");
+for(const i of["iP","iK","iS"])$(i).oninput=()=>{labList();dirty=true};
+let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);view.yaw-=dx*.35;view.pitch=cl(view.pitch+dy*.3,-80,80);drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.ondblclick=()=>{view.yaw=view.pitch=0;dirty=true};
+addEventListener("keydown",e=>{if(mode!="A"||/^(INPUT|BUTTON)$/.test(e.target.tagName))return;if(e.key==" "){e.preventDefault();play(!playing)}if(e.key=="ArrowRight")go(T+3);if(e.key=="ArrowLeft")go(T-3)});
+function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(!window.REC){if(mode=="L"){labS=(labS+dt*.14)%1;labDraw()}
+  else if(playing||dirty){if(playing){let n=T+dt*rate;if(talk&&synth&&synth.speaking&&cue&&n>cue.b-.3)n=Math.max(T,Math.min(n,cue.b-.3));T=n;if(T>=DUR){T=DUR;playing=false}ui()}
+    const c=render(T);if(c!==cue&&(c||!playing)){cue=c;$("cap").textContent=c?tr(c.x):"";if(playing)say(c)}dirty=false}}
+  requestAnimationFrame(loop)}
+setLang(lang,1);requestAnimationFrame(loop);
+document.querySelectorAll(".ex").forEach(x=>{const b=x.querySelector(".nx");b.onclick=()=>{const h=x.querySelector("li[hidden]");if(h)h.hidden=false;if(!x.querySelector("li[hidden]"))b.hidden=true}});
+</script>
+</body>
+</html>
