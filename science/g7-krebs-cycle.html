@@ -112,6 +112,119 @@ th{font-weight:800;background:var(--band)}
 <p class="note">酵母菌在沒有氧氣時走另一條路，做出<b>酒精和二氧化碳</b>，麵團發起來、釀酒都是靠它；這張圖畫的是人的肌肉和乳酸菌，做出的是乳酸。ATP 的數字是常用的估計值，比較舊的書常寫 36–38 個。</p>
 </div></section>
 
+<!-- 國中版才有：電子貨車怎麼運貨（一次一步的圖解卡，2027-01-02）。由 build_krebs_web.py 插在「想一想」前面。 -->
+<section id="tr"><div class="wrap">
+<h2>電子貨車怎麼運貨：NADH 和 FADH₂</h2>
+<p>NADH 和 FADH₂ 不是燃料，也不是能量幣，它們只做一件事：把燃料身上拆下來的高能量電子，載到粒線體的內膜去卸貨。卸下來的電子一站一站往下傳，細胞就靠這段路賺到大部分的 ATP。一次看一步。</p>
+<div class="fig">
+<div class="box"><svg id="s3" viewBox="0 0 420 320" role="img" aria-label="電子貨車裝貨、卸貨、做出能量幣、空車回頭的分步圖解"></svg></div>
+<div class="ctl" id="trT"><button class="zoomb">放大查看</button></div>
+</div>
+<div class="panel">
+<div class="k" id="trK"></div>
+<h3 id="trH"></h3>
+<div id="trD"></div>
+</div>
+<table class="stack">
+<thead><tr><th>項目</th><th>NADH</th><th>FADH₂</th></tr></thead>
+<tbody>
+<tr><td>空車的名字</td><td>NAD⁺</td><td>FAD</td></tr>
+<tr><td>轉盤一圈裝滿幾輛</td><td>3 輛</td><td>1 輛</td></tr>
+<tr><td>從哪一站卸貨</td><td>第 1 站，電子走完全程</td><td>第 2 站，少走一站</td></tr>
+<tr><td>換到的能量幣</td><td>比較多</td><td>比較少</td></tr>
+</tbody></table>
+<h3 style="font-size:19px;font-weight:800;margin:22px 0 0">和燃燒、生鏽這些氧化還原反應比一比</h3>
+<table class="stack">
+<thead><tr><th>項目</th><th>燃燒、生鏽</th><th>電子傳遞鏈</th></tr></thead>
+<tbody>
+<tr><td>相同的地方</td><td>一方交出電子（被氧化），一方接到電子（被還原）</td><td>一樣，每傳一站就是一次氧化還原</td></tr>
+<tr><td>電子怎麼走</td><td>兩種物質直接碰在一起，一步交完</td><td>固定在膜上的幾個站，照順序一站傳一站</td></tr>
+<tr><td>能量去哪裡</td><td>大多變成熱和光，留不住</td><td>分段放出，用來把 H⁺ 打到膜外側，最後做成 ATP</td></tr>
+<tr><td>最後誰接走電子</td><td>氧（或其他會搶電子的物質）</td><td>氧，接到電子後變成水</td></tr>
+</tbody></table>
+<p class="note">國中的氧化還原用「得到氧、失去氧」來看；高中改用「交出電子、接到電子」來看，兩種說法講的是同一件事。圖上的站是簡化的示意，站的名字和 ATP 的數量都不用背。</p>
+</div></section>
+<script>
+{
+const EL='#534AB7',NA='#2f7fc6',FA='#0f8a8a',HP='#d97706',RED='#d4553a',GRN='#1d8a62',FUEL='#e8962a';
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.z||12}" font-weight="${o.w||500}" fill="${o.c||'var(--ink)'}">${s}</text>`;
+const AR=(x1,y1,x2,y2,c,w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),h=7,p=(d,r)=>[(x2-h*Math.cos(a)+d*r*Math.sin(a)).toFixed(1),(y2-h*Math.sin(a)-d*r*Math.cos(a)).toFixed(1)];
+  return `<line x1="${x1}" y1="${y1}" x2="${(x2-h*Math.cos(a)).toFixed(1)}" y2="${(y2-h*Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${p(1,4)} ${p(-1,4)}" fill="${c}"/>`};
+const DOT=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${EL}" stroke="#fff" stroke-width="1.2"/>`;
+const TRUCK=(x,y,name,c,full)=>full
+  ?`<rect x="${x-30}" y="${y-11}" width="60" height="22" rx="6" fill="${c}"/>${T(x,y+4,name,{c:'#fff',w:800,z:12})}${DOT(x-8,y-15)}${DOT(x+8,y-15)}`
+  :`<rect x="${x-30}" y="${y-11}" width="60" height="22" rx="6" fill="var(--card)" stroke="${c}" stroke-width="2" stroke-dasharray="5 3"/>${T(x,y+4,name,{c:c,w:800,z:12})}`;
+const SX=[150,205,260,315];
+const WHEEL=(op,txt)=>`<g opacity="${op}"><circle cx="58" cy="246" r="32" fill="none" stroke="${FUEL}" stroke-width="6"/>${T(58,251,txt||'轉盤',{w:800,z:13})}</g>`;
+const MEM=(op,jam)=>`<g opacity="${op}"><rect x="120" y="118" width="290" height="34" rx="8" fill="var(--band)" stroke="var(--line)" stroke-width="1.5"/>`
+  +SX.map((x,i)=>`<rect x="${x-18}" y="110" width="36" height="50" rx="8" fill="${jam?'var(--line)':'var(--card)'}" stroke="var(--ink)" stroke-width="1.6"/>${T(x,140,jam?'塞':i+1,{w:800,z:14})}`).join('')
+  +`<circle cx="378" cy="135" r="21" fill="${GRN}"/>${T(378,132,'ATP',{c:'#fff',w:800,z:11})}${T(378,145,'水車',{c:'#fff',w:800,z:11})}`
+  +T(114,106,'膜外側',{a:'end',z:11,c:'var(--mut)'})+T(114,170,'粒線體裡',{a:'end',z:11,c:'var(--mut)'})+`</g>`;
+
+const STEPS=[
+ {tab:'① 裝貨',h:'轉盤每拆一次燃料，就裝滿一輛貨車',
+  d:'空車 NAD⁺ 和 FAD 開到轉盤旁邊，燃料被拆開時，把一對高能量的電子交給它們，空車就變成載貨的 NADH 和 FADH₂。轉盤轉一圈，裝滿 3 輛 NADH 和 1 輛 FADH₂。葡萄糖的能量，這時候大部分還在貨車載的電子上。',
+  draw:()=>MEM(.28)+WHEEL(1)
+   +TRUCK(58,191,'NAD⁺',NA,false)+AR(58,203,58,211,NA)+T(96,195,'空車',{a:'start',z:11,c:'var(--mut)'})
+   +AR(93,240,116,236,EL)+AR(93,256,116,268,EL)
+   +TRUCK(150,236,'NADH',NA,true)+T(188,240,'一圈裝滿 3 輛',{a:'start'})
+   +TRUCK(150,276,'FADH₂',FA,true)+T(188,280,'一圈裝滿 1 輛',{a:'start'})
+   +DOT(306,234)+T(318,238,'＝高能量的電子',{a:'start',z:11,c:'var(--mut)'})},
+ {tab:'② 卸貨',h:'貨車開到內膜，把電子交給第一站',
+  d:'NADH 在第 1 站卸貨，FADH₂ 載的電子能量低一點，只能從第 2 站卸貨。電子上了膜以後，一站傳一站往下走，最後一站把電子交給氧，氧再和氫離子（H⁺）結合變成水。課本公式裡的「水」就是在這裡做出來的。',
+  draw:()=>WHEEL(.28)+MEM(1)
+   +TRUCK(150,192,'NADH',NA,true)+AR(150,176,150,163,EL)
+   +TRUCK(205,222,'FADH₂',FA,true)+AR(205,204,205,163,EL)
+   +AR(170,135,186,135,EL)+AR(225,135,241,135,EL)+AR(280,135,296,135,EL)
+   +AR(315,162,315,180,EL)+T(330,196,'氧 ＋ 電子 ＋ H⁺ → 水',{w:800})
+   +T(232,88,'電子一站傳一站 →',{c:EL,w:800})},
+ {tab:'③ 做能量幣',h:'電子每走一站，就把 H⁺ 打到膜外側',
+  d:'電子往下傳的時候會放出能量，第 1、3、4 站用這些能量把 H⁺ 打到膜的外側（第 2 站不打）。外側的 H⁺ 越積越多，只能從「ATP 水車」流回來，水車被推著轉，就做出 ATP。NADH 的電子走完全程，打出去的 H⁺ 比較多，所以換到的 ATP 比 FADH₂ 多。',
+  draw:()=>WHEEL(.28)+MEM(1)
+   +[150,260,315].map(x=>AR(x,108,x,82,HP)).join('')
+   +[[150,70],[178,52],[205,70],[232,52],[260,70],[288,52],[315,70]].map(([x,y])=>T(x,y,'H⁺',{c:HP,w:800,z:13})).join('')
+   +T(205,178,'這站不打',{z:11,c:'var(--mut)'})
+   +AR(336,60,372,60,HP)+AR(378,68,378,110,HP)+AR(378,158,378,184,HP)
+   +`<rect x="352" y="188" width="52" height="24" rx="8" fill="${GRN}"/>`+T(378,205,'ATP',{c:'#fff',w:800,z:13})
+   +T(230,26,'H⁺ 越積越多，只能從水車流回來',{w:800})},
+ {tab:'④ 空車回頭',h:'卸完貨，空車回轉盤再裝',
+  d:'卸貨以後，NADH 變回空車 NAD⁺，FADH₂ 變回空車 FAD，開回轉盤再裝下一趟。細胞裡的貨車數量很少，一定要一直周轉；只要有一個地方塞住，前面的轉盤和糖解都會跟著停。',
+  draw:()=>WHEEL(1)+MEM(.5)
+   +TRUCK(150,192,'NAD⁺',NA,false)+TRUCK(205,222,'FAD',FA,false)
+   +AR(118,198,88,220,NA)+AR(173,228,96,244,FA)
+   +T(250,268,'空車回轉盤，再裝下一趟',{w:800})},
+ {tab:'⑤ 沒有氧氣',h:'最後一站沒人接電子，整條路塞住',
+  d:'氧是電子的終點。沒有氧，電子停在站上走不下去，NADH 卸不了貨、越排越多，空車 NAD⁺ 用完，轉盤只好停下來。這時細胞改走發酵：把 NADH 的電子直接交給丙酮酸（變成乳酸）。發酵不多做 ATP，目的是把空車還回來，讓糖解繼續跑。',
+  draw:()=>WHEEL(1,'停')+MEM(1,true)
+   +TRUCK(150,190,'NADH',NA,true)+TRUCK(150,226,'NADH',NA,true)+TRUCK(150,262,'NADH',NA,true)
+   +TRUCK(58,191,'NAD⁺',NA,false)+`<path d="M34 179l48 24M82 179l-48 24" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`
+   +T(46,150,'空車用完',{c:RED,w:800})
+   +T(330,196,'沒有氧接走電子',{c:RED,w:800})+T(248,240,'貨車排隊，卸不了貨',{a:'start',w:800})},
+ {tab:'⑥ 氧化還原',h:'電子傳遞鏈就是一連串的氧化還原',
+  d:'交出電子的一方被氧化，接到電子的一方被還原。電子從 NADH 傳到氧，每傳一站就是一次氧化還原。和燃燒最大的不同是「分段」：燃燒時電子一次掉到底，能量全變成熱和光；電子傳遞鏈讓電子像下樓梯，一階放出一點能量，細胞才來得及用它打 H⁺、做出 ATP。',
+  draw:()=>{
+   const P=[[178,62,'NADH'],[218,102,'1 站'],[258,142,'2 站'],[298,182,'3 站'],[338,222,'4 站'],[378,262,'氧→水']];
+   let s=T(76,24,'燃燒',{w:800,z:14})+T(290,24,'電子傳遞鏈',{w:800,z:14})
+    +`<line x1="152" y1="14" x2="152" y2="306" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>`
+    +`<line x1="76" y1="62" x2="126" y2="62" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`+T(101,52,'燃料的電子',{z:11})+DOT(101,72)
+    +`<line x1="80" y1="262" x2="136" y2="262" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`+T(108,280,'氧',{z:12,w:800})
+    +AR(102,82,108,252,RED,3.5)+T(16,160,'一次掉到底',{a:'start',c:RED,w:800})+T(16,180,'變成熱和光',{a:'start',c:RED,w:800});
+   P.forEach(([x,y,n],i)=>{s+=`<line x1="${x-14}" y1="${y}" x2="${x+26}" y2="${y}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`+T(x+6,y-8,n,{z:11,w:800});
+    if(i<5){s+=AR(x+22,y+6,x+32,y+32,EL,2.5)}});
+   s+=DOT(186,72)+[1,3,4].map(i=>T(P[i][0]+14,P[i][1]+30,'打 H⁺',{a:'end',c:HP,w:800,z:11})).join('')
+    +T(166,236,'交出電子：被氧化',{a:'start',z:12})+T(166,256,'接到電子：被還原',{a:'start',z:12})
+    +T(166,292,'一階放出一點能量',{a:'start',c:EL,w:800});
+   return s}}
+];
+const g=id=>document.getElementById(id),svg=g('s3'),ctl=g('trT'),zb=ctl.querySelector('.zoomb');
+let cur=0;
+const btns=STEPS.map((st,i)=>{const b=document.createElement('button');b.textContent=st.tab;b.onclick=e=>{e.stopPropagation();show(i)};ctl.insertBefore(b,zb);return b});
+function show(i){cur=i;const st=STEPS[i];svg.innerHTML=st.draw();btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  g('trK').textContent=`第 ${i+1} 步，共 ${STEPS.length} 步`;g('trH').textContent=st.h;g('trD').textContent=st.d}
+show(0);
+}
+</script>
+
 <style>
 .quiz{display:grid;gap:14px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
